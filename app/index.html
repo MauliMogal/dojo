@@ -63,6 +63,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 .pc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:20px}
 .pc>section{max-width:1100px;margin:0 auto}
 .view[hidden]{display:none}
+[hidden]{display:none!important}
 @media(max-width:760px){
  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
  aside{order:2;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);justify-content:space-around}
@@ -74,7 +75,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 </style>
 <div class="app">
 <aside id="side">
-  <div class="who"><span class="logo">N</span><span><b>Naval</b><small>ERPNext coach</small></span></div>
+  <div class="who"><span class="logo" id="navLogo">N</span><span><b>Naval</b><small>ERPNext coach</small></span></div>
   <button class="nav" data-view="today" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
   <button class="nav" data-view="map"><svg class="i" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map<span class="cnt" id="cMap"></span></button>
   <button class="nav" data-view="tickets"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Tickets<span class="cnt" id="cTk"></span></button>
@@ -128,6 +129,7 @@ button.lrow:hover{background:var(--g1)}
   <section class="view" id="v-today">
     <div class="ph"><h1>Today <span id="hDate"></span></h1><button class="btn p" id="startBtn" disabled><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Start session</button></div>
     <div class="pc"><section>
+      <div class="box" id="ongBox" hidden><div class="bh"><h3>Ongoing sessions</h3><span class="b" id="ongCount"></span></div><div id="ongBody"></div></div>
       <div class="box lvl">
         <div><h2 id="lvName">L1 Explorer</h2><p id="lvSub">Touch everything once</p></div>
         <div id="lvBadge"></div>
@@ -220,6 +222,13 @@ button.lrow:hover{background:var(--g1)}
   <section class="view" id="v-more" hidden>
     <div class="ph"><h1>Settings</h1></div>
     <div class="pc"><section class="set">
+      <div class="box"><div class="bh"><h3>Your profile</h3></div><div class="bb">
+        <div class="me-row"><span class="me-pic" id="mePic">M</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="mePhoto">Upload photo</button><button class="btn" id="meRemove" hidden>Remove photo</button></div></div>
+        <div class="r" style="margin-top:12px;display:flex;gap:8px;align-items:center"><input type="text" id="meName" placeholder="Your first name" aria-label="Your first name" maxlength="40"><button class="btn" id="meSave">Save name</button></div>
+        <p class="muted" id="meMsg" style="margin:8px 0 0;font-size:12.5px">Your photo shows next to your answers in sessions.</p>
+        <input type="file" id="meFile" accept="image/*" hidden>
+      </div></div>
       <div class="box"><div class="bh"><h3>Shared with your Learn chats</h3><span class="b" id="syncBadge">Checking</span></div><div class="bb"><p>Your progress lives in this app's save file. Naval in your Learn project chats reads and writes the same file, so both always match. Nothing to copy.</p><p class="muted" style="margin:0;font-size:12.5px">Save file: document naval/state in this app. Put this app's link in your Learn project instructions as "My Naval app: &lt;link&gt;" so chats use the same file.</p></div></div>
       <div class="box"><div class="bh"><h3>Teach me anything</h3></div><div class="bb"><p>Ask about any ERPNext or Frappe topic. Naval finds it on the map, or adds it.</p><button class="btn p" id="mTeach">Open a free session</button></div></div>
       <div class="box"><div class="bh"><h3>Install</h3></div><div class="bb"><p id="instTxt">Install Naval as a desktop app from the Claude desktop app. On your phone, open it from Artifacts in the Claude app.</p><button class="btn p" id="instBtn" hidden>Install as app</button></div></div>
@@ -261,6 +270,18 @@ button.lrow:hover{background:var(--g1)}
 .msg .txt{font-size:15px;line-height:1.6}
 .msg .txt p{margin:0 0 8px}.msg .txt ul{margin:0 0 8px;padding-left:20px}.msg .txt li{margin:2px 0}
 .msg.me .av{background:var(--bBg);color:var(--bInk)}
+img.av,img.logo{object-fit:cover;padding:0;background:var(--g2)}
+.orow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.orow:first-child{border-top:0}
+.orow .t{flex:1;min-width:0}.orow .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orow .t small{display:block;font-size:12.5px;color:var(--ink5)}
+#ongBox{margin-bottom:16px;border-color:var(--bInk)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:13px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+@media(max-width:760px){.toast{bottom:84px}}
+.me-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.me-pic{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;font-weight:600;background:var(--bBg);color:var(--bInk);object-fit:cover}
+.set input[type=text]{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit;min-width:0;flex:1}
 .msg.me .txt{white-space:pre-wrap}
 .think{color:var(--ink5)}
 .think::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--ink5);animation:p 1s infinite}
@@ -286,6 +307,7 @@ button.lrow:hover{background:var(--g1)}
 .ctx dl{margin:0;display:grid;gap:12px}.ctx dt{font-size:12px;color:var(--ink5)}.ctx dd{margin:2px 0 0}
 @media(max-width:900px){.sbody{grid-template-columns:minmax(0,1fr)}.ctx{display:none}}
 </style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="sess" role="dialog" aria-modal="true" aria-label="Session">
   <div class="sbar"><button class="btn" id="closeS"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Back</button><h2 id="sTitle">Session</h2><span class="b" id="sTag"></span><button class="btn o" id="aWrap">Wrap up</button></div>
   <div class="sbody">
@@ -444,7 +466,7 @@ function render(){
   const w=weakCore(4);$('#weakBody').innerHTML=w.length?w.map(x=>`<button class="lrow" data-node="${esc(x.id)}"><span class="id">${esc(x.id)}</span><span class="t"><b>${esc(x.title)}</b></span>${segs(x,P.T)}</button>`).join(''):'<div class="empty">All Core stations on target.</div>';
   $('#cMap').textContent=P.met+'/'+P.total;
   const dueCases=CASES.filter(c=>S.cases[c.id]&&S.cases[c.id].due<=today()).length;$('#cTk').textContent=dueCases?dueCases+' due':'';
-  renderMap();renderTickets();renderProgress();
+  renderMap();renderTickets();renderProgress();renderOngoing();
 }
 const groupState={};
 function renderMap(){
@@ -550,7 +572,7 @@ function modeBrief(){const s=SES;
   if(s.mode=='farah')return `MODE: Farah role-play. Play Farah, the owner of The Coffee Company: smart, busy, anxious about cost, data loss and change. Her accountant loves Tally. Raise one real worry at a time. Stay in role until they type "out". Then grade in 3 lines: what worked, what lost her, one line to say next time. Tag [[xp 10]] if they kept her calm and moved her forward.`;
   return `MODE: teach me anything. The learner will name a topic. Find it on the map below. If it is there, check its prerequisites in one line and teach it at its tier depth. If not, add it with a [[node ...]] tag in the nearest track, then teach it.\nMAP: ${NODES.map(n=>n.id+' '+n.title+' ['+tierOf(n)+', level '+lvl(n.id)+']').join('; ')}`;
 }
-function sessMeta(){const s=SES;
+function sessMeta(s){s=s||SES;
   if(s.mode=='lesson'){const n=BY[s.id];return[n.id+' · '+n.title,tierOf(n),n]}
   if(s.mode=='boss'){const n=BY[s.id];return[n.title,'Boss',n]}
   if(s.mode=='ticket'){const c=BYC[s.id];return['Ticket '+c.id,c.track,null,c]}
@@ -570,13 +592,17 @@ function renderCtx(){
   $('#ctx').innerHTML=h;
 }
 function openSession(mode,id){
+  const same=Object.values(LIVE).filter(r=>r.mode==mode&&(['lesson','ticket','boss'].includes(mode)?r.id==id:true)).sort((a,b)=>b.updated-a.updated)[0];
+  if(same){resumeSession(same.sid);return}
   if(mode=='shift'||mode=='exam'){const n=mode=='exam'?SHIFTN[Math.min(S.game,4)]:id;const ids=[];for(let i=0;i<n;i++){const c=drawCase(null,ids);if(!c)break;ids.push(c.id)}SES={mode,ids,msgs:[]}}
   else SES={mode,id,msgs:[]};
+  SES.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);SES.started=Date.now();
   const [t,tag]=sessMeta();$('#sTitle').textContent=t;$('#sTag').textContent=tag;
   $('#sess').classList.add('on');$('#feed').innerHTML='';$('#feed').scrollTop=0;renderCtx();renderFeed();
   ask({lesson:'Start the lesson.',review:'Start the review drill.',ticket:'I am ready for the ticket.',shift:'Start the shift.',boss:'Start the boss fight.',implement:'Start the implementation.',exam:'Start the exam.',farah:'Start the role-play.',free:'Ask me what I want to learn.'}[mode],{hiddenUser:true});
 }
-function closeSession(){$('#sess').classList.remove('on');SES=null;render()}
+function closeSession(){try{$('#v-today .pc').scrollTop=0}catch(e){}if(SES&&!SES.done&&SES.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(SES,true);toast('Saved. Pick it up from Ongoing sessions on Today.')}
+  $('#sess').classList.remove('on');SES=null;render()}
 function md(t){const lines=esc(t).split('\n');let out='',ul=false;
   for(let l of lines){l=l.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
     if(/^\s*[-*] /.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+l.replace(/^\s*[-*] /,'')+'</li>';continue}
@@ -587,7 +613,7 @@ let busy=false,img=null;
 function renderFeed(force){
   if(!SES)return;const f=$('#feed');
   const near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160;
-  f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me"><span class="av">M</span><div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg"><span class="av">N</span><div class="mb"><div class="mh">Naval</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
+  f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me">${meAv()}<div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg">${navAv()}<div class="mb"><div class="mh">Naval</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
   if(near)f.scrollTop=f.scrollHeight;
   const last=SES.msgs[SES.msgs.length-1];const o=last&&last.role=='assistant'?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
   $('#opts').innerHTML=o&&!busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn" data-opt="${esc(x)}">${esc(x)}</button>`).join(''):'';
@@ -597,8 +623,8 @@ async function ask(text,opt={}){
   if(!sample)sample=await claude.use('sample');
   if(!sample){SES.msgs.push({role:'assistant',content:"I can't reach Claude from this view. Open Naval inside Claude and try again."});renderFeed();return}
   if(SES!==ses)return;busy=true;
-  ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,img:!!opt.image});ses.msgs.push({role:'assistant',content:''});renderFeed(true);
-  const sys=RULES+'\n\n'+stateBrief()+'\n\n'+modeBrief()+'\n\nWORLD BIBLE:\n'+WB;
+  ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,img:!!opt.image});ses.msgs.push({role:'assistant',content:''});renderFeed(true);saveLive(ses);
+  const sys=RULES+(PROF.name?'\nThe learner wants to be called '+PROF.name+'.':'')+'\n\n'+stateBrief()+'\n\n'+modeBrief()+'\n\nWORLD BIBLE:\n'+WB;
   const msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
   for(const m of ses.msgs.slice(0,-1).slice(-24)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+m.content;else msgs.push({role:m.role,content:m.content||'(no reply)'})}
   try{
@@ -606,6 +632,7 @@ async function ask(text,opt={}){
     if(opt.image){let lim=null;try{lim=await sample.limits()}catch(e){}if(lim&&lim.images)o.images=[opt.image];else msgs[msgs.length-1].content+=' (A screenshot could not be attached here. Ask me to paste the report as text.)'}
     const res=await sample(msgs,o);ses.msgs[ses.msgs.length-1].content=res.text;busy=false;applyTags(res.text);
   }catch(e){ses.msgs[ses.msgs.length-1].content=e&&e.code=='rate_limited'?'Too many requests. Give it a minute, then send again.':e&&e.code=='not_granted'?'Naval needs permission to use Claude. Allow it when asked, then send again.':'That did not go through. Send again.';busy=false}
+  saveLive(ses);
   if(SES===ses)renderFeed();
 }
 function applyTags(text){
@@ -630,6 +657,7 @@ async function wrapUp(){
   await ask('Wrap up this session in at most 3 lines: what I did, one thing to fix, what to start next time.');
   const t=clean(ses.msgs[ses.msgs.length-1].content).slice(0,500);if(!t)return;
   S.log=(S.log||[]).concat([{d:today(),t}]).slice(-40);save();
+  ses.done=true;endLive(ses.sid);toast('Session wrapped up and saved to your log.');
   if(db&&loaded){try{await db.doc('sessions/'+Date.now()).set({date:today(),summary:t,xp:S.xp,game:S.game,from:'app'})}catch(e){}}
 }
 
@@ -684,13 +712,87 @@ $('#expBtn').onclick=()=>{const t=exportProgress();const ta=$('#expTxt');ta.valu
 $('#resetBtn').onclick=()=>{$('#resetYes').hidden=false};
 $('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidden=true;save();render()};
 
+// ---------- ongoing sessions ----------
+let LIVE={},liveT={},liveUnsub=null,PROF={name:'',photo:null},assets=null,NAVIMG=false;
+const DEFAULT_NAME='';
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+function ago(ms){const s=Math.max(0,(Date.now()-ms)/1000);if(s<90)return'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<36)return Math.round(h)+' h ago';return Math.round(h/24)+' days ago'}
+function packLive(s){const [t,tag]=sessMeta(s);return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:t,tag:String(tag||''),
+  msgs:s.msgs.slice(-150).map(m=>({role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,img:!!m.img}))}}
+function keepLocal(){try{localStorage.setItem('naval-live',JSON.stringify(LIVE))}catch(e){}}
+function saveLive(s,now){if(!s||s.done||!s.sid)return;
+  const rec=packLive(s);LIVE[s.sid]=rec;keepLocal();if(!$('#sess').classList.contains('on'))renderOngoing();
+  if(!db||!loaded)return;clearTimeout(liveT[s.sid]);
+  const go=async()=>{try{await db.doc('live/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
+  if(now)go();else liveT[s.sid]=setTimeout(go,800)}
+function endLive(sid){clearTimeout(liveT[sid]);delete LIVE[sid];keepLocal();renderOngoing();if(db&&loaded)db.doc('live/'+sid).delete().catch(()=>{})}
+function resumeSession(sid){const r=LIVE[sid];if(!r)return;
+  SES={sid:r.sid,mode:r.mode,id:r.id,ids:r.ids,started:r.started,msgs:JSON.parse(JSON.stringify(r.msgs||[]))};
+  if(SES.mode=='lesson'&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||SES.mode=='boss'&&!BY[SES.id]){SES=null;toast("That session's station is no longer on the map.");endLive(sid);return}
+  const last=SES.msgs[SES.msgs.length-1];if(last&&last.role=='assistant'&&!last.content)last.content='(This reply was cut off. Send your last answer again.)';
+  const [t,tag]=sessMeta();$('#sTitle').textContent=t;$('#sTag').textContent=tag;
+  $('#sess').classList.add('on');renderCtx();renderFeed(true);setTimeout(()=>$('#inp').focus(),50)}
+function renderOngoing(){const box=$('#ongBox');if(!box)return;
+  const list=Object.values(LIVE).sort((a,b)=>b.updated-a.updated);box.hidden=!list.length;$('#ongCount').textContent=list.length?list.length+(list.length==1?' open':' open'):'';
+  $('#ongBody').innerHTML=list.map(r=>{const n=(r.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;
+    return `<div class="orow"><span class="t"><b>${esc(r.title||'Session')}</b><small>${esc(r.tag||'')}${r.tag?' · ':''}${n} ${n==1?'answer':'answers'} · ${esc(ago(r.updated||Date.now()))}</small></span><button class="btn p" data-resume="${esc(r.sid)}">Resume</button><button class="btn" data-endlive="${esc(r.sid)}">End</button></div>`}).join('')}
+$('#ongBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.resume){resumeSession(b.dataset.resume);return}
+  if(b.dataset.endlive){if(b.dataset.sure){endLive(b.dataset.endlive);toast('Session ended. Progress you earned is kept.')}else{b.dataset.sure='1';b.textContent='Sure? End';b.classList.add('danger');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End';b.classList.remove('danger')}},4000)}}});
+function mergeLive(docs,full){let ch=false;const seen=new Set();
+  for(const r of docs){if(!r||!r.sid)continue;seen.add(r.sid);if(SES&&SES.sid==r.sid)continue;const l=LIVE[r.sid];if(!l||(r.updated||0)>(l.updated||0)){LIVE[r.sid]=r;ch=true}}
+  if(full)for(const sid of Object.keys(LIVE))if(!seen.has(sid)&&!(SES&&SES.sid==sid)&&LIVE[sid].synced){delete LIVE[sid];ch=true}
+  for(const sid of seen)if(LIVE[sid])LIVE[sid].synced=true;
+  if(ch){keepLocal();renderOngoing()}}
+async function loadLive(){if(!db)return;
+  try{const qs=await db.collection('live').get();const docs=(qs.docs||[]).map(d=>d.data());const fromCache=qs.metadata&&qs.metadata.fromCache;
+    const remote=new Set(docs.map(r=>r&&r.sid));
+    mergeLive(docs,!fromCache);
+    if(!fromCache)for(const r of Object.values(LIVE))if(!remote.has(r.sid)&&!r.synced){db.doc('live/'+r.sid).set(r).then(()=>{if(LIVE[r.sid])LIVE[r.sid].synced=true;keepLocal()}).catch(()=>{})}
+    if(!liveUnsub)liveUnsub=db.collection('live').onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
+  }catch(e){}}
+
+// ---------- pictures: Naval and you ----------
+const navAv=()=>NAVIMG?'<img class="av" src="naval.jpg" alt="">':'<span class="av">N</span>';
+const myName=()=>PROF.name||DEFAULT_NAME||'You';
+const meAv=()=>PROF.photo?`<img class="av" src="/_blob/${esc(PROF.photo)}" alt="">`:`<span class="av">${esc(myName().charAt(0).toUpperCase())}</span>`;
+function renderMe(){const pic=$('#mePic');if(!pic)return;
+  if(PROF.photo){const im=document.createElement('img');im.className='me-pic';im.id='mePic';im.alt='Your photo';im.src='/_blob/'+PROF.photo;pic.replaceWith(im)}
+  else{const sp=document.createElement('span');sp.className='me-pic';sp.id='mePic';sp.textContent=myName().charAt(0).toUpperCase();pic.replaceWith(sp)}
+  $('#meRemove').hidden=!PROF.photo;if(document.activeElement!==$('#meName'))$('#meName').value=PROF.name||'';if(SES)renderFeed()}
+async function saveProfile(){try{localStorage.setItem('naval-profile',JSON.stringify(PROF))}catch(e){}renderMe();if(db&&loaded){try{await db.doc('naval/profile').set(PROF)}catch(e){}}}
+$('#meSave').onclick=()=>{PROF.name=$('#meName').value.trim().slice(0,40);saveProfile();$('#meMsg').textContent='Name saved.'};
+$('#mePhoto').onclick=()=>{if(!assets){$('#meMsg').textContent="Photo upload isn't available in this view. Open Naval in Claude on the web or the desktop app.";return}$('#meFile').click()};
+$('#meFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  $('#meMsg').textContent='Uploading';
+  try{const url=URL.createObjectURL(f);const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+    const s=Math.min(im.naturalWidth,im.naturalHeight),cv=document.createElement('canvas');cv.width=cv.height=192;
+    cv.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(url);
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',0.86));const up=await assets.upload(blob);
+    const old=PROF.photo;PROF.photo=up.id;await saveProfile();if(old&&old!==up.id)assets.delete(old).catch(()=>{});
+    $('#meMsg').textContent='Photo saved. It shows next to your answers.'}
+  catch(err){$('#meMsg').textContent="That photo didn't upload. Try a JPG or PNG under 10 MB."}};
+$('#meRemove').onclick=async()=>{const old=PROF.photo;PROF.photo=null;await saveProfile();if(old&&assets)assets.delete(old).catch(()=>{});$('#meMsg').textContent='Photo removed.'};
+const navPic=new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='naval.jpg'});
+navPic.then(im=>{if(!im)return;NAVIMG=true;const l=$('#navLogo');if(l){const x=document.createElement('img');x.className='logo';x.id='navLogo';x.alt='';x.src='naval.jpg';l.replaceWith(x)}if(SES)renderFeed()});
+function drawLetterIcon(g){g.fillStyle='#171717';g.beginPath();g.roundRect?g.roundRect(18,18,220,220,50):g.rect(18,18,220,220);g.fill();g.fillStyle='#fff';g.font='600 140px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',128,136)}
+async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im=await navPic;
+  try{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const m=18,r=50,w=256-2*m;
+    if(im){g.save();g.beginPath();g.roundRect?g.roundRect(m,m,w,w,r):g.rect(m,m,w,w);g.clip();g.drawImage(im,m,m,w,w);g.restore();
+      g.lineWidth=2;g.strokeStyle='rgba(0,0,0,.18)';g.beginPath();g.roundRect?g.roundRect(m+1,m+1,w-2,w-2,r):g.rect(m+1,m+1,w-2,w-2);g.stroke()}
+    else drawLetterIcon(g);
+    let u=cv.toDataURL('image/png');if(u.length>330000){const c2=document.createElement('canvas');c2.width=c2.height=160;c2.getContext('2d').drawImage(cv,0,0,160,160);u=c2.toDataURL('image/png')}
+    await desk.app.dock.setIcon(u)}catch(e){}}
+
 // ---------- boot ----------
 (async()=>{
   try{const [m,c,w,l]=await Promise.all(['skill-map','case-bank','world-bible','levels'].map(f=>fetch('data/'+f+'.md').then(r=>{if(!r.ok)throw new Error(f);return r.text()})));parseMap(m);parseCases(c);WB=w;LEVTXT=l}
   catch(e){$('#lvCount').textContent='Could not load the map files. Reload the page.';return}
   try{const b=JSON.parse(localStorage.getItem('naval-state')||'null');if(b&&b.nodes)S=Object.assign(blank(),b)}catch(e){}
   (S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY[n.id]=n}});
-  ready=true;render();
+  try{LIVE=JSON.parse(localStorage.getItem('naval-live')||'{}')||{}}catch(e){LIVE={}}
+  try{PROF=Object.assign(PROF,JSON.parse(localStorage.getItem('naval-profile')||'{}')||{})}catch(e){}
+  ready=true;render();renderOngoing();renderMe();
   db=await claude.use('db');
   if(!db){setSync('This device only',false)}
   else{
@@ -699,14 +801,23 @@ $('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidde
       if(snap.exists){const r=snap.data();if((r.rev||0)>=(S.rev||0))adopt(r);loaded=true;if((S.rev||0)>(r.rev||0))save()}
       else if(!snap.metadata||!snap.metadata.fromCache){loaded=true;if(Object.keys(S.nodes).length)save()}
       setSync(loaded?'Saved · shared':'Offline copy',loaded);render();
+      loadLive();
+      db.doc('naval/profile').get().then(p=>{if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());try{localStorage.setItem('naval-profile',JSON.stringify(PROF))}catch(e){}renderMe()}}).catch(()=>{});
       unsub=db.doc('naval/state').onSnapshot(sn=>{if(!sn.exists||busy)return;const r=sn.data();if((r.rev||0)>(S.rev||0)){adopt(r);setSync('Updated from chat',true)}},()=>{});
     }catch(e){clearTimeout(tm);setSync("Couldn't load",false)}
   }
+  claude.use('assets').then(a=>{assets=a}).catch(()=>{});
+  const deskP=claude.use('desktop');deskP.then(setDock).catch(()=>{});
+  {const mic=$('#mic'),note=$('#micNote');mic.hidden=false;mic.title='Voice typing';
+    mic.onclick=()=>{const touch=matchMedia('(pointer:coarse)').matches;note.hidden=false;
+      note.textContent=touch?'Tap the mic key on your keyboard to talk. Your words go into the answer box.':"Voice typing isn't offered in this window. Use your Mac's dictation instead: press the Fn (globe) key twice, then speak. Or open Naval from Artifacts in the main Claude window to use the Mic button.";
+      $('#inp').focus()}}
   dict=await claude.use('dictation');
-  if(dict){const mic=$('#mic'),inp=$('#inp'),note=$('#micNote');mic.hidden=false;let st='idle',base='',tm=0;
+  if(dict){const mic=$('#mic'),inp=$('#inp'),note=$('#micNote');mic.hidden=false;let st='idle',base='',tm=0,wd=0;
     const MSG={not_granted:"The mic is blocked for Naval. Open this app's Permissions menu and allow dictation. On a Mac, also open System Settings, then Privacy and Security, then Microphone, and turn on Claude.",
       dismissed:'You closed the mic question. Press Mic again and choose Allow.',
-      unavailable:"Voice typing isn't offered in this window. Open Naval in the main Claude window, or type your answer.",
+      unavailable:"Voice typing isn't offered in this window. Open Naval from Artifacts in the main Claude window, or use your Mac's dictation: press the Fn (globe) key twice, then speak.",
+      nostart:"The mic didn't start. If Claude asked to use the mic, choose Allow there and press Mic again. If nothing asked, this window can't take voice typing: open Naval from Artifacts in the main Claude window, or use your Mac's dictation (press the Fn or globe key twice, then speak).",
       rate_limited:'The mic is busy right now. Try again in a few seconds.',
       upstream_error:'The mic or the speech service failed. Check that your mic works, then press Mic again.',
       time_limit:'Stopped after 60 minutes. Press Mic to go on.',
@@ -718,18 +829,20 @@ $('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidde
     dict.onPartial(({text})=>{inp.value=text?join(base,text):base;fit()});
     dict.onFinal(({text})=>{base=join(base,text);inp.value=base;fit()});
     dict.onState(({state,reason})=>{st=state;draw();clearTimeout(tm);
+      if(state=='listening')clearTimeout(wd);
       if(state=='starting')tm=setTimeout(()=>{if(st=='starting')say('Waiting for mic permission. Look for a Claude prompt that asks to use the mic, and choose Allow.')},5000);
       else if(state=='listening')say('Listening. Speak, then press Stop.');
       else if(state=='idle'){inp.value=base;fit();say(MSG[reason]||'');if(reason=='unavailable')mic.hidden=true}});
-    mic.onclick=()=>{if(st!='idle'){dict.stop().catch(()=>{});return}
+    mic.onclick=()=>{if(st!='idle'){clearTimeout(wd);dict.stop().catch(()=>{});return}
       base=inp.value;
-      dict.start().catch(e=>{const c=e&&e.code;if(c=='stopped')return;say(MSG[c]||MSG.upstream_error);if(c=='unavailable')mic.hidden=true})};
+      dict.start().then(()=>clearTimeout(wd)).catch(e=>{clearTimeout(wd);const c=e&&e.code;if(c=='stopped')return;mic.textContent='Mic';say(MSG[c]||MSG.upstream_error);if(c=='unavailable')mic.hidden=true});
+      if(st=='idle'){mic.textContent='Starting';say('Starting the mic')}
+      clearTimeout(wd);wd=setTimeout(()=>{if(st!='listening'){dict.stop().catch(()=>{});st='idle';draw();say(MSG.nostart)}},8000)};
     inp.addEventListener('input',()=>{if(st=='idle')base=inp.value});
     $('#send').addEventListener('click',()=>{base='';say('');if(st!='idle')dict.stop().catch(()=>{})});
   }
-  const desk=await claude.use('desktop');
+  const desk=await deskP;
   try{
-    if(desk&&desk.app&&desk.app.dock){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#171717';x.beginPath();x.roundRect?x.roundRect(0,0,256,256,56):x.rect(0,0,256,256);x.fill();x.fillStyle='#ffffff';x.font='600 150px Inter, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',128,140);x.fillStyle='#30a66d';x.fillRect(64,206,128,14);desk.app.dock.setIcon(cv.toDataURL('image/png')).catch(()=>{})}
     const st=await desk?.install?.state();
     if(st=='available'||(st=='installed'&&desk.install.open)){const b=$('#instBtn');b.hidden=false;b.textContent=st=='installed'?'Open the app':'Install as app';b.onclick=()=>desk.install[st=='installed'?'open':'request']().catch(()=>{})}
     else if(st=='installed')$('#instTxt').textContent='Naval is installed on this computer. Open it from your apps.';

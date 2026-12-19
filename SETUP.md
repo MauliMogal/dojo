@@ -56,11 +56,12 @@ The app gives you buttons, a skill map and a ticket list instead of plain chat. 
 1. Start a chat in Claude. Attach `dist/naval-app.html`.
 2. Send this:
 
-   > Make this file an artifact called Naval. Publish the file as it is, with no changes. Give it these capabilities: a database (db), AI inside the page (sample, with images), dictation, desktop, and ui with claims "all". Then give me the link.
+   > Make this file an artifact called Naval. Publish the file as it is, with no changes. Give it these capabilities: a database (db), file uploads (assets), AI inside the page (sample, with images), dictation, desktop, and ui with claims "all". Then give me the link.
 
 3. Open the link Claude gives you. You should see the Today screen with **L1 Explorer**.
 4. Copy the link. Put it in your project instructions: `My Naval app: <your link>`.
-5. Optional: in the app, open **Settings**, then **Install as app**, to use it as a desktop app. On your phone, open it from your artifacts in the Claude app.
+5. In the app, open **Settings**. Add your first name and a photo. Your photo shows next to your answers.
+6. Optional: in Settings, select **Install as app** to use it as a desktop app. On your phone, open it from your artifacts in the Claude app.
 
 If Claude can't add a database or AI to artifacts on your account, skip the app. Naval in chat saves to a `progress.md` file instead.
 
@@ -94,6 +95,8 @@ Type **help** at any time to see every command.
 
 When this repo changes, download it again and replace the five files in your Learn project. Upload the new skill zip.
 
+If an update adds a capability (this one added file uploads, for photos), include it when you ask Claude to update the artifact.
+
 For the app, attach the new `dist/naval-app.html` in a chat and ask Claude to update your Naval artifact with it. Your progress stays: it lives in the app's save file, not in the files.
 
 ## Problems
@@ -101,4 +104,6 @@ For the app, attach the new `dist/naval-app.html` in a chat and ask Claude to up
 - **Naval doesn't follow the method.** Check that the naval skill is on, and that you are chatting inside the Learn project.
 - **Chat and app show different progress.** Check the app link in your project instructions. Then type `status` in chat and compare it with the app's Today screen.
 - **The app says "This device only".** The app has no database yet. Ask Claude to add the database (db) capability to your Naval artifact.
+- **The Mic button doesn't type.** Claude's voice typing works when Naval is open in the main Claude window or a Chrome tab. In the installed desktop app, use your Mac's dictation instead: press the Fn (globe) key twice. On a phone, use the mic key on your keyboard. The app shows the right tip when you press Mic.
+- **I left a session halfway.** Press Back any time. The session is saved under **Ongoing sessions** on Today, on every device. Resume it, or End it.
 - **A fact looks wrong.** Trust your screen. Then open an issue so it gets fixed for everyone.

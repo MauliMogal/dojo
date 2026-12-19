@@ -21,7 +21,7 @@ Think of it like learning to drive. You can read the manual, but you learn on th
 - **5 levels.** L1 Explorer touches everything once. L2 Operator runs a full month. L3 Implementer runs a full implementation for the owner, Farah. L4 Champion builds the company again in Tally and migrates it. L5 Mentor is optional.
 - **Depth that matches importance.** Core skills go deep. Rare ones stay short. You don't spend a week on a module nobody uses.
 - **Learning that sticks.** Spaced reviews, a hint ladder, teach-backs and mixed practice. XP and ranks, from Green Bean to Master Roaster, just for fun.
-- **The Naval app (optional).** A clean, Frappe-style app for your sessions. It saves your progress in one place, and your Claude chats read the same save.
+- **The Naval app (optional).** A clean, Frappe-style app for your sessions. It saves your progress in one place, and your Claude chats read the same save. Leave a session halfway and pick it up later from **Ongoing sessions**, on any device. Add your name and photo so sessions feel like a real chat.
 
 ## How a session works
 

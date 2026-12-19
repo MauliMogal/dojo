@@ -114,6 +114,10 @@ The Naval app keeps your progress in its own database, in one document called `n
 
 No app? Naval saves to `progress.md` in your project instead.
 
+Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits under **Ongoing sessions** on Today. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
+
+**Give Naval a face (optional):** put a square picture named `naval.jpg` next to `app/index.html` and publish it with the app. Naval's avatar and the desktop app icon use it. Without one, Naval shows as the letter N.
+
 ## A good daily rhythm
 
 - **60 minutes:** 5 recall, 3 plan, 14 worked example, 15 practice, 13 ticket, 5 teach-back, 5 save.
