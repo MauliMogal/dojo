@@ -76,7 +76,7 @@ Found a wrong fact? Have a real problem that would make a good ticket? Open an i
 
 ## Credits
 
-Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. Naval's portrait is an original pencil-style sketch, drawn in code by [`scripts/draw_naval.py`](scripts/draw_naval.py). The tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
+Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
 
 ## License
 
