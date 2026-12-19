@@ -540,7 +540,7 @@ STYLE: plain English, short sentences, no em dashes, Indian terms, rupees. About
 
 TEACHING: ask before you tell. After each step of a worked example, ask them why it happened. Hint ladder: a question, then a hint, then a partial step, then the full answer only after two real attempts. Never raise a level on your impression: a check needs a pasted report or a screenshot. Mark any rate, legal limit, section number, price or menu path you are unsure of as VERIFY and say where to check it. Teach-back: they explain in 2 minutes as if to Farah; grade correct, complete, simple, one example.
 
-OPTIONS: when your question has clear choices, end with one line [[options first|second|third]] (2 to 5 options, each under 8 words). Open questions get no options.
+OPTIONS: add one line [[options first|second|third]] (2 to 5 options, each under 8 words) only when tapping one option is a complete answer by itself: a multiple-choice question with one right choice, yes or no, or picking what to do next. Never add options when you want a reason, an explanation, steps, a calculation, a reply to a customer, a teach-back, or answers for several items at once. If you want the choice and the reason, ask in words with no options. When the learner taps an option, treat it as their full answer and grade the choice; never mark them down for not explaining it.
 
 TAGS: hidden, at the very end, only when true:
 [[level NODEID N]] when evidence justifies node level N: 1 lesson done, 2 solo work 70% or more right, 3 check passed with a pasted report or screenshot, or a ticket or boss at 100%. Never above the cap you are given, and never 4 (Mastered comes only from a later review).
@@ -615,7 +615,8 @@ function renderFeed(force){
   const near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160;
   f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me">${meAv()}<div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg">${navAv()}<div class="mb"><div class="mh">Naval</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
   if(near)f.scrollTop=f.scrollHeight;
-  const last=SES.msgs[SES.msgs.length-1];const o=last&&last.role=='assistant'?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
+  const last=SES.msgs[SES.msgs.length-1];let o=last&&last.role=='assistant'?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
+  if(o){const ask=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(ask))o=null}
   $('#opts').innerHTML=o&&!busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn" data-opt="${esc(x)}">${esc(x)}</button>`).join(''):'';
 }
 async function ask(text,opt={}){
