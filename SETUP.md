@@ -9,7 +9,7 @@ Download the repo. On GitHub, select **Code**, then **Download ZIP**, and unzip 
 - `project/skill-map.md`, `project/levels.md`, `project/weights.md`, `project/world-bible.md`, `project/case-bank.md`
 - `project/INSTRUCTIONS.md`
 - `dist/naval-skill.zip`
-- `dist/naval-app.html` (only for the app)
+- `dist/naval-app.html` (only for the app; Naval's portrait is inside it)
 
 ## Step 1: Get a practice site
 

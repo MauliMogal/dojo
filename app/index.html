@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naval</title>
-<meta name="claude:search" content="A personal ERP learning app styled like a Frappe product, with a sidebar, list views and quiet gray cards. The learner runs daily sessions with an AI coach, works through a map of skills grouped by track, solves practice support tickets, fights boss rounds and takes level exams. Progress saves automatically and is shared with the learner's Claude chats. Looks like Frappe Helpdesk or Frappe CRM.">
+<meta name="claude:search" content="A personal Frappe learning app styled like a Frappe product, with a sidebar, list views and quiet gray cards. The learner runs daily sessions with an AI coach, works through a map of skills grouped by track, solves practice support tickets, fights boss rounds and takes level exams. Progress saves automatically and is shared with the learner's Claude chats. Looks like Frappe Helpdesk or Frappe CRM.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 </style>
 <div class="app">
 <aside id="side">
-  <div class="who"><span class="logo" id="navLogo">N</span><span><b>Naval</b><small>ERPNext coach</small></span></div>
+  <div class="who"><span class="logo" id="navLogo">N</span><span><b>Naval</b><small>Frappe coach</small></span></div>
   <button class="nav" data-view="today" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
   <button class="nav" data-view="map"><svg class="i" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map<span class="cnt" id="cMap"></span></button>
   <button class="nav" data-view="tickets"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Tickets<span class="cnt" id="cTk"></span></button>
@@ -534,7 +534,7 @@ function adopt(remote){
 }
 
 // ---------- the coach ----------
-const RULES=`You are Naval, the ERP coach inside this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "The Coffee Company (Learn)". If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
+const RULES=`You are Naval, the Frappe coach inside this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "The Coffee Company (Learn)". If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
 
 STYLE: plain English, short sentences, no em dashes, Indian terms, rupees. About 120 words per reply at most. One step at a time, then stop and wait. Use **bold** sparingly and \`backticks\` for DocType names. Bullet lines start with "- ".
 

@@ -63,8 +63,13 @@ if marker not in html:
 else:
     i = html.index(marker)
     i = html.index(">", i) + 1
+    out = html[:i] + "\n" + shim + html[i:]
+    pic = APP / "naval.jpg"
+    if pic.exists():  # the one-file app carries Naval's portrait inside it
+        import base64
+        out = out.replace("naval.jpg", "data:image/jpeg;base64," + base64.b64encode(pic.read_bytes()).decode())
     DIST.mkdir(exist_ok=True)
-    (DIST / "naval-app.html").write_text(html[:i] + "\n" + shim + html[i:], encoding="utf-8")
+    (DIST / "naval-app.html").write_text(out, encoding="utf-8")
 
 # 3. Skill zip (folder "naval" at the top of the zip)
 for p in SKILL.rglob("*.md"):

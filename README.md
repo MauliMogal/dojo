@@ -2,7 +2,7 @@
 
 A hands-on, gamified way to learn ERPNext, the Frappe apps and Frappe Cloud with Claude.
 
-Your coach is **Naval**, a Claude skill. You don't read chapters. You build a fictional company, **The Coffee Company**, on a real ERPNext site. Then you fix support tickets like the ones real customers send.
+Your coach is **Naval**, a Frappe coach built as a Claude skill. You don't read chapters. You build a fictional company, **The Coffee Company**, on a real ERPNext site. Then you fix support tickets like the ones real customers send.
 
 ![The Naval app: Today view](docs/screenshot.png)
 
@@ -76,7 +76,7 @@ Found a wrong fact? Have a real problem that would make a good ticket? Open an i
 
 ## Credits
 
-Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
+Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. Naval's portrait is an original pencil-style sketch, drawn in code by [`scripts/draw_naval.py`](scripts/draw_naval.py). The tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
 
 ## License
 
