@@ -283,6 +283,7 @@ button.lrow:hover{background:var(--g1)}
 .etools .btn.p{background:var(--prim)}
 .mic.on{background:var(--rBg)!important;color:var(--rInk)}
 #imgName{font-size:12.5px;color:var(--ink5);padding:0 14px 6px}
+#micNote{font-size:12.5px;color:var(--ink5);padding:0 14px 6px}
 .ctx{border-left:1px solid var(--line);overflow-y:auto;padding:16px;background:var(--g1)}
 .ctx h3{font-size:13px;color:var(--ink5);font-weight:500;margin:0 0 10px}
 .ctx dl{margin:0;display:grid;gap:12px}.ctx dt{font-size:12px;color:var(--ink5)}.ctx dd{margin:2px 0 0}
@@ -298,6 +299,7 @@ button.lrow:hover{background:var(--g1)}
         <div class="ed">
           <textarea id="inp" rows="1" placeholder="Type your answer"></textarea>
           <div id="imgName"></div>
+          <div id="micNote" role="status" aria-live="polite" hidden></div>
           <div class="etools">
             <button class="btn" id="aHint">Hint</button>
             <button class="btn" id="aIdk">I don't know</button>
@@ -704,10 +706,30 @@ $('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidde
     }catch(e){clearTimeout(tm);setSync("Couldn't load",false)}
   }
   dict=await claude.use('dictation');
-  if(dict){const mic=$('#mic');mic.hidden=false;let on=false;
-    dict.onFinal(({text})=>{$('#inp').value=($('#inp').value+' '+text).trim()});
-    dict.onState(({state})=>{on=state=='listening';mic.classList.toggle('on',on);mic.textContent=on?'Stop':'Mic'});
-    mic.onclick=()=>{if(on)dict.stop().catch(()=>{});else dict.start().catch(()=>{mic.hidden=true})}}
+  if(dict){const mic=$('#mic'),inp=$('#inp'),note=$('#micNote');mic.hidden=false;let st='idle',base='',tm=0;
+    const MSG={not_granted:"The mic is blocked for Naval. Open this app's Permissions menu and allow dictation. On a Mac, also open System Settings, then Privacy and Security, then Microphone, and turn on Claude.",
+      dismissed:'You closed the mic question. Press Mic again and choose Allow.',
+      unavailable:"Voice typing isn't offered in this window. Open Naval in the main Claude window, or type your answer.",
+      rate_limited:'The mic is busy right now. Try again in a few seconds.',
+      upstream_error:'The mic or the speech service failed. Check that your mic works, then press Mic again.',
+      time_limit:'Stopped after 60 minutes. Press Mic to go on.',
+      hidden:'Stopped because the window was hidden. Press Mic to go on.'};
+    const say=m=>{note.textContent=m||'';note.hidden=!m};
+    const fit=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px'};
+    const join=(a,b)=>a?(/\s$/.test(a)||/^\s/.test(b)?a+b:a+' '+b):b.replace(/^\s+/,'');
+    const draw=()=>{mic.classList.toggle('on',st=='listening');mic.textContent={starting:'Starting',listening:'Stop',finishing:'Finishing'}[st]||'Mic';mic.setAttribute('aria-pressed',st=='listening'?'true':'false')};
+    dict.onPartial(({text})=>{inp.value=text?join(base,text):base;fit()});
+    dict.onFinal(({text})=>{base=join(base,text);inp.value=base;fit()});
+    dict.onState(({state,reason})=>{st=state;draw();clearTimeout(tm);
+      if(state=='starting')tm=setTimeout(()=>{if(st=='starting')say('Waiting for mic permission. Look for a Claude prompt that asks to use the mic, and choose Allow.')},5000);
+      else if(state=='listening')say('Listening. Speak, then press Stop.');
+      else if(state=='idle'){inp.value=base;fit();say(MSG[reason]||'');if(reason=='unavailable')mic.hidden=true}});
+    mic.onclick=()=>{if(st!='idle'){dict.stop().catch(()=>{});return}
+      base=inp.value;
+      dict.start().catch(e=>{const c=e&&e.code;if(c=='stopped')return;say(MSG[c]||MSG.upstream_error);if(c=='unavailable')mic.hidden=true})};
+    inp.addEventListener('input',()=>{if(st=='idle')base=inp.value});
+    $('#send').addEventListener('click',()=>{base='';say('');if(st!='idle')dict.stop().catch(()=>{})});
+  }
   const desk=await claude.use('desktop');
   try{
     if(desk&&desk.app&&desk.app.dock){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#171717';x.beginPath();x.roundRect?x.roundRect(0,0,256,256,56):x.rect(0,0,256,256);x.fill();x.fillStyle='#ffffff';x.font='600 150px Inter, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',128,140);x.fillStyle='#30a66d';x.fillRect(64,206,128,14);desk.app.dock.setIcon(cv.toDataURL('image/png')).catch(()=>{})}
