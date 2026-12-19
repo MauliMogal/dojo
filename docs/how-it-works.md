@@ -116,7 +116,7 @@ No app? Naval saves to `progress.md` in your project instead.
 
 Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits under **Ongoing sessions** on Today. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
 
-**Give Naval a face (optional):** put a square picture named `naval.jpg` in `app/` and run the build. Naval's avatar and the desktop app icon use it, and the one-file app carries it inside. Without one, Naval shows as the letter N.
+**Naval's icon:** `app/naval.jpg` is a pencil-drawn N on paper. Naval's avatar and the desktop app icon use it, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
 
 ## A good daily rhythm
 
