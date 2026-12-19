@@ -1,11 +1,11 @@
 # LEVELS: the spiral
 
 Levels: L1 Explorer, L2 Operator, L3 Implementer, L4 Champion, L5 Mentor (optional).
-Each level is one full build of The Coffee Company, more real each time. Every level touches every track, but at the depth weights.md allows.
+Each level is one full build of Pankha Works, more real each time. Every level touches every track, but at the depth weights.md allows.
 A level is passed only when all three exit parts pass: capstone, ticket shift, oral.
 No dates. Move as fast as you pass.
 
-Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered). "Game level" is L1 to L5. XP ranks (Green Bean to Master Roaster) are separate and just for fun.
+Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered). "Game level" is L1 to L5. XP ranks (Trainee to Plant Head) are separate and just for fun.
 
 ## How each level works
 1. Naval teaches the level's nodes in path order, Core first inside each track.
@@ -19,7 +19,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 
 **Goal:** see the whole system once, end to end. Wide, not deep.
 **Entry:** none.
-**Company:** The Coffee Company (Learn) on your practice site. If the site is shared, use your own company only.
+**Company:** Pankha Works (Learn) on your practice site. If the site is shared, use your own company only.
 **Support:** full worked examples, hints allowed.
 
 **Targets (node level 1 unless marked):**
@@ -38,7 +38,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 - TAL, MIG, AI: none
 
 **Exit exam:**
-1. **Capstone CAP-00 "One day at The Coffee Company"** (90 minutes, notes allowed): setup check, then one full sale (Quotation to Payment Entry), one full purchase (Material Request to Payment Entry), one roast (BOM and Work Order), one Journal Entry, one salary slip, one CRM lead, one Helpdesk ticket, and a Frappe Cloud dashboard tour. Then read the General Ledger, Stock Ledger, P&L and Balance Sheet.
+1. **Capstone CAP-00 "One day at Pankha Works"** (90 minutes, notes allowed): setup check, then one full sale (Quotation to Payment Entry), one full purchase (Material Request to Payment Entry), one production batch (BOM and Work Order), one Journal Entry, one salary slip, one CRM lead, one Helpdesk ticket, and a Frappe Cloud dashboard tour. Then read the General Ledger, Stock Ledger, P&L and Balance Sheet.
 2. **Ticket shift:** 5 tickets, one each from FC, ACC, SB, STK, NXT. Pass 3.
 3. **Oral (10 minutes):** explain to Farah how one Sales Invoice changes the ledger and the stock.
 
@@ -46,7 +46,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 
 ## L2 Operator: run a month
 
-**Goal:** run The Coffee Company for one full month and close it.
+**Goal:** run Pankha Works for one full month and close it.
 **Entry:** L1 passed.
 **Company:** same company, continued.
 **Support:** worked example only for new nodes, then faded.
@@ -56,7 +56,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 - Important to level 2: all ERP, GST-01 to GST-06, HR-01 to HR-07, STK-04 to STK-06, APP-01, APP-02
 - Level 1: MFG-01 to MFG-03, LC-05 to LC-07, LC-09, ACC-14 to ACC-18, APP-04 to APP-08
 
-**The month (whole task):** 4 outlets selling, wholesale cafes on credit, one inter-state customer (IGST), weekly roasting with loss, supplier bills with TDS, payroll for 12 staff, bank reconciliation, GST reports, month-end close.
+**The month (whole task):** dealers and a distributor on credit, one inter-state customer (IGST), Factory Outlet sales, weekly production with scrap, one job work order, supplier bills with TDS, payroll for 15 staff, bank reconciliation, GST reports, month-end close.
 
 **Exit exam:**
 1. **Capstone:** BOSS-ACC Month-End Close, plus BOSS-SB and BOSS-STK.
@@ -70,7 +70,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 
 **Goal:** run a full implementation in 4 phases and 25 tasks.
 **Entry:** L2 passed.
-**Company:** a fresh company, "The Coffee Company (Go-Live)", treated as the customer's site. Opening balances come from a Tally-style trial balance in the world bible.
+**Company:** a fresh company, "Pankha Works (Go-Live)", treated as the customer's site. Opening balances come from a Tally-style trial balance in the world bible.
 **Support:** problems first. Worked examples only on request, and they cost 10 XP.
 
 **Targets:**
@@ -105,7 +105,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 - MIG-01 to MIG-04 to level 3
 - Important nodes: keep at 3 with reviews
 
-**The whole task:** Company #2 "The Coffee Company" in TallyPrime Educational mode, a short year on valid dates (1st, 2nd and 31st). Export masters. Migrate with Frappe's Tally Migrator to a separate test site. Reconcile trial balance, debtors, creditors and stock to the rupee. Then a support lead shift: sort a mixed queue by priority, fix, escalate or route.
+**The whole task:** Company #2 "Pankha Works" in TallyPrime Educational mode, a short year on valid dates (1st, 2nd and 31st). Export masters. Migrate with Frappe's Tally Migrator to a separate test site. Reconcile trial balance, debtors, creditors and stock to the rupee. Then a support lead shift: sort a mixed queue by priority, fix, escalate or route.
 
 **Exit exam:**
 1. **Capstone:** BOSS-TAL, BOSS-MIG and the FINAL BOSS (Go-Live Day incidents).

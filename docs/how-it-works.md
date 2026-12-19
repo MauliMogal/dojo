@@ -4,11 +4,13 @@ Three ideas run the whole system. The map says what exists. The levels say what 
 
 ## The game: build the company twice
 
-- **Company #1:** The Coffee Company (Learn) in ERPNext. You build it step by step. You learn accounting here, on real documents.
-- **Company #2:** The Coffee Company in TallyPrime Educational mode. This comes last.
+- **Company #1:** Pankha Works (Learn) in ERPNext. You build it step by step. You learn accounting here, on real documents.
+- **Company #2:** Pankha Works in TallyPrime Educational mode. This comes last.
 - **Finale:** migrate Company #2 from Tally into a fresh ERPNext company. The trial balance must match to the rupee.
 
-The Coffee Company is a Mumbai roaster with 4 cafes, wholesale customers and online sales. The owner, Farah, is smart, busy and nervous about change. Her accountant loves Tally. All of it is in [`world-bible.md`](../project/world-bible.md).
+Pankha Works makes ceiling fans in Nashik. It sells to dealers and distributors across India, online, and from a small outlet at the factory gate. Each fan has a serial number and a 2-year warranty. The owner, Farah, is smart, busy and nervous about change.
+
+Why a fan factory: everyone knows a fan and its parts (motor, blades, copper wire, box), so the business never gets in the way. And it covers the ERPNext ideas that matter: item variants, multi-level BOMs, job work, serial numbers and batches, quality checks, scrap, imports and dealer pricing. Her accountant loves Tally. All of it is in [`world-bible.md`](../project/world-bible.md).
 
 ## The map: 161 stations
 
@@ -21,7 +23,7 @@ The Coffee Company is a Mumbai roaster with 4 cafes, wholesale customers and onl
 | SB | Selling and buying, from quotation and purchase order to payment |
 | ACC | Accounting inside ERPNext: journals, ledgers, openings, closing |
 | STK | Stock, valuation, batches, BOMs |
-| MFG | Manufacturing: roasting, job cards, process loss, subcontracting |
+| MFG | Manufacturing: workstations, job cards, scrap and process loss, job work |
 | GST | GST and TDS with India Compliance |
 | FC | Frappe Cloud: sites, plans, apps, backups, domains, billing |
 | LC | Framework basics: custom fields, workflows, print formats, reports |
@@ -65,7 +67,7 @@ Every level touches every track, each time deeper. There are no dates. You move 
 
 | Level | Goal | Exit exam |
 |---|---|---|
-| L1 Explorer | See the whole system once | One day at The Coffee Company, 5 tickets, a 10-minute oral |
+| L1 Explorer | See the whole system once | One day at Pankha Works, 5 tickets, a 10-minute oral |
 | L2 Operator | Run one full month and close it | Three boss fights including month-end close, 10 tickets, an oral with Farah |
 | L3 Implementer | Run a full implementation for Farah | Discovery, go-live plan, go-live day, 15 tickets, a mock steering meeting |
 | L4 Champion | Build the company in Tally, migrate it, lead support | Tally and migration bosses, the final boss, 20 timed tickets, teach a new hire |
@@ -95,6 +97,16 @@ Reviews come back after 1, 3, 7, 21 and 60 days. After that, Core skills come ba
 
 Reviews mix tracks on purpose. Look-alikes come in pairs, like Payment Entry vs Journal Entry, or CGST and SGST vs IGST.
 
+## Answering lists
+
+When Naval asks about several items at once, you don't copy the list.
+
+- **Tap form:** when each item takes one of a few choices (like Master or Transaction), tap a choice per item. On a keyboard, press 1 or 2 and it moves to the next item. Add a reason only if you want to.
+- **Box form:** when each item needs words, you get one box per item. Enter moves to the next box.
+- Any list without a form gets an **Answer each item** button that opens the box form.
+
+Tap options under a message appear only when tapping one is a full answer.
+
 ## The hint ladder
 
 1. A question.
@@ -106,7 +118,7 @@ Naval records the highest rung you used. Using rung 4 means a fresh problem, and
 
 ## XP and ranks
 
-Just for fun. Green Bean 0, Light Roast 500, Medium Roast 1,500, Dark Roast 3,500, Master Roaster 6,000. Reading gives no XP. Doing does.
+Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant Head 6,000. Reading gives no XP. Doing does.
 
 ## The save file
 

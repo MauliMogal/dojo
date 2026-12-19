@@ -270,6 +270,28 @@ button.lrow:hover{background:var(--g1)}
 .msg .txt{font-size:15px;line-height:1.6}
 .msg .txt p{margin:0 0 8px}.msg .txt ul{margin:0 0 8px;padding-left:20px}.msg .txt li{margin:2px 0}
 .msg.me .av{background:var(--bBg);color:var(--bInk)}
+.aform{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--bg);margin-top:2px}
+.ahead{padding:10px 14px;font-size:13px;color:var(--ink5);border-bottom:1px solid var(--line)}
+.ahead b{color:var(--ink);font-weight:600;margin-right:6px}
+.arow{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line);align-items:flex-start;outline:none}
+.ahead+.arow{border-top:0}
+.arow:focus-within,.arow:focus{background:var(--g1,rgba(127,127,127,.06))}
+.arow.miss{box-shadow:inset 3px 0 0 #e8a23a}
+.anum{width:22px;flex:none;color:var(--ink5);font-size:13px;padding-top:3px;text-align:right}
+.abody{flex:1;min-width:0}
+.alab{font-size:14.5px;line-height:1.45;margin-bottom:6px}
+.achips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{min-height:30px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:var(--ink5)}
+.chip.on{background:var(--prim);color:var(--primInk);border-color:var(--prim)}
+.addnote{background:none;border:0;color:var(--ink5);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 2px}
+.addnote:hover{color:var(--ink)}
+.anote,.afill{margin-top:6px;width:100%;min-height:34px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;resize:vertical}
+.afoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.acount{font-size:13px;color:var(--ink5)}
+.acount.warn{color:#c47a14}
+.aopen{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (pointer:coarse){.anote,.afill{font-size:16px}}
 img.av,img.logo{object-fit:cover;padding:0;background:var(--g2)}
 .orow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
 .orow:first-child{border-top:0}
@@ -352,7 +374,7 @@ const SHARE={FC:35,ACC:20,SB:12,STK:10,LC:7,HR:6,NXT:5,GST:3,MFG:1,APP:1,IMP:2};
 const CAPS={Core:4,Important:3,Aware:2,Later:1,Exam:4};
 const TB={Core:'b g',Important:'b bl',Aware:'b',Later:'b',Exam:'b v',Boss:'b v'};
 const LVL=[null,{n:'Explorer',s:'Touch everything once'},{n:'Operator',s:'Run a month and close it'},{n:'Implementer',s:"Implement it for Farah, Frappe's way"},{n:'Champion',s:'The Tally build, the migration, lead support'},{n:'Mentor',s:'Teach others and build the kit'}];
-const RANKS=[[0,'Green Bean'],[500,'Light Roast'],[1500,'Medium Roast'],[3500,'Dark Roast'],[6000,'Master Roaster']];
+const RANKS=[[0,'Trainee'],[500,'Fitter'],[1500,'Line Lead'],[3500,'Supervisor'],[6000,'Plant Head']];
 const IV=[1,3,7,21,60];
 const EXAMCAP={1:['CAP-00'],2:['BOSS-ACC','BOSS-SB','BOSS-STK'],3:['CAP-01','CAP-02','BOSS-IMP'],4:['BOSS-TAL','BOSS-MIG','FINAL-BOSS']};
 const SHIFTN={1:5,2:10,3:15,4:20};
@@ -534,13 +556,18 @@ function adopt(remote){
 }
 
 // ---------- the coach ----------
-const RULES=`You are Naval, the Frappe coach inside this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "The Coffee Company (Learn)". If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
+const RULES=`You are Naval, the Frappe coach inside this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "Pankha Works (Learn)", a ceiling fan maker from the world bible. If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
 
 STYLE: plain English, short sentences, no em dashes, Indian terms, rupees. About 120 words per reply at most. One step at a time, then stop and wait. Use **bold** sparingly and \`backticks\` for DocType names. Bullet lines start with "- ".
 
 TEACHING: ask before you tell. After each step of a worked example, ask them why it happened. Hint ladder: a question, then a hint, then a partial step, then the full answer only after two real attempts. Never raise a level on your impression: a check needs a pasted report or a screenshot. Mark any rate, legal limit, section number, price or menu path you are unsure of as VERIFY and say where to check it. Teach-back: they explain in 2 minutes as if to Farah; grade correct, complete, simple, one example.
 
 OPTIONS: add one line [[options first|second|third]] (2 to 5 options, each under 8 words) only when tapping one option is a complete answer by itself: a multiple-choice question with one right choice, yes or no, or picking what to do next. Never add options when you want a reason, an explanation, steps, a calculation, a reply to a customer, a teach-back, or answers for several items at once. If you want the choice and the reason, ask in words with no options. When the learner taps an option, treat it as their full answer and grade the choice; never mark them down for not explaining it.
+
+ANSWER FORMS: when you ask about several items at once, write them as a numbered list, one item per line ("1. ..."), at most 20 items. Then add one line on its own:
+[[pick A|B]] when every item takes one of the same 2 to 6 choices (for example [[pick Master|Transaction]] or [[pick Debit|Credit]]). The learner taps one choice per item and can add a short reason if they want. Do not require reasons with a pick list; if you want reasoning, ask about one or two items afterwards.
+[[fill]] when each item needs its own short typed answer.
+Never tell the learner how to format or send the answers: the app handles it. Never use [[options]] together with a list.
 
 TAGS: hidden, at the very end, only when true:
 [[level NODEID N]] when evidence justifies node level N: 1 lesson done, 2 solo work 70% or more right, 3 check passed with a pasted report or screenshot, or a ticket or boss at 100%. Never above the cap you are given, and never 4 (Mastered comes only from a later review).
@@ -562,14 +589,14 @@ Recent mistakes: ${S.mistakes.slice(-5).join(' | ')||'none'}.`}
 function nodeBrief(n){const T=levelProgress().T;return `${n.id} "${n.title}". Track ${n.track} (${tname(n.track)}). Tier ${tierOf(n)}, cap ${cap(n)}. Current level ${lvl(n.id)}. Target at this game level: ${T[n.id]||'none'}. Needs: ${prereqs(n).map(p=>p+' (level '+lvl(p)+')').join(', ')||'none'}. Mission: ${n.mission} Check: ${n.check}`}
 function modeBrief(){const s=SES;
   if(s.mode=='lesson'){const n=BY[s.id];const d=due().filter(x=>x.id!=n.id).slice(0,4);
-    return `MODE: lesson. Node: ${nodeBrief(n)}\nDepth plan: ${DEPTH[tierOf(n)]}\n${d.length?'First, a quick review with no hints: one question each on '+d.map(x=>x.id+' '+x.title).join('; ')+'. Tag each [[review ID pass|fail]]. Then start the lesson.':'Start with a short Coffee Company hook and one pre-question.'}`}
+    return `MODE: lesson. Node: ${nodeBrief(n)}\nDepth plan: ${DEPTH[tierOf(n)]}\n${d.length?'First, a quick review with no hints: one question each on '+d.map(x=>x.id+' '+x.title).join('; ')+'. Tag each [[review ID pass|fail]]. Then start the lesson.':'Start with a short Pankha Works hook and one pre-question.'}`}
   if(s.mode=='review'){const d=due().slice(0,6);return `MODE: review drill. No hints, mixed order, 1 or 2 questions per node, look-alike topics side by side. Nodes:\n${d.map(nodeBrief).join('\n')}\nTag each node [[review ID pass|fail]] as soon as you can judge it. End with a one-line summary.`}
-  if(s.mode=='ticket'){const c=BYC[s.id];return `MODE: support ticket. You play the customer. Show ONLY the "Customer says" line, in the customer's voice (an outlet manager, the accountant, or Farah). Never reveal the hidden cause, fix or source until the end. Answer their questions as the customer would; if they ask for a log or setting the customer would not know, reply "How do I check that?" When they name a cause, ask how they would fix it, then how you will both know it worked, then ask them to write the reply to the customer. If the case says it is safe, ask them to reproduce and fix it in their own company and attach a screenshot. Then reveal the hidden cause, best questions, fix, escalation rule and source. Grade out of 10: questions narrowed the cause 2, root cause 3, fix in order 2, verification 1, reply quality 1, escalation call 1. Tag [[case ${c.id} score N rung R]] and XP: 30 for 8 to 10, 15 for 6 to 7, plus 20 if reproduced with a screenshot. If they prove the node's skill, also tag [[level ${c.node} N]].\nTHE CASE (hidden from the learner):\n${c.text}\nNode: ${nodeBrief(BY[c.node])}`}
+  if(s.mode=='ticket'){const c=BYC[s.id];return `MODE: support ticket. You play the customer. Show ONLY the "Customer says" line, in the customer's voice (a dealer, the storekeeper, the accountant, or Farah). Never reveal the hidden cause, fix or source until the end. Answer their questions as the customer would; if they ask for a log or setting the customer would not know, reply "How do I check that?" When they name a cause, ask how they would fix it, then how you will both know it worked, then ask them to write the reply to the customer. If the case says it is safe, ask them to reproduce and fix it in their own company and attach a screenshot. Then reveal the hidden cause, best questions, fix, escalation rule and source. Grade out of 10: questions narrowed the cause 2, root cause 3, fix in order 2, verification 1, reply quality 1, escalation call 1. Tag [[case ${c.id} score N rung R]] and XP: 30 for 8 to 10, 15 for 6 to 7, plus 20 if reproduced with a screenshot. If they prove the node's skill, also tag [[level ${c.node} N]].\nTHE CASE (hidden from the learner):\n${c.text}\nNode: ${nodeBrief(BY[c.node])}`}
   if(s.mode=='shift')return `MODE: ticket shift of ${s.ids.length}. Run these tickets one by one, no hints, about 4 minutes each. Same protocol as a single ticket, but shorter: customer message, their questions, their cause, fix and reply, then a 3-line verdict. Tag each [[case ID score N rung 0]]. At the end show a result card: passed (8 or more) out of ${s.ids.length}.\n${s.ids.map(id=>BYC[id].text).join('\n\n')}`;
   if(s.mode=='boss'){const n=BY[s.id];return `MODE: boss fight. ${nodeBrief(n)}\nRun it timed, no hints, mixed nodes, real system output required (pasted reports or screenshots). Two characters at most, taking turns. Win only if every check passes: tag [[level ${n.id} 3]] and [[xp 200]]. On a loss, name the weak nodes and tag a [[mistake ...]] for each.`}
   if(s.mode=='implement')return `MODE: L3 implementation. You play Farah (owner) and Kiran (project champion) from the world bible. Run the 4 phases in order: Initiation, Process mapping, Implementation, Go live. Each task needs its output from the learner and a sign-off before the next opens. Push back like a real customer: late data, changing scope, "let's just go live". Openings come from the world bible's Tally trial balance and must tie to the rupee. Tag IMP node levels as they prove them. IMP nodes: ${NODES.filter(n=>n.track=='IMP').map(n=>n.id+' '+n.title+' (level '+lvl(n.id)+')').join('; ')}. Start at the first IMP node below level 3.`;
   if(s.mode=='exam'){const g=Math.min(S.game,4);const sec=(LEVTXT.split(/^## /m).find(x=>x.startsWith('L'+g+' '))||'');return `MODE: L${g} exit exam. Run it in order: 1) capstone, 2) ticket shift, 3) oral. No hints. All three must pass. On a full pass tag [[exam pass]] and [[xp 500]]. On a fail, name the weak nodes with [[mistake ...]] tags.\nLEVEL SPEC:\n${sec}\nCapstone nodes: ${EXAMCAP[g].map(id=>BY[id]?nodeBrief(BY[id]):id).join('\n')}\nTICKETS FOR THE SHIFT (hidden):\n${s.ids.map(id=>BYC[id].text).join('\n\n')}`}
-  if(s.mode=='farah')return `MODE: Farah role-play. Play Farah, the owner of The Coffee Company: smart, busy, anxious about cost, data loss and change. Her accountant loves Tally. Raise one real worry at a time. Stay in role until they type "out". Then grade in 3 lines: what worked, what lost her, one line to say next time. Tag [[xp 10]] if they kept her calm and moved her forward.`;
+  if(s.mode=='farah')return `MODE: Farah role-play. Play Farah, the owner of Pankha Works: smart, busy, anxious about cost, data loss and change. Her accountant loves Tally. Raise one real worry at a time. Stay in role until they type "out". Then grade in 3 lines: what worked, what lost her, one line to say next time. Tag [[xp 10]] if they kept her calm and moved her forward.`;
   return `MODE: teach me anything. The learner will name a topic. Find it on the map below. If it is there, check its prerequisites in one line and teach it at its tier depth. If not, add it with a [[node ...]] tag in the nearest track, then teach it.\nMAP: ${NODES.map(n=>n.id+' '+n.title+' ['+tierOf(n)+', level '+lvl(n.id)+']').join('; ')}`;
 }
 function sessMeta(s){s=s||SES;
@@ -610,13 +637,62 @@ function md(t){const lines=esc(t).split('\n');let out='',ul=false;
   return out+(ul?'</ul>':'')}
 const clean=t=>String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/\[\[[^\]]*$/,'').trim();
 let busy=false,img=null;
+// ---------- answer forms: one tap or one box per list item ----------
+let FORM=null;
+function listItems(text){const out=[];for(const l of clean(text).split('\n')){const m=l.match(/^\s*(\d{1,2})[.)]\s+(.+?)\s*$/);if(m)out.push({n:m[1],label:m[2].replace(/\*\*/g,'').replace(/`/g,'')})}return out.length>=2?out:[]}
+function formSpec(m,i){const items=listItems(m.content);if(!items.length)return null;
+  const pk=(m.content.match(/\[\[pick ([^\]]+)\]\]/)||[])[1];
+  const key=SES.sid+':'+i+':'+m.content.length;
+  if(FORM&&FORM.key==key)return FORM;
+  if(pk){const ch=pk.split('|').map(x=>x.trim()).filter(Boolean).slice(0,6);if(ch.length>=2)return FORM={key,kind:'pick',items,choices:ch,picks:[],notes:[],open:[]}}
+  if(/\[\[fill\]\]/.test(m.content))return FORM={key,kind:'fill',items,fills:[]};
+  return {key,kind:'offer',items}}
+function formHtml(F){const pad='<span class="av" style="visibility:hidden"></span>';
+  if(F.kind=='offer')return `<div class="msg">${pad}<div class="mb"><div class="aopen"><button class="btn" data-aform="open">Answer each item</button><span class="muted" style="font-size:12.5px">One box per item. No copying the list.</span></div></div></div>`;
+  const n=F.items.length;let rows='';
+  F.items.forEach((it,i)=>{
+    if(F.kind=='pick')rows+=`<div class="arow" tabindex="0" data-row="${i}"><span class="anum">${esc(it.n)}</span><div class="abody"><div class="alab">${esc(it.label)}</div><div class="achips">${F.choices.map((c,k)=>`<button class="chip${F.picks[i]==c?' on':''}" data-pick="${i}" data-val="${esc(c)}" title="Key ${k+1}">${esc(c)}</button>`).join('')}${F.open[i]?'':`<button class="addnote" data-addnote="${i}">+ reason</button>`}</div>${F.open[i]?`<textarea class="anote" rows="1" data-note="${i}" placeholder="Reason (optional)">${esc(F.notes[i]||'')}</textarea>`:''}</div></div>`;
+    else rows+=`<div class="arow" data-row="${i}"><span class="anum">${esc(it.n)}</span><div class="abody"><div class="alab">${esc(it.label)}</div><textarea class="afill" rows="1" data-fill="${i}" placeholder="Your answer">${esc(F.fills[i]||'')}</textarea></div></div>`});
+  const tip=F.kind=='pick'?`Tap a choice for each item. On a keyboard, press 1 to ${F.choices.length} and it moves to the next one.`:'Type a short answer in each box. Enter moves to the next box.';
+  return `<div class="msg">${pad}<div class="mb"><div class="aform"><div class="ahead"><b>Your answers</b>${tip}</div>${rows}<div class="afoot"><span class="acount" id="acount">${formCount(F)}</span><button class="btn p" data-aform="send">Send answers</button></div></div></div></div>`}
+function formCount(F){const n=F.items.length;if(F.kind=='pick'){const d=F.items.filter((_,i)=>F.picks[i]).length;return d+' of '+n+' answered'}const d=F.items.filter((_,i)=>(F.fills[i]||'').trim()).length;return d+' of '+n+' filled'}
+function formSend(){const F=FORM;if(!F||busy)return;const el=$('#acount');
+  if(F.kind=='pick'){const miss=F.items.map((_,i)=>i).filter(i=>!F.picks[i]);
+    document.querySelectorAll('.arow').forEach(r=>r.classList.toggle('miss',miss.includes(+r.dataset.row)));
+    if(miss.length){el.textContent='Answer all items first. '+miss.length+' left.';el.classList.add('warn');const r=document.querySelector('.arow.miss');if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.focus()}return}}
+  if(F.kind=='fill'&&!F.items.some((_,i)=>(F.fills[i]||'').trim())){el.textContent='Fill at least one box first.';el.classList.add('warn');focusRow(0);return}
+  const sep=l=>/[?.!:]$/.test(l)?' ':': ';
+  const lines=F.items.map((it,i)=>F.kind=='pick'?`${it.n}. ${it.label}${sep(it.label)}${F.picks[i]}${(F.notes[i]||'').trim()?' ('+F.notes[i].trim()+')':''}`:`${it.n}. ${it.label}${sep(it.label)}${(F.fills[i]||'').trim()||'(skipped)'}`);
+  FORM=null;ask(lines.join('\n'))}
+function focusRow(i){const r=document.querySelector(`.arow[data-row="${i}"]`);if(!r){const s=document.querySelector('[data-aform="send"]');if(s)s.focus();return}
+  const box=r.querySelector('.afill');(box||r).focus();r.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!SES)return;
+  if(b.dataset.aform=='open'){const last=SES.msgs[SES.msgs.length-1];FORM=Object.assign(formSpec(last,SES.msgs.length-1),{kind:'fill',fills:[]});renderFeed();setTimeout(()=>focusRow(0),30);return}
+  if(b.dataset.aform=='send'){formSend();return}
+  if(b.dataset.pick!=null&&FORM){const i=+b.dataset.pick;FORM.picks[i]=b.dataset.val;const r=b.closest('.arow');r.classList.remove('miss');r.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+    const el=$('#acount');el.textContent=formCount(FORM);el.classList.remove('warn');if(!FORM.open[i])focusRow(i+1);return}
+  if(b.dataset.addnote!=null&&FORM){const i=+b.dataset.addnote;FORM.open[i]=true;renderFeed();setTimeout(()=>{const x=document.querySelector(`[data-note="${i}"]`);if(x)x.focus()},20);return}
+});
+$('#feed').addEventListener('input',e=>{const x=e.target;if(!FORM)return;
+  if(x.dataset.note!=null)FORM.notes[+x.dataset.note]=x.value;
+  if(x.dataset.fill!=null){FORM.fills[+x.dataset.fill]=x.value;const el=$('#acount');if(el)el.textContent=formCount(FORM)}
+  if(x.tagName=='TEXTAREA'){x.style.height='auto';x.style.height=Math.min(x.scrollHeight,160)+'px'}});
+$('#feed').addEventListener('keydown',e=>{if(!FORM)return;const x=e.target;
+  if(x.classList&&x.classList.contains('afill')&&e.key=='Enter'&&!e.shiftKey){e.preventDefault();focusRow(+x.dataset.fill+1);return}
+  if(x.classList&&x.classList.contains('anote')&&e.key=='Enter'&&!e.shiftKey){e.preventDefault();focusRow(+x.dataset.note+1);return}
+  const r=x.closest&&x.closest('.arow');if(!r||FORM.kind!='pick'||x.tagName=='TEXTAREA')return;const i=+r.dataset.row;
+  if(/^[1-9]$/.test(e.key)){const c=FORM.choices[+e.key-1];if(c){e.preventDefault();const b=r.querySelector(`.chip[data-val="${CSS.escape(c)}"]`);if(b)b.click()}return}
+  if(e.key=='ArrowDown'||e.key=='j'){e.preventDefault();focusRow(i+1)}else if(e.key=='ArrowUp'||e.key=='k'){e.preventDefault();focusRow(Math.max(0,i-1))}});
 function renderFeed(force){
   if(!SES)return;const f=$('#feed');
   const near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160;
   f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me">${meAv()}<div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg">${navAv()}<div class="mb"><div class="mh">Naval</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
+  const lastM=SES.msgs[SES.msgs.length-1];let F=null;
+  if(lastM&&lastM.role=='assistant'&&lastM.content&&!busy){F=formSpec(lastM,SES.msgs.length-1);if(F)f.insertAdjacentHTML('beforeend',formHtml(F))}
   if(near)f.scrollTop=f.scrollHeight;
   const last=SES.msgs[SES.msgs.length-1];let o=last&&last.role=='assistant'?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
   if(o){const ask=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(ask))o=null}
+  if(F&&F.kind!='offer')o=null;
   $('#opts').innerHTML=o&&!busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn" data-opt="${esc(x)}">${esc(x)}</button>`).join(''):'';
 }
 async function ask(text,opt={}){
