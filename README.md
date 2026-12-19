@@ -2,7 +2,7 @@
 
 A hands-on, gamified way to learn ERPNext, the Frappe apps and Frappe Cloud with Claude.
 
-Your coach is **Naval**, a Frappe coach built as a Claude skill. You don't read chapters. You build a fictional company, **Pankha Works**, a ceiling fan maker, on a real ERPNext site. Everyone knows a fan and its parts, so the business is easy, and only the ERPNext ideas are new. Then you fix support tickets like the ones real customers send.
+Your coach is **Naval**, a Frappe coach built as a Claude skill. You don't read chapters. You build a fictional company, **Kranti Motors**, an electric scooter startup, on a real ERPNext site. Everyone knows a scooter and its parts, so the business is easy, and only the ERPNext ideas are new. Then you fix support tickets like the ones real customers send.
 
 ![The Naval app: Today view](docs/screenshot.png)
 

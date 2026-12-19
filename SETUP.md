@@ -16,7 +16,7 @@ Download the repo. On GitHub, select **Code**, then **Download ZIP**, and unzip 
 You need an ERPNext v16 site you can break.
 
 1. Go to [frappecloud.com](https://frappecloud.com) and create a site with ERPNext. Add India Compliance and Frappe HR if you want the GST and HR tracks.
-2. Run the setup wizard. Create the company **Pankha Works (Learn)**. Use the details in `world-bible.md`.
+2. Run the setup wizard. Create the company **Kranti Motors (Learn)**. Use the details in `world-bible.md`.
 
 If a colleague shares the site with you, create your own company and work only in it.
 

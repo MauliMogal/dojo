@@ -30,7 +30,7 @@ Rules:
 
 - The second field is the node ID from `project/skill-map.md`. The node must exist.
 - Level 1 has one cause. Level 2 needs 2 or 3 questions. Level 3 needs reports or logs.
-- Use names from the world bible: Pankha Works, Farah, Patil Electricals, and so on. **Never use a real customer's name or data.**
+- Use names from the world bible: Kranti Motors, Farah, Pune Wheels, and so on. **Never use a real customer's name or data.**
 - Only include a ticket you can back with a source.
 
 ## Add or change a skill

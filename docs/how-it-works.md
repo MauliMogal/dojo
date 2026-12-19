@@ -4,13 +4,13 @@ Three ideas run the whole system. The map says what exists. The levels say what 
 
 ## The game: build the company twice
 
-- **Company #1:** Pankha Works (Learn) in ERPNext. You build it step by step. You learn accounting here, on real documents.
-- **Company #2:** Pankha Works in TallyPrime Educational mode. This comes last.
+- **Company #1:** Kranti Motors (Learn) in ERPNext. You build it step by step. You learn accounting here, on real documents.
+- **Company #2:** Kranti Motors in TallyPrime Educational mode. This comes last.
 - **Finale:** migrate Company #2 from Tally into a fresh ERPNext company. The trial balance must match to the rupee.
 
-Pankha Works makes ceiling fans in Nashik. It sells to dealers and distributors across India, online, and from a small outlet at the factory gate. Each fan has a serial number and a 2-year warranty. The owner, Farah, is smart, busy and nervous about change.
+Kranti Motors is an electric scooter startup in Pune. It makes one scooter, the Kranti Tez, and builds its own battery packs. It sells to dealers in three cities, to delivery fleets, and from an Experience Centre. Each scooter has a VIN, and each battery pack has a serial number and a 3-year warranty. The owner, Farah, is smart, busy and nervous about change.
 
-Why a fan factory: everyone knows a fan and its parts (motor, blades, copper wire, box), so the business never gets in the way. And it covers the ERPNext ideas that matter: item variants, multi-level BOMs, job work, serial numbers and batches, quality checks, scrap, imports and dealer pricing. Her accountant loves Tally. All of it is in [`world-bible.md`](../project/world-bible.md).
+Why a scooter startup: it is more fun than a fan or a coffee shop, and everyone knows a scooter's parts (battery, motor, wheels, seat), so the business never gets in the way. And it covers the ERPNext ideas that matter: item variants, multi-level BOMs, job work, serial numbers and batches, quality checks, scrap, imports, dealer and fleet pricing, and customer advances. Her accountant loves Tally. All of it is in [`world-bible.md`](../project/world-bible.md).
 
 ## The map: 161 stations
 
@@ -67,7 +67,7 @@ Every level touches every track, each time deeper. There are no dates. You move 
 
 | Level | Goal | Exit exam |
 |---|---|---|
-| L1 Explorer | See the whole system once | One day at Pankha Works, 5 tickets, a 10-minute oral |
+| L1 Explorer | See the whole system once | One day at Kranti Motors, 5 tickets, a 10-minute oral |
 | L2 Operator | Run one full month and close it | Three boss fights including month-end close, 10 tickets, an oral with Farah |
 | L3 Implementer | Run a full implementation for Farah | Discovery, go-live plan, go-live day, 15 tickets, a mock steering meeting |
 | L4 Champion | Build the company in Tally, migrate it, lead support | Tally and migration bosses, the final boss, 20 timed tickets, teach a new hire |

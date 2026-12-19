@@ -1,4 +1,4 @@
-# CASE BANK: real support problems, Pankha Works style
+# CASE BANK: real support problems, Kranti Motors style
 
 Source: all 413 published articles in Frappe's public support knowledge base (support.frappe.io/help), read on 18 Dec 2026. Each case is a real problem type that customers raise. The names and numbers are from the practice world, not from real customers.
 
@@ -18,7 +18,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 ## SETUP, MASTERS AND DESK
 
 ### C01 · NXT-11 · Level 1 · ERPNext
-**Customer says:** "I want a new invoice series for the Factory Outlet. I added it in Customize Form and it throws an error."
+**Customer says:** "I want a new invoice series for the Experience Centre. I added it in Customize Form and it throws an error."
 **Hidden cause:** Naming Series is a standard field. Series options are managed in Document Naming Settings, not Customize Form.
 **Ask first:** Which document? What did you type? What does the error say?
 **Fix:** Document Naming Settings > pick Sales Invoice > add the new prefix on a new line > Update. Use "Update Series" to set a starting number. Reload to see it.
@@ -63,7 +63,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Import Error due to Workflow" (8isjqutnln)
 
 ### C06 · NXT-12 · Level 1 · ERPNext
-**Customer says:** "How do I put our Pankha Works logo on top instead of the ERPNext logo?"
+**Customer says:** "How do I put our Kranti Motors logo on top instead of the ERPNext logo?"
 **Hidden cause:** How-to.
 **Ask first:** Inside the app, on the login page, or on prints?
 **Fix:** Navbar Settings > Application Logo. Login page: Website Settings > Login Page. Prints: Letter Head.
@@ -85,11 +85,11 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 ## SELLING AND BUYING
 
 ### C08 · SB-10 · Level 1 · ERPNext
-**Customer says:** "Patil Electricals wants 25 fans, not 20. The Sales Order is submitted. Do I cancel it?"
+**Customer says:** "Pune Wheels wants 25 scooters, not 20. The Sales Order is submitted. Do I cancel it?"
 **Hidden cause:** A submitted Sales Order can change quantity and rate with Update Items, if that row is not delivered or billed yet.
 **Ask first:** Has anything been delivered or invoiced on that row?
 **Fix:** Sales Order > Update Items > change qty > Update.
-**Prove it:** Submit an SO for 20 fans, then change it to 25 with Update Items.
+**Prove it:** Submit an SO for 20 scooters, then change it to 25 with Update Items.
 **Escalate when:** Never.
 **Source:** KB "Why can't I cancel, delete or change a Sales Order or Sales Invoice?" (2er5mmncut)
 
@@ -112,7 +112,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Why can't I invoice a Sales Order or Delivery Note the way I expect?" (1er62eqs25)
 
 ### C11 · SB-01 · Level 1 · ERPNext
-**Customer says:** "Shah Builders wants a proforma invoice before they pay. Where is it?"
+**Customer says:** "QuickDrop Deliveries wants a proforma invoice before they pay. Where is it?"
 **Hidden cause:** There is no Proforma Invoice document.
 **Ask first:** Do you have a Quotation or Sales Order for them?
 **Fix:** Open the Quotation or Sales Order > Print > set Print Heading to "Proforma Invoice" > print or email.
@@ -121,7 +121,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "How to create and print proforma invoice in ERPNext" (1epj6umfcg)
 
 ### C12 · SB-03 · Level 1 · ERPNext
-**Customer says:** "I want to charge Kumar Traders for a delivery fee. There is no item for it."
+**Customer says:** "I want to charge Bengaluru EV Point for a delivery fee. There is no item for it."
 **Hidden cause:** How-to.
 **Ask first:** Is it a one-time charge or regular?
 **Fix:** Create a non-stock service item "Delivery Charges" and add it as a row. Or add it in Taxes and Charges as Actual.
@@ -130,25 +130,25 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Sales Invoice without an Item" (8er4o70s5j)
 
 ### C13 · SB-05 · Level 1 · ERPNext
-**Customer says:** "The return keeps failing. I am returning 2 wall brackets on this delivery."
-**Hidden cause:** Wall brackets were not in that Delivery Note. Returns work only for items actually delivered on it.
-**Ask first:** Which Delivery Note? Were wall brackets on it?
+**Customer says:** "The return keeps failing. I am returning 2 helmets on this delivery."
+**Hidden cause:** Helmets were not in that Delivery Note. Returns work only for items actually delivered on it.
+**Ask first:** Which Delivery Note? Were helmets on it?
 **Fix:** Find the right Delivery Note and return against it.
 **Prove it:** Make a return against your own DN.
 **Escalate when:** Never.
 **Source:** KB "Unable to Create Delivery Note Return Due to Invalid Item Selection" (4dfvv49p5v)
 
 ### C14 · SB-05 · Level 2 · ERPNext
-**Customer says:** "We overcharged Patil Electricals by Rs 20 a fan. They keep the fans. How do I give them credit?"
+**Customer says:** "We overcharged Pune Wheels by Rs 500 a scooter. They keep the scooters. How do I give them credit?"
 **Hidden cause:** A price-difference credit note, without returning stock.
-**Ask first:** How many fans? Are goods coming back?
-**Fix:** On the original invoice: Create > Return / Credit Note. Keep only the affected rows. Qty negative (for example -10), Rate = the difference per fan (Rs 20). Keep Update Stock unticked. Untick Update Billed Amount in Sales Order. Submit. From v16 a return needs at least one negative qty, so qty 0 fails. To raise a price instead, use a debit note with Is Rate Adjustment Entry.
+**Ask first:** How many scooters? Are goods coming back?
+**Fix:** On the original invoice: Create > Return / Credit Note. Keep only the affected rows. Qty negative (for example -10), Rate = the difference per scooter (Rs 500). Keep Update Stock unticked. Untick Update Billed Amount in Sales Order. Submit. From v16 a return needs at least one negative qty, so qty 0 fails. To raise a price instead, use a debit note with Is Rate Adjustment Entry.
 **Prove it:** Make it on your own invoice. Check outstanding drops by qty x Rs 20 and stock does not change.
 **Escalate when:** Never.
 **Source:** KB "Sales returns and credit notes: price difference, wrong rate or warehouse" (3fqqeehd3a)
 
 ### C15 · SB-04 · Level 2 · ERPNext
-**Customer says:** "We set 5% off on 60 fans. A 60-fan order got no discount."
+**Customer says:** "We set 5% off on 10 scooters. A 10-scooter order got no discount."
 **Hidden cause:** One Pricing Rule condition does not match: wrong price list, customer group, item vs item group, dates, or min qty on the wrong unit.
 **Ask first:** Which price list is on the order? Which customer group? Is the rule on Item or Item Group? Is it in date?
 **Fix:** Open the Pricing Rule and check each condition against the order.
@@ -157,11 +157,11 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Pricing Rule" (efsrjk6n1l)
 
 ### C16 · SB-02 · Level 1 · ERPNext
-**Customer says:** "The supplier sent 105 kg instead of 100. ERPNext won't let me receive it."
+**Customer says:** "The supplier sent 105 frames instead of 100. ERPNext won't let me receive it."
 **Hidden cause:** No over-receipt allowance.
 **Ask first:** Do you want to accept extra? How much extra is normal?
 **Fix:** Stock Settings (or the Item) > Over Delivery/Receipt Allowance %.
-**Prove it:** Set 5% and receive 105 kg on a 100 kg PO.
+**Prove it:** Set 5% and receive 105 frames on a 100-frame PO.
 **Escalate when:** Never.
 **Source:** KB "Allow Over Delivery/Billing" (9eocfft8rl)
 
@@ -170,7 +170,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Hidden cause:** User Permissions on Customer.
 **Ask first:** By customer, territory, or sales person?
 **Fix:** User Permission for that user on Customer (or Territory). Check which documents apply it.
-**Prove it:** Make a test user who sees only Patil Electricals.
+**Prove it:** Make a test user who sees only Pune Wheels.
 **Escalate when:** Never.
 **Source:** KB "Restrict Sales Users to specific Customers and Transactions" (fepldsudtp)
 
@@ -184,7 +184,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Amending Purchase Order after Submit" (ff96l4fn31)
 
 ### C19 · SB-06 · Level 2 · ERPNext
-**Customer says:** "Copper wire went below the reorder level and no material request was made."
+**Customer says:** "Lithium cells went below the reorder level and no material request was made."
 **Hidden cause:** Projected qty already covers it: an open PO or a pending Material Request. Or auto-reorder is off.
 **Ask first:** Is there an open PO or MR? Is auto material request on in Stock Settings?
 **Fix:** Check the Projected Quantity report and Stock Settings.
@@ -202,7 +202,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Purchasing in Different UoM" (6fd0qtmhup)
 
 ### C21 · ACC-17 · Level 2 · ERPNext
-**Customer says:** "Kumar Traders has 30 days credit. Their invoice shows due today."
+**Customer says:** "Bengaluru EV Point has 30 days credit. Their invoice shows due today."
 **Hidden cause:** The Payment Terms Template came from somewhere else, or none was set on the customer.
 **Ask first:** Is a template set on the customer, its group, or the order?
 **Fix:** Set the template on the customer. Fix the invoice's payment schedule if still draft.
@@ -224,7 +224,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Fiscal year errors and opening balances: what to check" (9e8bp50sst)
 
 ### C23 · ACC-15 · Level 2 · ERPNext
-**Customer says:** "We booked Satpur Machine Services' bill to the wrong expense account. It's submitted."
+**Customer says:** "We booked Chakan Machine Services' bill to the wrong expense account. It's submitted."
 **Hidden cause:** GL is posted. Cancel and amend, or post a correcting Journal Entry. Some fields can be changed in place.
 **Ask first:** Paid yet? Is the period closed? Is it only the account, or also the amount?
 **Fix:** If not paid and period open: cancel, amend, fix, submit. Else: a Journal Entry to move the amount.
@@ -242,7 +242,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "The closing balance in Trial Balance and General Ledger are not matching." (op8583osls)
 
 ### C25 · ACC-16 · Level 2 · ERPNext
-**Customer says:** "Sai Electric Stores hasn't paid invoice 42 but the payment screen says it's already fully paid."
+**Customer says:** "Mumbai Moto Hub hasn't paid invoice 42 but the payment screen says it's already fully paid."
 **Hidden cause:** Outstanding is read from the Payment Ledger. An advance, credit note or Journal Entry was already allocated to it.
 **Ask first:** Any advance or credit note for this customer? Open the invoice's linked documents.
 **Fix:** Find the allocation. Unreconcile if it was wrong.
@@ -269,7 +269,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Why does a Journal Entry get created on Payment Reconciliation?" (ontslfakv0)
 
 ### C28 · ACC-16 · Level 1 · ERPNext
-**Customer says:** "Kumar Traders paid Rs 4,997 instead of Rs 5,000. How do I close the Rs 3?"
+**Customer says:** "Bengaluru EV Point paid Rs 4,997 instead of Rs 5,000. How do I close the Rs 3?"
 **Hidden cause:** How-to: write-off.
 **Ask first:** Will you chase the Rs 3?
 **Fix:** In the Payment Entry, add a deduction row to a write-off account. Or use Write Off on the invoice.
@@ -291,12 +291,12 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Hidden cause:** How-to.
 **Ask first:** Monthly? Which customers?
 **Fix:** Process Statement of Accounts: period, customers, email, schedule.
-**Prove it:** Make one for Patil Electricals.
+**Prove it:** Make one for Pune Wheels.
 **Escalate when:** Emails don't go out (then check email setup).
 **Source:** KB "How do I send a Statement of Accounts to customers?" (6e8lhg4nov)
 
 ### C31 · ACC-10 · Level 2 · ERPNext
-**Customer says:** "I set the cost centre to Pune Depot on the invoice, but the ledger shows Main."
+**Customer says:** "I set the cost centre to Mumbai Hub on the invoice, but the ledger shows Main."
 **Hidden cause:** The ledger takes the dimension from each item row, not only the header.
 **Ask first:** What is the cost centre on the item rows?
 **Fix:** Set it on rows (or defaults on item/customer). Amend if needed.
@@ -323,7 +323,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Multi-currency FAQs" (2e92na86ji)
 
 ### C34 · ACC-09 · Level 2 · ERPNext
-**Customer says:** "Freight and customs duty on imported bearings should add to bearing cost, not go to expenses."
+**Customer says:** "Freight and customs duty on imported lithium cells should add to cell cost, not go to expenses."
 **Hidden cause:** Tax or charge type: Valuation, Total, or Valuation and Total.
 **Ask first:** Should freight hit stock value, the invoice total, or both?
 **Fix:** In the purchase taxes row, set Consider Tax or Charge for = Valuation and Total. Or use Landed Cost Voucher.
@@ -363,7 +363,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 ## STOCK AND FACTORY
 
 ### C38 · STK-09 · Level 1 · ERPNext
-**Customer says:** "Delivery Note says not enough stock. The warehouse clearly has 50 fans."
+**Customer says:** "Delivery Note says not enough stock. The warehouse clearly has 50 scooters."
 **Hidden cause:** Stock is checked at the Delivery Note's posting date and time. The stock came in later that day or later.
 **Ask first:** Posting date and time of the DN? When was the stock received?
 **Fix:** Correct the posting time, or receive stock before it.
@@ -372,7 +372,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Delivery Note Negative Stock Error" (1eegnukgjg)
 
 ### C39 · STK-08 · Level 3 · ERPNext
-**Customer says:** "One Breeze fan shows a valuation of Rs 48,000. Our P&L is a mess."
+**Customer says:** "One Kranti Tez shows a valuation of Rs 7,00,000. Our P&L is a mess."
 **Hidden cause:** One wrong stock transaction: negative stock allowed, a wrong rate, or a wrong qty. Later entries carry the error.
 **Ask first:** Is negative stock allowed? Check the Stock Ledger for the first odd row. Any backdated entries?
 **Fix:** Find and correct that transaction. Run Repost Item Valuation. Turn off negative stock.
@@ -408,7 +408,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Change Valuation Method" (0ee5cn40ea)
 
 ### C43 · STK-03 · Level 2 · ERPNext
-**Customer says:** "We want batch numbers on copper wire now. The checkbox is locked."
+**Customer says:** "We want batch numbers on lithium cells now. The checkbox is locked."
 **Hidden cause:** By design, batch and serial can't be turned on after stock transactions.
 **Ask first:** How much stock history? New item OK?
 **Fix:** Create a new batch-tracked item and move stock with a Repack entry.
@@ -426,7 +426,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "How do I rename Serial and Batch Bundle Number?" (5qsgjee9ls)
 
 ### C45 · STK-03 · Level 2 · ERPNext
-**Customer says:** "How do I enter opening stock for batch-wise copper wire coils?"
+**Customer says:** "How do I enter opening stock for batch-wise lithium cells?"
 **Hidden cause:** How-to.
 **Ask first:** Batch numbers and expiry known?
 **Fix:** Stock Reconciliation with the batch for each row.
@@ -435,7 +435,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Opening Stock Balance Entry for Serialized and Batch Item" (9eh08t4mt0)
 
 ### C46 · STK-04 · Level 1 · ERPNext
-**Customer says:** "Our copper loss changed from 2% to 3%. I can't edit the BOM."
+**Customer says:** "Our cell failure rate changed from 1% to 2%. I can't edit the BOM."
 **Hidden cause:** Submitted BOM can't be edited.
 **Ask first:** Is it the default BOM?
 **Fix:** Copy to a new BOM with the change. Make it default. Deactivate the old one.
@@ -444,10 +444,10 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "How do I cancel/edit a BOM once it has been submitted?" (5pnsc759pp)
 
 ### C47 · STK-01 · Level 2 · ERPNext
-**Customer says:** "Fans leave the factory today and reach the Pune Depot tomorrow. Where are they overnight?"
+**Customer says:** "Scooters leave the factory today and reach the Mumbai Hub tomorrow. Where are they overnight?"
 **Hidden cause:** Goods in Transit.
 **Ask first:** Do you need to track them in between?
-**Fix:** Material Transfer to an in-transit warehouse, then receive at the depot.
+**Fix:** Material Transfer to an in-transit warehouse, then receive at the hub.
 **Prove it:** Do it.
 **Escalate when:** Never.
 **Source:** KB "How to Manage Material Transfers and Goods in Transit" (fergdiqu87)
@@ -462,7 +462,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Stock Entry or Stock Reconciliation timed out with many items" (aehil90uv0)
 
 ### C49 · MFG-04 · Level 3 · ERPNext
-**Customer says:** "A job worker paints our blades. We send plain blades and get painted blades back."
+**Customer says:** "A job worker paints our frames. We send raw frames and get painted frames back."
 **Hidden cause:** Subcontracting flow.
 **Ask first:** Who supplies raw material? Is there a BOM?
 **Fix:** Subcontracting BOM, Subcontracting Order, send raw material, Subcontracting Receipt.
@@ -475,7 +475,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 ## GST AND TDS
 
 ### C50 · GST-04 · Level 1 · India Compliance
-**Customer says:** "Patil Electricals is in Pune, same state as us. The invoice shows IGST."
+**Customer says:** "Pune Wheels is in Pune, same state as us. The invoice shows IGST."
 **Hidden cause:** Place of Supply is from addresses. Company or customer address has the wrong state or GSTIN.
 **Ask first:** Billing and shipping address of the customer? Company address and GSTIN?
 **Fix:** Fix the address, reselect it on the invoice, re-save.
@@ -511,7 +511,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Why is my invoice missing from GSTR-1, or why don't the totals match?" (1e5i2urrd8)
 
 ### C54 · GST-10 · Level 3 · India Compliance
-**Customer says:** "Rajkot Blade Works' invoice shows Only in Books. They swear they filed it."
+**Customer says:** "Deccan Motor Works' invoice shows Only in Books. They swear they filed it."
 **Hidden cause:** Supplier GSTIN, bill number or date differs, or wrong period.
 **Ask first:** Bill number and date in ERPNext vs their filing? Which period?
 **Fix:** Correct bill no or date, or match manually.
@@ -538,7 +538,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "How to get Input Tax Credit (ITC) report in ERPNext?" (1v6bm3tuhh)
 
 ### C57 · GST-08 · Level 2 · ERPNext
-**Customer says:** "TDS got deducted on Satpur Machine Services' small bill. I didn't select anything."
+**Customer says:** "TDS got deducted on Chakan Machine Services' small bill. I didn't select anything."
 **Hidden cause:** The supplier has a Tax Withholding Category. Threshold crossed on cumulative amount ("Consider Entire Party Ledger Amount").
 **Ask first:** Category on supplier? Total billed this year?
 **Fix:** Explain threshold. Fix category if wrong.
@@ -569,7 +569,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Why does my Leave Application ask for a Holiday List Assignment?" (0h9kamchaa)
 
 ### C60 · HR-10 · Level 1 · Frappe HR
-**Customer says:** "A winding operator opens Leave Application and the Leave Type list is empty."
+**Customer says:** "A battery technician opens Leave Application and the Leave Type list is empty."
 **Hidden cause:** No submitted Leave Allocation covering that date.
 **Ask first:** Allocation exists? For which dates?
 **Fix:** Make or fix the allocation.
@@ -784,7 +784,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "FAQ - Site" (4d1hhj766l)
 
 ### C83 · FC-06 · Level 2 · Frappe Cloud
-**Customer says:** "We want erp.pankhaworks.example instead of the frappe.cloud address."
+**Customer says:** "We want erp.krantimotors.example instead of the frappe.cloud address."
 **Hidden cause:** How-to.
 **Ask first:** Who manages DNS?
 **Fix:** CNAME to the site, add domain in dashboard, verify.
@@ -845,7 +845,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "What is the difference between a Lead, a Contact and a Customer?"
 **Hidden cause:** How-to.
 **Ask first:** None.
-**Fix:** Explain with Pankha Works examples.
+**Fix:** Explain with Kranti Motors examples.
 **Prove it:** Teach it back to Farah.
 **Escalate when:** Never.
 **Source:** KB "Difference between Lead, Contact, and Customer" (aep7kdgc19)
@@ -967,7 +967,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 ## MANUFACTURING
 
 ### C102 · MFG-02 · Level 2 · ERPNext
-**Customer says:** "We made a work order for a batch of motors but no job card came."
+**Customer says:** "We made a work order for a batch of battery packs but no job card came."
 **Hidden cause:** The BOM has no operations, or "With Operations" is off.
 **Ask first:** Does the BOM have operations and a workstation?
 **Fix:** Add operations to a new BOM version, make it default, create a new work order.
@@ -976,11 +976,11 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB category "Manufacturing"
 
 ### C103 · MFG-03 · Level 2 · ERPNext
-**Customer says:** "We issued 40 kg of copper wire, but only 39.2 kg ended up in the motors. ERPNext wants all 40."
-**Hidden cause:** The copper loss is not set as process loss (or scrap) in the BOM.
+**Customer says:** "We issued 1,414 cells for 10 battery packs, but 14 failed testing. ERPNext wants all 1,414 used."
+**Hidden cause:** The cell loss is not set as process loss (or scrap) in the BOM.
 **Ask first:** Is the loss normal every batch?
 **Fix:** Set process loss in the BOM (new version). Record the actual qty in the manufacture entry.
-**Prove it:** Wind one batch of motors with loss and check the cost per motor.
+**Prove it:** Build one batch of battery packs with loss and check the cost per pack.
 **Escalate when:** Never.
 **Source:** KB category "Manufacturing"
 
@@ -994,7 +994,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB category "Manufacturing"
 
 ### C105 · MFG-01 · Level 2 · ERPNext
-**Customer says:** "Copper wire got consumed twice in the stock ledger."
+**Customer says:** "Lithium cells got consumed twice in the stock ledger."
 **Hidden cause:** Backflush setting and manual issue both consumed stock.
 **Ask first:** Backflush based on BOM or on material transferred? Was stock also issued manually?
 **Fix:** Pick one method in Manufacturing Settings. Correct the extra entry and repost.
@@ -1069,7 +1069,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Hidden cause:** A Company is a legal entity with its own books. Separate legal entities or statutory registrations get separate Companies. Parts of the same entity use branches, cost centres, accounting dimensions or warehouses.
 **Ask first:** Is it a separate legal entity? Separate books and returns? Shared stock?
 **Fix:** Two Companies if separate entities. Otherwise one Company with cost centres or dimensions.
-**Prove it:** Explain to Farah when the factory and the Pune Depot are one company, and when they wouldn't be.
+**Prove it:** Explain to Farah when the factory and the Mumbai Hub are one company, and when they wouldn't be.
 **Escalate when:** Never.
 **Source:** KB "Company" (0fib37hcpr)
 
@@ -1083,16 +1083,16 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB sub-topic "Chart of Accounts Importer"
 
 ### C114 · NXT-06 · Level 2 · ERPNext
-**Customer says:** "Stock at the Pune Depot shows under the wrong account in the balance sheet."
+**Customer says:** "Stock at the Mumbai Hub shows under the wrong account in the balance sheet."
 **Hidden cause:** Each warehouse links to a ledger through its Account field. If empty, the parent warehouse's account is used, then the Company's default inventory account.
-**Ask first:** What is the Account on the Pune Depot warehouse and its parent?
+**Ask first:** What is the Account on the Mumbai Hub warehouse and its parent?
 **Fix:** Set the right account on the warehouse. Fix past entries with care (repost) if needed.
-**Prove it:** Show which account your depot warehouse uses, and why.
+**Prove it:** Show which account your hub warehouse uses, and why.
 **Escalate when:** Past entries need reposting at scale.
 **Source:** KB "Linking stock warehouse and accounts" (2es2airlkl)
 
 ### C115 · NXT-08 · Level 1 · ERPNext
-**Customer says:** "The rate doesn't come on the quotation for Breeze 1200 White. I type it every time."
+**Customer says:** "The rate doesn't come on the quotation for Kranti Tez Standard White. I type it every time."
 **Hidden cause:** No Item Price for that item in the price list on the quotation, or it is for another UOM.
 **Ask first:** Which price list is on the quotation? Is there an Item Price for this item in it? Same UOM?
 **Fix:** Add the Item Price in the right price list and UOM.
@@ -1101,7 +1101,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Item Price" (afqvr4khfd)
 
 ### C116 · NXT-07 · Level 1 · India Compliance
-**Customer says:** "Patil Electricals' GSTIN isn't printing on the invoice."
+**Customer says:** "Pune Wheels' GSTIN isn't printing on the invoice."
 **Hidden cause:** The GSTIN sits on the customer's address. The address is missing, not linked, or not chosen as the billing address on the invoice.
 **Ask first:** Does the customer have an address with GSTIN? Is it selected on the invoice?
 **Fix:** Add or fix the address, link it to the customer, reselect it on the invoice.
@@ -1110,7 +1110,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Why is GST wrong or missing on my invoice?" (de596euajq)
 
 ### C117 · SB-09 · Level 1 · ERPNext
-**Customer says:** "Patil Electricals' order won't submit. It says credit limit crossed."
+**Customer says:** "Pune Wheels' order won't submit. It says credit limit crossed."
 **Hidden cause:** The customer has a credit limit and their outstanding plus this order is above it.
 **Ask first:** Is the limit right? Who may approve going over it?
 **Fix:** Collect payment, raise the limit on the customer, or let the approver role (set in Accounts Settings) submit it. There is also an option to skip the check at Sales Order. VERIFY field names.
@@ -1173,7 +1173,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Enable Server Script" (95q76b3tbs), "Installing an app" (3d5s5las8i)
 
 ### C124 · SB-08 · Level 2 · ERPNext
-**Customer says:** "The freight bill came two weeks after we received and billed the bearings."
+**Customer says:** "The freight bill came two weeks after we received and billed the lithium cells."
 **Hidden cause:** A Landed Cost Voucher can still be made against the receipt or invoice. It updates the valuation and reposts later entries.
 **Ask first:** Is the stock already sold? Is the period closed?
 **Fix:** Make a Landed Cost Voucher against the purchase receipt with the freight. Check the repost.
