@@ -238,7 +238,10 @@ Teaching point on item 3: the shop is not GST-registered, so it cannot claim the
 Critical failures cap the score at 60: Trial Balance not balanced, Temporary Opening not zero, GST on pre-registration invoices, or a GST invoice with the wrong tax type.
 
 ## 10. Things to verify (don't present as fact)
-- How India Compliance behaves while the company has no GSTIN (unregistered phase). If it blocks something, treat it as a real problem to solve, and say what you found.
+- How India Compliance behaves while the company has no GSTIN (unregistered phase). Read in the version-16 source (16.13.0) on 25 Dec 2026, not tried on a site:
+  - Set the company's GST Category to **Unregistered**. Then GST checks are skipped on its invoices. If the category is anything else and there is no GSTIN, invoices stop with "Company GSTIN is mandatory".
+  - Every item you sell needs an HSN/SAC code of at least 6 digits, **even now**, before registration. This check is on by default in GST Settings. So SAC codes are needed in M3, not only at Curveball 2. Give him the two codes from CB2 if he asks CA Nilesh. Switching the check off is the weaker answer.
+  - If the site blocks something else, treat it as a real problem to solve, and say what you found.
 - SAC codes 998912 and 998391 and the 18% rate are practice values for this case.
 - GST registration effective-date rules and "revised invoices" for the gap between application and approval are left out of this case on purpose.
 - TDS section and 2% rate in T5 are practice values.
