@@ -16,7 +16,7 @@ You read this file. Don't open `imp-06-kesarvan-coach-notes.md`: it holds the hi
 Speed and small money. A cashier has 20 seconds per bill. And for the first time you make something: flour, butter and bananas become 20 slices of banana bread, with a cost you can defend.
 
 ## The handoff from sales
-- **Client:** Kesarvan Cafe and Bakery, Fort Kochi. A proprietorship. Owner Anitha Kesavan.
+- **Client:** Kesarvan Cafe and Bakery, Fort Kochi. A proprietorship. Owner Anitha Paulose.
 - **Sold:** one Frappe Cloud site with ERPNext and India Compliance. No per-user fees.
 - **In scope:** billing at the counter, three payment modes, day closing, recipes and cost for the three bakery items, ingredient stock, buying, GST.
 - **Out of scope:** online ordering, table booking, payroll, any custom code.
@@ -33,7 +33,7 @@ In their words:
 ## People you will meet
 | Person | Role | What they care about |
 |---|---|---|
-| Anitha Kesavan | Owner, Project Champion | Knowing what makes money, cash that matches |
+| Anitha Paulose | Owner, Project Champion | Knowing what makes money, cash that matches |
 | Joseph Lopez | Cashier | Speed, not being blamed for short cash |
 | Fathima Beevi | Head baker | Her recipes, no paperwork with dough on her hands |
 | CA Suresh Menon | External accountant | Restaurant GST done right |
@@ -49,7 +49,7 @@ In their words:
 | Wed 9 to Wed 16 Dec | Hypercare (M8) |
 
 ## Dates in POS
-The POS screen bills with the real date. For this practice, make the POS setup and ring up at least two bills on the POS screen, so you have done it. Enter the other bills as Sales Invoices with "Is POS" (Include Payment) and "Update Stock" ticked, and the story date. The coach checks both.
+The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Is POS" (Include Payment) and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why.
 
 ## What the client sent you
 1. `Menu card photo.jpg` (text copy `imp-06-menu.csv`)
@@ -66,9 +66,9 @@ Keep a cleaning log.
 | M0 | Kickoff call and requirements | One-page note with three baskets, Anitha said OK |
 | M1 | Site and setup | Company with GSTIN, accounts, one warehouse |
 | M2 | Menu and tax | 10 items with the right price, and GST worked out from inside the price |
-| M3 | Ingredients and recipes | Ingredients as stock items, three recipes (BOM), a cost for each bakery item |
+| M3 | Ingredients and recipes | Ingredients as stock items, three recipes (BOM). The cost comes after the first supplies are in |
 | M4 | POS | POS Profile, payment modes, cashier login, receipt print, dry run |
-| M5 | Opening and first bake | Opening balances, supplies in, three batches baked |
+| M5 | Opening and first bake | Opening balances, supplies in, three batches baked, a cost for each bakery item |
 | M6 | Three selling days | All bills in, each day closed, cash explained |
 | M7 | Training and sign-off | Joseph can open and close a day. Fathima can record a bake |
 | M8 | Hypercare | Support requests handled |

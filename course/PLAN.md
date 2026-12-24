@@ -48,12 +48,12 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | ID | Client | What it teaches | Client's data | Type | Hours |
 |---|---|---|---|---|---|
 | IMP-01 | Pramukh Print Studio, Pune print shop | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Google Sheet rate card, customer list, photo of paper bill | Core (built) | 6 |
-| IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core | 8 |
-| IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core | 5 |
-| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core | 5 |
-| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core | 7 |
-| IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch | 7 |
-| GR-W | White Belt grading | Unseen fresh setup, solo | | Grading | 2 |
+| IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core (built) | 8 |
+| IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core (built) | 5 |
+| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core (built) | 5 |
+| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core (built) | 7 |
+| IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch (built) | 7 |
+| GR-W | White Belt grading | Unseen fresh setup, solo | | Grading (built) | 2 |
 
 ### Yellow Belt: Small Migrations (masters and opening balances). Phase 2
 | ID | Client | What it teaches | Client's data | Type | Hours |

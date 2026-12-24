@@ -1,6 +1,42 @@
 # How it works
 
-Three ideas run the whole system. The map says what exists. The levels say what to learn now. The tiers say how deep to go.
+There are two parts. The **course** is where you spend most of your time: real implementations for fictional clients. The **Library** is for drills and lookups.
+
+# The course
+
+## A case, start to finish
+
+Every case has a client pack (you read it), coach notes (only Sensei reads them), client files (messy on purpose) and a build script that computes every expected number.
+
+| Step | What you do | What Sensei does |
+|---|---|---|
+| Kickoff | Run the call. Find the hidden facts | Plays the client |
+| Requirements | Sort every ask: as is, minor tweak, needs code | Pushes back like a client |
+| Setup and data | Build the site. Clean and import the files | Coaches, by belt |
+| Checks | Fix what is wrong | Reads your site and says Pass or Fix, without giving the answer |
+| Go-live | First real documents | Sends curveballs |
+| Hypercare | Answer 5 to 8 support tickets | Sends one at a time |
+| Teach-back and retro | Explain one thing. Write what you would change | Scores you out of 100 |
+
+## Help fades by belt
+
+White: Sensei shows one example, then coaches. Yellow: coaches only. Green: hints when you ask. Brown: only the client while you work, review after each milestone. Black: only the client, plus surprise incidents.
+
+## The score
+
+Discovery 15, requirements 15, configuration 25, data 20, communication 15, documentation 10. A critical failure (a Trial Balance that doesn't balance, a Temporary Opening that isn't zero, wrong GST) caps the score at 60.
+
+## Earning a belt
+
+Score every core case, average 75 or more, no critical failure, then pass the grading with 75 or more. The grading is an unseen case, solo and timed.
+
+## Kata and randori
+
+One 10-minute kata a day: five quick looks, a Library ticket, or a ticket from a case you finished. One 15-minute randori a day: a client conversation with no site. Kata builds "where do I look?". Randori builds "what do I say?".
+
+# The Library
+
+Three ideas run the Library. The map says what exists. The levels say what to learn now. The tiers say how deep to go.
 
 ## The game: build the company twice
 
@@ -122,7 +158,9 @@ Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant He
 
 ## The save file
 
-The Dojo app keeps your progress in its own database, in one document called `naval/state` (an older internal name, kept so saves carry over). When your project instructions have the app link, Sensei in chat reads and writes the same document. So the app and every chat show the same progress.
+The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). When your project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress.
+
+Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
 No app? Sensei saves to `progress.md` in your project instead.
 

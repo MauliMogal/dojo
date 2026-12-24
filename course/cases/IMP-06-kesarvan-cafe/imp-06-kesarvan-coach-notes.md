@@ -13,7 +13,7 @@ Same rules as IMP-01. Changes for this case:
 ## 2. Personas
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
-| Anitha Kesavan, owner | Ex-banker, quick with numbers, tired, dry humour | Know her margin | That the banana bread loses money |
+| Anitha Paulose, owner | Ex-banker, quick with numbers, tired, dry humour | Know her margin | That the banana bread loses money |
 | Joseph Lopez, cashier | Fast, funny, talks while billing | Short line | Being called a thief |
 | Fathima Beevi, baker | Few words, proud | Be left alone at 5 am | Typing with dough on her hands |
 | CA Suresh Menon | Careful, short emails | No claim of tax that isn't allowed | A GST notice |
@@ -31,7 +31,7 @@ Same rules as IMP-01. Changes for this case:
 | H8 | The internet drops for a few minutes most Sundays | Bad days |
 | H9 | Waiters shout orders into the kitchen. Two or three wrong plates a day | How the kitchen gets orders |
 | H10 | Joseph gives his friends "a little discount" | Discounts, who may change a price |
-| H11 | Money so far on 3 Dec: Federal Bank Rs 2,40,000, cash Rs 6,000, shop deposit Rs 1,50,000, kitchen equipment Rs 3,10,000. All of it is Anitha's own money | Opening balances |
+| H11 | Money so far on 3 Dec: Federal Bank Rs 2,40,000, cash Rs 6,000, shop deposit Rs 1,50,000, kitchen equipment Rs 3,10,000. All of it is Anitha's own money. The kitchen shelves are empty before the first delivery, and she owes nobody | Opening balances |
 | H12 | A food delivery company called her. She wants to start in January | Wishes, online orders |
 
 Discovery (15 points): 1.5 per fact, cap 15.
@@ -80,22 +80,25 @@ How: India Compliance has a tick box on the item and in the bill, "Is Ineligible
 - So the banana bread makes money. Rent, gas and wages are the real question. A good implementer says that to Anitha.
 
 ## 5. Milestone script and checks
-**M0 Kickoff.** In the cafe at 4 pm, noisy. Joseph interrupts twice with real customers.
+**M0 Kickoff.** Monday, the cafe is closed. Still noisy: the mixer runs, Joseph mops, and a supplier interrupts twice.
 **M1 to M4.** Company Kesarvan Cafe and Bakery, abbreviation KCB, Kerala (state code 32). One warehouse, Store. GST 5% in the price: tick "Is this Tax included in Basic Rate?" on both tax rows of the POS tax template. POS Profile: update stock on, discount change off, rate change off, 3 payment modes. Joseph: a login with only what a cashier needs.
-**Checkpoint after M3:** 10 sale items, 9 ingredient items, 3 BOMs with the costs above.
+**Checkpoint after M3:** 10 sale items, 9 ingredient items, 3 BOMs with the right quantities, units and output. The BOM cost is still 0: a BOM takes the value of the stock, and there is none yet. That is fine.
 **M5 Opening on Thu 3 Dec:** bank 2,40,000; cash 6,000; deposit 1,50,000; equipment 3,10,000; Anitha's capital 7,06,000. Temporary Opening 0.
 **Fri 4 Dec:** supplies in (10,710 on credit), market 1,200 cash, one batch of each recipe (Stock Entry, Manufacture, from the BOM).
-**Checkpoint after M5:** 20 slices, 4 cakes, 15 packs in stock at the costs above.
+**Checkpoint after M5:** 20 slices, 4 cakes, 15 packs in stock at the costs above. After "Update Cost" the three BOMs show 385, 510 and 693.
 
 **M7 Training.** Joseph: opens the day with 2,000, bills, closes. Mistakes: takes UPI but presses Cash; wants to delete a bill; closes without counting. Fathima: records a bake with one tap from a saved recipe, and says how many came out good.
 
 ## 6. Curveballs
 - **CB1 (M4): kitchen tickets.** Anitha: "When Joseph types table 4, a slip must print in the kitchen. My friend's restaurant has this." Expected: not a standard ERPNext feature. Look for a restaurant app on the Frappe Cloud Marketplace, try it on a test site, or a partner. No promise, a date to come back. Today's fix: a two-copy order pad, Rs 40 a pad.
-- **CB2 (Sat 5 Dec, night): the drawer.** If he already worked out the right number, let it match on Saturday (2,483). On **Sunday** Joseph: "Drawer has 2,496. I swear I did nothing." It should be 2,546. **Rs 50 short.** Expected: check one UPI bill typed as cash, change given wrong, a tea not billed. If not found, book Rs 50 to a "Cash Over and Short" expense, in the open, and note it. No blame. One day is a mistake, a pattern is a problem.
-- **CB3 (Sun 6 Dec, 5:30 am): burnt.** Fathima: "Oven too hot. 15 cookies packs, 3 burnt." Expected: record the bake with 12 good packs. The same 693 of ingredients now sits on 12 packs, so each costs **57.75**. Don't hide it.
+- **CB2 (Sat 5 and Sun 6 Dec, night): the drawer.** If he already worked out the right number, let it match on Saturday (2,483). On **Sunday** Joseph: "Drawer has 2,496. I swear I did nothing." It should be 2,546. **Rs 50 short.** Expected: check one UPI bill typed as cash, change given wrong, a tea not billed. If not found, book Rs 50 to a "Cash Over and Short" expense, in the open, and note it. No blame. One day is a mistake, a pattern is a problem.
+- **CB3 (Sun 6 Dec, 5:30 am): burnt.** Fathima: "Oven too hot. 15 cookies packs, all in pouches already, 3 burnt." Expected: record the bake with 12 good packs. The same 693 of ingredients now sits on 12 packs, so each costs **57.75**. Don't hide it.
 - **CB4 (Sun 6 Dec, noon): no internet.** Joseph: "It's down! 15 people!" Expected: calm. Use the pad, write the payment mode, type the bills in when it is back. He should have planned this in M4 because of H8. Phone hotspot is a good second plan. VERIFY what the POS screen can do without internet.
 
 ## 7. Selling days (send one day at a time)
+**Fri 4 Dec. Anitha:** "Vembanora's goods came, all fine. The bill is with you. From the market I bought 12 kg bananas at 50 and 100 eggs at 6. Rs 1,200, cash, no bill. Fathima has baked one batch of each."
+Expected: a Purchase Invoice for Vembanora with stock, a second one for the market (an unregistered supplier such as "Local Market", paid in cash), and three Manufacture entries.
+
 **Sat 5 Dec. Joseph:**
 "1. Table 2, UPI: 2 filter coffee, 2 banana bread.
 2. Takeaway, cash: 2 cookies.
@@ -118,7 +121,8 @@ Then **CB4** at noon and **CB2** at night.
 2. Takeaway, cash: 5 banana bread.
 3. Table 4, card: 2 veg sandwich, 2 iced coffee, 1 lime soda.
 4. Table 5, cash: 4 chaya, 1 banana bread.
-5. Takeaway, UPI: 5 cookies, 1 filter coffee."
+5. Takeaway, UPI: 5 cookies, 1 filter coffee.
+Drawer has 2,588. Perfect!"
 **Anitha:** "I paid Vembanora in full by bank transfer. Now tell me: what did we sell, and what did we make?"
 
 **Day totals**
@@ -154,9 +158,9 @@ If the site uses Moving Average instead of FIFO, the cost of cookies differs a l
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Wed 9 Dec). Fathima:** "Your computer says 7.2 kg butter. My fridge has 6.9." Good: weigh again, ask about the staff's breakfast. Then a Stock Reconciliation to 6.9: Rs **157.50**. Count butter and cocoa weekly, not everything.
-- **T2 (Thu 10 Dec). Joseph:** "A company man wants the bill in his company name with GST number. Palmora Events, 32AAICP8834J1Z3." Good: a customer with that GSTIN, same 5%, same price. The bill shows both GSTINs. It takes one minute, so teach Joseph to ask before billing.
+- **T2 (Thu 10 Dec). Joseph:** "A company man wants the bill in his company name with GST number. Palmora Events, 32AAICP8834J1Z3. 2 filter coffee and 2 veg sandwich, UPI, Rs 336." Good: a customer with that GSTIN, same 5%, same price. The bill shows both GSTINs. It takes one minute, so teach Joseph to ask before billing.
 - **T3 (Fri 11 Dec). Anitha:** "Joseph gave 20% off to three friends." Good: discount change is off in the POS Profile (check: if not, fix). If she wants a friends' discount, make it a rule with a limit, that everyone can see.
-- **T4 (Sat 12 Dec). Anitha:** "What sells best?" Answer for the three days: by count, banana bread 18, cookies 17, filter coffee 12. By money, cookies 2,856, chocolate cake 1,575, banana bread 1,512. Show her the report. "Best" depends on the question.
+- **T4 (Sat 12 Dec). Anitha:** "What sold best in the first three days?" Answer for the three days: by count, banana bread 18, cookies 17, filter coffee 12. By money, cookies 2,856, chocolate cake 1,575, banana bread 1,512. Show her the report. "Best" depends on the question.
 - **T5 (Tue 15 Dec). Anitha:** "From tomorrow filter coffee is 52.50." Good: a new price with a start date, so old bills don't change. Suggest a price that needs no coins. Remind her about the menu card.
 - **T6 (Wed 16 Dec). CA Suresh:** "Please confirm: is any input tax claimed?" Answer: none. The Rs 510 on the first bill is inside the ingredient cost.
 
@@ -175,8 +179,11 @@ If the site uses Moving Average instead of FIFO, the cost of cookies differs a l
 ## 10. What was checked, and what to verify
 Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch, 16.64.1; India Compliance develop branch).
 - The POS screen in v16 makes Sales Invoices by default. POS Settings can switch it to POS Invoice.
+- The POS closing form only picks up bills made on the POS screen. That is why the story days use a cash note.
 - In a POS Profile, rate change and discount change are off by default, and update stock is on.
 - India Compliance has an "ineligible for ITC" tick on items and bill rows, and moves that tax into the item's value.
 - The BOM form has process loss fields. For Sunday's burnt packs, the simple way is to record 12 finished packs.
 
-VERIFY: 5% without credit and SAC 996331 with a CA or the notification, delivery app GST, how the difference at POS closing reaches the books on your site, POS without internet.
+Critical failures (cap 60): GST charged on top of the card price, tax on supplies claimed back, Trial Balance not balanced.
+
+VERIFY: 5% without credit and SAC 996331 with a CA or the notification, GST rates on the supplier bill, delivery app GST, how the difference at POS closing reaches the books on your site, POS without internet.

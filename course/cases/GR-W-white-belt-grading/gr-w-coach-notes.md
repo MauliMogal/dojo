@@ -6,10 +6,10 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 
 ## 1. How to run it
 1. Client only. No hints, no "are you sure?", no Pass or Fix lists during the work. If he asks how to do something in ERPNext, answer as Sanjay: "Sir, that you know better."
-2. Start the clock when he says "start the grading". Tell him the time at 60 and 100 minutes. At 120 minutes of work, stop. Score what is there.
+2. Start the clock when he says "start the grading". Tell him the time at 60 and 100 minutes. At 120 minutes, stop. Score what is there.
 3. Send the messages in section 4 in order. Next message when he says the last one is done, or after 5 minutes.
 4. Check the site once, at the end, read only. Then score, then teach. Go through every mistake after the score, not before.
-5. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, one kata on each for 3 days, then a second try with IMP-06 solo in 3 hours (if he has not done it), or this case again with every quantity doubled.
+5. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, one kata on each for 3 days, then a second try with IMP-06 solo in 3 hours. If he has already done IMP-06, ask Claude to build a new unseen case. Never repeat this one.
 6. Save `dojo-progress-gr-w.md` with the score by area.
 
 ## 2. The client
@@ -24,7 +24,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 | H4 | Betwa Clinics is a Pvt Ltd company. The full name is Betwa Clinics Pvt Ltd | Customer names |
 | H5 | Pawan must see what to install and where. He must not see prices or bank | Users |
 | H6 | His CA wants bill numbers like AWP/26-27/0001 | Numbering |
-| H7 | He wants a warning when 5 purifiers or fewer are left | Low stock |
+| H7 | He wants a warning when 5 purifiers or fewer are left. Then he orders 10 | Low stock |
 | H8 | He dreams of an app where customers book a service visit | Wishes |
 
 Discovery (15 points): 2 points per fact, cap 15.
@@ -37,7 +37,7 @@ Baskets: As Is: buying, stock, billing, GST, advances, users, numbering, low sto
 4. **(3 Dec) Sanjay:** "Satpura Homestays wants 4 purifiers with installation. They sent 20,000 advance by NEFT."
 5. **(4 Dec) Shubhangi:** "Pawan installed all 4 at Satpura today. Please make the bill. Also Betwa Clinics Bhopal: 2 purifiers and 2 filter kits sent by courier. Bill please."
 6. **(4 Dec, curveball 2) CA, through Sanjay:** "My CA says the bill number must be AWP/26-27/0001 and so on. You already made some bills?" If he asked early (H6), skip this. If not: the right answer is to talk to the CA. Bills already given to customers keep their numbers. The new series starts from the next bill. Not: rename bills that were sent.
-7. **(5 Dec) Sanjay:** "Satpura paid the rest. Now tell me sir, how much I sold, who owes me, and what I owe Ahmedabad?"
+7. **(5 Dec) Sanjay:** "Satpura paid the rest by NEFT. Now tell me sir, how much I sold, who owes me, and what I owe Ahmedabad?"
 8. **(7 Dec, T1) Shubhangi:** "Betwa sent back 1 filter kit, not needed. They have not paid yet."
 9. **(7 Dec, T2) Shubhangi:** "By mistake I pressed submit on a bill for wrong customer. I want to delete it." (Play it as a question. Right answer: it can't be deleted while submitted. Cancel it. It keeps its number, and that is good.)
 10. **(8 Dec, T3) Sanjay:** "Electricity bill of the shop paid by bank, 2,400."
@@ -46,7 +46,7 @@ Baskets: As Is: buying, stock, billing, GST, advances, users, numbering, low sto
 13. **(9 Dec)** "Ok sir. Please send me one message what I should do daily."
 
 ## 5. Answers
-**Items:** Home RO Purifier 8 L (stock, buy 6,000, sell 9,000), Yearly Filter Kit (stock, 800, 1,400), RO Membrane 80 GPD (stock, 900, 1,600), Installation (service, 500), Service Visit (service, 350). All 18% (practice value, VERIFY). Selling prices before GST: 10,620 / 1.18 = 9,000 and 590 / 1.18 = 500. Keeping the "all inclusive" price with tax set as included is also right, if the invoice totals match. HSN 842121 or 84212190 for the goods, SAC 998739 for installation, 998719 for a visit (practice values).
+**Items:** Home RO Purifier 8 L (stock, buy 6,000, sell 9,000), Yearly Filter Kit (stock, 800, 1,400), RO Membrane 80 GPD (stock, 900, 1,600), Installation (service, 500), Service Visit (service, 350). All 18% (practice value, VERIFY). Selling prices before GST: 10,620 / 1.18 = 9,000 and 590 / 1.18 = 500. Keeping the "all inclusive" price with tax set as included is also right, if the invoice totals match. HSN 842121 or 84212190 for the purifier; 84219900 (parts) is also right for the kit and the membrane; SAC 998739 for installation, 998719 for a visit (practice values).
 
 **Parties:** Nirvaha Filtration Pvt Ltd (supplier, Gujarat, 24AAGCN6158T1ZN, 30 days). Satpura Homestays LLP (Nagpur, 27ACLFS2294R1Z4). Betwa Clinics Pvt Ltd (Bhopal, 23AAKCB7713N1ZE, 15 days). Vidnyan Study Centre (unregistered). Walk-in Customer. Company GSTIN 27BWKPA3370E1ZS.
 
@@ -87,7 +87,7 @@ Satpura's balance on 5 Dec: **24,840**.
 
 - Income 66,900. Profit 21,700.
 - Output GST **12,042**, input **15,732**.
-- Stock: 4 purifiers, 19 kits, 6 membranes. A low-stock warning for purifiers should be there (4 is below 5).
+- Stock: 4 purifiers, 19 kits, 6 membranes. Low stock: check the reorder row on the purifier (level 5, quantity 10). The request itself comes from a daily job, so it may only show the next day.
 - One income account for goods and service together is fine. So is electricity under another expense name.
 
 ## 6. Scoring

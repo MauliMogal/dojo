@@ -25,7 +25,7 @@ Stock. You buy goods, keep them in two places, sell them by the box and by the p
 ## Client brief
 Devendra Rathore sold utensils for other people for 18 years. Now he has his own firm with his sister Meghna. They buy steel, aluminium and plastic kitchenware from factories and sell to shops and hotel suppliers in Madhya Pradesh. They have a godown on Sanwer Road and a small shop in Siyaganj market. Ten people work there.
 
-They have not sold anything yet. The first order is ready to go to the suppliers, and three customers have already ordered on WhatsApp.
+They have not sold anything yet. The first order is ready to go to the suppliers. Customers are already asking, and orders will come in on WhatsApp before the goods do.
 
 In their words:
 - Devendra: "My old boss never knew his stock. Every year he lost lakhs. I will not be like him."

@@ -293,7 +293,7 @@ CHAT = f"""19/11/26, 6:42 pm - Messages and calls are end-to-end encrypted.
 21/11/26, 12:26 pm - Devendra Rathore: New party! Nandadeep Housewares, Nashik. Sunita madam. Bottle 5 box, dabba set 9 box. GST {G['nandadeep']}. She will send advance 35000
 21/11/26, 12:27 pm - Devendra Rathore: Box rate for everybody, loose pieces at piece rate
 21/11/26, 12:40 pm - Meghna Rathore: Bhaiya Nashik is Maharashtra. I will ask about GST
-21/11/26, 5:55 pm - Devendra Rathore: Gopal bhai Siyaganj may come to shop Saturday. He has no GST number. Cash or UPI only
+21/11/26, 5:55 pm - Devendra Rathore: Gopal bhai (Gopal Steel Corner, Siyaganj) may come to shop Saturday. He has no GST number. Cash or UPI only
 """
 open(os.path.join(OUT, 'WhatsApp orders - Rasvanti group.txt'), 'w', encoding='utf-8').write(CHAT)
 

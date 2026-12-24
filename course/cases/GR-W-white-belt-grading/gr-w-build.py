@@ -102,7 +102,7 @@ Price list
 - service visit ... 350 + GST
 
 Parties
-1. Satpura Homestays LLP, Nagpur, GST {G['satpura']}, pays before delivery, half half
+1. Satpura Homestays LLP, Nagpur, GST {G['satpura']}, some advance, rest after installation
 2. Betwa Clinics, Bhopal, GST {G['betwa']}, 15 days
 3. Vidnyan Study Centre, near my shop, no GST, pays same day
 other people walk in

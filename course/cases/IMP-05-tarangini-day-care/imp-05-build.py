@@ -121,6 +121,8 @@ for n, ty, a, b, half in LEAVES:
         assert bal[n][ty] >= 0, n
 X['balances_after'] = {n: {k: str(v) for k, v in bal[n].items()} for n in dict.fromkeys(l[0] for l in LEAVES)}
 X['cl_left_30_nov'], X['sl_left_30_nov'] = str(sum(b['Casual Leave'] for b in bal.values())), str(sum(b['Sick Leave'] for b in bal.values()))
+gone = bal['Jignesh Dave']
+X['cl_left_active'], X['sl_left_active'] = str(D(X['cl_left_30_nov']) - gone['Casual Leave']), str(D(X['sl_left_30_nov']) - gone['Sick Leave'])
 ADV, REC = 5000, 2500
 nov, days_ = {}, {}
 for n, g in {**GROSS, JOIN[0]: JOIN[4]}.items():
@@ -148,8 +150,10 @@ X['people_up_to_21000'] = sum(1 for g in GROSS.values() if g <= 21000)
 wb = openpyxl.Workbook()
 ws = wb.active
 ws.title = 'Staff'
-head = ['No', 'Name', 'M/F', 'Centre', 'Post', 'Salary', 'Joining', 'Birth date', 'Mobile', 'Aadhaar', 'CL left (31 Oct)', 'SL left (31 Oct)', 'Remark']
+head = ['No', 'Name', 'M/F', 'Centre', 'Post', 'Salary', 'Joining', 'Birth date', 'Mobile', 'Email', 'Aadhaar', 'CL left (31 Oct)', 'SL left (31 Oct)', 'Remark']
 rows = [['TARANGINI DAY CARE - STAFF REGISTER'], [], head]
+NO_EMAIL = {s[0] for s in S if s[3] in ('Van Driver', 'Cook', 'Helper')} | {'Kokila Shah', 'Geeta Panchal', 'Jashoda Pandya', 'Savita Vyas', 'Rupal Zala'}
+assert len(NO_EMAIL) == 11
 MISSING_DOB = ('Asha Mehta', 'Ramesh Mistry')
 CENTRE_TYPED = {SAT: ['Satellite', 'SATELLITE', 'Setelite'], BOP: ['Bopal', 'South Bopal', 'bopal'], MAN: ['Maninagar', 'Mani nagar', 'Maninagar']}
 order = sorted(S, key=lambda s: (s[5], s[0]))
@@ -158,13 +162,13 @@ for i, (n, g, c, job, sal, doj, dob, cl, sl) in enumerate(order, 1):
     joined = d1 if i % 3 else d1.strftime('%d/%m/%Y')
     born = None if n in MISSING_DOB else (d2 if i % 4 else d2.strftime('%d.%m.%y'))
     pay_ = {0: f'{sal:,}', 1: sal, 2: f'Rs {inr(sal)}/-'}[i % 3]
-    rows.append([i, n, g, CENTRE_TYPED[c][i % 3], job, pay_, joined, born, '5' + ''.join(str(rnd.randrange(10)) for _ in range(9)), f'XXXX XXXX {rnd.randrange(1000, 9999)}', cl, sl, ''])
-rows.append([31, 'Kokilaben P. Shah', 'F', 'Bopal', 'Care giver', 13500, date(2021, 4, 5), None, '', '', '', '', 'same as Kokila?'])
-rows.append([32, 'Varsha Desai', 'F', 'Maninagar', 'Teacher', 18500, date(2023, 6, 12), date(1994, 5, 5), '', '', 0, 0, 'LEFT 30 Sep'])
-rows += [[], ['', 'Total staff 32', '', '', '', '', '', '', '', '', X['cl_total'], X['sl_total']]]
+    rows.append([i, n, g, CENTRE_TYPED[c][i % 3], job, pay_, joined, born, '5' + ''.join(str(rnd.randrange(10)) for _ in range(9)), '' if n in NO_EMAIL else n.lower().replace(' ', '.') + '@mail.example', f'XXXX XXXX {rnd.randrange(1000, 9999)}', cl, sl, ''])
+rows.append([31, 'Kokilaben P. Shah', 'F', 'Bopal', 'Care giver', 13500, date(2021, 4, 5), None, '', '', '', '', '', 'same as Kokila?'])
+rows.append([32, 'Varsha Desai', 'F', 'Maninagar', 'Teacher', 18500, date(2023, 6, 12), date(1994, 5, 5), '', '', '', 0, 0, 'LEFT 30 Sep'])
+rows += [[], ['', 'Total staff 32', '', '', '', '', '', '', '', '', '', X['cl_total'], X['sl_total']]]
 for r in rows:
     ws.append(r if r else [None])
-ws.merge_cells('A1:M1')
+ws.merge_cells('A1:N1')
 ws['A1'].font = Font(bold=True, size=14)
 ws['A1'].alignment = Alignment(horizontal='center')
 for c_ in ws[3]:
@@ -204,7 +208,7 @@ if __name__ == '__main__':
     show(X)
     n = {k: X[k] for k in ('monthly_gross', 'oct_register_gross', 'oct_register_pf', 'oct_register_pt', 'oct_register_net', 'oct_trial_pf', 'oct_trial_pt', 'oct_trial_net',
                            'oct_pf_diff', 'oct_net_diff', 'nov_gross', 'nov_Basic', 'nov_House Rent Allowance', 'nov_Other Allowance', 'nov_pf', 'nov_pt', 'nov_net', 'nov_pf_both_sides', 'kinjal_normal_net', 'kinjal_short')}
-    n.update({k: str(X[k]) for k in ('cl_total', 'sl_total', 'cl_left_30_nov', 'sl_left_30_nov', 'nov_slips', 'people_up_to_21000')})
+    n.update({k: str(X[k]) for k in ('cl_total', 'sl_total', 'cl_left_30_nov', 'sl_left_30_nov', 'nov_slips', 'people_up_to_21000', 'cl_left_active', 'sl_left_active')})
     for p, v in X['nov_not_full'].items():
         n.update({f'{p} gross': v[5], f'{p} pf': v[6], f'{p} net': v[8]})
     for p, v in X['oct_pf_diff_people'].items():

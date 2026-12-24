@@ -5,7 +5,7 @@ Dojo grading. An unseen client, solo. Everything here is fictional practice data
 Don't open `gr-w-coach-notes.md`. If you have read it, tell Sensei: you get a different grading.
 
 ## Rules
-- **Time:** 2 hours of work, in one sitting, plus the kickoff call. Sensei keeps the time.
+- **Time:** 2 hours in one sitting, including the kickoff call. Sensei keeps the time.
 - **Help:** none on how. You may use ERPNext's own documentation and your own checklist. No IMP-01 or IMP-02 notes from the coach.
 - **Site:** a fresh ERPNext site on Frappe Cloud with India Compliance, setup wizard not started.
 - **Sensei** plays the client only. Ask him anything you would ask a client. He will not tell you if something is wrong until the end.

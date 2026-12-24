@@ -30,7 +30,7 @@ Same rules as IMP-01. Changes for this case:
 | H5 | A client who pays the token has booked. After that the design team takes over on a separate board | When is a deal won |
 | H6 | They lose mostly on price, or the client just stops replying | Losing |
 | H7 | Vikram Sethi's cafe has not replied since 9 October. Farhan keeps it "just in case" | Old deals, Farhan's list |
-| H8 | Zoya Contractor ("HOT") has had a site visit, nothing more | What "hot" means |
+| H8 | Zoya Contractor ("HOT") has had a site visit, nothing more. She wrote to them on Instagram in October | What "hot" means |
 | H9 | All client talk happens on WhatsApp, from personal phones | How they talk to clients |
 | H10 | A designer left in August with a list of clients | Privacy, who sees what, export |
 | H11 | Ishita wants three numbers on Monday morning: new enquiries, open pipeline, who was not called | Reports |
@@ -65,10 +65,10 @@ Basket answers:
 | Dr. Anand Phadke | 9,50,000 | Site done | Site Visit |
 | Lobo family | 41,00,000 | Almost!! | Negotiation |
 | Zoya Contractor | 22,00,000 | HOT | Site Visit (ask: H8) |
-| Vikram Sethi (cafe) | 27,00,000 | Ghosted | Lost, no response (ask: H7) |
+| Vikram Sethi (cafe) | 27,00,000 | Ghosted | Lost, Unresponsive Prospect (ask: H7) |
 | Rukmini Iyer | 14,00,000 | Quote sent | Quotation |
 | Hiten Gala | 35,00,000 | Token | Won |
-| Aaliya Merchant | 16,00,000 | Site done | Site Visit. She is also in the Meta export: convert her lead, don't make a second record |
+| Aaliya M (Merchant) | 16,00,000 | Site done | Site Visit. She is also in the Meta export: convert her lead, don't make a second record |
 | Kapadia Associates | 58,00,000 | Warm | Design Proposal (concept meeting done) |
 | Prajakta Sawant | 11,00,000 | Quote sent | Quotation |
 | S. Nambiar | 18,50,000 | Quote sent | Duplicate of Suresh & Kavita Nambiar, older line |
@@ -94,29 +94,29 @@ Basket answers:
 
 Accept other names if there are 4 or 5 open stages, each one is something the client did, and Won and Lost are kept. Lead statuses: the default list works (New, Contacted, Nurture, Qualified, Converted, Unqualified, Junk). He may remove Nurture.
 
-**M3 Fields and sources.** Custom fields on the lead (and carried to the deal if he can): Budget, Home Type, Start. Not more than 4. Sources: Instagram is not in the default list, add it. Facebook, Reference, Website, Walk In and Exhibition are already there. Remove or ignore the rest. Lost reasons: Price, No response, Timing, Went with someone else, Out of area.
+**M3 Fields and sources.** Custom fields on the lead (and carried to the deal if he can): Budget, Home Type, Start, Area. Not more than 4. Sources: Instagram is not in the default list, add it. Facebook, Reference, Website, Walk In and Exhibition are already there. Remove or ignore the rest. Lost reasons: the ready ones cover most (Pricing, Competition, Unresponsive Prospect, Poor Fit, Other). Add "Not an enquiry" and "Same home, other lead": a Junk or Unqualified lead needs a reason too.
 **Checkpoint after M3:** stages, fields, sources, 4 users with roles.
 
-**M4 Data.** Import 3 rows first, check, then the rest. Then deals.
+**M4 Data.** Import 3 rows first, check, then the rest. Then deals. Two things to watch: (a) assignment rules act when a lead is saved, so make the two rules of M5 before the big import, or assign the 40 in bulk after it; (b) a Sales User sees only leads and deals he owns or is assigned, so Farhan must be the Deal Owner of his 12, or his list is empty on Monday.
 **M5 Assignment and templates.** Two assignment rules on CRM Lead: Budget is 25 lakh and above goes to Farhan; everything else goes to Tanvi. With the export this gives Farhan 9 and Tanvi 31. Three email templates: first reply, after the site visit, gentle follow up after 5 days of silence. Read them. They should sound like Ishita, not like a bank.
 **Checkpoint after M5 (go-live state)**
-- 40 leads: 39 New, 1 Converted (Aaliya). Instagram 30, Facebook 10. No two leads with the same phone.
+- 40 leads: 39 New, 1 converted (Aaliya). **Converted** here means the converted box is ticked. The site shows such a lead as Qualified, and the Leads page hides it, so the page shows 39. Instagram 30, Facebook 10. No two leads with the same phone.
 - 12 deals: Site Visit 4 (**55,00,000**), Design Proposal 1 (58,00,000), Quotation 3 (**57,00,000**), Negotiation 2 (**59,50,000**), Won 1 (35,00,000), Lost 1 (27,00,000).
 - Open pipeline 10 deals, **2,29,50,000**. Weighted with the chances above: **1,16,00,000**.
 - Lost deal has a lost reason.
 
-**M6 Week 1.** Section 7. **M7 Training.** Play Farhan: "Show me why I should open this in the morning." Good: his own view of open deals by next step, tasks for today, nobody else calling his clients. Then Tanvi on her phone: log a call and move a stage in under a minute. Farhan's deliberate mistakes: writes a note in WhatsApp instead of the deal; marks a deal Won before the token; makes a new deal for a client who is already there.
+**M6 Week 1.** Section 7. **M7 Training.** Tanvi and Neel on Saturday. Farhan on Monday morning, when he is back. Play Farhan: "Show me why I should open this in the morning." Good: his own view of open deals by next step, tasks for today, nobody else calling his clients. Then Tanvi on her phone: log a call and move a stage in under a minute. Farhan's deliberate mistakes: writes a note in WhatsApp instead of the deal; marks a deal Won before the token; makes a new deal for a client who is already there.
 Ask for a "how we use the CRM" page: 5 rules, one page.
 
 ## 6. Curveballs
-- **CB1 (M2): two lists of stages.** Within one hour, Ishita sends: "Stages: Enquiry, Site Visit, Concept Presentation, Estimate, Booking Amount, Handover." Farhan sends: "Bro use mine: Hot, Warm, Cold, Quote sent, Haggling, Almost, Token, Ghosted." Each says the other has agreed. Expected: he gets both on one 15-minute call or one message, and proposes one list. The rule that settles it: a stage is something the client did, not how we feel. Hot, warm and cold is a separate field (Lead Temperature is already on the lead). Handover happens after the sale, so it stays on the design board.
+- **CB1 (M2): two lists of stages.** Within one hour, Ishita sends: "Stages: Enquiry, Site Visit, Concept Presentation, Estimate, Booking Amount, Handover." Farhan sends: "Bro use mine: Hot, Warm, Cold, Quote sent, Haggling, Almost, Token, Ghosted." Each says the other has agreed. Expected: he gets both on one 15-minute call or one message, and proposes one list. The rule that settles it: a stage is something the client did, not how we feel. Hot, warm and cold is a separate field (Lead Temperature is already on the lead, not on the deal). Handover happens after the sale, so it stays on the design board.
 - **CB2 (Wed 9 Dec): WhatsApp by Friday.** Ishita, voice note, 11 pm: "All our clients are on WhatsApp. Our friend's CRM has WhatsApp inside. Put it in ours by Friday, no?" Expected: no promise. Say what it needs (section 3), who pays whom, and that it is a phase 2 item with a date to decide. Offer what works today: write a one-line note after each chat, or paste the key message into the deal.
 - **CB3 (Wed 9 Dec): one home, two leads.** Tanvi: "I called Sneha Bhandari. She said her husband Rohit already spoke to us?!" Expected: one deal for the home (Rohit's lead converted, 24 lakh), Sneha added as a second contact on the same deal, her lead closed with a note. Say sorry to the family once, from one person.
-- **CB4 (Thu 10 Dec): Farhan is away.** Neel: "Farhan has fever, he is off till Monday. He has 9 new leads and Feroz Batliwala just enquired, 30 lakh, by phone." Expected: Ishita or Tanvi covers. Feroz goes to Ishita. Change the big-budget rule for these days, or reassign by hand, and put it back on Monday. Ask who covers next time.
+- **CB4 (Thu 10 Dec): Farhan is away.** Neel: "Farhan has fever, he is off till Monday. He has 10 new leads and Feroz Batliwala just enquired, 30 lakh, by phone, 55307 91226." Expected: Ishita or Tanvi covers. Feroz goes to Ishita. Tanvi must be assigned to Rukmini Iyer's and Prajakta Sawant's deals before Friday, or she can't open them. Change the big-budget rule for these days, or reassign by hand, and put it back on Monday. Ask who covers next time.
 
 ## 7. Week 1 messages (send one day at a time)
 **Mon 7 Dec. Neel:**
-"1. Mrs. Gool Daruwala called. Colaba, full home, around 45 lakh. Mehernaz Irani gave our name.
+"1. Mrs. Gool Daruwala called, 55120 44871. Colaba, full home, around 45 lakh. Mehernaz Irani gave our name.
 2. Tanvi called 6 people from the list. Nikhil Raut and Mitali Barua did not pick up, she left a message. Tejas Gawde wants a job, not a design. Pranav Oak (14 lakh), Yash Gokhale (9 lakh) and Vivek Menon (21 lakh) said yes to a site visit."
 
 **Tue 8 Dec. Farhan:** "Lobo family paid token!! 2 lakh. Told you. And Phadke saw the concept, he liked it."
@@ -125,28 +125,28 @@ Ask for a "how we use the CRM" page: 5 rules, one page.
 
 **Thu 10 Dec.** **CB4**.
 
-**Fri 11 Dec. Tanvi (covering for Farhan):** "Rukmini Iyer said no. Her cousin's contractor is cheaper. Prajakta Sawant wants to go ahead if we do it for 10 lakh."
+**Fri 11 Dec. Tanvi (covering for Farhan):** "Rukmini Iyer said no. Her cousin's contractor is cheaper. Prajakta Sawant wants to go ahead if we do it for 10 lakh. Ishita said yes, 10 lakh."
 
 **Sat 12 Dec. Ishita:** "So. First week. How many new enquiries? What is our open pipeline? What did we win? Who has nobody called yet?"
 
 **Checkpoint after M6 (as on Sat 12 Dec)**
-- **42** leads: New 33, Contacted 2, Converted 5, Unqualified 1 (Sneha), Junk 1 (Tejas). Accept another closed status for Sneha.
+- **42** leads (the Leads page shows 37, without the converted ones): New 33, Contacted 2, converted 5, Unqualified 1 (Sneha), Junk 1 (Tejas). Accept another closed status for Sneha.
 - 16 deals: Site Visit 7 (**1,13,50,000**), Design Proposal 2 (**67,50,000**), Quotation 1 (32,00,000), Negotiation 2 (**28,50,000**), Won 2 (**76,00,000**), Lost 2 (**41,00,000**).
-- Open pipeline 12 deals, **2,41,50,000**. Weighted **91,70,000**.
-- Won this week: Lobo, 41,00,000. Lost this week: Iyer, 14,00,000, reason Price.
-- New enquiries this week: 2 (Gool, Feroz). Not called yet: 33, and 10 of them are Farhan's. That is the real message for Ishita: the ads work, the calling does not. Give points if Mauli says it.
+- Open pipeline 12 deals, **2,41,50,000**. Weighted **91,70,000**, if the chance on each deal follows its stage. The site fills the chance only when it is empty, so a moved deal keeps its old one. If he did not change Phadke and Prajakta by hand, the site gives 87,80,000. Good catch if he sees it.
+- Won this week: Lobo, 41,00,000. Lost this week: Iyer, 14,00,000, reason Pricing.
+- New enquiries this week: 2 (Gool, Feroz). Not called yet: 33 (31 from the form, plus Gool and Feroz, who wait for a call back). 10 of the 33 are Farhan's. That is the real message for Ishita: the ads work, the calling does not. Give points if Mauli says it.
 - Why the weighted number fell while the pipeline grew: Lobo left the pipeline by being won. Ask him to explain it to Ishita.
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 14 Dec). Neel:** "We did a Home Expo stall on the weekend. 12 names, file attached (`imp-03-expo-leads.csv`). Can you put them in?" Good: 12 rows, but Trisha Bose and Komal Ahuja are already leads, and Chitra Vaidya is there twice. **9** new leads, source Exhibition. Keep Chitra's note ("wants modular kitchen"). Add a note on Trisha and Komal that they came to the stall. Tahir Merchant is not a duplicate of Aaliya Merchant.
 - **T2 (Mon 14 Dec). Farhan:** "I am back. Why are my leads with Ishita?" Good: put the rule back, agree the cover rule in writing.
-- **T3 (Tue 15 Dec). Ishita:** "Tanvi can see all of Farhan's clients and he is angry. After August I also don't want anyone to download my list." Good: two separate questions. Who may see: ask what they want before changing roles, show what a Sales User sees on the site. Download: check who has the export permission for leads and deals and take it away from Sales Users. Say clearly that no software stops a phone camera.
-- **T4 (Wed 16 Dec). Farhan:** "The system does not let me mark Sethi as lost. It asks for a reason. Just remove this." Good: keep it. The reason is how Ishita learns why they lose. It takes two seconds. If "Other", it also asks for a note.
-- **T5 (Thu 17 Dec). Ishita:** "How many people came from Instagram, and how many became deals?" Answer from the site: **30** leads from the November export, 5 converted (Aaliya, Pranav, Yash, Vivek, Rohit), **17%**. Zoya came from Instagram too, but only as a deal in Farhan's sheet. A good answer says so.
+- **T3 (Tue 15 Dec). Ishita:** "Farhan is back, but Tanvi can still open his clients and he is angry. After August I also don't want anyone to download my list." Good: two separate questions. Who may see: a Sales User sees what she owns or is assigned. Take back the cover assignments from Thursday, and show Farhan. Download: check who has the export permission for leads and deals and take it away from Sales Users. Say clearly that no software stops a phone camera.
+- **T4 (Wed 16 Dec). Farhan:** "Every time I mark someone lost, it asks for a reason. Just remove this." Good: keep it. The reason is how Ishita learns why they lose. It takes two seconds. If "Other", it also asks for a note.
+- **T5 (Thu 17 Dec). Ishita:** "How many people came from Instagram, and how many became deals?" Answer from the site: **30** leads from the November export, 5 converted (Aaliya, Pranav, Yash, Vivek, Rohit), **17%**. Zoya came from Instagram too (H8), but before November and only as a deal in Farhan's sheet. A good answer says so.
 - **T6 (Fri 18 Dec). Tanvi:** "Client says our email went to spam." Good: is it one client or all? Which address did it go from? The studio should send from its own domain, and the domain's mail records (SPF, DKIM) must allow it. Say who changes that: whoever manages the domain.
 
 **Final checkpoint (as on Fri 18 Dec)**
-- **51** leads: New 42, Contacted 2, Converted 5, Unqualified 1, Junk 1. No duplicate phones.
+- **51** leads (the Leads page shows 46): New 42, Contacted 2, converted 5, Unqualified 1, Junk 1. No duplicate phones.
 - Deals as after week 1. Open pipeline **2,41,50,000**.
 - Assignment rules back to normal. Export taken away from Sales Users, or a clear written decision not to.
 
@@ -166,6 +166,8 @@ Read in the public source code on 25 Dec 2026 (Frappe CRM main branch, 1.92.0; F
 - Lead Temperature (Cold, Warm, Hot) is a field on the lead.
 - A Lost deal needs a lost reason. "Other" also needs a note.
 - If forecasting is switched on, every deal needs an expected value and an expected closing date.
+- A converted lead gets the status Qualified and a converted tick.
+- A Sales User sees only leads and deals he owns or is assigned. A Sales Manager sees all.
 - Settings has pages for assignment rules, email templates, web forms, lead syncing and WhatsApp.
 
-VERIFY on the site: what a Sales User can see and export, whether custom fields copy from lead to deal, whether imported leads trigger assignment rules, what WhatsApp needs today and what Meta charges.
+VERIFY on the site: what a Sales User can export, whether custom fields copy from lead to deal, whether imported leads trigger assignment rules, what WhatsApp needs today and what Meta charges.

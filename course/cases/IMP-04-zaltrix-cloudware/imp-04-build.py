@@ -21,7 +21,7 @@ SUN = day('Sun 29 Nov 2026')
 HOURS = {0: ('10:00', '19:00'), 1: ('10:00', '19:00'), 2: ('10:00', '19:00'), 3: ('10:00', '19:00'), 4: ('10:00', '19:00'), 5: ('10:00', '14:00')}
 HOLIDAYS = {TUE}  # Zaltrix was closed on Tue 24 Nov
 SLA = {'Urgent': (60, 8 * 60), 'High': (120, 18 * 60), 'Medium': (240, 27 * 60), 'Low': (540, 45 * 60)}      # minutes: first reply, solution
-VIP = {'Urgent': (30, 4 * 60), 'High': (60, 9 * 60), 'Medium': (120, 18 * 60), 'Low': (240, 27 * 60)}
+VIP = {'Urgent': (30, 4 * 60), 'High': (60, 9 * 60), 'Medium': (120, 810), 'Low': (270, 1350)}
 VIPS = {'Nizamora Biryani', 'Orchivane Stays', 'Medzeal Labs'}
 assert all(VIP[p][0] < SLA[p][0] and VIP[p][1] < SLA[p][1] for p in SLA)
 

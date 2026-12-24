@@ -34,17 +34,31 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | Part | Status |
 |---|---|
 | Course plan and research | Done |
-| IMP-01 Pramukh Print Studio (White Belt) | Done: [course/cases/IMP-01-pramukh-print-studio](course/cases/IMP-01-pramukh-print-studio) |
-| Other cases | Being built, one belt ahead of the learner |
-| Dojo app | Library views done (Today, Map, Tickets, Progress). Clients, case view and belts are being added |
-| dojo skill | Library done. Case coaching is being added |
+| **White Belt** (IMP-01 to IMP-06 and the grading) | Done, 7 of 44. Built and checked on paper, not yet run on a real site |
+| Yellow, Green, Brown and Black Belts | Being built, one belt ahead of the learner |
+| Randori bank | Done: [120 client conversations](course/randori.md) |
+| Kata bank | Done: [40 quick looks](course/kata.md), plus Library and hypercare tickets |
+| Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library |
+| dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
+
+The White Belt cases:
+
+| Case | The client | You learn |
+|---|---|---|
+| [IMP-01 Pramukh Print Studio](course/cases/IMP-01-pramukh-print-studio) | Print shop, Pune | Services, invoicing, a rate card |
+| [IMP-02 Rasvanti Kitchenware](course/cases/IMP-02-rasvanti-kitchenware) | Kitchenware trader | Buying, stock, price lists, first orders |
+| [IMP-03 Mitravan Interiors](course/cases/IMP-03-mitravan-interiors) | Interiors studio | Frappe CRM, leads, pipeline |
+| [IMP-04 Zaltrix Cloudware](course/cases/IMP-04-zaltrix-cloudware) | Software company | Helpdesk, SLAs, a messy mailbox |
+| [IMP-05 Tarangini Day Care](course/cases/IMP-05-tarangini-day-care) | Day care | Frappe HR, leave, payroll |
+| [IMP-06 Kesarvan Cafe](course/cases/IMP-06-kesarvan-cafe) | Cafe | POS, recipes, daily closing (stretch) |
+| [White Belt grading](course/cases/GR-W-white-belt-grading) | Unseen | Solo, timed, scored |
 
 ## Set it up
 
-Full steps for the Library and the app are in **[SETUP.md](SETUP.md)**. In short:
+Full steps are in **[SETUP.md](SETUP.md)**. In short:
 
 1. Create a Claude project called **Learn** and add the five files in [`project/`](project).
-2. Add the skill: [`dist/dojo-skill.zip`](dist/dojo-skill.zip).
+2. Add the skill: [`dist/dojo.skill`](dist/dojo.skill).
 3. Paste [`project/INSTRUCTIONS.md`](project/INSTRUCTIONS.md) into the project instructions.
 4. Optional: turn [`dist/dojo-app.html`](dist/dojo-app.html) into your own Dojo app.
 5. For a case: add its client pack and coach notes to the project, create a fresh Frappe Cloud site, and ask Sensei to start the case. Don't read the coach notes yourself.
@@ -68,12 +82,12 @@ Full steps for the Library and the app are in **[SETUP.md](SETUP.md)**. In short
 
 | Path | What it is |
 |---|---|
-| [`course/`](course) | The plan, the research, the build prompt and the cases |
+| [`course/`](course) | The plan, the research, the build prompt, the cases, the kata and the randori bank |
 | [`project/`](project) | The Library files for your Claude project, plus the instructions to paste |
 | [`skill/dojo/`](skill/dojo) | The dojo skill: how Sensei teaches, checks and saves |
 | [`app/`](app) | The Dojo app source: `index.html`, the icon and the data it reads |
-| [`dist/`](dist) | Ready files: `dojo-skill.zip` and the one-file app `dojo-app.html` |
-| [`docs/`](docs) | How the Library works, in detail |
+| [`dist/`](dist) | Ready files: `dojo.skill` and the one-file app `dojo-app.html` |
+| [`docs/`](docs) | How the course and the Library work, in detail |
 | [`scripts/`](scripts) | `build.py` rebuilds `dist/` and checks the content; `draw_icon.py` draws the icon |
 
 ## Help make it better

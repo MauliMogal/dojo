@@ -45,7 +45,7 @@ for fg, (q, rm) in BOM.items():
     assert money(c / q) * q == c
 
 L, S, W = Ledger(), Stock(), 'Store'
-L.post(day('Thu 3 Dec 2026'), 'Opening', [('Federal Bank', 240000), ('Cash', 6000), ('Security Deposit', 150000), ('Kitchen Equipment', 310000), ('Capital: Anitha Kesavan', -706000)])
+L.post(day('Thu 3 Dec 2026'), 'Opening', [('Federal Bank', 240000), ('Cash', 6000), ('Security Deposit', 150000), ('Kitchen Equipment', 310000), ('Capital: Anitha Paulose', -706000)])
 D4 = day('Fri 4 Dec 2026')
 bill_net = sum(q * r for q, _, r, _ in BUY.values())
 bill_tax = sum(D(q * r) * g / 100 for q, _, r, g in BUY.values())

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dojo</title>
-<meta name="claude:search" content="A personal Frappe learning app styled like a Frappe product, with a sidebar, list views and quiet gray cards. The learner runs daily sessions with an AI coach, works through a map of skills grouped by track, solves practice support tickets, fights boss rounds and takes level exams. Progress saves automatically and is shared with the learner's Claude chats. Looks like Frappe Helpdesk or Frappe CRM.">
+<meta name="claude:search" content="A personal Frappe learning app styled like a Frappe product, with a sidebar, list views and quiet gray cards. The learner takes fictional clients live, case by case, earns belts, does a daily drill and a client role-play with an AI coach, and works through a map of skills grouped by track, solves practice support tickets, fights boss rounds and takes level exams. Progress saves automatically and is shared with the learner's Claude chats. Looks like Frappe Helpdesk or Frappe CRM.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -73,13 +73,72 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
  .ph{padding:8px 14px}.pc{padding:14px}.ph h1 span{display:none}.ph .btn{height:34px;padding:0 10px;font-size:13px}
 }
 </style>
+<style>
+.sec{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;font-size:16px}
+.sec span{font-size:13px;font-weight:400;color:var(--ink5)}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:14px 18px;margin-bottom:16px}
+.strip .cd{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.strip .cd small{display:block;font-size:12px;font-weight:400;color:var(--ink5);letter-spacing:0;margin-top:4px}
+.strip p{margin:0;color:var(--ink6);font-size:13px}.strip p b{color:var(--ink);font-size:14px;font-weight:600}
+.strip .pbar{margin-top:6px}
+.curc{padding:18px 20px;margin-bottom:16px}
+.curc h2{font-size:20px;margin:2px 0 4px}
+.curc .nx{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--g1)}
+.curc .nx small{display:block;font-size:12px;color:var(--ink5)}
+.curc .nx b{display:block;font-weight:600;margin:2px 0}
+.curc .r,.casehead .r{display:flex;gap:8px;flex-wrap:wrap}
+.msegs{display:flex;gap:4px;margin-top:10px}
+.msegs i{flex:1;height:6px;border-radius:3px;background:var(--g3)}.msegs i.f{background:var(--seg)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.strip{grid-template-columns:minmax(0,1fr) auto}.strip .mid{grid-column:1/-1;order:3}}
+.duo .bb p{margin:0 0 12px;color:var(--ink6);min-height:42px}
+.ccols{display:grid;grid-template-columns:62px minmax(0,1fr) 78px 60px 104px 52px;gap:10px;align-items:center}
+.lrow.ccols{display:grid}
+.ccols .id{width:auto}.ccols .b{justify-self:start}
+@media(max-width:760px){.ccols{grid-template-columns:58px minmax(0,1fr) 96px}.ccols .hm{display:none}}
+.casehead{padding:18px 20px;margin-bottom:16px}
+.casehead h2{font-size:22px;margin:4px 0}
+.casehead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.stackc{display:grid;gap:16px}
+.mrow{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 16px;border-top:1px solid var(--line);width:100%;text-align:left}
+.mrow:first-child{border-top:0}
+.mrow .tick{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line2);display:grid;place-items:center;color:transparent;margin-top:1px}
+.mrow.on .tick{background:var(--seg);box-shadow:none;color:#fff}
+.mrow b{display:block;font-weight:500}.mrow small{display:block;color:var(--ink5);font-size:12.5px;overflow-wrap:anywhere}
+.mrow .mid{font:500 12px ui-monospace,Menlo,monospace;color:var(--ink5);padding-top:3px}
+button.mrow:hover{background:var(--g1)}
+.inb{padding:12px 16px;border-top:1px solid var(--line)}.inb:first-child{border-top:0}
+.inb .h{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}.inb .h b{font-weight:600}.inb .h .muted{margin-left:auto}
+.inb p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.inb.done{opacity:.6}
+.scr{display:grid;grid-template-columns:minmax(0,1fr) 80px 48px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.bigs{font-size:30px;font-weight:600}
+.fld{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fld input,.fld select{height:34px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font:inherit;min-width:0;flex:1}
+@media (pointer:coarse){.fld input,.fld select{font-size:16px;height:40px}}
+.flist a{display:block;padding:8px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist a:first-child{border-top:0}.flist a:hover{background:var(--g1);text-decoration:underline}
+.belt{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;padding:16px 18px;margin-bottom:12px;align-items:center}
+.belt .bar{width:14px;align-self:stretch;border-radius:4px;border:1px solid var(--line2)}
+.belt h3{font-size:16px}.belt p{margin:2px 0 0;color:var(--ink5);font-size:13px}
+.belt .pbar{margin-top:10px}
+.navlab{font-size:11.5px;color:var(--ink5);padding:12px 8px 4px}
+.nav.mob{display:none}.libtabs{display:none}
+@media(max-width:760px){.nav.lib,.navlab{display:none}.nav.mob{display:flex}.libtabs{display:flex;gap:4px;padding:8px 14px 0}.belt{grid-template-columns:10px minmax(0,1fr)}.belt .rt{grid-column:2}}
+</style>
 <div class="app">
 <aside id="side">
   <div class="who"><span class="logo" id="navLogo">D</span><span><b>Dojo</b><small>Coach: Sensei</small></span></div>
   <button class="nav" data-view="today" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
-  <button class="nav" data-view="map"><svg class="i" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map<span class="cnt" id="cMap"></span></button>
-  <button class="nav" data-view="tickets"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Tickets<span class="cnt" id="cTk"></span></button>
-  <button class="nav" data-view="progress"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Progress</button>
+  <button class="nav" data-view="clients"><svg class="i" viewBox="0 0 24 24"><path d="M3 21V7l6-4 6 4v14M15 11h6v10M3 21h18M7 9h.01M11 9h.01M7 13h.01M11 13h.01M9 21v-4"/></svg>Clients<span class="cnt" id="cCl"></span></button>
+  <button class="nav" data-view="belts"><svg class="i" viewBox="0 0 24 24"><path d="M3 9h18v5H3zM12 14l-4 7M12 14l4 7M10 9v5M14 9v5"/></svg>Belts</button>
+  <button class="nav mob" data-view="map" data-lib="1"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM4 19a2 2 0 0 1 2-2h14"/></svg>Library</button>
+  <div class="navlab">Library</div>
+  <button class="nav lib" data-view="map"><svg class="i" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map<span class="cnt" id="cMap"></span></button>
+  <button class="nav lib" data-view="tickets"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Tickets<span class="cnt" id="cTk"></span></button>
+  <button class="nav lib" data-view="progress"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg>Progress</button>
   <button class="nav" data-view="more"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Settings</button>
   <div class="sync" id="sync"><i></i><span id="syncTxt">Loading</span></div>
 </aside>
@@ -127,17 +186,12 @@ button.lrow:hover{background:var(--g1)}
 .empty{padding:16px;color:var(--ink5)}
 </style>
   <section class="view" id="v-today">
-    <div class="ph"><h1>Today <span id="hDate"></span></h1><button class="btn p" id="startBtn" disabled><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Start session</button></div>
+    <div class="ph"><h1>Today <span id="hDate"></span></h1><button class="btn o" id="startBtn" disabled><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Library session</button></div>
     <div class="pc"><section>
+      <div id="courseTop"><div class="box empty" style="margin-bottom:16px">Loading your course</div></div>
       <div class="box" id="ongBox" hidden><div class="bh"><h3>Ongoing sessions</h3><span class="b" id="ongCount"></span></div><div id="ongBody"></div></div>
-      <div class="box lvl">
-        <div><h2 id="lvName">L1 Explorer</h2><p id="lvSub">Touch everything once</p></div>
-        <div id="lvBadge"></div>
-        <div class="steps" id="steps"></div>
-        <div class="prog"><div class="row"><span id="lvCount">Loading your map</span><span id="lvPct"></span></div><div class="pbar"><b id="lvBar" style="width:0"></b></div></div>
-      </div>
-      <div class="grid4" id="nums"></div>
-      <div class="two">
+      <h2 class="sec">Library <span>stations, tickets and reviews</span></h2>
+      <div class="two" style="margin-bottom:16px">
         <div class="box next"><div class="bh"><h3>Next up</h3><span class="b" id="nextWhy">Picked for you</span></div><div class="bb" id="nextBody"><div class="muted">Loading</div></div></div>
         <div style="display:grid;gap:16px;align-content:start">
           <div class="box"><div class="bh"><h3>Ticket of the day</h3><button class="btn" id="todBtn" disabled>Open</button></div><div id="todBody" class="empty">Loading</div></div>
@@ -145,6 +199,13 @@ button.lrow:hover{background:var(--g1)}
           <div class="box"><div class="bh"><h3>Weakest Core</h3></div><div id="weakBody"></div></div>
         </div>
       </div>
+      <div class="box lvl">
+        <div><h2 id="lvName">L1 Explorer</h2><p id="lvSub">Touch everything once</p></div>
+        <div id="lvBadge"></div>
+        <div class="steps" id="steps"></div>
+        <div class="prog"><div class="row"><span id="lvCount">Loading your map</span><span id="lvPct"></span></div><div class="pbar"><b id="lvBar" style="width:0"></b></div></div>
+      </div>
+      <div class="grid4" id="nums"></div>
     </section></div>
   </section>
 
@@ -165,8 +226,27 @@ button.lrow:hover{background:var(--g1)}
 .lrow.cols{display:grid}
 @media(max-width:700px){.cols{grid-template-columns:48px minmax(0,1fr) 70px}.cols .hm{display:none}}
 </style>
+  <section class="view" id="v-clients" hidden>
+    <div class="ph"><h1>Clients <span id="clSub"></span></h1></div>
+    <div class="pc"><section>
+      <div class="tabs" id="clTabs"></div>
+      <div class="box"><div class="lh ccols" style="border-top:0"><span>Case</span><span>Client</span><span class="hm">Type</span><span class="hm">Hours</span><span>Status</span><span class="hm">Score</span></div><div id="clList"></div></div>
+    </section></div>
+  </section>
+  <section class="view" id="v-case" hidden>
+    <div class="ph"><button class="btn" data-view="clients"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Clients</button><h1 id="csTitle"></h1></div>
+    <div class="pc"><section id="csBody"></section></div>
+  </section>
+  <section class="view" id="v-belts" hidden>
+    <div class="ph"><h1>Belts <span id="blSub"></span></h1></div>
+    <div class="pc"><section><div id="blList"></div>
+      <div class="box bb muted" style="font-size:13px">A belt needs every core case scored, an average of 75 or more, no critical failure, and then a pass in the grading. If time runs short, skip stretch cases. Never skip the grading.</div>
+    </section></div>
+  </section>
+
   <section class="view" id="v-map" hidden>
     <div class="ph"><h1>Map <span id="mapSub"></span></h1><button class="btn o" id="expandAll">Expand all</button></div>
+    <div class="libtabs"><button class="tab" data-view="map">Map</button><button class="tab" data-view="tickets">Tickets</button><button class="tab" data-view="progress">Progress</button></div>
     <div class="pc"><section>
       <div class="tabs" id="mapTabs"><button class="tab" data-f="level" aria-pressed="true">This level</button><button class="tab" data-f="all" aria-pressed="false">All stations</button><button class="tab" data-f="core" aria-pressed="false">Core only</button></div>
       <div id="mapList"></div>
@@ -182,6 +262,7 @@ button.lrow:hover{background:var(--g1)}
 </style>
   <section class="view" id="v-tickets" hidden>
     <div class="ph"><h1>Tickets <span id="tkSub"></span></h1><button class="btn o" id="tkShift">Shift of 5</button><button class="btn p" id="tkDay">Ticket of the day</button></div>
+    <div class="libtabs"><button class="tab" data-view="map">Map</button><button class="tab" data-view="tickets">Tickets</button><button class="tab" data-view="progress">Progress</button></div>
     <div class="pc"><section>
       <div class="box" style="margin-bottom:14px"><div class="bh"><h3>Drawn by weight</h3><span class="muted" style="font-size:12.5px">How often each kind of question comes up</span></div><div class="shares" id="shares"></div></div>
       <div class="tabs" id="caseTabs"></div>
@@ -201,6 +282,7 @@ button.lrow:hover{background:var(--g1)}
 </style>
   <section class="view" id="v-progress" hidden>
     <div class="ph"><h1>Progress</h1><button class="btn o" id="mImpl">Implementation (L3)</button><button class="btn o" id="mFarah">Farah role-play</button></div>
+    <div class="libtabs"><button class="tab" data-view="map">Map</button><button class="tab" data-view="tickets">Tickets</button><button class="tab" data-view="progress">Progress</button></div>
     <div class="pc"><section>
       <div class="box examc" id="examCard"></div>
       <div class="box"><div class="bh"><h3>Tracks on this level</h3><span class="muted" style="font-size:12.5px">Stations on target</span></div><div id="pRows"></div></div>
@@ -229,12 +311,12 @@ button.lrow:hover{background:var(--g1)}
         <p class="muted" id="meMsg" style="margin:8px 0 0;font-size:12.5px">Your photo shows next to your answers in sessions.</p>
         <input type="file" id="meFile" accept="image/*" hidden>
       </div></div>
-      <div class="box"><div class="bh"><h3>Shared with your Learn chats</h3><span class="b" id="syncBadge">Checking</span></div><div class="bb"><p>Your progress lives in this app's save file. Sensei in your Learn project chats reads and writes the same file, so both always match. Nothing to copy.</p><p class="muted" style="margin:0;font-size:12.5px">Save file: document naval/state in this app. Put this app's link in your Learn project instructions as "My Dojo app: &lt;link&gt;" so chats use the same file.</p></div></div>
+      <div class="box"><div class="bh"><h3>Shared with your Learn chats</h3><span class="b" id="syncBadge">Checking</span></div><div class="bb"><p>Your progress lives in this app's save file. Sensei in your Learn project chats reads and writes the same file, so both always match. Nothing to copy.</p><p class="muted" style="margin:0;font-size:12.5px">Save file: documents dojo/state (Library) and dojo/course (clients, belts, hours) in this app. The old naval/state and naval/profile stay as a backup. Put this app's link in your Learn project instructions as "My Dojo app: &lt;link&gt;" so chats use the same file.</p></div></div>
       <div class="box"><div class="bh"><h3>Teach me anything</h3></div><div class="bb"><p>Ask about any ERPNext or Frappe topic. Sensei finds it on the map, or adds it.</p><button class="btn p" id="mTeach">Open a free session</button></div></div>
       <div class="box"><div class="bh"><h3>Install</h3></div><div class="bb"><p id="instTxt">Install Dojo as a desktop app from the Claude desktop app. On your phone, open it from Artifacts in the Claude app.</p><button class="btn p" id="instBtn" hidden>Install as app</button></div></div>
       <div class="box"><div class="bh"><h3>Import progress.md</h3></div><div class="bb"><p>One-time move from the old file. Levels are merged, never lowered.</p><textarea id="impTxt" aria-label="Paste progress.md"></textarea><div class="r" style="margin-top:10px"><button class="btn" id="impBtn">Import</button><span id="impMsg" class="muted"></span></div></div></div>
       <div class="box"><div class="bh"><h3>Backup</h3></div><div class="bb"><p>A plain-text copy of your progress, for safekeeping.</p><div class="r"><button class="btn" id="expBtn">Copy progress.md</button></div><textarea id="expTxt" hidden aria-label="Exported progress" style="margin-top:10px"></textarea></div></div>
-      <div class="box"><div class="bh"><h3>Reset</h3></div><div class="bb"><p>Wipes all progress. Copy a backup first.</p><div class="r"><button class="btn danger" id="resetBtn">Reset progress</button><button class="btn danger" id="resetYes" hidden>Yes, wipe everything</button></div></div></div>
+      <div class="box"><div class="bh"><h3>Reset</h3></div><div class="bb"><p>Wipes your Library progress. Clients, belts and hours stay. Copy a backup first.</p><div class="r"><button class="btn danger" id="resetBtn">Reset Library progress</button><button class="btn danger" id="resetYes" hidden>Yes, wipe everything</button></div></div></div>
     </section></div>
   </section>
 </div>
@@ -488,7 +570,7 @@ function render(){
   const w=weakCore(4);$('#weakBody').innerHTML=w.length?w.map(x=>`<button class="lrow" data-node="${esc(x.id)}"><span class="id">${esc(x.id)}</span><span class="t"><b>${esc(x.title)}</b></span>${segs(x,P.T)}</button>`).join(''):'<div class="empty">All Core stations on target.</div>';
   $('#cMap').textContent=P.met+'/'+P.total;
   const dueCases=CASES.filter(c=>S.cases[c.id]&&S.cases[c.id].due<=today()).length;$('#cTk').textContent=dueCases?dueCases+' due':'';
-  renderMap();renderTickets();renderProgress();renderOngoing();
+  renderMap();renderTickets();renderProgress();renderOngoing();renderCourse();
 }
 const groupState={};
 function renderMap(){
@@ -508,7 +590,7 @@ function renderMap(){
 }
 function caseStatus(c){const r=S.cases[c.id];if(!unlocked(c))return'<span class="b">Locked</span>';if(!r)return'<span class="b bl">New</span>';if(r.due<=today())return'<span class="b o">Due</span>';return `<span class="b ${r.s>=8?'g':'r'}">${r.s}/10</span>`}
 function renderTickets(){
-  $('#shares').innerHTML=Object.entries(SHARE).filter(([t])=>t!='IMP').map(([t,v])=>`<div class="sh"><span class="muted">${t}</span><i style="width:${v/43*100}%;background:${TC[t]}"></i><span>${v}%</span></div>`).join('');
+  $('#shares').innerHTML=Object.entries(SHARE).filter(([t])=>t!='IMP').map(([t,v])=>`<div class="sh"><span class="muted">${t}</span><i style="width:${v/Math.max(...Object.values(SHARE))*100}%;background:${TC[t]}"></i><span>${v}%</span></div>`).join('');
   const tracks=['all',...ORDER.filter(t=>CASES.some(c=>c.track==t))];
   $('#caseTabs').innerHTML=tracks.map(t=>`<button class="tab" data-cf="${t}" aria-pressed="${caseF==t}">${t=='all'?'All':t} <span class="muted">${t=='all'?CASES.length:CASES.filter(c=>c.track==t).length}</span></button>`).join('');
   const list=CASES.filter(c=>caseF=='all'||c.track==caseF);
@@ -538,20 +620,130 @@ function showNode(id){
 }
 function closeModal(){$('#modal').classList.remove('on')}
 
+// ---------- the Dojo course: clients, belts, kata, randori ----------
+const BC={White:'light-dark(#ffffff,#f3f3f3)',Yellow:'#f2c230',Green:'#30a66d',Brown:'#8a5a34',Black:'#171717'};
+const AREAS=[['Discovery',15],['Requirements and scoping',15],['Configuration',25],['Data and reconciliation',20],['Communication and curveballs',15],['Documentation and handover',10]];
+let CR=null,K=blankCourse(),kUnsub=null,clF='all',caseId=null;
+function blankCourse(){return{v:1,rev:0,at:'',current:'IMP-01',hours:[],cases:{},belts:{},kata:[],randori:[]}}
+const CC=id=>CR&&CR.cases.find(c=>c.id==id);
+const kc=id=>K.cases[id]||{};
+const kcw=id=>K.cases[id]||(K.cases[id]={status:'active',started:today(),ms:{},checks:{},inbox:[]});
+const caseScore=id=>{const s=kc(id).score;return s&&typeof s.total=='number'?s.total:null};
+const hrs=a=>Math.round(a.reduce((s,x)=>s+(+x.h||0),0)*10)/10;
+const dshort=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'});
+function cstat(c){const r=kc(c.id);if(c.type=='Grading'){const x=beltInfo(c.belt);return x.earned?'done':!c.built?'wait':x.open?'new':'lock'}if(caseScore(c.id)!=null||r.status=='done')return'done';if(r.status=='active')return'active';if(r.status=='paused')return'paused';return c.built?'new':'wait'}
+const CSB={done:'<span class="b g">Done</span>',active:'<span class="b bl">In progress</span>',paused:'<span class="b o">Paused</span>',new:'<span class="b">Ready</span>',wait:'<span class="b" style="opacity:.6">Not built yet</span>',lock:'<span class="b" style="opacity:.6">Locked</span>'};
+const nextMs=c=>(c.ms||[]).find(m=>!(kc(c.id).ms||{})[m.id]);
+function phaseNow(){const t=today();return CR.phases.find(p=>t<=p.to)||CR.phases[CR.phases.length-1]}
+function chatLine(c){if(c.type=='Grading')return'Start the '+c.belt+' Belt grading ('+c.id+').';const s=cstat(c),n=nextMs(c);return s=='new'||s=='wait'?'Start '+c.id+' '+c.name+'.':'Continue '+c.id+' '+c.name+(n?' from '+n.id+'.':', retro and score.')}
+function beltInfo(id){const i=CR.belts.findIndex(b=>b.id==id);const all=CR.cases.filter(c=>c.belt==id);const core=all.filter(c=>c.type=='Core'),st=all.filter(c=>c.type=='Stretch'),g=all.find(c=>c.type=='Grading');
+  const sc=core.map(c=>caseScore(c.id)).filter(x=>x!=null);const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
+  const crit=core.filter(c=>(kc(c.id).score||{}).critical).map(c=>c.id);const earned=(K.belts[id]||{}).grading=='passed';
+  const open=!earned&&sc.length==core.length&&avg>=75&&!crit.length&&(i==0||(K.belts[CR.belts[i-1].id]||{}).grading=='passed');
+  return{core,st,g,done:sc.length,avg,crit,earned,open,stDone:st.filter(c=>caseScore(c.id)!=null).length,rec:K.belts[id]||{}}}
+// one kata and one randori a day, the same all day
+const dayNo=()=>Math.max(0,daysBetween(CR.start,today()));
+function kataToday(){const n=dayNo();const hc=CR.hypercare.filter(h=>cstat(CC(h.case))=='done');const k=n%3;
+  if(k==1){const c=ticketOfDay();if(c)return{id:'T:'+c.id,t:'One support ticket',s:'"'+c.say+'"'}}
+  if(k==2&&hc.length){const h=hc[n%hc.length];return{id:'H:'+h.id,t:'A ticket from '+CC(h.case).name,s:h.who+' is back with a question.'}}
+  const f=(n*5)%CR.quick.length;return{id:'Q:'+f,t:'Five quick looks',s:'A client says one line. You say where you would look first.'}}
+function randoriToday(){const kinds=[...new Set(CR.randori.map(r=>r.kind))];const kind=kinds[(dayNo()*5)%kinds.length];const i=Math.max(0,CR.belts.findIndex(b=>!beltInfo(b.id).earned));const max=[1,1,2,3,3][i];
+  const did=new Set(K.randori.filter(r=>r.d!=today()).map(r=>r.id));const t=K.randori.find(r=>r.d==today());if(t){const c=CR.randori.find(r=>r.id==t.id);if(c)return c}
+  const pool=CR.randori.filter(r=>r.kind==kind&&r.lv<=max);return pool.find(r=>!did.has(r.id))||pool[dayNo()%pool.length]||CR.randori[0]}
+const doneToday=l=>(K[l]||[]).find(x=>x.d==today());
+
+function renderCourse(){if(!CR)return;
+  const p=phaseNow(),t=today(),left=daysBetween(t,CR.end),ph=hrs(K.hours.filter(x=>x.d>=p.from&&x.d<=p.to)),tot=hrs(K.hours);
+  const b=CR.belts.find(x=>x.id==p.belt),c=CC(K.current)||CR.cases[0],n=nextMs(c),st=cstat(c),ms=c.ms||[];
+  const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori');
+  $('#courseTop').innerHTML=`<div class="box strip"><div class="cd">${left>=0?left:0}<small>${left==1?'day':'days'} to 31 March</small></div>
+    <div class="mid"><p><b>Phase ${p.n} of 5: ${esc(p.belt)} Belt, ${esc(b?b.title:'')}</b><br>${dshort(p.from)} to ${dshort(p.to)}. ${ph} of about ${p.hours} hours in this phase, ${tot} of ${CR.core_hours} core hours in all.</p><div class="pbar"><b style="width:${Math.min(100,ph/p.hours*100)}%"></b></div></div>
+    <button class="btn o" id="logH">Log hours</button></div>
+  <div class="box curc"><div class="muted" style="font-size:12.5px">Current client · ${esc(c.belt)} Belt · ${esc(c.type)}</div><h2>${esc(c.id)} ${esc(c.name)}</h2><div class="muted">${esc(c.about||c.teaches)}</div>
+    ${ms.length?`<div class="msegs" title="Milestones">${ms.map(m=>`<i class="${(kc(c.id).ms||{})[m.id]?'f':''}"></i>`).join('')}</div>`:''}
+    <div class="nx">${st=='done'?`<small>Finished</small><b>${caseScore(c.id)!=null?caseScore(c.id)+' out of 100':'Done'}</b>Pick your next client.`:n?`<small>Next milestone</small><b>${esc(n.id)} ${esc(n.t)}</b>${esc(n.done)}`:ms.length?'<small>Next</small><b>Retro and score</b>Ask Sensei to score the case.':c.built?'<small>Next</small><b>Start it in a new chat</b>'+esc(c.teaches):'<small>Not built yet</small><b>Claude is still building this one</b>Pick another client for now.'}</div>
+    <div class="r">${st=='done'?'<button class="btn p lg" data-view="clients">Choose the next client</button>':`<button class="btn p lg" data-copyline="${esc(c.id)}">${st=='new'?'Copy the start line':'Copy the continue line'}</button>`}<button class="btn lg" data-opencase="${esc(c.id)}">Open the case</button></div>
+    <p class="muted" style="margin:10px 0 0;font-size:12.5px">Cases run in a Learn chat, where Sensei can see your site. Paste the line there: "${esc(chatLine(c))}"</p></div>
+  <div class="duo"><div class="box"><div class="bh"><h3>Today's kata</h3><span class="b ${kd?'g':''}">${kd?kd.s+'/10':'10 minutes'}</span></div><div class="bb"><b>${esc(ka.t)}</b><p>${esc(ka.s)}</p><button class="btn ${kd?'':'p'}" data-kata="${esc(ka.id)}">${kd?'Do it again':'Start kata'}</button></div></div>
+    <div class="box"><div class="bh"><h3>Today's randori</h3><span class="b ${rd?'g':''}">${rd?rd.s+'/10':'15 minutes'}</span></div><div class="bb"><b>${esc(ra.kind)}</b><p>${esc(ra.who)}</p><button class="btn ${rd?'':'p'}" data-randori="${esc(ra.id)}">${rd?'Do it again':'Start randori'}</button></div></div></div>`;
+  $('#logH').onclick=()=>hoursSheet(K.current);
+  const cs=CR.cases.filter(x=>x.type!='Grading');const nd=cs.filter(x=>cstat(x)=='done').length;$('#cCl').textContent=nd+'/'+cs.length;
+  renderClients();renderBelts();if(caseId&&!$('#v-case').hidden&&!$('#csBody').contains(document.activeElement))renderCase()}
+function renderClients(){const cs=CR.cases;$('#clSub').textContent=cs.filter(c=>c.type!='Grading'&&c.built).length+' of 39 built';
+  $('#clTabs').innerHTML=['all',...CR.belts.map(b=>b.id)].map(f=>`<button class="tab" data-clf="${f}" aria-pressed="${clF==f}">${f=='all'?'All':f}</button>`).join('');
+  $('#clList').innerHTML=cs.filter(c=>clF=='all'||c.belt==clF).map(c=>`<button class="lrow ccols" data-opencase="${esc(c.id)}"><span class="id">${esc(c.id)}</span><span class="t"><b>${esc(c.name)}${c.about?', '+esc(c.about):''}</b><small>${esc(c.teaches)}</small></span><span class="hm">${c.type=='Core'?'<span class="b g">Core</span>':c.type=='Stretch'?'<span class="b">Stretch</span>':'<span class="b v">Grading</span>'}</span><span class="hm muted">${c.hours} h</span>${CSB[cstat(c)]}<span class="hm">${caseScore(c.id)??''}</span></button>`).join('')}
+function renderBelts(){$('#blSub').textContent=CR.belts.filter(b=>beltInfo(b.id).earned).length+' of 5 earned';
+  $('#blList').innerHTML=CR.belts.map((b,i)=>{const p=CR.phases[i],x=beltInfo(b.id);const s=x.earned?'<span class="b g">Earned'+(x.rec.score!=null?' · '+x.rec.score:'')+'</span>':x.open?'<span class="b bl">Grading open</span>':x.rec.grading=='failed'?'<span class="b o">Try again</span>':'<span class="b">'+x.done+' of '+x.core.length+' core</span>';
+    return `<div class="box belt"><span class="bar" style="background:${BC[b.id]}"></span><div><h3>${esc(b.id)} Belt: ${esc(b.title)}</h3><p>${dshort(p.from)} to ${dshort(p.to)}. ${x.core.length} core and ${x.st.length} stretch cases, about ${p.hours} hours.</p><p>${x.avg!=null?'Average '+x.avg+'. ':''}${x.stDone?x.stDone+' stretch done. ':''}${x.crit.length?'Critical failure in '+x.crit.join(', ')+': do it again. ':''}${x.earned?'':x.open?'Every core case is scored. Take the grading.':'The grading opens when all core cases are scored with an average of 75.'}</p><div class="pbar"><b style="width:${x.done/x.core.length*100}%"></b></div></div><div class="rt" style="display:grid;gap:8px;justify-items:end">${s}${x.g?`<button class="btn ${x.open?'p':''}" ${x.open?`data-copyline="${x.g.id}"`:`data-opencase="${x.g.id}"`}>${x.open?'Copy the grading line':'See the grading'}</button>`:''}</div></div>`}).join('')}
+function openCase(id){caseId=id;go('case');renderCase();$('#v-case .pc').scrollTop=0}
+function renderCase(){const c=CC(caseId);if(!c)return;const r=kc(c.id),st=cstat(c),ms=c.ms||[],sc=r.score,inb=(r.inbox||[]),h=hrs(K.hours.filter(x=>x.c==c.id));
+  $('#csTitle').innerHTML=`${esc(c.id)} <span>${esc(c.name)}</span>`;
+  const chk=m=>{const x=(r.checks||{})[m];return x?`<span class="b ${x.fix?'o':'g'}">${x.pass??0} pass${x.fix?', '+x.fix+' to fix':''}</span>`:(c.checks||[]).includes(m)?'<span class="b">Checkpoint</span>':''};
+  $('#csBody').innerHTML=`<div class="box casehead"><div class="muted" style="font-size:12.5px">${esc(c.belt)} Belt · ${esc(c.type)} · about ${c.hours} h${h?' · '+h+' h logged':''}</div><h2>${esc(c.name)}</h2><div>${esc(c.about)}</div>
+    <div class="meta">${CSB[st]}${K.current==c.id?'<span class="b v">Current client</span>':''}${sc&&sc.critical?'<span class="b r">Critical failure</span>':''}</div><div class="muted" style="margin-bottom:14px">You learn: ${esc(c.teaches)}.</div>
+    <div class="r">${c.built&&st!='lock'&&st!='done'?`<button class="btn p" data-copyline="${c.id}">${st=='new'?'Copy the start line':'Copy the continue line'}</button>`:''}${K.current!=c.id&&c.built&&c.type!='Grading'?`<button class="btn" data-setcur="${c.id}">Make it my current client</button>`:''}${c.built&&st=='active'?`<button class="btn" data-pause="${c.id}">Pause</button>`:''}<button class="btn" data-logfor="${c.id}">Log hours</button></div></div>
+  ${st=='lock'?'<div class="box empty">This grading opens when every core case of the '+esc(c.belt)+' Belt is scored, with an average of 75 or more and no critical failure. Until then the client stays a surprise.</div>':c.built?`<div class="cgrid"><div class="stackc">
+    ${ms.length?`<div class="box"><div class="bh"><h3>Milestones</h3><span class="b">${Object.keys(r.ms||{}).length} of ${ms.length}</span></div>${ms.map(m=>{const d=(r.ms||{})[m.id];return `<button class="mrow ${d?'on':''}" data-ms="${m.id}" aria-pressed="${!!d}"><span class="tick"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px;stroke-width:3"><path d="m5 12 5 5 9-11"/></svg></span><span class="mid">${m.id}</span><span><b>${esc(m.t)}</b><small>${d?'Done '+dshort(d):esc(m.done)}</small>${(r.checks||{})[m.id]&&r.checks[m.id].note?`<small>${esc(r.checks[m.id].note)}</small>`:''}</span>${chk(m.id)}</button>`}).join('')}</div>`:''}
+    <div class="box"><div class="bh"><h3>Inbox</h3><span class="b ${inb.some(x=>!x.done)?'o':''}">${inb.filter(x=>!x.done).length} open</span></div>${inb.length?inb.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="inb ${x.done?'done':''}"><div class="h"><b>${esc(x.from||'Client')}</b><span class="b ${x.kind=='curveball'?'r':x.kind=='ticket'?'bl':''}">${x.kind=='curveball'?'Curveball':x.kind=='ticket'?'Ticket':'Message'}</span><span class="muted">${esc(x.d||'')}</span></div><p>${esc(x.t)}</p><button class="btn" data-inb="${i}">${x.done?'Reopen':'Mark handled'}</button></div>`).join(''):'<div class="empty">Nothing yet. Client messages, curveballs and tickets land here as the story moves in your chat.</div>'}</div>
+  </div><div class="stackc">
+    <div class="box"><div class="bh"><h3>Score</h3></div><div class="bb">${sc?`<div class="bigs">${esc(sc.total)}<span class="muted" style="font-size:15px;font-weight:400"> of 100</span></div>${(sc.areas||[]).length==6?AREAS.map(([a,m],i)=>`<div class="scr"><span>${a}</span><span class="pbar"><b style="width:${sc.areas[i]/m*100}%"></b></span><span class="muted" style="text-align:right">${esc(sc.areas[i])}/${m}</span></div>`).join(''):''}`:'<span class="muted">Sensei scores the case at the end.</span>'}${r.retro?`<p style="margin:12px 0 0;white-space:pre-wrap">${esc(r.retro)}</p>`:''}${r.ttfv?`<p class="muted" style="margin:8px 0 0">Time to first value: ${esc(r.ttfv)} h</p>`:''}</div></div>
+    <div class="box"><div class="bh"><h3>Practice site</h3></div><div class="bb"><div class="fld"><input id="csSite" type="url" inputmode="url" placeholder="yoursite.frappe.cloud" aria-label="Practice site address" value="${esc(r.site||'')}"><button class="btn" id="csSave">Save</button></div><p class="muted" style="margin:8px 0 0;font-size:12.5px">One fresh site for this client. Never write a password here.</p></div></div>
+    <div class="box"><div class="bh"><h3>Client files</h3></div><div class="flist">${c.pack?`<a href="${esc(c.pack)}" target="_blank" rel="noopener">Client pack (read this first)</a>`:''}${(c.files||[]).map(f=>`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a>`).join('')}</div></div>
+  </div></div>`:'<div class="box empty">Claude has not built this case yet. The plan says what it will teach.</div>'}`;
+  const s=$('#csSave');if(s)s.onclick=()=>{kcw(c.id).site=$('#csSite').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'').slice(0,120);document.activeElement.blur();saveCourse();toast('Site saved.')}}
+function hoursSheet(cid){const t=today();const last=K.hours.slice(-4).reverse();
+  $('#sheet').innerHTML=`<div class="sh2"><h2>Log hours</h2><button class="btn" id="closeM" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="bd"><div class="fld"><input id="hH" type="number" inputmode="decimal" min="0.25" max="16" step="0.25" value="1" aria-label="Hours"><input id="hD" type="date" value="${t}" aria-label="Date"><select id="hC" aria-label="For"><option value="">Kata, randori, Library</option>${CR.cases.filter(c=>c.built).map(c=>`<option value="${c.id}" ${c.id==cid?'selected':''}>${esc(c.id)} ${esc(c.name)}</option>`).join('')}</select></div>
+    ${last.length?`<p class="muted" style="margin:14px 0 4px;font-size:12.5px">Last entries</p>${last.map(x=>`<div style="font-size:13px">${esc(x.d)} · ${esc(x.h)} h ${esc(x.c||'')}</div>`).join('')}`:''}<div class="r">${last.length?'<button class="btn" id="hU">Undo last</button>':''}<button class="btn p" id="hS">Add</button></div></div>`;
+  $('#modal').classList.add('on');$('#closeM').onclick=closeModal;$('#hH').focus();$('#hH').select();
+  $('#hS').onclick=()=>{const h=Math.round((+$('#hH').value||0)*100)/100,d=$('#hD').value||t;if(h<=0||h>16){toast('Enter hours between 0.25 and 16.');return}K.hours.push({d,h,...($('#hC').value?{c:$('#hC').value}:{})});saveCourse();closeModal();toast(h+' h added.')};
+  if($('#hU'))$('#hU').onclick=()=>{K.hours.pop();saveCourse();closeModal();toast('Last entry removed.')}}
+async function copyLine(id){const c=CC(id),l=chatLine(c);let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(e){}
+  if(c.built&&!K.cases[c.id]&&c.type!='Grading'){kcw(c.id);K.current=c.id;saveCourse()}
+  toast(ok?'Copied. Paste it in a new chat in your Learn project.':'Type this in a Learn chat: '+l)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!CR)return;const d=b.dataset;
+  if(d.opencase){openCase(d.opencase);return}
+  if(d.clf){clF=d.clf;renderClients();return}
+  if(d.copyline){copyLine(d.copyline);return}
+  if(d.setcur){K.current=d.setcur;const r=kcw(d.setcur);if(r.status!='done')r.status='active';saveCourse();toast('Current client changed.');return}
+  if(d.pause){kcw(d.pause).status='paused';saveCourse();return}
+  if(d.logfor){hoursSheet(d.logfor);return}
+  if(d.ms){const r=kcw(caseId);r.ms=r.ms||{};if(r.ms[d.ms])delete r.ms[d.ms];else r.ms[d.ms]=today();if(r.status!='done')r.status='active';markDay();saveCourse();save();return}
+  if(d.inb!=null){const x=kcw(caseId).inbox[+d.inb];if(x){x.done=!x.done;saveCourse()}return}
+  if(d.kata){openSession('kata',d.kata);return}
+  if(d.randori){openSession('randori',d.randori);return}});
+let kT=null;
+function saveCourse(){K.rev=(K.rev||0)+1;K.at=new Date().toISOString();try{localStorage.setItem('dojo-course',JSON.stringify(K))}catch(e){}
+  if(document.activeElement&&$('#csBody').contains(document.activeElement))document.activeElement.blur();renderCourse();
+  if(!db||!loaded)return;clearTimeout(kT);kT=setTimeout(async()=>{try{await db.doc('dojo/course').set(K);setSync('Saved · shared',true)}catch(e){setSync('Save failed',false)}},400)}
+function adoptCourse(r){K=Object.assign(blankCourse(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem('dojo-course',JSON.stringify(K))}catch(e){}renderCourse()}
+async function loadCourse(){try{const s=await db.doc('dojo/course').get();if(s.exists){const r=s.data();if((r.rev||0)>=(K.rev||0))adoptCourse(r);else saveCourse()}else if(!(s.metadata&&s.metadata.fromCache)&&K.rev)saveCourse();
+  if(!kUnsub)kUnsub=db.doc('dojo/course').onSnapshot(n=>{if(!n.exists)return;const r=n.data();if((r.rev||0)>(K.rev||0))adoptCourse(r)},()=>{})}catch(e){}}
+function courseTags(p){let r;if(!SES)return false;
+  if((r=p.match(/^kata score (\d+)$/i))&&SES.mode=='kata'){K.kata=K.kata.filter(x=>x.d!=today()).concat([{d:today(),id:SES.id,s:Math.min(10,+r[1])}]).slice(-200);markDay();saveCourse();return true}
+  if((r=p.match(/^randori score (\d+)$/i))&&SES.mode=='randori'){K.randori=K.randori.filter(x=>x.d!=today()).concat([{d:today(),id:SES.id,s:Math.min(10,+r[1])}]).slice(-200);markDay();saveCourse();return true}
+  return false}
+function courseMeta(s){if(s.mode=='kata')return['Kata',s.id[0]=='T'?'Ticket '+s.id.slice(2):s.id[0]=='H'?s.id.slice(2,8):'5 quick looks'];const r=CR&&CR.randori.find(x=>x.id==s.id);return['Randori'+(r?': '+r.kind:''),'15 min']}
+function courseBrief(s){
+  if(s.mode=='randori'){const r=CR.randori.find(x=>x.id==s.id);return `MODE: randori, a 15-minute unscripted client conversation. No practice site, no menus. You play this person: ${r.who}\nFirst message: one line that sets the scene, then their opening words in character: "${r.says}"\nStay in character. Short, human replies, one thought at a time. Reveal this only when a question touches it: ${r.hidden}\nAfter about 8 to 10 exchanges, or when the learner types "out", step out and grade out of 10: found the real need 3, honest and clear 3, a next step with a date 2, tone 2.\nWhat good looks like: ${r.good}\nThe trap (falling into it caps the score at 5): ${r.trap}\nEnd with three lines: what worked, what lost the client, one better sentence. Never add [[options]] in this mode. Tag [[randori score N]] and [[xp 15]].`}
+  const k=s.id[0],v=s.id.slice(2);
+  if(k=='T'){const c=BYC[v];return `MODE: daily kata, one support ticket in 10 minutes. You play the customer. Show only the "Customer says" line. Answer questions as the customer would. When the learner names a cause and a fix, ask for the reply to the customer in 3 lines. Then reveal the cause, fix and source. Grade out of 10: questions 2, root cause 3, fix 2, verify 1, reply 1, escalation 1. Tag [[case ${c.id} score N rung R]], [[kata score N]] and [[xp 10]].\nTHE CASE (hidden):\n${c.text}`}
+  if(k=='H'){const h=CR.hypercare.find(x=>x.id==v);const c=CC(h.case);return `MODE: daily kata, a ticket from a client the learner has already finished: ${c.name}, ${c.about}. You play ${h.who}. Say only the quoted words. The part after "Good:" or "Answer" is the marking guide: never show it before the learner has answered. Ask for the first step, then the reply to ${h.who}. Then grade out of 10 and show the guide in short. Tag [[kata score N]] and [[xp 10]].\nTICKET AND GUIDE (hidden):\n${h.text}`}
+  const q=[0,1,2,3,4].map(i=>CR.quick[(+v+i)%CR.quick.length]);return `MODE: daily kata, five quick looks. Ask the five questions one at a time. Show only what the client says. The learner names the best first place to look and what they expect to see there. Then give the answer in one or two lines: 1 point for the place, 1 for the reason. Accept a different place if it would really show the cause faster. After five, give the total out of 10 and one line on the weakest answer. Tag [[kata score N]] and [[xp 10]].\nQUESTIONS (answers hidden):\n${q.map((x,i)=>`${i+1}. Client: ${x.q} | Look: ${x.a} | Why: ${x.w}`).join('\n')}`}
+
 // ---------- shared save file ----------
 let saveT=null;
 function setSync(txt,ok){$('#syncTxt').textContent=txt;$('#sync').classList.toggle('ok',!!ok);const b=$('#syncBadge');b.textContent=ok?'Connected':txt;b.className='b '+(ok?'g':'o')}
 function save(){
   S.rev=(S.rev||0)+1;S.at=new Date().toISOString();
-  try{localStorage.setItem('naval-state',JSON.stringify(S))}catch(e){}
+  try{localStorage.setItem('dojo-state',JSON.stringify(S))}catch(e){}
   if(!db||!loaded){setSync(db?'Not loaded yet':'This device only',false);return}
   setSync('Saving',true);
-  clearTimeout(saveT);saveT=setTimeout(async()=>{try{await db.doc('naval/state').set(S);setSync('Saved · shared',true)}catch(e){setSync('Save failed',false)}},400);
+  clearTimeout(saveT);saveT=setTimeout(async()=>{try{await db.doc('dojo/state').set(S);setSync('Saved · shared',true)}catch(e){setSync('Save failed',false)}},400);
 }
 function adopt(remote){
   S=Object.assign(blank(),JSON.parse(JSON.stringify(remote)));
   (S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY[n.id]=n}});
-  try{localStorage.setItem('naval-state',JSON.stringify(S))}catch(e){}
+  try{localStorage.setItem('dojo-state',JSON.stringify(S))}catch(e){}
   render();
 }
 
@@ -588,6 +780,7 @@ Weakest Core: ${weakCore(4).map(n=>n.id+' (level '+lvl(n.id)+')').join(', ')||'n
 Recent mistakes: ${S.mistakes.slice(-5).join(' | ')||'none'}.`}
 function nodeBrief(n){const T=levelProgress().T;return `${n.id} "${n.title}". Track ${n.track} (${tname(n.track)}). Tier ${tierOf(n)}, cap ${cap(n)}. Current level ${lvl(n.id)}. Target at this game level: ${T[n.id]||'none'}. Needs: ${prereqs(n).map(p=>p+' (level '+lvl(p)+')').join(', ')||'none'}. Mission: ${n.mission} Check: ${n.check}`}
 function modeBrief(){const s=SES;
+  if(s.mode=='kata'||s.mode=='randori')return courseBrief(s);
   if(s.mode=='lesson'){const n=BY[s.id];const d=due().filter(x=>x.id!=n.id).slice(0,4);
     return `MODE: lesson. Node: ${nodeBrief(n)}\nDepth plan: ${DEPTH[tierOf(n)]}\n${d.length?'First, a quick review with no hints: one question each on '+d.map(x=>x.id+' '+x.title).join('; ')+'. Tag each [[review ID pass|fail]]. Then start the lesson.':'Start with a short Kranti Motors hook and one pre-question.'}`}
   if(s.mode=='review'){const d=due().slice(0,6);return `MODE: review drill. No hints, mixed order, 1 or 2 questions per node, look-alike topics side by side. Nodes:\n${d.map(nodeBrief).join('\n')}\nTag each node [[review ID pass|fail]] as soon as you can judge it. End with a one-line summary.`}
@@ -600,6 +793,7 @@ function modeBrief(){const s=SES;
   return `MODE: teach me anything. The learner will name a topic. Find it on the map below. If it is there, check its prerequisites in one line and teach it at its tier depth. If not, add it with a [[node ...]] tag in the nearest track, then teach it.\nMAP: ${NODES.map(n=>n.id+' '+n.title+' ['+tierOf(n)+', level '+lvl(n.id)+']').join('; ')}`;
 }
 function sessMeta(s){s=s||SES;
+  if(s.mode=='kata'||s.mode=='randori')return courseMeta(s);
   if(s.mode=='lesson'){const n=BY[s.id];return[n.id+' · '+n.title,tierOf(n),n]}
   if(s.mode=='boss'){const n=BY[s.id];return[n.title,'Boss',n]}
   if(s.mode=='ticket'){const c=BYC[s.id];return['Ticket '+c.id,c.track,null,c]}
@@ -619,14 +813,14 @@ function renderCtx(){
   $('#ctx').innerHTML=h;
 }
 function openSession(mode,id){
-  const same=Object.values(LIVE).filter(r=>r.mode==mode&&(['lesson','ticket','boss'].includes(mode)?r.id==id:true)).sort((a,b)=>b.updated-a.updated)[0];
+  const same=Object.values(LIVE).filter(r=>r.mode==mode&&(['lesson','ticket','boss','kata','randori'].includes(mode)?r.id==id:true)).sort((a,b)=>b.updated-a.updated)[0];
   if(same){resumeSession(same.sid);return}
   if(mode=='shift'||mode=='exam'){const n=mode=='exam'?SHIFTN[Math.min(S.game,4)]:id;const ids=[];for(let i=0;i<n;i++){const c=drawCase(null,ids);if(!c)break;ids.push(c.id)}SES={mode,ids,msgs:[]}}
   else SES={mode,id,msgs:[]};
   SES.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);SES.started=Date.now();
   const [t,tag]=sessMeta();$('#sTitle').textContent=t;$('#sTag').textContent=tag;
   $('#sess').classList.add('on');$('#feed').innerHTML='';$('#feed').scrollTop=0;renderCtx();renderFeed();
-  ask({lesson:'Start the lesson.',review:'Start the review drill.',ticket:'I am ready for the ticket.',shift:'Start the shift.',boss:'Start the boss fight.',implement:'Start the implementation.',exam:'Start the exam.',farah:'Start the role-play.',free:'Ask me what I want to learn.'}[mode],{hiddenUser:true});
+  ask({lesson:'Start the lesson.',review:'Start the review drill.',ticket:'I am ready for the ticket.',shift:'Start the shift.',boss:'Start the boss fight.',implement:'Start the implementation.',exam:'Start the exam.',farah:'Start the role-play.',kata:'Start the kata.',randori:'Start the randori.',free:'Ask me what I want to learn.'}[mode],{hiddenUser:true});
 }
 function closeSession(){try{$('#v-today .pc').scrollTop=0}catch(e){}if(SES&&!SES.done&&SES.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(SES,true);toast('Saved. Pick it up from Ongoing sessions on Today.')}
   $('#sess').classList.remove('on');SES=null;render()}
@@ -714,7 +908,7 @@ async function ask(text,opt={}){
 }
 function applyTags(text){
   let ch=false;
-  for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim();let r;
+  for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim();let r;if(courseTags(p)){ch=true;continue}
     if(r=p.match(/^level\s+(\S+)\s+(\d)$/i)){const n=BY[r[1]];if(!n)continue;const o=S.nodes[n.id]||(S.nodes[n.id]={l:0});const v=Math.min(+r[2],cap(n),3);
       if(v>o.l){o.l=v;if(v>=2&&!o.due){o.due=addDays(1);o.iv=0}if(v>=3&&!o.pAt)o.pAt=today();ch=true;markDay()}}
     else if(r=p.match(/^review\s+(\S+)\s+(pass|fail)$/i)){const n=BY[r[1]];if(!n)continue;const o=S.nodes[n.id]||(S.nodes[n.id]={l:1});
@@ -735,7 +929,7 @@ async function wrapUp(){
   const t=clean(ses.msgs[ses.msgs.length-1].content).slice(0,500);if(!t)return;
   S.log=(S.log||[]).concat([{d:today(),t}]).slice(-40);save();
   ses.done=true;endLive(ses.sid);toast('Session wrapped up and saved to your log.');
-  if(db&&loaded){try{await db.doc('sessions/'+Date.now()).set({date:today(),summary:t,xp:S.xp,game:S.game,from:'app'})}catch(e){}}
+  if(db&&loaded){try{await db.doc('dojo/sessions/items/'+Date.now()).set({date:today(),summary:t,xp:S.xp,game:S.game,from:'app'})}catch(e){}}
 }
 
 // ---------- import / export ----------
@@ -748,10 +942,11 @@ function importProgress(txt){let n=0;
 function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)','Updated: '+today(),'Game level: L'+S.game+' '+LVL[Math.min(S.game,5)].n,'Rank: '+rank()+' | XP: '+S.xp+' | Streak: '+streak()+' days','','## Node levels (0 Unseen, 1 Introduced, 2 Practiced, 3 Proven, 4 Mastered)'];
   for(const n of NODES){const o=S.nodes[n.id];L.push(n.id+': '+(o?o.l:0)+(o&&o.due?' | next review '+o.due:''))}
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
+  if(CR){L.push('','## Clients (current: '+K.current+', hours logged: '+hrs(K.hours)+')');for(const [k,v] of Object.entries(K.cases))L.push(k+': '+(v.status||'')+(v.score?', score '+v.score.total:'')+', milestones '+Object.keys(v.ms||{}).join(' '));for(const [k,v] of Object.entries(K.belts))L.push(k+' Belt: '+(v.grading||'')+(v.score!=null?' '+v.score:''))}
   L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));return L.join('\n')}
 
 // ---------- events ----------
-function go(view){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!='v-'+view);document.querySelectorAll('.nav').forEach(x=>{if(x.dataset.view==view)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+function go(view){const lib=['map','tickets','progress'].includes(view),nv=view=='case'?'clients':view;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!='v-'+view);document.querySelectorAll('.libtabs .tab').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view==view));document.querySelectorAll('.nav').forEach(x=>{if(x.dataset.lib?lib:x.dataset.view==nv)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.view){go(b.dataset.view);return}
@@ -796,13 +991,13 @@ function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clea
 function ago(ms){const s=Math.max(0,(Date.now()-ms)/1000);if(s<90)return'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<36)return Math.round(h)+' h ago';return Math.round(h/24)+' days ago'}
 function packLive(s){const [t,tag]=sessMeta(s);return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:t,tag:String(tag||''),
   msgs:s.msgs.slice(-150).map(m=>({role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,img:!!m.img}))}}
-function keepLocal(){try{localStorage.setItem('naval-live',JSON.stringify(LIVE))}catch(e){}}
+function keepLocal(){try{localStorage.setItem('dojo-live',JSON.stringify(LIVE))}catch(e){}}
 function saveLive(s,now){if(!s||s.done||!s.sid)return;
   const rec=packLive(s);LIVE[s.sid]=rec;keepLocal();if(!$('#sess').classList.contains('on'))renderOngoing();
   if(!db||!loaded)return;clearTimeout(liveT[s.sid]);
-  const go=async()=>{try{await db.doc('live/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
+  const go=async()=>{try{await db.doc('dojo/live/items/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
   if(now)go();else liveT[s.sid]=setTimeout(go,800)}
-function endLive(sid){clearTimeout(liveT[sid]);delete LIVE[sid];keepLocal();renderOngoing();if(db&&loaded)db.doc('live/'+sid).delete().catch(()=>{})}
+function endLive(sid){clearTimeout(liveT[sid]);delete LIVE[sid];keepLocal();renderOngoing();if(db&&loaded)db.doc('dojo/live/items/'+sid).delete().catch(()=>{})}
 function resumeSession(sid){const r=LIVE[sid];if(!r)return;
   SES={sid:r.sid,mode:r.mode,id:r.id,ids:r.ids,started:r.started,msgs:JSON.parse(JSON.stringify(r.msgs||[]))};
   if(SES.mode=='lesson'&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||SES.mode=='boss'&&!BY[SES.id]){SES=null;toast("That session's station is no longer on the map.");endLive(sid);return}
@@ -822,11 +1017,11 @@ function mergeLive(docs,full){let ch=false;const seen=new Set();
   for(const sid of seen)if(LIVE[sid])LIVE[sid].synced=true;
   if(ch){keepLocal();renderOngoing()}}
 async function loadLive(){if(!db)return;
-  try{const qs=await db.collection('live').get();const docs=(qs.docs||[]).map(d=>d.data());const fromCache=qs.metadata&&qs.metadata.fromCache;
+  try{const qs=await db.collection('dojo/live/items').get();const docs=(qs.docs||[]).map(d=>d.data());const fromCache=qs.metadata&&qs.metadata.fromCache;
     const remote=new Set(docs.map(r=>r&&r.sid));
     mergeLive(docs,!fromCache);
-    if(!fromCache)for(const r of Object.values(LIVE))if(!remote.has(r.sid)&&!r.synced){db.doc('live/'+r.sid).set(r).then(()=>{if(LIVE[r.sid])LIVE[r.sid].synced=true;keepLocal()}).catch(()=>{})}
-    if(!liveUnsub)liveUnsub=db.collection('live').onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
+    if(!fromCache)for(const r of Object.values(LIVE))if(!remote.has(r.sid)&&!r.synced){db.doc('dojo/live/items/'+r.sid).set(r).then(()=>{if(LIVE[r.sid])LIVE[r.sid].synced=true;keepLocal()}).catch(()=>{})}
+    if(!liveUnsub)liveUnsub=db.collection('dojo/live/items').onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 
 // ---------- pictures: Sensei and you ----------
@@ -837,7 +1032,7 @@ function renderMe(){const pic=$('#mePic');if(!pic)return;
   if(PROF.photo){const im=document.createElement('img');im.className='me-pic';im.id='mePic';im.alt='Your photo';im.src='/_blob/'+PROF.photo;pic.replaceWith(im)}
   else{const sp=document.createElement('span');sp.className='me-pic';sp.id='mePic';sp.textContent=myName().charAt(0).toUpperCase();pic.replaceWith(sp)}
   $('#meRemove').hidden=!PROF.photo;if(document.activeElement!==$('#meName'))$('#meName').value=PROF.name||'';if(SES)renderFeed()}
-async function saveProfile(){try{localStorage.setItem('naval-profile',JSON.stringify(PROF))}catch(e){}renderMe();if(db&&loaded){try{await db.doc('naval/profile').set(PROF)}catch(e){}}}
+async function saveProfile(){try{localStorage.setItem('dojo-profile',JSON.stringify(PROF))}catch(e){}renderMe();if(db&&loaded){try{await db.doc('dojo/profile').set(PROF)}catch(e){}}}
 $('#meSave').onclick=()=>{PROF.name=$('#meName').value.trim().slice(0,40);saveProfile();$('#meMsg').textContent='Name saved.'};
 $('#mePhoto').onclick=()=>{if(!assets){$('#meMsg').textContent="Photo upload isn't available in this view. Open Dojo in Claude on the web or the desktop app.";return}$('#meFile').click()};
 $('#meFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
@@ -865,22 +1060,30 @@ async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im
 (async()=>{
   try{const [m,c,w,l]=await Promise.all(['skill-map','case-bank','world-bible','levels'].map(f=>fetch('data/'+f+'.md').then(r=>{if(!r.ok)throw new Error(f);return r.text()})));parseMap(m);parseCases(c);WB=w;LEVTXT=l}
   catch(e){$('#lvCount').textContent='Could not load the map files. Reload the page.';return}
-  try{const b=JSON.parse(localStorage.getItem('naval-state')||'null');if(b&&b.nodes)S=Object.assign(blank(),b)}catch(e){}
+  try{const b=JSON.parse(localStorage.getItem('dojo-state')||localStorage.getItem('naval-state')||'null');if(b&&b.nodes)S=Object.assign(blank(),b)}catch(e){}
   (S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY[n.id]=n}});
-  try{LIVE=JSON.parse(localStorage.getItem('naval-live')||'{}')||{}}catch(e){LIVE={}}
-  try{PROF=Object.assign(PROF,JSON.parse(localStorage.getItem('naval-profile')||'{}')||{})}catch(e){}
+  try{LIVE=JSON.parse(localStorage.getItem('dojo-live')||localStorage.getItem('naval-live')||'{}')||{}}catch(e){LIVE={}}
+  try{PROF=Object.assign(PROF,JSON.parse(localStorage.getItem('dojo-profile')||localStorage.getItem('naval-profile')||'{}')||{})}catch(e){}
+  try{CR=await fetch('data/course.json').then(r=>{if(!r.ok)throw new Error('course');return r.json()})}catch(e){$('#courseTop').innerHTML='<div class="box empty" style="margin-bottom:16px">Could not load the course file. Reload the page.</div>'}
+  try{const k=JSON.parse(localStorage.getItem('dojo-course')||'null');if(k&&k.cases)K=Object.assign(blankCourse(),k)}catch(e){}
   ready=true;render();renderOngoing();renderMe();
   db=await claude.use('db');
   if(!db){setSync('This device only',false)}
   else{
     const tm=setTimeout(()=>{if(!loaded)setSync('Still loading',false)},10000);
-    try{const snap=await db.doc('naval/state').get();clearTimeout(tm);
+    try{let snap=await db.doc('dojo/state').get();
+      if(!snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){ // one-time copy from the old save. The old documents stay as a backup.
+        const old=await db.doc('naval/state').get();
+        if(old.exists){await db.doc('dojo/state').set(JSON.parse(JSON.stringify(old.data())));const op=await db.doc('naval/profile').get();if(op.exists){const np=await db.doc('dojo/profile').get();if(!np.exists)await db.doc('dojo/profile').set(JSON.parse(JSON.stringify(op.data())))}
+          snap=await db.doc('dojo/state').get()}
+        else if(old.metadata&&old.metadata.fromCache)throw new Error('offline')}
+      clearTimeout(tm);
       if(snap.exists){const r=snap.data();if((r.rev||0)>=(S.rev||0))adopt(r);loaded=true;if((S.rev||0)>(r.rev||0))save()}
       else if(!snap.metadata||!snap.metadata.fromCache){loaded=true;if(Object.keys(S.nodes).length)save()}
       setSync(loaded?'Saved · shared':'Offline copy',loaded);render();
-      loadLive();
-      db.doc('naval/profile').get().then(p=>{if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());try{localStorage.setItem('naval-profile',JSON.stringify(PROF))}catch(e){}renderMe()}}).catch(()=>{});
-      unsub=db.doc('naval/state').onSnapshot(sn=>{if(!sn.exists||busy)return;const r=sn.data();if((r.rev||0)>(S.rev||0)){adopt(r);setSync('Updated from chat',true)}},()=>{});
+      loadLive();if(loaded)loadCourse();
+      db.doc('dojo/profile').get().then(p=>{if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());try{localStorage.setItem('dojo-profile',JSON.stringify(PROF))}catch(e){}renderMe()}}).catch(()=>{});
+      unsub=db.doc('dojo/state').onSnapshot(sn=>{if(!sn.exists||busy)return;const r=sn.data();if((r.rev||0)>(S.rev||0)){adopt(r);setSync('Updated from chat',true)}},()=>{});
     }catch(e){clearTimeout(tm);setSync("Couldn't load",false)}
   }
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});

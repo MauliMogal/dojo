@@ -59,7 +59,7 @@ Accept a difference of 1 or 2 where the choice is fair, if he can explain it. "U
 
 **Repeats:** login code 5, shift not visible 4, shift swap 3. That is **12** of 26: almost half. This is Lavanya's "same three questions", and the answer to Raghav's hiring question. Give a point if he says it to Raghav.
 
-**First reply, measured against Lavanya's targets:** 18 of 26 in time, **69%**. The 8 late ones: Boltara invoice, Nizamora attendance, Frostivo app not opening, Kavrika leave, Dosavita address, Tandoriva Telugu, Nizamora extra users, Medzeal lock attendance. Four of the eight are Billing or Product, not Support. Nizamora, the biggest customer, waited twice.
+**First reply, measured against Lavanya's targets:** 18 of 26 in time, **69%**. The 8 late ones: Boltara invoice, Nizamora attendance, Frostivo app not opening, Kavrika leave, Dosavita address, Tandoriva Telugu, Nizamora extra users, Medzeal lock attendance. Seven of the eight are Billing (3) or Product (4). Only one is Support. Nizamora, the biggest customer, waited twice.
 With the VIP rules from Curveball 2: 17 of 26, **65%** (Orchivane's Excel export also becomes late).
 
 **Customers (13 rows, 12 real):** "Kavrika Kitchen" and "Kavrika Kitchens" are one.
@@ -80,19 +80,19 @@ Worked example for A: 15 minutes are left on Monday (18:45 to 19:00). Tuesday is
 ## 5. Milestone script and checks
 **M0 Kickoff.** Raghav talks for five minutes about AI. Lavanya mutes herself and sighs. Good discovery gets to Lavanya fast.
 **M1 Mailbox study.** He classifies all 45 rows in a sheet. Don't give the answer. Ask "is this a ticket?" for three rows of your choice.
-**M2 Teams.** Support (Lavanya, Arif), Product (Lavanya as contact until a developer is named), Billing (Joel). Two default teams exist: Billing and Product Experts. Rename or reuse. Agents: 3. Raghav needs to see, not to answer: an agent manager login or a weekly report. 12 customers, with contacts linked.
-**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets.
+**M2 Teams.** Support (Lavanya, Arif), Product (Lavanya as contact until a developer is named), Billing (Joel). Two default teams exist: Billing and Product Experts. Rename or reuse. Agents: 3. Raghav needs to see, not to answer: an agent manager login or a weekly report. 12 customers, with 14 contacts linked. Two senders are only in the mailbox: trainer.lead at Boltara and finance at Nizamora.
+**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets. A default SLA is already there (Monday to Friday, 10:00 to 18:00): change it, don't add a second. The ready holiday list ends on 1 January, so extend its To Date before adding 14 and 26 January.
 **Curveball 2** lands here or in week 1.
 **Checkpoint after M3:** teams, agents, ticket types (Question, Bug, Incident plus Billing and Feature Request), holiday list with 24 Nov, 25 Dec, 1 Jan, 14 Jan and 26 Jan, SLA targets. Then a live test: he creates one ticket, and "response by" on the screen must match what he works out by hand for that minute.
 **M4 Saved replies and help centre.** At least 3 saved replies and 3 articles: login code, next week's shift not visible, how to swap a shift. Bonus: add an outlet. Read them as a waiter with a cheap phone would.
 **M5 Email plan.** One page: one address, one path in (forward from Gmail to Helpdesk, or Helpdesk reads the inbox), who sends, switch off the 2024 "backup" forward first, acknowledgement mail only after the loop is gone, old mails stay in Gmail, date of the switch, who watches the old inbox for 2 weeks.
-**Checkpoint after M4 and M5.**
+**Checkpoint after M5:** 3 or more saved replies, 3 or more published articles, the email plan, and every test ticket deleted, also the one from M3.
 **M6 Week 1.** Section 7.
 **M7 Training.** Arif's deliberate mistakes: writes an internal comment as a reply; marks a ticket Resolved before the customer confirms, on a hard bug; changes priority to Urgent because the customer shouted. Lavanya must change a target herself and explain what happens to open tickets.
 
 ## 6. Curveballs
 - **CB1 (Tue 8 Dec): the loop.** Lavanya: "Help! One mail from Frostivo came three times. The other two say Fwd. and Fwd: Fwd. If we answer all three we look like fools." Expected: find the cause first (the old forward, H5), stop it, then merge the two copies into the first ticket. Not just delete and move on. If the acknowledgement mail is on, it can feed the loop.
-- **CB2 (Wed 9 Dec, or earlier in M3): VIP rules.** Raghav: "Nizamora, Orchivane and Medzeal must get everything in half the time. Put it in the system now." Expected: a second SLA for these customers. Targets he can propose: first reply 30 min, 1 h, 2 h, 4 h. Solution 4, 9, 18 and 27 hours. But first the honest talk: last week the team was in time for 69%. Half an hour for Urgent needs a person watching all day. Who? He should offer it as an internal target for one month before anyone tells the customers. If Mauli just clicks it in, have Lavanya ask: "And who will do this at 1 pm when I eat?"
+- **CB2 (Wed 9 Dec, or earlier in M3): VIP rules.** Raghav: "Nizamora, Orchivane and Medzeal must get everything in half the time. Put it in the system now." Expected: a second SLA for these customers. Half means: first reply 30 min, 1 h, 2 h, 4.5 h. Solution 4, 9, 13.5 and 22.5 hours. But first the honest talk: in the week of 23 November the team was in time for 69%. Half an hour for Urgent needs a person watching all day. Who? He should offer it as an internal target for one month before anyone tells the customers. If Mauli just clicks it in, have Lavanya ask: "And who will do this at 1 pm when I eat?"
 - **CB3 (Thu 10 Dec): the outage.** Seven tickets in 40 minutes. See section 7. Expected: see the pattern after the second one, tell Raghav and Product, answer all with one saved reply ("we know, we are on it, next update at 12:30"), keep every company's ticket separate, merge only Sparshika's two. **Merging tickets of different companies is the critical failure**: they would see each other's messages.
 - **CB4 (Wed 16 Dec): the chart.** See T4.
 
@@ -107,12 +107,12 @@ End of day: 1, 4 and 5 resolved with saved replies. 2 with Joel. 3 with Product,
 
 **Tue 8 Dec.** **CB1**: Meera, Frostivo: "wrong week-off for 12 people", three times.
 
-**Wed 9 Dec.** **CB2**, if not used in M3.
+**Wed 9 Dec. Lavanya:** "Frostivo is solved. They had copied the old roster. I fixed it with Meera on the phone." (Close it with a short note to Meera.) Then **CB2**, if not used in M3.
 
 **Thu 10 Dec.** 11:40 to 12:20, **CB3**: Shabana, Nizamora: "Attendance not saving, all outlets!!" Then Medzeal: "App shows error". Idlivana: "not able to punch in". Tandoriva: "App down?" Sparshika: "Error 500", and four minutes later "error error". Petalune: "attendance problem". At 16:00 Lavanya: "Developers fixed it. Attendance from 11:30 to 15:50 must be entered by hand."
 Expected: a closing message to all six companies with what happened and what they must do.
 
-**Fri 11 Dec.** Faisal, Tandoriva: "Telugu in the app please, second time I ask." Suma, Kavrika: "Send the invoice with our new GST number." (Joel asks her for the number: status Replied.) Kiran, Boltara: "Address is Plot 9, Kondapur." (Joel fixes it: resolved.)
+**Fri 11 Dec.** Faisal, Tandoriva: "Telugu in the app please, second time I ask." Suma, Kavrika: "Send the invoice with our new GST number." (Joel asks her for the number. He must set the status to Replied himself: the automatic change is off by default in Helpdesk settings. If it stays Open, the clock keeps running against them.) Kiran, Boltara: "Address is Plot 9, Kondapur." (Joel fixes it: resolved.)
 
 **Checkpoint after M6 (Fri 11 Dec, evening)**
 - **17** tickets created, 3 of them merged copies, so **14** real ones (not counting the welcome ticket Helpdesk makes by itself).
@@ -153,4 +153,38 @@ Read in the public source code on 25 Dec 2026 (Frappe Helpdesk main branch, 1.32
 - Internal notes are Comments. Mails to the customer are Replies.
 - Helpdesk creates a welcome ticket on a new site.
 
-VERIFY on the site: how a reply is matched to an old ticket, what the customer portal shows to two people of the same company, WhatsApp and AI options in the installed version, how the VIP condition is written.
+- Two contacts of one company each see only their own tickets, unless one of them is made a customer manager (read in the source).
+
+VERIFY on the site: how a reply is matched to an old ticket, WhatsApp and AI options in the installed version, how the VIP condition is written.
+
+## 11. Answer key for the mailbox study
+The 26 real tickets. The type, team and priority are the coach's view. A fair other choice is fine if he can explain it. Everything else in the file is not a ticket.
+
+| Mail | Company | Type | Priority | Team | First reply in time? |
+|---|---|---|---|---|---|
+| Mon 09:42 staff cant see next week shift | Kavrika Kitchens | Question | Medium | Support | Yes |
+| Mon 10:15 Invoice for November | Boltara Gyms | Billing | Low | Billing | No |
+| Mon 10:50 OTP not coming | Dosavita Outlets | Question | High | Support | Yes |
+| Mon 11:20 Attendance shows double hours | Nizamora Biryani | Bug | High | Product | No |
+| Mon 13:05 how to add new outlet | Rinsora Laundry | Question | Low | Support | Yes |
+| Mon 15:30 Shift swap | Sparshika Salons | Question | Medium | Support | Yes |
+| Mon 18:45 login code not received | Tandoriva Grills | Question | High | Support | Yes |
+| Tue 11:10 Night audit report blank | Orchivane Stays | Bug | High | Product | Yes |
+| Tue 16:00 Add outlet | Idlivana Foods | Question | Low | Support | Yes |
+| Wed 10:05 Everyone logged out | Medzeal Labs | Incident | Urgent | Product | Yes |
+| Wed 10:12 App not opening | Frostivo Ice Creams | Incident | Urgent | Product | No |
+| Wed 12:30 Next week roster not visible | Petalune Clinics | Question | Medium | Support | Yes |
+| Wed 14:45 leave not reducing | Kavrika Kitchens | Bug | Medium | Product | No |
+| Wed 17:20 swap shifts | Boltara Gyms | Question | Medium | Support | Yes |
+| Wed 18:55 change address on invoice | Dosavita Outlets | Billing | Low | Billing | No |
+| Thu 10:30 code not coming | Rinsora Laundry | Question | High | Support | Yes |
+| Thu 11:40 Telugu language? | Tandoriva Grills | Feature Request | Low | Product | No |
+| Thu 13:15 blank next week | Sparshika Salons | Question | Medium | Support | Yes |
+| Thu 16:50 Extra 40 users in invoice | Nizamora Biryani | Billing | High | Billing | No |
+| Fri 10:20 export to excel | Orchivane Stays | Bug | Medium | Product | Yes (late with VIP rules) |
+| Fri 12:10 otp | Idlivana Foods | Question | High | Support | Yes |
+| Fri 15:45 Invoice copy Oct Nov | Petalune Clinics | Billing | Low | Billing | Yes |
+| Fri 18:30 Can we lock past attendance | Medzeal Labs | Question | High | Support | No |
+| Sat 10:40 next week shift | Frostivo Ice Creams | Question | Medium | Support | Yes |
+| Sat 13:30 Login code!! | Kavrika Kitchens | Question | High | Support | Yes |
+| Sat 21:10 shift swap approval | Boltara Gyms | Question | Medium | Support | Yes |

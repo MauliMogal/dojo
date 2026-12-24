@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Two kinds of help matter most: fixing wrong facts, and adding good tickets.
+Thanks for helping. Three kinds of help matter most: fixing wrong facts, adding good tickets, and turning a real onboarding into a case.
 
 ## Fix a wrong fact
 
@@ -10,6 +10,14 @@ ERPNext and Frappe Cloud change often. If a menu path, setting or rule is wrong:
 2. Say which version you checked on, and link the doc or knowledge base article.
 
 If you aren't sure of a rate, limit or menu path, mark it `VERIFY` instead of guessing.
+
+## Add or change a case
+
+A case is a folder in `course/cases/`: client pack, coach notes, build script and `files/`. The standard is in `course/PLAN.md`. Rules:
+
+- Every expected number comes from the build script. It uses `scripts/caselib.py`, and fails if a computed number is missing from the coach notes.
+- After a change, run the case's own script, then `scripts/build.py`.
+- New names only. Check the company name on the web first. **Never use a real customer's name, files or numbers.**
 
 ## Add a ticket
 
@@ -49,4 +57,4 @@ After any change, run:
 python3 scripts/build.py
 ```
 
-It copies `project/` into `app/data/`, rebuilds `dist/dojo-app.html` and `dist/dojo-skill.zip`, and checks the content: no em dashes, unique case IDs, and every case and prerequisite points to a real node. Commit the rebuilt files with your change.
+It copies `project/` into `app/data/`, builds `app/data/course.json` from the plan, the cases, the kata and the randori bank, rebuilds `dist/dojo-app.html` and `dist/dojo.skill`, and checks the content: no em dashes, unique case IDs, and every case and prerequisite points to a real node. Commit the rebuilt files with your change.

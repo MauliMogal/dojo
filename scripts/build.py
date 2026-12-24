@@ -3,14 +3,16 @@
 
 Run from the repo root:  python3 scripts/build.py
 
-It does four things:
+It does five things:
 1. Copies the roadmap files from project/ into app/data/, so the app and the
    Claude project always use the same content.
-2. Builds dist/dojo-app.html: the app as ONE file, with the data inside it.
+2. Builds app/data/course.json from course/: the plan, every built case's
+   milestones and files, the hypercare tickets, the kata and randori banks.
+3. Builds dist/dojo-app.html: the app as ONE file, with the data inside it.
    This is the easiest file to turn into a Claude artifact.
-3. Zips the skill into dist/dojo-skill.zip, ready to upload to Claude.
-4. Checks the content: no em dashes, unique case IDs, every case and
-   prerequisite points to a real node.
+4. Packs the skill into dist/dojo.skill, ready to add to Claude.
+5. Checks the content: no em dashes, unique case IDs, every case and
+   prerequisite points to a real node, 120 or more randori cards.
 Exit code 1 if a check fails.
 """
 import json
@@ -26,6 +28,8 @@ APP = ROOT / "app"
 DIST = ROOT / "dist"
 SKILL = ROOT / "skill" / "dojo"
 DATA_FILES = ["skill-map", "levels", "weights", "world-bible", "case-bank"]
+COURSE = ROOT / "course"
+REPO = "https://github.com/MauliMogal/dojo/blob/main/"
 
 problems = []
 
@@ -46,7 +50,67 @@ for name in DATA_FILES:
     (APP / "data" / f"{name}.md").write_text(text, encoding="utf-8")
     data[f"data/{name}.md"] = text
 
-# 2. One-file app: serve data/*.md from inside the page
+# 2. Course data for the app
+def rows(text, start):
+    """Table rows (as lists of cells) whose first cell matches `start`."""
+    out = []
+    for line in text.splitlines():
+        if re.match(r"^\| *(" + start + r") *\|", line):
+            out.append([c.strip() for c in line.strip().strip("|").split("|")])
+    return out
+
+
+plan = check_text(COURSE / "PLAN.md")
+PHASES = [  # Mauli's calendar, from PLAN.md
+    {"n": 1, "belt": "White", "from": "2026-12-25", "to": "2026-12-27", "hours": 33},
+    {"n": 2, "belt": "Yellow", "from": "2026-12-28", "to": "2027-01-17", "hours": 48},
+    {"n": 3, "belt": "Green", "from": "2027-01-18", "to": "2027-01-31", "hours": 42},
+    {"n": 4, "belt": "Brown", "from": "2027-02-01", "to": "2027-02-28", "hours": 68},
+    {"n": 5, "belt": "Black", "from": "2027-03-01", "to": "2027-03-31", "hours": 85},
+]
+course = {"start": "2026-12-25", "end": "2027-03-31", "core_hours": 275, "phases": PHASES, "belts": [], "cases": [],
+          "hypercare": [], "quick": [], "randori": []}
+for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phase \d\n(.*?)(?=^### |^## )", plan, re.M | re.S):
+    belt, title, body = m.group(1), re.sub(r"\s*\(.*\)$", "", m.group(2)), m.group(3)
+    course["belts"].append({"id": belt, "title": title})
+    for cid, client, teaches, data_, typ, hrs in rows(body, r"(?:IMP-\d+|GR-[A-Z])"):
+        name, _, about = client.partition(", ")
+        c = {"id": cid, "belt": belt, "name": name, "about": about, "teaches": teaches, "data": data_,
+             "type": typ.split(" ")[0], "hours": int(hrs), "built": False}
+        for folder in sorted((COURSE / "cases").glob(cid + "-*")):
+            pack = next(iter(folder.glob("*client-pack.md")), None)
+            notes = next(iter(folder.glob("*coach-notes.md")), None)
+            if not pack or not notes:
+                continue
+            ptext, ntext = check_text(pack), check_text(notes)
+            c["built"] = True
+            c["pack"] = REPO + pack.relative_to(ROOT).as_posix().replace(" ", "%20")
+            c["ms"] = [{"id": a, "t": b, "done": d} for a, b, d in (r[:3] for r in rows(ptext, r"M\d"))]
+            ck = re.search(r"Checkpoints: the coach checks your site after (.+?)\.", ptext)
+            c["checks"] = re.findall(r"M\d", ck.group(1)) if ck else []
+            c["files"] = [{"n": f.name, "u": REPO + f.relative_to(ROOT).as_posix().replace(" ", "%20")}
+                          for f in sorted((folder / "files").iterdir()) if f.is_file()]
+            for t in re.finditer(r"^- \*\*(T\d) \(([^)]*)\)\.? ([^*]*?):\*\* (.+?)(?=^- \*\*|^\*\*|^## |\Z)", ntext, re.M | re.S):
+                course["hypercare"].append({"id": f"{cid}-{t.group(1)}", "case": cid, "who": t.group(3), "text": " ".join(t.group(4).split())})
+        course["cases"].append(c)
+kata = check_text(COURSE / "kata.md")
+course["quick"] = [{"id": a, "q": b, "a": c_, "w": d} for a, b, c_, d in (r[:4] for r in rows(kata, r"Q\d+"))]
+rand = check_text(COURSE / "randori.md")
+for block in re.split(r"^### ", rand, flags=re.M)[1:]:
+    head, _, body = block.partition("\n")
+    rid, kind, lv = [x.strip() for x in head.split("\u00b7")]
+    f = dict(re.findall(r"^\*\*(Who|Says|Hidden|Good|Trap):\*\* (.+)$", body, re.M))
+    if len(f) != 5:
+        problems.append(f"randori.md: {rid} misses a field")
+    course["randori"].append({"id": rid, "kind": kind, "lv": int(lv), **{k.lower(): v for k, v in f.items()}})
+if len(course["randori"]) < 120 or len({r["id"] for r in course["randori"]}) != len(course["randori"]):
+    problems.append("randori.md: fewer than 120 cards, or an ID appears twice")
+if len([c for c in course["cases"] if c["type"] != "Grading"]) != 39 or len(course["belts"]) != 5:
+    problems.append("PLAN.md: expected 39 cases in 5 belts")
+data["data/course.json"] = json.dumps(course, ensure_ascii=False, separators=(",", ":"))
+(APP / "data" / "course.json").write_text(data["data/course.json"], encoding="utf-8")
+
+# 3. One-file app: serve data/*.md from inside the page
 html = check_text(APP / "index.html")
 shim = (
     "<script>/* built by scripts/build.py: data files inside the page */\n"
@@ -71,10 +135,10 @@ else:
     DIST.mkdir(exist_ok=True)
     (DIST / "dojo-app.html").write_text(out, encoding="utf-8")
 
-# 3. Skill zip (folder "dojo" at the top of the zip)
+# 4. Skill package (folder "dojo" at the top of the zip)
 for p in SKILL.rglob("*.md"):
     check_text(p)
-zpath = DIST / "dojo-skill.zip"
+zpath = DIST / "dojo.skill"
 if zpath.exists():
     zpath.unlink()
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -82,7 +146,7 @@ with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         if p.is_file():
             z.write(p, p.relative_to(SKILL.parent).as_posix())
 
-# 4. Content checks
+# 5. Content checks
 skill_map = data["data/skill-map.md"]
 nodes = set(re.findall(r"^\| ((?:[A-Z]+-\d+)|BOSS-[A-Z]+|FINAL BOSS) \|", skill_map, re.M))
 cases = re.findall(r"^### (C\d+) \u00b7 ([A-Z]+-\d+) \u00b7", data["data/case-bank.md"], re.M)
@@ -99,7 +163,9 @@ for row in re.findall(r"^\| ([A-Z]+-\d+) \| [^|]+ \| ([^|]+) \|", skill_map, re.
 for p in list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md")):
     check_text(p)
 
-print(f"nodes {len(nodes)}, cases {len(cases)}")
+built = [c["id"] for c in course["cases"] if c["built"]]
+print(f"nodes {len(nodes)}, tickets {len(cases)}, clients {len(course['cases'])}, built {len(built)}: {', '.join(built)}")
+print(f"hypercare katas {len(course['hypercare'])}, quick looks {len(course['quick'])}, randori cards {len(course['randori'])}")
 print(f"wrote app/data/*.md, {(DIST / 'dojo-app.html').relative_to(ROOT)}, {zpath.relative_to(ROOT)}")
 if problems:
     print("\nPROBLEMS:")
