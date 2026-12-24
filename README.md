@@ -1,83 +1,88 @@
-# Learn ERPNext with Claude
+# Dojo
 
-A hands-on, gamified way to learn ERPNext, the Frappe apps and Frappe Cloud with Claude.
+An implementation-first course for Frappe onboarding, with Claude as your coach.
 
-Your coach is **Naval**, a Frappe coach built as a Claude skill. You don't read chapters. You build a fictional company, **Kranti Motors**, an electric scooter startup, on a real ERPNext site. Everyone knows a scooter and its parts, so the business is easy, and only the ERPNext ideas are new. Then you fix support tickets like the ones real customers send.
+You don't read chapters. You take fictional clients live on real ERPNext sites on Frappe Cloud. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a pharmacy on Marg, a factory with job work. Your coach, **Sensei**, plays the client, guides you step by step and checks your site.
 
-![The Naval app: Today view](docs/screenshot.png)
+![The Dojo app: Today view](docs/screenshot.png)
 
 ## Why I built this
 
-I work on Onboarding at Frappe. My job is to get customers live fast, so I need to know ERPNext deeply.
+I work on Onboarding at Frappe. My job is to get customers live fast and keep them.
 
-See, docs and courses teach features. Customers don't ask about features. They ask "why won't this invoice submit?" So I built a coach that teaches the way the work happens: do it on a real site, then solve real-style problems.
+See, courses teach features. Customers don't hand you features. They hand you a Tally export with duplicate parties and a wrong GSTIN, then ask why GSTR-1 is missing an invoice. So I built a course that teaches the way the job happens: real sites, real-looking data, real curveballs.
 
 Think of it like learning to drive. You can read the manual, but you learn on the road.
 
-## What you get
+## How it works
 
-- **147 skills and 14 boss fights** in 17 tracks: ERP basics, setup, selling and buying, accounting, stock, manufacturing, GST, Frappe Cloud, Framework basics, Frappe HR and payroll, CRM and other apps, support, implementation, and a Tally path at the end.
-- **125 support tickets.** Each is a real problem type from Frappe's public knowledge base. Naval plays the customer. You ask questions, find the root cause, fix it and write the reply.
-- **5 levels.** L1 Explorer touches everything once. L2 Operator runs a full month. L3 Implementer runs a full implementation for the owner, Farah. L4 Champion builds the company again in Tally and migrates it. L5 Mentor is optional.
-- **Depth that matches importance.** Core skills go deep. Rare ones stay short. You don't spend a week on a module nobody uses.
-- **Learning that sticks.** Spaced reviews, a hint ladder, teach-backs and mixed practice. XP and ranks, from Trainee to Plant Head, just for fun.
-- **Less typing.** When Naval asks about a list, you tap a choice for each item or fill one box per item. No copying the list.
-- **The Naval app (optional).** A clean, Frappe-style app for your sessions. It saves your progress in one place, and your Claude chats read the same save. Leave a session halfway and pick it up later from **Ongoing sessions**, on any device. Add your name and photo so sessions feel like a real chat.
+| Word | Meaning |
+|---|---|
+| **Case** | One practice implementation for a fictional client, on its own Frappe Cloud site |
+| **Belt** | A level: White (fresh setups), Yellow (small migrations), Green (compliance and operations), Brown (manufacturing and complex), Black (real world) |
+| **Kata** | A 10-minute daily drill: a support ticket, a "where would you look?" |
+| **Randori** | A 15-minute unscripted client conversation: discovery, scope creep, an angry owner |
+| **Grading** | An unseen case at the end of each belt, solo and scored |
+| **Library** | 161 concept stations, 125 support tickets and a practice company, Kranti Motors, for drills and lookups |
 
-## How a session works
+Every case runs the same way: kickoff call, requirements in three baskets (as is, minor tweak, needs code), setup, data cleaning and migration, opening balances, go-live, training, support tickets after go-live, and a scored retrospective. Every expected number is computed in code, so the checks are exact.
 
-1. **Reviews first.** 5 minutes of quick recall on what is due.
-2. **One skill.** Worked example, practice with blanks, then a solo task on your site.
-3. **One ticket.** A customer problem from the case bank.
-4. **Save.** Your progress updates.
+The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.md). The research behind it is in [course/RESEARCH.md](course/RESEARCH.md).
 
-When you hit every target in a level, the exit exam opens: a capstone task, a ticket shift and a short oral.
+## What is built
 
-More detail: [docs/how-it-works.md](docs/how-it-works.md).
+| Part | Status |
+|---|---|
+| Course plan and research | Done |
+| IMP-01 Pramukh Print Studio (White Belt) | Done: [course/cases/IMP-01-pramukh-print-studio](course/cases/IMP-01-pramukh-print-studio) |
+| Other cases | Being built, one belt ahead of the learner |
+| Dojo app | Library views done (Today, Map, Tickets, Progress). Clients, case view and belts are being added |
+| dojo skill | Library done. Case coaching is being added |
 
 ## Set it up
 
-It takes about 15 minutes. Full steps are in **[SETUP.md](SETUP.md)**.
+Full steps for the Library and the app are in **[SETUP.md](SETUP.md)**. In short:
 
-1. Get a practice ERPNext site. A Frappe Cloud trial site works.
-2. Create a Claude project called **Learn** and add the five files in [`project/`](project).
-3. Add the skill: [`dist/naval-skill.zip`](dist/naval-skill.zip).
-4. Paste [`project/INSTRUCTIONS.md`](project/INSTRUCTIONS.md) into the project instructions.
-5. Optional: turn [`dist/naval-app.html`](dist/naval-app.html) into your own Naval app.
-6. Type **start**.
+1. Create a Claude project called **Learn** and add the five files in [`project/`](project).
+2. Add the skill: [`dist/dojo-skill.zip`](dist/dojo-skill.zip).
+3. Paste [`project/INSTRUCTIONS.md`](project/INSTRUCTIONS.md) into the project instructions.
+4. Optional: turn [`dist/dojo-app.html`](dist/dojo-app.html) into your own Dojo app.
+5. For a case: add its client pack and coach notes to the project, create a fresh Frappe Cloud site, and ask Sensei to start the case. Don't read the coach notes yourself.
 
 ## What you need
 
 - A Claude account with Projects and skills.
-- For the app: Claude artifacts that can keep data and use AI inside the page. If you don't have these, learn in chat only. Everything still works.
-- A practice ERPNext site on v16. Use a site you can break. Never practise on a live company.
+- A fresh practice site on Frappe Cloud for each case. Never practise on a live company.
+- For the app: Claude artifacts that can keep data and use AI inside the page. Without them, everything still works in chat.
 
 ## Be aware
 
-- **It is built for India.** GST, TDS, Tally and rupees are part of the path. If you are outside India, tell Naval to skip the GST and Tally tracks.
-- **Facts change.** Menu names and limits move between versions. Naval marks anything it is unsure of as VERIFY. Check [docs.frappe.io](https://docs.frappe.io) when it does.
-- **Naval is an AI.** It can be wrong. Trust your screen over its memory.
-- **All company data is made up.** Tax rates in the world bible are placeholders.
-- **This is not an official Frappe project.** It is my own learning system, shared as is.
+- **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
+- **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
+- **Facts change.** Menus move between versions. Sensei trusts your screen over its memory.
+- **Sensei is an AI.** It can be wrong.
+- **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
+- **This is not an official Frappe project.** It is my own course, shared as is.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
-| [`project/`](project) | The five files for your Claude project, plus the instructions to paste |
-| [`skill/naval/`](skill/naval) | The Naval skill: how lessons, tickets, levels and saves work |
-| [`app/`](app) | The Naval app source: `index.html` and the data it reads |
-| [`dist/`](dist) | Ready files: `naval-skill.zip` and the one-file app `naval-app.html` |
-| [`docs/`](docs) | How it works, in detail |
-| [`scripts/build.py`](scripts/build.py) | Rebuilds `dist/` and checks the content |
+| [`course/`](course) | The plan, the research, the build prompt and the cases |
+| [`project/`](project) | The Library files for your Claude project, plus the instructions to paste |
+| [`skill/dojo/`](skill/dojo) | The dojo skill: how Sensei teaches, checks and saves |
+| [`app/`](app) | The Dojo app source: `index.html`, the icon and the data it reads |
+| [`dist/`](dist) | Ready files: `dojo-skill.zip` and the one-file app `dojo-app.html` |
+| [`docs/`](docs) | How the Library works, in detail |
+| [`scripts/`](scripts) | `build.py` rebuilds `dist/` and checks the content; `draw_icon.py` draws the icon |
 
 ## Help make it better
 
-Found a wrong fact? Have a real problem that would make a good ticket? Open an issue or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a wrong fact? Have a real onboarding story that would make a good case (no customer names)? Open an issue or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
+Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The Library tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
 
 ## License
 

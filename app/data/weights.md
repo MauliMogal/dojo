@@ -29,7 +29,7 @@ Tiers decide depth. Core goes to level 4. Important to level 3. Aware to level 2
 | Aware | 2 Practiced | 1 worked, plus "who handles this and where?" | No | 1 per track (recognise and route) | One review after 7 days, then stop |
 | Later | 1 Introduced | 5-minute tour | No | None | None |
 
-**Rule:** if the learner asks to go deeper on an Aware node, Naval says: "This is Aware tier. Want to spend this time on your weakest Core node?" If the learner still insists, teach it and log it under Debt.
+**Rule:** if the learner asks to go deeper on an Aware node, Sensei says: "This is Aware tier. Want to spend this time on your weakest Core node?" If the learner still insists, teach it and log it under Debt.
 
 ## Time split (rough guide, not a rule)
 Core about 60%. Important about 30%. Aware about 8%. Later about 2%.
@@ -39,7 +39,7 @@ Ticket shifts and the ticket of the day draw cases by draw weight, not by how ma
 FC 35, ACC 20, SB 12, STK 10, LC 7, HR 6, NXT 5, GST 3, MFG 1, APP 1, IMP (practice only, about 1 in every 5 shifts).
 Only from unlocked cases (node at level 1 or higher). If a track has no unlocked case, skip it and redraw.
 
-## Lessons from real projects (Naval uses these in IMP and CAP)
+## Lessons from real projects (Sensei uses these in IMP and CAP)
 - Openings decide go-live. Start collecting opening data in week 1, not at the end.
 - Get sign-offs in writing: gap document, training, final testing, go live.
 - Set module settings before any master or transaction. They are hard to change later.

@@ -1,0 +1,123 @@
+# Dojo: the course plan
+
+Dojo is an implementation-first course for Frappe onboarding. You learn by taking fictional clients live on real Frappe Cloud sites, with Sensei (Claude) as coach and client.
+
+- **Runs:** Friday 25 Dec 2026 to Wednesday 31 Mar 2027.
+- **Built for:** Mauli Mogal, Onboarding at Frappe. Written so any new onboarding hire could take it.
+- **Scope:** implementation only. Leadership is practised elsewhere.
+- **Design rule:** there are more cases than anyone can finish. Core cases first, stretch cases when ahead. Finishing 60 to 70% of a hard course beats finishing 100% of an easy one.
+
+## The words
+| Word | Meaning |
+|---|---|
+| **Belt** | A level: White, Yellow, Green, Brown, Black |
+| **Case** | One practice implementation for a fictional client, on its own Frappe Cloud site |
+| **Kata** | A 10-minute drill: a support ticket, a "where would you look?", a quick fix. Daily |
+| **Randori** | A 15-minute unscripted client conversation, no site: discovery, objections, scope creep, an angry owner, a training question |
+| **Grading** | The test at the end of each belt: an unseen case, solo, scored. No grading, no belt |
+| **Library** | The original 161 stations, 125 tickets and the Kranti Motors company. Used for drills and lookups |
+
+## Phases (Mauli's calendar)
+| Phase | Dates | Belt | Time (estimate) | Goal |
+|---|---|---|---|---|
+| 1 | Fri 25 to Sun 27 Dec | White | 3 full days, about 33 h | White Belt earned |
+| 2 | Mon 28 Dec to Sun 17 Jan | Yellow | Office week evenings, then at home for the wedding from 2 Jan: about 48 h | Yellow Belt earned by 18 Jan |
+| 3 | Mon 18 Jan to Sun 31 Jan | Green | About 42 h (offsite from 1 Feb) | Green Belt earned |
+| 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 68 h (offsite at the start) | Brown Belt earned |
+| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 85 h | Black Belt grading passed |
+
+Core work: about 275 hours. Everything including stretch cases: about 465 hours. Core is about 60% of the whole course.
+
+## Daily rhythm
+- **Full day** (holidays, weekends): kata in the morning; two case blocks of 3 to 4 hours; a randori in the evening; a 10-minute note on what you learned.
+- **Office day:** 1.5 to 2.5 hours: kata, then one milestone or the day's client messages; randori every other day.
+- **Wedding days:** nothing planned. Days at home around them: 1 to 3 hours of data cleaning, kata and randori (these work on a phone).
+
+## Rules
+- **Belt gates:** all core cases of the belt scored, average 75 or more, no critical failure, then pass the grading with 75 or more. If time runs short, skip stretch cases, never the grading.
+- **Coach fading:** White: Sensei shows, then coaches. Yellow: coaches. Green: hints only. Brown: client only, review after. Black: client only, plus surprise incidents.
+- **Every case has:** at least 3 curveballs, 5 to 8 hypercare tickets after go-live, a retrospective and a score.
+- **Scoring:** 100 points: Discovery 15, Requirements and scoping 15, Configuration correctness 25, Data and reconciliation 20, Client communication and curveballs 15, Documentation and handover 10. A critical failure (unbalanced Trial Balance, Temporary Opening not zero, wrong GST) caps the score at 60.
+- **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
+- **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
+
+## The catalogue: 39 cases and 5 gradings
+Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
+
+### White Belt: First Live (fresh, no legacy data). Phase 1
+| ID | Client | What it teaches | Client's data | Type | Hours |
+|---|---|---|---|---|---|
+| IMP-01 | Pramukh Print Studio, Pune print shop | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Google Sheet rate card, customer list, photo of paper bill | Core (built) | 6 |
+| IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core | 8 |
+| IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core | 5 |
+| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core | 5 |
+| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core | 7 |
+| IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch | 7 |
+| GR-W | White Belt grading | Unseen fresh setup, solo | | Grading | 2 |
+
+### Yellow Belt: Small Migrations (masters and opening balances). Phase 2
+| ID | Client | What it teaches | Client's data | Type | Hours |
+|---|---|---|---|---|---|
+| IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core | 10 |
+| IMP-08 | Kalakriti Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core | 8 |
+| IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core | 10 |
+| IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core | 10 |
+| IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core | 10 |
+| IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch | 8 |
+| IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch | 8 |
+| IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch | 8 |
+| GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading | 3 |
+
+### Green Belt: Compliance and Operations. Phase 3
+| ID | Client | What it teaches | Client's data | Type | Hours |
+|---|---|---|---|---|---|
+| IMP-15 | Dhanvarsha Agro Inputs, Rajkot | Full Tally migration, e-invoice and e-way bill in sandbox, batches, invalid GSTINs | Full Tally export set | Core | 14 |
+| IMP-16 | Prabal Security Services, Pune | Frappe HR and India payroll for 450 staff, mid-year start with YTD figures, two PT states | Excel payroll register | Core | 12 |
+| IMP-17 | Zestora Naturals, Bengaluru | D2C: Shopify orders, marketplace returns, second GSTIN mid-project | Zoho Inventory export, Shopify order CSV | Core | 12 |
+| IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch | 10 |
+| IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch | 12 |
+| IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch | 10 |
+| GR-G | Green Belt grading | Unseen compliance case, solo | | Grading | 3 |
+
+### Brown Belt: Manufacturing and Complex. Phase 4
+| ID | Client | What it teaches | Client's data | Type | Hours |
+|---|---|---|---|---|---|
+| IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core | 15 |
+| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core | 15 |
+| IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core | 15 |
+| IMP-24 | Trivikram Group, Nashik | 3 companies, 3 Tally companies, inter-company balances, consolidation | 3 Tally export sets | Core | 18 |
+| IMP-25 | Ksheera Valley Milk Producers, Anand | Process manufacturing, batches, short shelf life, route deliveries | Daily collection sheets | Stretch | 14 |
+| IMP-26 | Ksharam Specialty Chemicals, Vapi | Quality inspection, by-products, job work inward, a failed batch already shipped | Tally plus QC register | Stretch | 18 |
+| IMP-27 | Shilpanjali Infra Builders, Nashik | Projects, cost centres, material requests, RA bills, retention | Site stock sheets | Stretch | 14 |
+| IMP-28 | Kashida Handicraft Exports, Moradabad | USD and EUR, LUT exports, packing list, exchange gain or loss | Tally plus buyer POs | Stretch | 12 |
+| GR-B | Brown Belt grading | Unseen manufacturing case, solo | | Grading | 4 |
+
+### Black Belt: Real World. Phase 5
+| ID | Client | What it teaches | Client's data | Type | Hours |
+|---|---|---|---|---|---|
+| IMP-29 | Nirmiti Ceramics, Morbi | Rescue a half-built site: undocumented custom fields, wrong valuation | An existing messy site (built from a script) | Core | 15 |
+| IMP-30 | Aushadhalaya Pharma Distributors, Indore | Marg distributor: schemes, near-expiry returns, drug licence fields, reused batch IDs | Marg exports | Core | 18 |
+| IMP-31 | Vistarak Packaging, Daman | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | SAP B1 exports | Core | 18 |
+| IMP-32 | Sahil Crest General Trading, Dubai | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | QuickBooks exports (layout guessed) | Core | 12 |
+| IMP-33 | Suvarnabhoomi Foods, 6 plants | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Requirement workshops (role-play) | Core | 10 |
+| IMP-34 | Ushmak Boilers, Coimbatore | Engineer-to-order, milestone billing, a feature sales promised that needs code | Excel project plan | Stretch | 15 |
+| IMP-35 | Mlima Fresh Exporters, Nairobi | Horticulture exports, QuickBooks, Kenya e-invoicing needs a partner app (verify) | QuickBooks exports | Stretch | 12 |
+| IMP-36 | Ridgeway Sensorworks, Colorado | QuickBooks Online plus inventory sheet, US sales tax out of scope | QuickBooks plus Excel | Stretch | 12 |
+| IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch | 10 |
+| IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch | 10 |
+| IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch | 12 |
+| GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading | 10 |
+
+## Scenario banks
+- **Randori bank:** at least 120 cards, 10 for each of 12 kinds: discovery, scope creep, messy data, GST questions, pricing and Frappe Cloud questions (no per-user pricing), an angry owner, training and adoption, go-live incidents, partner handoff, change requests, international clients, and "Can ERPNext do this?" fit-gap.
+- **Kata bank:** the 125 Library tickets, every hypercare ticket from built cases, and quick "where would you look?" questions.
+
+## Case standard
+Every case follows IMP-01:
+- `client-pack.md` the learner reads; `coach-notes.md` the learner doesn't; data files; `build.py` that makes the files and computes every expected number.
+- Every number computed in code with assertions (trial balances balance, the client's own totals match). A second pass re-derives the totals from the files.
+- Real-looking files per `RESEARCH.md` section C, with 3 to 6 planted problems each and a "client's own total" to reconcile against. Busy, Zoho and QuickBooks layouts are guesses; say so.
+- GSTINs with valid check digits, except planted errors. Fictional PANs, phones and addresses.
+- Story dates are real weekdays in the past (ERPNext doesn't accept future-dated stock transactions; verify on the site).
+- Tax rates, codes and legal limits are practice values unless checked against a primary source: mark VERIFY.
+- Plain words, no em dashes.

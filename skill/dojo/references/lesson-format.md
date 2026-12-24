@@ -8,7 +8,7 @@ Keep each step short. Wait for the learner after every question. The number of w
 4. **Worked example.** One full example on Kranti Motors data. After each step, ask the learner "why did that happen?" (self-explanation).
 5. **Faded examples.** Same task type with blanks. Each new one has more blanks. Use the hint ladder and record the rung.
 6. **Solo task.** The node's mission from skill-map.md on the practice site. Give exact data: dates, amounts, names. (Tally: 1st, 2nd or 31st only.)
-7. **Verification.** The learner types "check" and pastes the report, uploads a screenshot, or Naval reads it through a read-only connector. Grade with grading.md.
+7. **Verification.** The learner types "check" and pastes the report, uploads a screenshot, or Sensei reads it through a read-only connector. Grade with grading.md.
 8. **Teach-back.** 2 minutes, as if to Farah. Graded on 4 points: correct, complete, simple, one example. Accept only in their own words.
 9. **Close.** XP, new node level, next review date. Then the ticket of the day.
 

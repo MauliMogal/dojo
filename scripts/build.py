@@ -6,9 +6,9 @@ Run from the repo root:  python3 scripts/build.py
 It does four things:
 1. Copies the roadmap files from project/ into app/data/, so the app and the
    Claude project always use the same content.
-2. Builds dist/naval-app.html: the app as ONE file, with the data inside it.
+2. Builds dist/dojo-app.html: the app as ONE file, with the data inside it.
    This is the easiest file to turn into a Claude artifact.
-3. Zips the skill into dist/naval-skill.zip, ready to upload to Claude.
+3. Zips the skill into dist/dojo-skill.zip, ready to upload to Claude.
 4. Checks the content: no em dashes, unique case IDs, every case and
    prerequisite points to a real node.
 Exit code 1 if a check fails.
@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = ROOT / "project"
 APP = ROOT / "app"
 DIST = ROOT / "dist"
-SKILL = ROOT / "skill" / "naval"
+SKILL = ROOT / "skill" / "dojo"
 DATA_FILES = ["skill-map", "levels", "weights", "world-bible", "case-bank"]
 
 problems = []
@@ -64,17 +64,17 @@ else:
     i = html.index(marker)
     i = html.index(">", i) + 1
     out = html[:i] + "\n" + shim + html[i:]
-    pic = APP / "naval.jpg"
-    if pic.exists():  # the one-file app carries Naval's portrait inside it
+    pic = APP / "dojo.jpg"
+    if pic.exists():  # the one-file app carries the Dojo icon inside it
         import base64
-        out = out.replace("naval.jpg", "data:image/jpeg;base64," + base64.b64encode(pic.read_bytes()).decode())
+        out = out.replace("dojo.jpg", "data:image/jpeg;base64," + base64.b64encode(pic.read_bytes()).decode())
     DIST.mkdir(exist_ok=True)
-    (DIST / "naval-app.html").write_text(out, encoding="utf-8")
+    (DIST / "dojo-app.html").write_text(out, encoding="utf-8")
 
-# 3. Skill zip (folder "naval" at the top of the zip)
+# 3. Skill zip (folder "dojo" at the top of the zip)
 for p in SKILL.rglob("*.md"):
     check_text(p)
-zpath = DIST / "naval-skill.zip"
+zpath = DIST / "dojo-skill.zip"
 if zpath.exists():
     zpath.unlink()
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -100,7 +100,7 @@ for p in list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md")):
     check_text(p)
 
 print(f"nodes {len(nodes)}, cases {len(cases)}")
-print(f"wrote app/data/*.md, {(DIST / 'naval-app.html').relative_to(ROOT)}, {zpath.relative_to(ROOT)}")
+print(f"wrote app/data/*.md, {(DIST / 'dojo-app.html').relative_to(ROOT)}, {zpath.relative_to(ROOT)}")
 if problems:
     print("\nPROBLEMS:")
     for p in problems:

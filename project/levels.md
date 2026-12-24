@@ -8,8 +8,8 @@ No dates. Move as fast as you pass.
 Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered). "Game level" is L1 to L5. XP ranks (Trainee to Plant Head) are separate and just for fun.
 
 ## How each level works
-1. Naval teaches the level's nodes in path order, Core first inside each track.
-2. Every session: reviews first, one node, one ticket. See the naval skill.
+1. Sensei teaches the level's nodes in path order, Core first inside each track.
+2. Every session: reviews first, one node, one ticket. See the dojo skill.
 3. When every node in the level hits its target, the exit exam opens.
 4. Failed exam: drill the weak nodes, retake after 7 days.
 
@@ -80,7 +80,7 @@ Words: "node level" is 0 to 4 (Unseen, Introduced, Practiced, Proven, Mastered).
 - TAL-01 to TAL-03 to level 1 (read a Tally trial balance and ledgers)
 - MIG starts in L4, after the CAP-02 go-live plan
 
-**The implementation (whole task):** Naval plays Farah and the project champion (see world-bible.md). Each phase needs its output and a sign-off before the next opens:
+**The implementation (whole task):** Sensei plays Farah and the project champion (see world-bible.md). Each phase needs its output and a sign-off before the next opens:
 - Initiation: kickoff, champion, escalation matrix, priorities, staging and production sites.
 - Process mapping: setup checklist, module settings, master data templates, scenario mapping, gap document with sign-off.
 - Implementation: data migration, users and permissions, print formats, custom fields, workflows, training, openings (accounting, stock, AP and AR).

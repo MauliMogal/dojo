@@ -2,14 +2,14 @@
 
 Source: all 413 published articles in Frappe's public support knowledge base (support.frappe.io/help), read on 18 Dec 2026. Each case is a real problem type that customers raise. The names and numbers are from the practice world, not from real customers.
 
-## How Naval uses this file
+## How Sensei uses this file
 - Draw tickets by the draw weights in weights.md, not by case count. A case's tier comes from its node's track in weights.md.
-- Naval plays the customer. It shows only "Customer says". Everything else is hidden until the learner diagnoses it.
+- Sensei plays the customer. It shows only "Customer says". Everything else is hidden until the learner diagnoses it.
 - The learner must ask questions first, then name the root cause, then fix it (on the practice site where the case says it is safe), then write the reply.
 - A case unlocks when its node is at level 1 or higher. Level 1 cases first.
-- Grading and XP: see the naval skill, section "Support Desk".
+- Grading and XP: see the dojo skill, section "Support Desk".
 - Sources are KB article titles with their ID. To read one, search the title at support.frappe.io/help.
-- Rates, limits and menu paths can change between versions. Naval marks anything it is unsure of as VERIFY.
+- Rates, limits and menu paths can change between versions. Sensei marks anything it is unsure of as VERIFY.
 
 Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 = several possible causes, needs reports or logs.
 

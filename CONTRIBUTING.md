@@ -49,4 +49,4 @@ After any change, run:
 python3 scripts/build.py
 ```
 
-It copies `project/` into `app/data/`, rebuilds `dist/naval-app.html` and `dist/naval-skill.zip`, and checks the content: no em dashes, unique case IDs, and every case and prerequisite points to a real node. Commit the rebuilt files with your change.
+It copies `project/` into `app/data/`, rebuilds `dist/dojo-app.html` and `dist/dojo-skill.zip`, and checks the content: no em dashes, unique case IDs, and every case and prerequisite points to a real node. Commit the rebuilt files with your change.

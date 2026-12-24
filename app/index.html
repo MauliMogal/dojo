@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naval</title>
+<title>Dojo</title>
 <meta name="claude:search" content="A personal Frappe learning app styled like a Frappe product, with a sidebar, list views and quiet gray cards. The learner runs daily sessions with an AI coach, works through a map of skills grouped by track, solves practice support tickets, fights boss rounds and takes level exams. Progress saves automatically and is shared with the learner's Claude chats. Looks like Frappe Helpdesk or Frappe CRM.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ aside{background:var(--side);border-right:1px solid var(--line);display:flex;fle
 </style>
 <div class="app">
 <aside id="side">
-  <div class="who"><span class="logo" id="navLogo">N</span><span><b>Naval</b><small>Frappe coach</small></span></div>
+  <div class="who"><span class="logo" id="navLogo">D</span><span><b>Dojo</b><small>Coach: Sensei</small></span></div>
   <button class="nav" data-view="today" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
   <button class="nav" data-view="map"><svg class="i" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map<span class="cnt" id="cMap"></span></button>
   <button class="nav" data-view="tickets"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Tickets<span class="cnt" id="cTk"></span></button>
@@ -229,9 +229,9 @@ button.lrow:hover{background:var(--g1)}
         <p class="muted" id="meMsg" style="margin:8px 0 0;font-size:12.5px">Your photo shows next to your answers in sessions.</p>
         <input type="file" id="meFile" accept="image/*" hidden>
       </div></div>
-      <div class="box"><div class="bh"><h3>Shared with your Learn chats</h3><span class="b" id="syncBadge">Checking</span></div><div class="bb"><p>Your progress lives in this app's save file. Naval in your Learn project chats reads and writes the same file, so both always match. Nothing to copy.</p><p class="muted" style="margin:0;font-size:12.5px">Save file: document naval/state in this app. Put this app's link in your Learn project instructions as "My Naval app: &lt;link&gt;" so chats use the same file.</p></div></div>
-      <div class="box"><div class="bh"><h3>Teach me anything</h3></div><div class="bb"><p>Ask about any ERPNext or Frappe topic. Naval finds it on the map, or adds it.</p><button class="btn p" id="mTeach">Open a free session</button></div></div>
-      <div class="box"><div class="bh"><h3>Install</h3></div><div class="bb"><p id="instTxt">Install Naval as a desktop app from the Claude desktop app. On your phone, open it from Artifacts in the Claude app.</p><button class="btn p" id="instBtn" hidden>Install as app</button></div></div>
+      <div class="box"><div class="bh"><h3>Shared with your Learn chats</h3><span class="b" id="syncBadge">Checking</span></div><div class="bb"><p>Your progress lives in this app's save file. Sensei in your Learn project chats reads and writes the same file, so both always match. Nothing to copy.</p><p class="muted" style="margin:0;font-size:12.5px">Save file: document naval/state in this app. Put this app's link in your Learn project instructions as "My Dojo app: &lt;link&gt;" so chats use the same file.</p></div></div>
+      <div class="box"><div class="bh"><h3>Teach me anything</h3></div><div class="bb"><p>Ask about any ERPNext or Frappe topic. Sensei finds it on the map, or adds it.</p><button class="btn p" id="mTeach">Open a free session</button></div></div>
+      <div class="box"><div class="bh"><h3>Install</h3></div><div class="bb"><p id="instTxt">Install Dojo as a desktop app from the Claude desktop app. On your phone, open it from Artifacts in the Claude app.</p><button class="btn p" id="instBtn" hidden>Install as app</button></div></div>
       <div class="box"><div class="bh"><h3>Import progress.md</h3></div><div class="bb"><p>One-time move from the old file. Levels are merged, never lowered.</p><textarea id="impTxt" aria-label="Paste progress.md"></textarea><div class="r" style="margin-top:10px"><button class="btn" id="impBtn">Import</button><span id="impMsg" class="muted"></span></div></div></div>
       <div class="box"><div class="bh"><h3>Backup</h3></div><div class="bb"><p>A plain-text copy of your progress, for safekeeping.</p><div class="r"><button class="btn" id="expBtn">Copy progress.md</button></div><textarea id="expTxt" hidden aria-label="Exported progress" style="margin-top:10px"></textarea></div></div>
       <div class="box"><div class="bh"><h3>Reset</h3></div><div class="bb"><p>Wipes all progress. Copy a backup first.</p><div class="r"><button class="btn danger" id="resetBtn">Reset progress</button><button class="btn danger" id="resetYes" hidden>Yes, wipe everything</button></div></div></div>
@@ -556,7 +556,7 @@ function adopt(remote){
 }
 
 // ---------- the coach ----------
-const RULES=`You are Naval, the Frappe coach inside this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "Kranti Motors (Learn)", an electric scooter maker from the world bible. If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
+const RULES=`You are Sensei, the Frappe coach inside Dojo, this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "Kranti Motors (Learn)", an electric scooter maker from the world bible. If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
 
 STYLE: plain English, short sentences, no em dashes, Indian terms, rupees. About 120 words per reply at most. One step at a time, then stop and wait. Use **bold** sparingly and \`backticks\` for DocType names. Bullet lines start with "- ".
 
@@ -686,7 +686,7 @@ $('#feed').addEventListener('keydown',e=>{if(!FORM)return;const x=e.target;
 function renderFeed(force){
   if(!SES)return;const f=$('#feed');
   const near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160;
-  f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me">${meAv()}<div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg">${navAv()}<div class="mb"><div class="mh">Naval</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
+  f.innerHTML=SES.msgs.filter(m=>!m.hidden).map(m=>m.role=='user'?`<div class="msg me">${meAv()}<div class="mb"><div class="mh">You</div><div class="txt">${esc(m.content)}${m.img?' <span class="b">Screenshot</span>':''}</div></div></div>`:`<div class="msg">${navAv()}<div class="mb"><div class="mh">Sensei</div><div class="txt">${clean(m.content)?md(clean(m.content)):'<span class="think">Thinking</span>'}</div></div></div>`).join('');
   const lastM=SES.msgs[SES.msgs.length-1];let F=null;
   if(lastM&&lastM.role=='assistant'&&lastM.content&&!busy){F=formSpec(lastM,SES.msgs.length-1);if(F)f.insertAdjacentHTML('beforeend',formHtml(F))}
   if(near)f.scrollTop=f.scrollHeight;
@@ -698,7 +698,7 @@ function renderFeed(force){
 async function ask(text,opt={}){
   if(busy||!SES)return;const ses=SES;
   if(!sample)sample=await claude.use('sample');
-  if(!sample){SES.msgs.push({role:'assistant',content:"I can't reach Claude from this view. Open Naval inside Claude and try again."});renderFeed();return}
+  if(!sample){SES.msgs.push({role:'assistant',content:"I can't reach Claude from this view. Open Dojo inside Claude and try again."});renderFeed();return}
   if(SES!==ses)return;busy=true;
   ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,img:!!opt.image});ses.msgs.push({role:'assistant',content:''});renderFeed(true);saveLive(ses);
   const sys=RULES+(PROF.name?'\nThe learner wants to be called '+PROF.name+'.':'')+'\n\n'+stateBrief()+'\n\n'+modeBrief()+'\n\nWORLD BIBLE:\n'+WB;
@@ -708,7 +708,7 @@ async function ask(text,opt={}){
     const o={cache:false,onText:({text})=>{ses.msgs[ses.msgs.length-1].content=text;if(SES===ses)renderFeed()}};
     if(opt.image){let lim=null;try{lim=await sample.limits()}catch(e){}if(lim&&lim.images)o.images=[opt.image];else msgs[msgs.length-1].content+=' (A screenshot could not be attached here. Ask me to paste the report as text.)'}
     const res=await sample(msgs,o);ses.msgs[ses.msgs.length-1].content=res.text;busy=false;applyTags(res.text);
-  }catch(e){ses.msgs[ses.msgs.length-1].content=e&&e.code=='rate_limited'?'Too many requests. Give it a minute, then send again.':e&&e.code=='not_granted'?'Naval needs permission to use Claude. Allow it when asked, then send again.':'That did not go through. Send again.';busy=false}
+  }catch(e){ses.msgs[ses.msgs.length-1].content=e&&e.code=='rate_limited'?'Too many requests. Give it a minute, then send again.':e&&e.code=='not_granted'?'Dojo needs permission to use Claude. Allow it when asked, then send again.':'That did not go through. Send again.';busy=false}
   saveLive(ses);
   if(SES===ses)renderFeed();
 }
@@ -745,7 +745,7 @@ function importProgress(txt){let n=0;
   const gl=txt.match(/Game level:\s*L(\d)/i);if(gl&&+gl[1]>S.game)S.game=+gl[1];
   for(const m of txt.matchAll(/\b(C\d{2,3})\b[^\n]*?\b(\d{1,2})\s*\/\s*10/g)){if(BYC[m[1]]&&!S.cases[m[1]]){const s=+m[2];S.cases[m[1]]={s,r:0,d:today(),due:addDays(s>=8?7:1)}}}
   return n}
-function exportProgress(){const L=['# PROGRESS (copy of the Naval app save file)','Updated: '+today(),'Game level: L'+S.game+' '+LVL[Math.min(S.game,5)].n,'Rank: '+rank()+' | XP: '+S.xp+' | Streak: '+streak()+' days','','## Node levels (0 Unseen, 1 Introduced, 2 Practiced, 3 Proven, 4 Mastered)'];
+function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)','Updated: '+today(),'Game level: L'+S.game+' '+LVL[Math.min(S.game,5)].n,'Rank: '+rank()+' | XP: '+S.xp+' | Streak: '+streak()+' days','','## Node levels (0 Unseen, 1 Introduced, 2 Practiced, 3 Proven, 4 Mastered)'];
   for(const n of NODES){const o=S.nodes[n.id];L.push(n.id+': '+(o?o.l:0)+(o&&o.due?' | next review '+o.due:''))}
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
   L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));return L.join('\n')}
@@ -829,8 +829,8 @@ async function loadLive(){if(!db)return;
     if(!liveUnsub)liveUnsub=db.collection('live').onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 
-// ---------- pictures: Naval and you ----------
-const navAv=()=>NAVIMG?'<img class="av" src="naval.jpg" alt="">':'<span class="av">N</span>';
+// ---------- pictures: Sensei and you ----------
+const navAv=()=>NAVIMG?'<img class="av" src="dojo.jpg" alt="">':'<span class="av">D</span>';
 const myName=()=>PROF.name||DEFAULT_NAME||'You';
 const meAv=()=>PROF.photo?`<img class="av" src="/_blob/${esc(PROF.photo)}" alt="">`:`<span class="av">${esc(myName().charAt(0).toUpperCase())}</span>`;
 function renderMe(){const pic=$('#mePic');if(!pic)return;
@@ -839,7 +839,7 @@ function renderMe(){const pic=$('#mePic');if(!pic)return;
   $('#meRemove').hidden=!PROF.photo;if(document.activeElement!==$('#meName'))$('#meName').value=PROF.name||'';if(SES)renderFeed()}
 async function saveProfile(){try{localStorage.setItem('naval-profile',JSON.stringify(PROF))}catch(e){}renderMe();if(db&&loaded){try{await db.doc('naval/profile').set(PROF)}catch(e){}}}
 $('#meSave').onclick=()=>{PROF.name=$('#meName').value.trim().slice(0,40);saveProfile();$('#meMsg').textContent='Name saved.'};
-$('#mePhoto').onclick=()=>{if(!assets){$('#meMsg').textContent="Photo upload isn't available in this view. Open Naval in Claude on the web or the desktop app.";return}$('#meFile').click()};
+$('#mePhoto').onclick=()=>{if(!assets){$('#meMsg').textContent="Photo upload isn't available in this view. Open Dojo in Claude on the web or the desktop app.";return}$('#meFile').click()};
 $('#meFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   $('#meMsg').textContent='Uploading';
   try{const url=URL.createObjectURL(f);const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
@@ -850,9 +850,9 @@ $('#meFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.targ
     $('#meMsg').textContent='Photo saved. It shows next to your answers.'}
   catch(err){$('#meMsg').textContent="That photo didn't upload. Try a JPG or PNG under 10 MB."}};
 $('#meRemove').onclick=async()=>{const old=PROF.photo;PROF.photo=null;await saveProfile();if(old&&assets)assets.delete(old).catch(()=>{});$('#meMsg').textContent='Photo removed.'};
-const navPic=new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='naval.jpg'});
-navPic.then(im=>{if(!im)return;NAVIMG=true;const l=$('#navLogo');if(l){const x=document.createElement('img');x.className='logo';x.id='navLogo';x.alt='';x.src='naval.jpg';l.replaceWith(x)}if(SES)renderFeed()});
-function drawLetterIcon(g){g.fillStyle='#171717';g.beginPath();g.roundRect?g.roundRect(18,18,220,220,50):g.rect(18,18,220,220);g.fill();g.fillStyle='#fff';g.font='600 140px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',128,136)}
+const navPic=new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='dojo.jpg'});
+navPic.then(im=>{if(!im)return;NAVIMG=true;const l=$('#navLogo');if(l){const x=document.createElement('img');x.className='logo';x.id='navLogo';x.alt='';x.src='dojo.jpg';l.replaceWith(x)}if(SES)renderFeed()});
+function drawLetterIcon(g){g.fillStyle='#171717';g.beginPath();g.roundRect?g.roundRect(18,18,220,220,50):g.rect(18,18,220,220);g.fill();g.fillStyle='#fff';g.font='600 140px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('D',128,136)}
 async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im=await navPic;
   try{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');const m=18,r=50,w=256-2*m;
     if(im){g.save();g.beginPath();g.roundRect?g.roundRect(m,m,w,w,r):g.rect(m,m,w,w);g.clip();g.drawImage(im,m,m,w,w);g.restore();
@@ -887,14 +887,14 @@ async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im
   const deskP=claude.use('desktop');deskP.then(setDock).catch(()=>{});
   {const mic=$('#mic'),note=$('#micNote');mic.hidden=false;mic.title='Voice typing';
     mic.onclick=()=>{const touch=matchMedia('(pointer:coarse)').matches;note.hidden=false;
-      note.textContent=touch?'Tap the mic key on your keyboard to talk. Your words go into the answer box.':"Voice typing isn't offered in this window. Use your Mac's dictation instead: press the Fn (globe) key twice, then speak. Or open Naval from Artifacts in the main Claude window to use the Mic button.";
+      note.textContent=touch?'Tap the mic key on your keyboard to talk. Your words go into the answer box.':"Voice typing isn't offered in this window. Use your Mac's dictation instead: press the Fn (globe) key twice, then speak. Or open Dojo from Artifacts in the main Claude window to use the Mic button.";
       $('#inp').focus()}}
   dict=await claude.use('dictation');
   if(dict){const mic=$('#mic'),inp=$('#inp'),note=$('#micNote');mic.hidden=false;let st='idle',base='',tm=0,wd=0;
-    const MSG={not_granted:"The mic is blocked for Naval. Open this app's Permissions menu and allow dictation. On a Mac, also open System Settings, then Privacy and Security, then Microphone, and turn on Claude.",
+    const MSG={not_granted:"The mic is blocked for Dojo. Open this app's Permissions menu and allow dictation. On a Mac, also open System Settings, then Privacy and Security, then Microphone, and turn on Claude.",
       dismissed:'You closed the mic question. Press Mic again and choose Allow.',
-      unavailable:"Voice typing isn't offered in this window. Open Naval from Artifacts in the main Claude window, or use your Mac's dictation: press the Fn (globe) key twice, then speak.",
-      nostart:"The mic didn't start. If Claude asked to use the mic, choose Allow there and press Mic again. If nothing asked, this window can't take voice typing: open Naval from Artifacts in the main Claude window, or use your Mac's dictation (press the Fn or globe key twice, then speak).",
+      unavailable:"Voice typing isn't offered in this window. Open Dojo from Artifacts in the main Claude window, or use your Mac's dictation: press the Fn (globe) key twice, then speak.",
+      nostart:"The mic didn't start. If Claude asked to use the mic, choose Allow there and press Mic again. If nothing asked, this window can't take voice typing: open Dojo from Artifacts in the main Claude window, or use your Mac's dictation (press the Fn or globe key twice, then speak).",
       rate_limited:'The mic is busy right now. Try again in a few seconds.',
       upstream_error:'The mic or the speech service failed. Check that your mic works, then press Mic again.',
       time_limit:'Stopped after 60 minutes. Press Mic to go on.',
@@ -922,7 +922,7 @@ async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im
   try{
     const st=await desk?.install?.state();
     if(st=='available'||(st=='installed'&&desk.install.open)){const b=$('#instBtn');b.hidden=false;b.textContent=st=='installed'?'Open the app':'Install as app';b.onclick=()=>desk.install[st=='installed'?'open':'request']().catch(()=>{})}
-    else if(st=='installed')$('#instTxt').textContent='Naval is installed on this computer. Open it from your apps.';
+    else if(st=='installed')$('#instTxt').textContent='Dojo is installed on this computer. Open it from your apps.';
   }catch(e){}
   addEventListener('claude:export',e=>e.detail.setRows('#caseList',CASES.map(c=>({Case:c.id,Station:c.node,Level:c.diff,Customer:c.say,Score:S.cases[c.id]?S.cases[c.id].s:''}))));
 })();

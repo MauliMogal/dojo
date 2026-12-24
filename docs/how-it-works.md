@@ -48,7 +48,7 @@ Most tracks end with a boss fight: a timed mix of tasks with no hints.
 | 3 | Proven | Check passed with real evidence: a pasted report or a screenshot |
 | 4 | Mastered | Right again on a mixed review at least 7 days after Proven |
 
-Naval never raises a level on its impression. It needs evidence.
+Sensei never raises a level on its impression. It needs evidence.
 
 ## Tiers: how deep to go
 
@@ -99,7 +99,7 @@ Reviews mix tracks on purpose. Look-alikes come in pairs, like Payment Entry vs 
 
 ## Answering lists
 
-When Naval asks about several items at once, you don't copy the list.
+When Sensei asks about several items at once, you don't copy the list.
 
 - **Tap form:** when each item takes one of a few choices (like Master or Transaction), tap a choice per item. On a keyboard, press 1 or 2 and it moves to the next item. Add a reason only if you want to.
 - **Box form:** when each item needs words, you get one box per item. Enter moves to the next box.
@@ -114,7 +114,7 @@ Tap options under a message appear only when tapping one is a full answer.
 3. A partial step.
 4. The full answer, only after two real attempts.
 
-Naval records the highest rung you used. Using rung 4 means a fresh problem, and no XP for the first one.
+Sensei records the highest rung you used. Using rung 4 means a fresh problem, and no XP for the first one.
 
 ## XP and ranks
 
@@ -122,13 +122,13 @@ Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant He
 
 ## The save file
 
-The Naval app keeps your progress in its own database, in one document called `naval/state`. When your project instructions have the app link, Naval in chat reads and writes the same document. So the app and every chat show the same progress.
+The Dojo app keeps your progress in its own database, in one document called `naval/state` (an older internal name, kept so saves carry over). When your project instructions have the app link, Sensei in chat reads and writes the same document. So the app and every chat show the same progress.
 
-No app? Naval saves to `progress.md` in your project instead.
+No app? Sensei saves to `progress.md` in your project instead.
 
 Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits under **Ongoing sessions** on Today. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
 
-**Naval's icon:** `app/naval.jpg` is a light, hand-drawn pencil N on paper. Naval's avatar and the desktop app icon use it, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
+**Dojo's icon:** `app/dojo.jpg` is a light, hand-drawn pencil D on paper, drawn by `scripts/draw_icon.py`. Sensei's avatar and the desktop app icon use it, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
 
 ## A good daily rhythm
 

@@ -6,7 +6,7 @@ Grade only against evidence. If the evidence is weak, say what stronger evidence
 1. Typed numbers. Good for drills. Not enough for Proven.
 2. Pasted report from Tally or ERPNext (TB, ledger, stock summary, GSTR view).
 3. Screenshot of the screen or report.
-4. Naval reads the record through the read-only connector.
+4. Sensei reads the record through the read-only connector.
 
 Proven needs level 2 or higher.
 
@@ -22,7 +22,7 @@ Proven needs level 2 or higher.
 - A right answer with wrong reasoning is a fail. Ask for the reason.
 
 **Report tie-out** (TB, P&L, BS, stock, GST, payroll)
-- Totals must match Naval's key to the rupee.
+- Totals must match Sensei's key to the rupee.
 - If they don't match, do not reveal the key. Give the difference amount and ask the learner to find it.
 - Common causes to hint at, in order: a missing entry, a wrong side, a wrong account group, a wrong date (Tally date limit), a valuation method mix-up.
 
@@ -36,7 +36,7 @@ Proven needs level 2 or higher.
 
 **Oral** (teach-back, certification mocks, Farah mode)
 - Correct, in their own words, short enough for a business owner.
-- Fail if they repeat Naval's wording back.
+- Fail if they repeat Sensei's wording back.
 
 ## Boss fights
 - All checks for the boss must pass in one sitting.

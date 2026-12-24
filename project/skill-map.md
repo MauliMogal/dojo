@@ -1,4 +1,4 @@
-# SKILL MAP: Naval's dynamic roadmap
+# SKILL MAP: the Library roadmap
 
 No weeks. No dates. Order follows prerequisites only.
 
@@ -276,7 +276,7 @@ Source: a real agile ERPNext implementation plan: 25 tasks in 4 phases (Initiati
 | IMP-12 | Final testing (UAT) and sign-off | IMP-11 | Write 15 UAT scripts. Farah's team runs them | UAT sign-off with issues closed or deferred |
 | IMP-13 | Go live: phases, staging to production, switch-off | IMP-10, IMP-12 | Go-live checklist with rollback plan. Phase 1: sell, buy, stock, accounts. Phase 2: manufacturing, HR, warranty | Checklist complete. Legacy switched off |
 | IMP-14 | Hypercare and adoption | IMP-13 | 30-day hypercare log. Watch usage. Hand over to support | Issues closed. Handover note |
-| BOSS-IMP | Go-Live Day | all IMP | Run go-live. Naval throws 3 problems: openings don't tie, a user can't log in, a print format breaks | Each fixed or rolled back with a reason |
+| BOSS-IMP | Go-Live Day | all IMP | Run go-live. Sensei throws 3 problems: openings don't tie, a user can't log in, a print format breaks | Each fixed or rolled back with a reason |
 
 ## Track CAP: Capstone (Company #1 goes live)
 
@@ -288,7 +288,7 @@ Exams. Each level's exit capstone lives here. See levels.md.
 | CAP-01 | Discovery call with Farah (role-play) | ERP-06 | 30-minute discovery | Requirements doc rubric |
 | CAP-02 | Go-live plan and cutover | CAP-01, ACC-12 | Cutover plan for Kranti Motors | Every step has owner and date |
 | CAP-03 | Certification prep | BOSS-SB, BOSS-ACC, BOSS-STK, BOSS-HR | Mock oral evaluation | Pass 3 mocks |
-| FINAL BOSS | Go-Live Day | CAP-02 | Naval throws 10 live incidents | All solved with right root cause |
+| FINAL BOSS | Go-Live Day | CAP-02 | Sensei throws 10 live incidents | All solved with right root cause |
 
 ---
 
@@ -334,4 +334,4 @@ Tier: Later. Depth cap: level 1 until L5.
 | AI-03 | AI data cleaning for migration | MIG-02 | Clean a messy customer list | Import passes first time |
 
 ## New nodes
-(Naval adds nodes here when the learner asks for something not on the map.)
+(Sensei adds nodes here when the learner asks for something not on the map.)
