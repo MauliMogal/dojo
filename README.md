@@ -34,8 +34,9 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | Part | Status |
 |---|---|
 | Course plan and research | Done |
-| **White Belt** (IMP-01 to IMP-06 and the grading) | Done, 7 of 44. Built and checked on paper, not yet run on a real site |
-| Yellow, Green, Brown and Black Belts | Being built, one belt ahead of the learner |
+| **White Belt** (IMP-01 to IMP-06 and the grading) | Done. Built and checked on paper, not yet run on a real site |
+| **Yellow Belt** (IMP-07 to IMP-11 and the grading) | Done. Built and checked on paper, not yet run on a real site |
+| Green, Brown and Black Belts | Being built, one belt ahead of the learner. 13 of 44 done |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [40 quick looks](course/kata.md), plus Library and hypercare tickets |
 | Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library |
@@ -52,6 +53,17 @@ The White Belt cases:
 | [IMP-05 Tarangini Day Care](course/cases/IMP-05-tarangini-day-care) | Day care | Frappe HR, leave, payroll |
 | [IMP-06 Kesarvan Cafe](course/cases/IMP-06-kesarvan-cafe) | Cafe | POS, recipes, daily closing (stretch) |
 | [White Belt grading](course/cases/GR-W-white-belt-grading) | Unseen | Solo, timed, scored |
+
+The Yellow Belt cases:
+
+| Case | The client | You learn |
+|---|---|---|
+| [IMP-07 Bhavyam Electricals](course/cases/IMP-07-bhavyam-electricals) | Distributor on Tally | A move in the middle of the year, bill by bill |
+| [IMP-08 Tantuvika Handloom](course/cases/IMP-08-tantuvika-handloom) | Boutique on a Google Sheet | Sizes and colours, a shop and a fair |
+| [IMP-09 Ekansh Pipes](course/cases/IMP-09-ekansh-pipes) | Pipe trader on Busy | Codes, two price lists, goods and their papers |
+| [IMP-10 Arogyadhan Medicals](course/cases/IMP-10-arogyadhan-medicals) | Pharmacy on Marg | Batches, expiry, loose tablets, a recall |
+| [IMP-11 Saptak Digital](course/cases/IMP-11-saptak-digital) | Agency on Zoho Books | Projects, hours, dollars, monthly fees |
+| [Yellow Belt grading](course/cases/GR-Y-yellow-belt-grading) | Unseen | Old books, solo, scored |
 
 ## Set it up
 

@@ -162,7 +162,115 @@ class Stock:
         return sum(l[0] * l[1] for (i, w), q in self.q.items() if wh in (None, w) for l in q)
 
 
+# ------------------------------------------------------------------ a trading company's books
+class Books:
+    """Ledger plus FIFO stock, posted the way ERPNext does with perpetual inventory.
+
+    gst: item -> GST %, or a function of (item, rate) when the GST depends on the price. Items not in `stock_items` are services (no stock, no cost).
+    Lines are (item, qty, rate) or (item, qty, rate, warehouse).
+    """
+
+    def __init__(self, gst, stock_items=None, warehouse='Stores', income='Sales', expense=None):
+        self.L, self.S = Ledger(), Stock()
+        self.gst, self.wh, self.income = gst, warehouse, income
+        self.stock_items = set(gst if stock_items is None else stock_items)
+        self.expense = expense or {}  # service item -> expense account when bought
+
+    def opening_stock(self, d, name, lines, against='Temporary Opening'):
+        v = sum(self.S.add(l[0], l[3] if len(l) > 3 else self.wh, l[1], l[2]) for l in lines)
+        self.L.post(d, name, [('Stock In Hand', v), (against, -v)])
+        return v
+
+    def _totals(self, lines, inter):
+        net, by = D(0), {}
+        for l in lines:
+            a = D(l[1]) * D(l[2])
+            r = self.gst(l[0], D(l[2])) if callable(self.gst) else self.gst[l[0]]
+            net += a
+            by[r] = by.get(r, D(0)) + a
+        tax = {}
+        for r, a in by.items():
+            for k, v in gst_split(a, r, inter).items():
+                tax[k] = tax.get(k, D(0)) + v
+        return net, {k: v for k, v in tax.items() if v}
+
+    def _whole(self, name, total):
+        assert total == int(total), f'{name}: total {total} is not whole rupees'
+
+    def buy(self, d, name, supplier, lines, inter=False, ret=False, credit=True):
+        sign = -1 if ret else 1
+        net, tax = self._totals(lines, inter)
+        if not credit:
+            net, tax = net, {}
+        total = net + sum(tax.values())
+        self._whole(name, total)
+        post = [('Creditors', -sign * total, supplier)] + [(f'Input Tax {k}', sign * v) for k, v in tax.items()]
+        for l in lines:
+            item, q, r, wh = l[0], l[1], l[2], l[3] if len(l) > 3 else self.wh
+            a = D(q) * D(r)
+            if item in self.stock_items:
+                if ret:
+                    assert self.S.issue(item, wh, q) == a, f'{name}: return at another rate'
+                else:
+                    self.S.add(item, wh, q, r)
+                post.append(('Stock In Hand', sign * a))
+            else:
+                post.append((self.expense[item], sign * a))
+        self.L.post(d, name, post)
+        return {'net': net, **tax, 'gst': sum(tax.values()), 'total': total}
+
+    def sell(self, d, name, customer, lines, inter=False, ret=False, cost_rate=None):
+        """ret=True needs cost_rate: item -> value per unit when it comes back into stock."""
+        sign = -1 if ret else 1
+        net, tax = self._totals(lines, inter)
+        total = net + sum(tax.values())
+        self._whole(name, total)
+        cost = D(0)
+        for l in lines:
+            item, q, wh = l[0], l[1], l[3] if len(l) > 3 else self.wh
+            if item in self.stock_items:
+                cost += self.S.add(item, wh, q, cost_rate[item]) if ret else self.S.issue(item, wh, q)
+        self.L.post(d, name, [('Debtors', sign * total, customer), (self.income, -sign * net)]
+                    + [(f'Output Tax {k}', -sign * v) for k, v in tax.items()]
+                    + [('Cost of Goods Sold', sign * cost), ('Stock In Hand', -sign * cost)])
+        return {'net': net, **tax, 'gst': sum(tax.values()), 'total': total, 'cost': cost}
+
+    def receive(self, d, customer, amount, account):
+        self.L.post(d, f'Receipt {customer}', [(account, amount), ('Debtors', -D(amount), customer)])
+
+    def pay(self, d, supplier, amount, account):
+        self.L.post(d, f'Payment {supplier}', [('Creditors', amount, supplier), (account, -D(amount))])
+
+    def journal(self, d, name, lines):
+        self.L.post(d, name, lines)
+
+    def adjust(self, d, item, qty, wh=None, against='Stock Adjustment'):
+        """Stock Reconciliation: qty is the change (minus for missing)."""
+        assert qty < 0, 'only shortages here'
+        v = self.S.issue(item, wh or self.wh, -qty)
+        self.L.post(d, 'Stock Reconciliation', [(against, v), ('Stock In Hand', -v)])
+        return v
+
+    def snap(self, asof):
+        """Trial balance and the usual answers, as on a date. Call it right after the last posting of that day."""
+        tb = self.L.tb(asof)
+        assert tb.get('Stock In Hand', D(0)) == self.S.value(), 'stock ledger and books differ'
+        return {'tb': tb, 'total': self.L.tb_total(asof), 'ar': self.L.party('Debtors', asof), 'ap': self.L.party('Creditors', asof),
+                'debtors': tb.get('Debtors', D(0)), 'creditors': -tb.get('Creditors', D(0)), 'stock': self.S.value()}
+
 # ------------------------------------------------------------------ files
+def md_tb(tb, order=None):
+    """A trial balance as markdown rows: | Account | Dr | Cr |."""
+    keys = order or sorted(tb, key=lambda a: (tb[a] < 0, -abs(tb[a])))
+    rows = [f"| {a} | {inr(tb[a]) if tb[a] > 0 else ''} | {inr(-tb[a]) if tb[a] < 0 else ''} |" for a in keys]
+    return '\n'.join(['| Account | Dr | Cr |', '|---|---|---|'] + rows)
+
+
+def md_party(d):
+    """Party balances in one line, largest first."""
+    return '; '.join(f'{p} {inr(abs(v))}' for p, v in sorted(d.items(), key=lambda x: -abs(x[1])))
+
+
 def outdir():
     """files/ next to the build script, or the folder given on the command line."""
     here = os.path.dirname(os.path.abspath(sys.argv[0]))

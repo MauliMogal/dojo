@@ -1,0 +1,85 @@
+TAB: Shop
+Item,Size,Colour,Qty,Cost,Value,Note
+Cotton Kurta,S,Indigo,3,950,2850,
+Kurta cotton,M,indigo blue,5,950,4750,
+cotton kurta ,L,Neel,4,950,3800,
+Cotton Kurta,XL,Indigo,2,950,1900,
+Kurta cotton,Small,Maroon,2,950,1900,
+cotton kurta ,Medium,Mehroon,4,950,3800,
+Cotton Kurta,40,maroon ,6,950,5700,
+Kurta cotton,42,Maroon,1,950,950,
+cotton kurta ,38,Mustard,3,950,2850,
+Cotton Kurta,Large,Haldi,2,950,1900,
+Handloom Shirt,M,White,4,880,3520,
+shirt handloom,Medium,white,4,880,3520,P
+Shirt handloom,L,white,3,880,2640,
+Handloom Shirt,42,White,2,880,1760,
+Shirt handloom,Medium,Off White,2,880,1760,
+Handloom Shirt,40,Cream,2,880,1760,
+Quilted Jacket,36,indigo blue,2,1650,3300,
+Quilt jacket,38,Neel,3,1650,4950,
+Quilted Jacket,Large,Indigo,2,1650,3300,
+Quilt jacket,M,Mehroon,2,1650,3300,
+Quilted Jacket,L,maroon ,1,1650,1650,
+Block Print Saree,,indigo blue,3,2700,8100,
+Saree BP,Free,Maroon,2,2700,5400,
+Block Print Saree,-,Haldi,2,2700,5400,
+Saree BP,,offwhite,1,2700,2700,
+Chanderi Dupatta,Free,Neel,6,640,3840,
+Dupatta Chanderi,-,Mehroon,5,640,3200,
+Chanderi Dupatta,,Mustard,8,Rs 640/-,#VALUE!,
+Dupatta Chanderi,Free,white,4,640,2560,
+Potli Bag,,,20,190,3800,
+
+TAB: Store room
+Item,Size,Colour,Qty,Cost,Value,Note
+cotton kurta ,S,Indigo,4,950,3800,
+Cotton Kurta,Medium,indigo blue,8,950,7600,
+Kurta cotton,40,Neel,6,950,5700,
+cotton kurta ,XL,Indigo,3,950,2850,
+Cotton Kurta,Small,maroon ,3,950,2850,
+Kurta cotton,38,Maroon,6,950,5700,
+Cotton Kurta,L,Maroon,6,950,5700,moved to shop 28/11 (K)
+Cotton Kurta,42,maroon ,2,950,1900,
+Kurta cotton,M,Haldi,5,950,4750,
+cotton kurta ,L,Mustard,4,950,3800,
+Cotton Kurta,XL,Haldi,2,950,1900,
+Shirt handloom,Medium,White,3,880,2640,
+Handloom Shirt,40,white,4,880,3520,
+Shirt handloom,42,White,2,880,1760,
+Handloom Shirt,38,Off White,2,880,1760,
+Shirt handloom,Large,Cream,3,880,2640,
+Quilt jacket,36,indigo blue,1,1650,1650,
+Quilted Jacket,M,Neel,2,1650,3300,
+Quilt jacket,L,Indigo,2,1650,#REF!,
+Quilted Jacket,Medium,Maroon,2,1650,3300,
+Quilt jacket,40,Mehroon,2,1650,3300,
+Block Print Saree,-,indigo blue,4,2700,10800,
+Saree BP,,maroon ,3,2700,8100,
+Block Print Saree,Free,Mustard,2,2700,5400,
+Saree BP,-,offwhite,3,2700,8100,
+Chanderi Dupatta,,Neel,10,640,6400,
+Dupatta Chanderi,Free,Maroon,8,640,5120,
+Chanderi Dupatta,-,Haldi,6,640,3840,
+Dupatta Chanderi,,white,10,640,6400,
+Potli Bag,,,30,190,5700,
+Paper carry bag with logo,,,300,8,2400,
+TOTAL (Shop + Store room),,,,,#REF!,was fine last week??
+
+TAB: Exhibition
+"Craft fair Nov 2025, what we took"
+Item,Size,Colour,Qty,Note
+Dupatta,Free,Neel,15,"all balance came back, added in Store room"
+Dupatta,Free,Mehroon,10,
+Saree BP,,Cream,4,
+Potli Bag,,,40,
+
+TAB: Prices
+Item,Price,Remark
+Cotton Kurta,1800,+ GST
+Handloom Shirt,1600,+ GST
+Quilted Jacket,2900,+ GST
+Block Print Saree,4600,+ GST
+Chanderi Dupatta,1200,+ GST
+Potli Bag,Rs. 400,+ GST
+"Colour names: Neel = Indigo, Haldi = Mustard, Cream = Off White"

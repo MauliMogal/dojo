@@ -206,7 +206,7 @@ Names are invented and not collision-checked. Run a quick web search before usin
 
 **Level 2: Small Migrations**
 6. * **Bhavyam Electricals Distributors**: Nagpur, 15 staff. Tally: List of Ledgers, Bills Receivable/Payable, Trial Balance, Stock Summary. Tally Migrator vs Data Import. Curveballs: duplicate parties ("Sharma Elec" / "Sharma Electricals"); mid-year cutover against books dated 1 April. TAL MIG ACC STK GST.
-7. * **Kalakriti Handloom Boutique**: Jaipur, 5 staff. POS + item variants. Google Sheet stock. Curveballs: "XL / X-L / Extra Large"; loyalty points asked mid-project. STK SB APP MIG LC.
+7. * **Tantuvika Handloom Boutique**: Jaipur, 5 staff. POS + item variants. Google Sheet stock. Curveballs: "XL / X-L / Extra Large"; loyalty points asked mid-project. STK SB APP MIG LC.
 8. * **Ekansh Pipes and Fittings**: Ludhiana trader. Busy exports. Curveballs: HSN missing on 30% of items; negative stock in Busy. MIG STK GST.
 9. * **Saptak Digital Agency**: Pune, 20 staff. Zoho Books to ERPNext Projects/Timesheets billing. Curveballs: open invoices in USD; monthly retainer billing. MIG ACC APP.
 10. * **Arogyadhan Medicals**: 2 pharmacies, Nashik. Marg batch stock to POS with batch and expiry. Curveballs: one batch number shared by two medicines; expired stock still on the shelf. MIG STK APP GST.

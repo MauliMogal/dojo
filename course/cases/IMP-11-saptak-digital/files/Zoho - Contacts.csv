@@ -1,0 +1,11 @@
+Contact ID,Display Name,Company Name,Status,Currency Code,GST Treatment,GST Identification Number (GSTIN),Place of Contact,Billing City,Billing State,Billing Country,Billing Code,Payment Terms
+1001,Tejasvini Foods,Tejasvini Foods Pvt Ltd,Active,INR,business_gst,27AAJCT5083L1ZQ,MH,Pune,Maharashtra,India,411001,15
+1002,Nilparna Realty LLP,Nilparna Realty LLP,Active,INR,business_gst,29AAPFN2916C1Z7,MH,Bengaluru,Karnataka,India,560001,30
+1003,Vanraji Resorts,Vanraji Resorts Pvt Ltd,Active,INR,business_gst,30AAICV7740R1ZQ,GA,Panaji,Goa,India,403001,30
+1004,Kalashri Academy,,Active,INR,business_none,,MH,Pune,Maharashtra,India,411004,15
+1005,Maplewick Studio,Maplewick Studio Inc,Active,USD,overseas,,,Portland,Oregon,United States,97205,30
+1006,Northlake Outfitters,Northlake Outfitters LLC,Active,USD,overseas,,,Duluth,Minnesota,United States,55802,30
+1007,Sparshika Salon,Sparshika Salon,Inactive,INR,business_gst,27DLMPS3851T1ZV,MH,Pune,Maharashtra,India,411038,15
+1008,Zephyrine Cafe,,Inactive,INR,business_none,,MH,Pune,Maharashtra,India,411045,0
+1009,Test customer,,Active,INR,consumer,,MH,,,India,,0
+1010,Tejasvini Foods (new),,Active,INR,business_none,,MH,Pune,,India,,0

@@ -1,0 +1,31 @@
+Trial Balance,Saptak Digital Agency LLP
+As of 30 Nov 2026,Basis: Accrual
+
+Account,Net Debit,Net Credit
+HDFC Current,684500.00,
+Petty Cash,4200.00,
+Accounts Receivable,650800.00,
+TDS Receivable,48600.00,
+Office Deposit,180000.00,
+Laptops and Cameras,320000.00,
+Input CGST,11250.00,
+Input SGST,11250.00,
+Output CGST,,34200.00
+Output SGST,,34200.00
+Output IGST,,18900.00
+"Partner Capital, Rucha Phadke",,400000.00
+"Partner Capital, Neeraj Kamat",,400000.00
+Accounts Payable,,47500.00
+Retainer Payments (Unearned Revenue),,89500.00
+Net Income (Apr to Nov 2026),,886300.00
+Total,1910600.00,1910600.00
+
+Accounts Payable detail,Bill,Date,Amount
+Chitrapat Studio Rentals,CSR/118,2026-11-05,29500.00
+Mihir Sathe,MS-Nov,2026-11-27,18000.00
+
+Retainer invoices,Number,Date,Customer,Amount,Status
+,RET-00012,2026-11-24,Northlake Outfitters,USD 1000.00 @ 89.50,Paid
+
+Recurring invoices,Profile,Customer,Amount,Every,Next date
+,Tejasvini monthly,Tejasvini Foods,70800.00,month,2026-12-01

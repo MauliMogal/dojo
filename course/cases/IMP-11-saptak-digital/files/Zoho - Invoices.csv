@@ -1,0 +1,12 @@
+Invoice Date,Invoice Number,Invoice Status,Customer Name,Due Date,Currency Code,Exchange Rate,Item Name,Quantity,Item Price,Item Total,Tax %,Total,Balance
+2025-12-05,INV-000298,Overdue,Sparshika Salon,2025-12-20,INR,1.00,"Social media, monthly",1,10000,10000.00,18,11800.00,11800.00
+2026-09-14,INV-000412,PartiallyPaid,Nilparna Realty LLP,2026-10-14,INR,1.00,Website design,1,100000,100000.00,18,177000.00,77000.00
+2026-09-14,INV-000412,PartiallyPaid,Nilparna Realty LLP,2026-10-14,INR,1.00,Hosting setup,1,50000,50000.00,18,177000.00,77000.00
+2026-10-20,INV-000431,Overdue,Vanraji Resorts,2026-11-19,INR,1.00,Video production,1,200000,200000.00,18,236000.00,236000.00
+2026-11-01,INV-000438,Paid,Tejasvini Foods,2026-11-08,INR,1.00,"Social media, monthly",1,60000,60000.00,18,70800.00,0.00
+2026-11-03,INV-000439,Overdue,Kalashri Academy,2026-11-18,INR,1.00,Brochure design,1,20000,20000.00,18,23600.00,23600.00
+2026-11-10,INV-000441,Sent,Maplewick Studio,2026-12-10,USD,89.00,"Design work, October",1,2000,2000.00,0,3000.00,3000.00
+2026-11-10,INV-000441,Sent,Maplewick Studio,2026-12-10,USD,89.00,Ads management,1,1000,1000.00,0,3000.00,3000.00
+2026-11-18,INV-000443,Void,Vanraji Resorts,2026-12-18,INR,1.00,Video production,1,50000,50000.00,18,59000.00,59000.00
+2026-11-25,INV-000444,Draft,Nilparna Realty LLP,2026-12-25,INR,1.00,Website design,1,75000,75000.00,18,88500.00,88500.00
+2026-11-28,INV-000447,Sent,Tejasvini Foods,2026-12-13,INR,1.00,Festive campaign,1,30000,30000.00,18,35400.00,35400.00
