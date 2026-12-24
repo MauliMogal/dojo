@@ -84,7 +84,9 @@ Between cases, in this order: the dojo skill, the app upgrade, the randori bank,
 3. Can I share cleaned real exports (Tally, Busy, Marg) with all customer data removed, so the fake files look more real?
 
 ## How to work with me
-- During my study days, build cases without waiting for my yes. Wait for my yes on anything else: the skill, app changes, project instructions.
+- **Overnight mode:** if I say I'm going to sleep, don't stop to wait for me. Do the first-hour task, build the cases in deadline order, then the app upgrade and the skill package. Leave a short summary at the end: what is done, what is checked, what needs my yes.
+- During my study days, build cases without waiting for my yes. Wait for my yes on anything else (the skill, app changes, project instructions), unless I gave it in advance.
+- **GitHub:** the repo is public, so cloning needs nothing. To push, attach `MauliMogal/dojo` with push access first (the add_repo tool), then push.
 - Show finished work, one clear recommendation, not a menu.
 - Plain words, short sentences, no em dashes. Use the mauli-voice skill for anything I read.
 - Frappe Cloud only. Never self-hosting.
