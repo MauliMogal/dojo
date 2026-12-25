@@ -125,7 +125,7 @@ async function ask(text,opt={}){
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
       if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses){ATT=files;setDraft(text)}}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=FAIL[e&&e.code]||'That did not go through. Your answer is still here.';reply.err=true}}
+    else{reply.content=FAIL[e&&e.code]||(opt.hiddenUser?'That did not go through. Press Try again.':'That did not go through. Your answer is still here.');reply.err=true}}
   clearTimeout(wait);delete reply.slow;ses.stop=null;delete RUN[ses.sid];if(cs)clockOn(ses);saveLive(ses);
   if(SES===ses)paintSess();
   if(okay&&cs)remember(ses);
