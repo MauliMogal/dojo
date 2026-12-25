@@ -2,7 +2,7 @@
 Run: python3 tests/test_look.py. For the axe part: npm i axe-core, then AXE=node_modules/axe-core/axe.min.js"""
 import os; from harness import *
 AXE=next((p for p in (os.environ.get('AXE'),'node_modules/axe-core/axe.min.js','/tmp/axe/node_modules/axe-core/axe.min.js') if p and os.path.exists(p)),None)
-PAGES=['today','clients','client-imp-08','client-imp-08-messages','client-imp-08-pack','client-imp-01','client-gr-y','belts','progress','team','stations','tickets','preferences']
+PAGES=['today','clients','client-imp-08','client-imp-08-messages','client-imp-08-pack','client-imp-08-notes','client-imp-01','client-gr-y','belts','progress','team','stations','tickets','preferences']
 WIDE="""()=>{const W=document.documentElement.clientWidth;const bad=[];if(document.documentElement.scrollWidth>W+1)bad.push('page '+document.documentElement.scrollWidth+'>'+W);
  for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility||!e.checkVisibility()||e.closest('.seg,.tw,.tabs,.helps,[inert]'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>W+1.5&&!e.closest('.skip,.toasts'))bad.push(e.tagName+'.'+e.className+' '+Math.round(r.right));}
  return bad.slice(0,5)}"""

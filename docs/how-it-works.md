@@ -164,6 +164,8 @@ The Dojo app keeps your progress in its own database, in two documents: `dojo/co
 
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
+**Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei can read them. It never writes them.
+
 **A backup.** In Settings, **Copy a backup** gives you one text with everything in it: a part you can read, and one line for the app. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
 
 No app? Sensei saves to `progress.md` in your project instead.

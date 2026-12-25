@@ -28,7 +28,7 @@ let R={page:'today',h:'today'},lastPage='today',PUSHED=false;const SCROLL={};
 const slug=id=>id.toLowerCase();
 const go=h=>{if(location.hash.slice(1)==h){route();return}PUSHED=true;location.hash=h};
 function readHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
-  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
+  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack|notes))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
   if(h=='session')return{page:'session'};
   return PAGES[h]&&h!='client'?{page:h,h}:{page:'today',h:'today'}}
 // between tabs of one client, keep the tabs where they are
@@ -39,6 +39,7 @@ function route(first){
   if(SES)leaveSession();
   const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
+  {const t=$('.tabs [aria-current]');if(t){const p=t.parentNode;p.scrollLeft=t.offsetLeft+t.offsetWidth-p.offsetLeft-p.clientWidth+8}} // on a phone the open tab may sit past the edge
   if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
   PUSHED=false;seeBelts()}
 addEventListener('hashchange',()=>route());
@@ -123,6 +124,11 @@ function hideTip(){clearTimeout(tipT);const t=$('#tip');if(t)t.remove()}
 document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const el=e.target.closest('[data-tip]');if(el)showTip(el);else hideTip()});
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el&&el.matches(':focus-visible'))showTip(el);else hideTip()});
 addEventListener('scroll',()=>{hideTip();if(Math.abs(scrollY-menuY)>24)closeMenu()},{passive:true});
+
+// the section of the client pack you are reading, marked in its list
+let SECT=0;
+function markSect(){const b=document.querySelectorAll('.toc button');SECT=0;b.forEach((x,i)=>{const h=$('#'+x.dataset.to);if(h&&h.getBoundingClientRect().top<150)SECT=i});b.forEach((x,i)=>i==SECT?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}
+addEventListener('scroll',markSect,{passive:true});
 
 // ---------- small shared pieces ----------
 const seg=(name,list,on,label)=>`<div class="seg" role="group" aria-label="${esc(label)}">${list.map(([v,t,n])=>`<button type="button" data-do="${name}" data-v="${v}" aria-pressed="${on==v}">${esc(t)}${n!=null?`<small>${n}</small>`:''}</button>`).join('')}</div>`;

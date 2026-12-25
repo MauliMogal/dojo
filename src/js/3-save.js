@@ -118,6 +118,18 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
     if(!liveUnsub)liveUnsub=db.collection(at).onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 
+// ---------- your notes on a client ----------
+// One small document each, next to the save file and not in it: Sensei writes that file back whole after every step.
+let NOTES={},noteT={};
+const noteOf=id=>(NOTES[id]||{}).t||'';
+function setNote(id,t){NOTES[id]={t:String(t).slice(0,20000),at:Date.now()};store.set('dojo-notes',NOTES);if(db&&loaded)setSync('Saving',true);clearTimeout(noteT[id]);noteT[id]=setTimeout(()=>pushNote(id),700)}
+async function pushNote(id){delete noteT[id];if(!db||!loaded)return;const n=NOTES[id];
+  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
+function takeNotes(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=NOTES[d.id];if(!r||typeof r.t!='string'||noteT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){NOTES[d.id]={t:r.t,at:r.at||0};ch=true}}if(ch){store.set('dojo-notes',NOTES);paint()}}
+async function loadNotes(){if(!db)return;const at=BASE+'/notes/items';
+  try{const q=await db.collection(at).get();takeNotes(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,n] of Object.entries(NOTES))if((n.at||0)>(far.get(id)??-1)&&(n.t||far.has(id)))pushNote(id)}
+    db.collection(at).onSnapshot(takeNotes,()=>{})}catch(e){}}
+
 // ---------- you: name, photo, your Learn project, your practice site ----------
 let PROF={name:'',photo:null};
 function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>VIEWONLY||toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
@@ -131,6 +143,7 @@ function restoreAll(txt){const i=txt.lastIndexOf(SAVELINE);if(i<0)return false;l
   const bare=o=>{const c=copy(o);delete c.rev;delete c.at;return c},add=(mine,theirs,full)=>Object.assign(full,merge3(null,bare(mine),Object.assign(bare(full),bare(theirs))));
   const s=add(S,d.state,blank()),k=add(K,d.course,blankCourse());if(!isO(s.nodes)||!isO(k.cases))return false;
   s.rev=S.rev;k.rev=K.rev;if(!Object.keys(K.cases).length&&d.course.current)k.current=d.course.current;S=s;K=k;adoptCustom();
+  if(isO(d.notes))for(const [id,n] of Object.entries(d.notes)){const t=n&&typeof n.t=='string'?n.t.trim():'',l=noteOf(id).trim();if(t&&CC(id)&&!l.includes(t))setNote(id,t.includes(l)?t:l+'\n\n'+t)}
   if(isO(d.profile))for(const [x,v] of Object.entries(d.profile))if(x!='photo'&&!PROF[x])PROF[x]=v;
   saveProfile();save();saveCourse();return true}
 function importProgress(txt){let n=0;
@@ -145,4 +158,5 @@ function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)'
   for(const n of NODES){const o=S.nodes[n.id];L.push(n.id+': '+(o?o.l:0)+(o&&o.due?' | next review '+o.due:''))}
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
   L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));
-  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,profile:{...PROF,photo:null}}));return L.join('\n')}
+  const nt=Object.entries(NOTES).filter(x=>x[1].t.trim());if(nt.length){L.push('','## Notes on clients');nt.forEach(([k,n])=>L.push('','### '+k,n.t.trim()))}
+  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,notes:NOTES,profile:{...PROF,photo:null}}));return L.join('\n')}

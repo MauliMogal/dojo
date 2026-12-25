@@ -297,6 +297,12 @@ dialog[open]{animation:pop .18s var(--ease)}
 .rail section>*{max-width:100%}
 .rail section>.nums,.rail section>.fld,.rail section>.areas,.rail section>.files,.rail section>.btn.wide{width:100%}
 .rail .sech{margin:0}
+/* beside the client pack: notes, sections and files stay in view while you read */
+.rail.stick{position:sticky;top:68px;max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;padding-bottom:8px}
+.jot{display:block;min-height:132px;max-height:36dvh;field-sizing:content;line-height:1.55}
+.rail section>.jot{width:100%}
+.jots{display:grid;gap:12px;max-width:70ch}
+.jots .jot{min-height:340px;max-height:none;padding:12px 14px;font-size:15px}
 .rows{display:block}
 .hs{font-weight:420}
 .hd{display:none!important}
@@ -410,6 +416,7 @@ a.plate:focus-visible{outline-offset:3px}
 .tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink-gray-8);color:var(--ink-gray-8);font-weight:500}
 .tabs a:focus-visible{outline-offset:-2px}
 .toc ul{display:grid;gap:2px;width:calc(100% + 16px);margin:-4px -8px 0}
+.toc button[aria-current]{color:var(--ink-gray-8);font-weight:500}
 .toc button{width:100%;padding:4px 8px;border:0;border-radius:6px;background:none;text-align:left;font-size:13px;line-height:1.4;color:var(--ink-gray-6)}
 @media(hover:hover){.tabs a:hover{color:var(--ink-gray-8)}.toc button:hover{background:var(--surface-gray-2);color:var(--ink-gray-8)}}
 .doc{max-width:70ch;font-size:15px;line-height:1.6}
@@ -565,6 +572,8 @@ claude-share[hidden]+.noshare{display:block}
 
 @media(max-width:1080px){
   .two:not(.even){grid-template-columns:minmax(0,1fr);gap:32px}
+  .wide{display:none!important}
+  .rail.stick{position:static;max-height:none;overflow:visible;padding-right:0}
   .rail{padding:24px 0 0;border-left:0;border-top:1px solid var(--outline-gray-1);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 }
 @media(max-width:860px){
@@ -599,6 +608,7 @@ claude-share[hidden]+.noshare{display:block}
   .level{grid-template-columns:minmax(0,1fr)}
   .level .btn{justify-self:start}
   /* the plate floats: what comes below it gets the full width */
+  .tabs{gap:18px}
   .now{display:block}
   .plate.big{float:left;width:44px;height:152px;margin:2px 14px 12px 0;padding:20px 0 10px}
   .plate.big .nm{font-size:15px}
@@ -1095,6 +1105,18 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
     if(!liveUnsub)liveUnsub=db.collection(at).onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 
+// ---------- your notes on a client ----------
+// One small document each, next to the save file and not in it: Sensei writes that file back whole after every step.
+let NOTES={},noteT={};
+const noteOf=id=>(NOTES[id]||{}).t||'';
+function setNote(id,t){NOTES[id]={t:String(t).slice(0,20000),at:Date.now()};store.set('dojo-notes',NOTES);if(db&&loaded)setSync('Saving',true);clearTimeout(noteT[id]);noteT[id]=setTimeout(()=>pushNote(id),700)}
+async function pushNote(id){delete noteT[id];if(!db||!loaded)return;const n=NOTES[id];
+  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
+function takeNotes(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=NOTES[d.id];if(!r||typeof r.t!='string'||noteT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){NOTES[d.id]={t:r.t,at:r.at||0};ch=true}}if(ch){store.set('dojo-notes',NOTES);paint()}}
+async function loadNotes(){if(!db)return;const at=BASE+'/notes/items';
+  try{const q=await db.collection(at).get();takeNotes(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,n] of Object.entries(NOTES))if((n.at||0)>(far.get(id)??-1)&&(n.t||far.has(id)))pushNote(id)}
+    db.collection(at).onSnapshot(takeNotes,()=>{})}catch(e){}}
+
 // ---------- you: name, photo, your Learn project, your practice site ----------
 let PROF={name:'',photo:null};
 function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>VIEWONLY||toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
@@ -1108,6 +1130,7 @@ function restoreAll(txt){const i=txt.lastIndexOf(SAVELINE);if(i<0)return false;l
   const bare=o=>{const c=copy(o);delete c.rev;delete c.at;return c},add=(mine,theirs,full)=>Object.assign(full,merge3(null,bare(mine),Object.assign(bare(full),bare(theirs))));
   const s=add(S,d.state,blank()),k=add(K,d.course,blankCourse());if(!isO(s.nodes)||!isO(k.cases))return false;
   s.rev=S.rev;k.rev=K.rev;if(!Object.keys(K.cases).length&&d.course.current)k.current=d.course.current;S=s;K=k;adoptCustom();
+  if(isO(d.notes))for(const [id,n] of Object.entries(d.notes)){const t=n&&typeof n.t=='string'?n.t.trim():'',l=noteOf(id).trim();if(t&&CC(id)&&!l.includes(t))setNote(id,t.includes(l)?t:l+'\n\n'+t)}
   if(isO(d.profile))for(const [x,v] of Object.entries(d.profile))if(x!='photo'&&!PROF[x])PROF[x]=v;
   saveProfile();save();saveCourse();return true}
 function importProgress(txt){let n=0;
@@ -1122,7 +1145,8 @@ function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)'
   for(const n of NODES){const o=S.nodes[n.id];L.push(n.id+': '+(o?o.l:0)+(o&&o.due?' | next review '+o.due:''))}
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
   L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));
-  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,profile:{...PROF,photo:null}}));return L.join('\n')}
+  const nt=Object.entries(NOTES).filter(x=>x[1].t.trim());if(nt.length){L.push('','## Notes on clients');nt.forEach(([k,n])=>L.push('','### '+k,n.t.trim()))}
+  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,notes:NOTES,profile:{...PROF,photo:null}}));return L.join('\n')}
 
 // ---------- the coach: what Sensei is told, and what comes back ----------
 const COMPANY='Kranti Motors (Learn)';
@@ -1295,7 +1319,7 @@ let R={page:'today',h:'today'},lastPage='today',PUSHED=false;const SCROLL={};
 const slug=id=>id.toLowerCase();
 const go=h=>{if(location.hash.slice(1)==h){route();return}PUSHED=true;location.hash=h};
 function readHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
-  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
+  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack|notes))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
   if(h=='session')return{page:'session'};
   return PAGES[h]&&h!='client'?{page:h,h}:{page:'today',h:'today'}}
 // between tabs of one client, keep the tabs where they are
@@ -1306,6 +1330,7 @@ function route(first){
   if(SES)leaveSession();
   const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
+  {const t=$('.tabs [aria-current]');if(t){const p=t.parentNode;p.scrollLeft=t.offsetLeft+t.offsetWidth-p.offsetLeft-p.clientWidth+8}} // on a phone the open tab may sit past the edge
   if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
   PUSHED=false;seeBelts()}
 addEventListener('hashchange',()=>route());
@@ -1390,6 +1415,11 @@ function hideTip(){clearTimeout(tipT);const t=$('#tip');if(t)t.remove()}
 document.addEventListener('pointerover',e=>{if(e.pointerType=='touch')return;const el=e.target.closest('[data-tip]');if(el)showTip(el);else hideTip()});
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el&&el.matches(':focus-visible'))showTip(el);else hideTip()});
 addEventListener('scroll',()=>{hideTip();if(Math.abs(scrollY-menuY)>24)closeMenu()},{passive:true});
+
+// the section of the client pack you are reading, marked in its list
+let SECT=0;
+function markSect(){const b=document.querySelectorAll('.toc button');SECT=0;b.forEach((x,i)=>{const h=$('#'+x.dataset.to);if(h&&h.getBoundingClientRect().top<150)SECT=i});b.forEach((x,i)=>i==SECT?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))}
+addEventListener('scroll',markSect,{passive:true});
 
 // ---------- small shared pieces ----------
 const seg=(name,list,on,label)=>`<div class="seg" role="group" aria-label="${esc(label)}">${list.map(([v,t,n])=>`<button type="button" data-do="${name}" data-v="${v}" aria-pressed="${on==v}">${esc(t)}${n!=null?`<small>${n}</small>`:''}</button>`).join('')}</div>`;
@@ -1529,23 +1559,31 @@ function vClient(id,tab){const c=CC(id);if(!c)return vClients();
   const head=(sub,rest)=>`<section class="now chead">${plate(c,'big')}<div class="nowb"><p class="mut">${esc(c.belt)} Belt${isGrading(c)?'':c.type=='Stretch'?', stretch client':', core client'}</p><h1>${esc(title)}</h1>${line}<p class="mut">${sub}</p>${rest}</div></section>`;
   if(s=='lock')return{title,back,here:c.id,html:`<div class="two"><div class="stack">${head(`One unseen client, alone, in about ${plural(c.hours,'hour')}. The client stays a surprise until then.`,'')}
     <section><h2 class="sech">What opens it</h2>${needs(x)}</section></div></div>`};
-  const tabs=[['',isGrading(c)?'Result':'Milestones',ms.length?msDone(c)+' of '+ms.length:''],...(isGrading(c)?[]:[['messages','Messages',mail||'']]),['pack','Client pack','']];
+  const tabs=[['',isGrading(c)?'Result':'Milestones',ms.length?msDone(c)+' of '+ms.length:''],...(isGrading(c)?[]:[['messages','Messages',mail||'']]),['pack','Client pack',''],['notes','Notes','']];
   const menu=`<button class="btn ghost icon" data-do="cmenu" data-id="${c.id}" aria-haspopup="menu" aria-label="More for this client">${icon('ellipsis')}</button>`;
-  const body=tab=='pack'?cPack(c):tab=='messages'&&!isGrading(c)?cMail(c,r):isGrading(c)?`<p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Read the client pack first. Sensei scores the grading at the end. You pass with 75 or more.'}</p>`:cSteps(c,r,s);
+  const body=tab=='pack'?cPack(c):tab=='notes'?cNotes(c):tab=='messages'&&!isGrading(c)?cMail(c,r):isGrading(c)?`<p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Read the client pack first. Sensei scores the grading at the end. You pass with 75 or more.'}</p>`:cSteps(c,r,s);
   const heads=tab=='pack'&&PACKS[c.id]?[...PACKS[c.id].matchAll(/^## (.+)$/gm)].map(m=>m[1]):[];
   return{title,back,here:c.id,acts:menu,html:`<div class="two"><div class="stack">
     ${head(isGrading(c)?'One unseen client, alone. No hints.':(c.about?esc(c.about)+'. ':'')+'You learn '+tx(low1(c.teaches))+'.',
       s!='done'?`<div class="acts">${senseiBtn(c,'lg')}</div>${senseiHint(c)}`:'')}
-    <section><nav class="tabs" aria-label="${esc(title)}">${tabs.map(([t,l,n])=>`<a href="#${base}${t?'-'+t:''}" ${(tab||'')==t?'aria-current="page"':''}>${l}${n!==''?`<span class="${t=='messages'?'badge amber':'s mut tn'}">${n}</span>`:''}</a>`).join('')}</nav>${body}</section>
+    <section><nav class="tabs" aria-label="${esc(title)}">${tabs.map(([t,l,n])=>`<a href="#${base}${t?'-'+t:''}" ${(tab||'')==t?'aria-current="page"':''}>${l}${n!==''?`<span class="${t=='messages'?'badge amber':'s mut tn hm'}">${n}</span>`:''}</a>`).join('')}</nav>${body}</section>
   </div>
-  <aside class="rail" aria-label="About this client">
-    ${heads.length?`<section class="hm toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}">${tx(t)}</button></li>`).join('')}</ul></section>`:''}
-    ${sc?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
+  <aside class="rail ${tab=='pack'?'stick':''}" aria-label="About this client">
+    ${tab=='pack'?`<section class="wide"><h2 class="sech">Your notes</h2>${noteBox(c)}</section>`:''}
+    ${heads.length?`<section class="wide toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}" ${i==SECT?'aria-current="true"':''}>${tx(t)}</button></li>`).join('')}</ul></section>`:''}
+    ${sc&&tab!='pack'?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
     ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2><ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}</section>`:''}
-    <section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
+    ${tab=='pack'?'':`<section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}" aria-haspopup="menu">Log hours</button></section>
-    <section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="csSite">Practice site address</label><input class="in" id="csSite" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:''}</section>
+    <section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="site-${c.id}">Practice site address</label><input class="in" id="site-${c.id}" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:''}</section>`}
   </aside></div>`}}
+// Notes: beside the client pack on a wide screen, on their own tab everywhere
+const noteBox=c=>`<textarea class="in jot" id="jot-${c.id}" data-in="jot" data-c="${c.id}" aria-label="Your notes on ${esc(clientName(c))}" placeholder="What will you ask on the first call? Which numbers don’t you trust?">${esc(noteOf(c.id))}</textarea>`;
+const cNotes=c=>`<div class="jots">${noteBox(c)}<div class="acts"><button class="btn sm" data-do="baskets" data-c="${c.id}">Add the three baskets</button><button class="btn sm" data-do="jotcopy" data-c="${c.id}">Copy for Sensei</button><span class="s mut">Colleagues never see your notes.</span></div></div>`;
+DO.jot=(d,el)=>setNote(d.c,el.value);
+const BASKETS='As is\n- \n\nMinor tweak\n- \n\nNeeds code, goes to a partner\n- ';
+DO.baskets=d=>{const el=$('.jot'),was=el.value.trimEnd(),at=was?was.length+2:0;el.value=(was?was+'\n\n':'')+BASKETS;setNote(d.c,el.value);el.focus();el.setSelectionRange(at+8,at+8)};
+DO.jotcopy=async d=>{const c=CC(d.c),t=noteOf(c.id).trim();if(!t){toast('Write something first.');$('.jot').focus();return}toast(await copyText('My notes on '+c.id+' '+clientName(c)+':\n\n'+t)?'Copied. Paste it in your chat with Sensei.':'Your browser did not let the app copy it. Select the text and copy it by hand.')};
 function cSteps(c,r,s){const n=nextMs(c),chk=m=>(r.checks||{})[m]||!(c.checks||[]).includes(m)?'':(r.ms||{})[m]?s=='done'?'':lineBtn(c,'Check my site','sm',m):`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`;
   return `${s=='new'?'<p class="s mut" style="margin-bottom:16px">Sensei ticks a milestone when your work proves it. You can tick one yourself too.</p>':''}<ol class="ms">${(c.ms||[]).map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
     return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y?y.fix?`<p class="s fix"><b>${esc(y.fix)} to fix.</b> ${tx(y.note||'')}</p>`:`<p class="s pass">${icon('check')}${y.pass?plural(+y.pass,'site check passes','site checks pass'):'The site check passes'}${y.note?'. '+tx(y.note):''}</p>`:''}${y&&y.fix&&s!='done'?lineBtn(c,'Check again','sm',m.id):''}</div>${chk(m.id)}</li>`}).join('')}</ol>`}
@@ -1555,7 +1593,7 @@ function cMail(c,r){const inb=r.inbox||[];
 function cPack(c){const t=PACKS[c.id];if(!t){loadPack(c.id);return SKEL}if(t=='...')return SKEL;
   if(t=='!')return `<div class="empty"><b>The client pack did not load.</b><div class="acts"><button class="btn" data-do="repack" data-id="${c.id}">Try again</button><a class="btn ghost" href="${esc(c.pack)}" target="_blank" rel="noopener">Read it on GitHub</a></div></div>`;
   const first=cstat(c)=='new'||!isGrading(c)&&cstat(c)!='done'&&!(kc(c.id).ms||{}).M0;
-  return `<article class="doc">${packHtml(t,c)}${first?`<div class="next"><p><b>That is all the client sent you.</b> ${isGrading(c)?'Keep an eye on the time. Sensei gives no hints.':'Write down what you want to ask. Then start the kickoff call.'}</p>${senseiBtn(c)}</div>`:''}<p class="s mut"><a class="link" href="${esc(c.pack)}" target="_blank" rel="noopener">See this pack on GitHub</a></p></article>`}
+  return `<article class="doc">${packHtml(t,c)}${first?`<div class="next"><p><b>That is all the client sent you.</b> ${isGrading(c)?'Keep an eye on the time. Sensei gives no hints.':'Write down what you want to ask. Then start the kickoff call.'}</p><div class="acts"><a class="btn" href="${cHref(c)}-notes">Write notes</a>${senseiBtn(c)}</div></div>`:''}<p class="s mut"><a class="link" href="${esc(c.pack)}" target="_blank" rel="noopener">See this pack on GitHub</a></p></article>`}
 // The client pack is Markdown with headings, lists two deep, tables, bold and code. File names become links.
 function packHtml(t,c){const files=new Map((c.files||[]).map(f=>[f.n,f])),il=s=>tx(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,(m,x)=>{const f=files.get(x.replace(/’/g,"'"));return f?`<a class="link" href="${esc(fileUrl(f))}" target="_blank" rel="noopener">${x}</a>`:'<code>'+x+'</code>'});
   const L=t.split('\n');let o='',i=0,h=0;
@@ -1994,11 +2032,11 @@ async function whoAmI(){let u=null;try{u=await claude.use('user')}catch(e){}
   if(!u)return true;USER=u;
   try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);if(u.can&&await u.can('data.write')===false)VIEWONLY=true;return true}catch(e){return!raw.get('dojo-who')}}
 function loadLocal(){
-  S=blank();K=blankCourse();LIVE={};PROF={name:'',photo:null};
+  S=blank();K=blankCourse();LIVE={};NOTES={};PROF={name:'',photo:null};
   const old=k=>LS?null:store.get(k);
   const s=store.get('dojo-state')||old('naval-state');if(s&&s.nodes)S=Object.assign(blank(),s);adoptCustom();
   const k=store.get('dojo-course');if(k&&k.cases)K=Object.assign(blankCourse(),k);
-  LIVE=store.get('dojo-live')||old('naval-live')||{};PROF=Object.assign(PROF,store.get('dojo-profile')||old('naval-profile')||{});
+  LIVE=store.get('dojo-live')||old('naval-live')||{};{const n=store.get('dojo-notes');if(isO(n))for(const [id,x] of Object.entries(n))if(x&&typeof x.t=='string')NOTES[id]=x}PROF=Object.assign(PROF,store.get('dojo-profile')||old('naval-profile')||{});
   if(!isNew())BOOT='ready'}
 // One-time copy from the save file of the app's first version. The old documents stay as a backup.
 async function moveOld(){try{const old=await db.doc('dojo/state').get();
@@ -2020,7 +2058,7 @@ async function start(d){d=d||{};
     const tm=setTimeout(()=>{if(!loaded){BOOT='ready';setSync('Still loading your save file. Changes wait here',false);paint()}},10000);
     if(BASE=='dojo')await moveOld();
     let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam();seeBelts()}};
-    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadProfile().then(one,one)}).catch(()=>{if(!loaded){BOOT='ready';setSync("Can't reach your save file yet",false);paint()}});
+    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>{if(!loaded){BOOT='ready';setSync("Can't reach your save file yet",false);paint()}});
     DC.start(()=>{told=true;one()}).catch(()=>{BOOT='ready';paint()})}
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   claude.use('dictation').then(x=>{if(x)startMic(x)}).catch(()=>{});

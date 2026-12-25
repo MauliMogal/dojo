@@ -46,6 +46,7 @@ The step from one half to the other must cost nothing:
 - **Buttons:** solid (one a screen), subtle (the default), ghost (inside rows and headers). 28, 32 or 40 px high. At least 40 px on touch.
 - **Status:** a dot and a word, as in Frappe CRM lists. Pills only for counts.
 - **The head of a client** is the same everywhere: big plate, belt, name, status, what is next, black button. On a phone the plate floats, and the button gets the full width.
+- **Read and note.** On a wide screen your notes, the list of sections and the client's files stay beside the client pack while you scroll. On a phone the notes have their own tab.
 - **Pages inside a page** (a client) show the way back in the header, then their short name: Clients / IMP-08. The full name is the title below.
 - **Dialogs** are native `<dialog>` elements. The main button has the focus, so Enter goes on. On a phone they become bottom sheets.
 - **Icons:** Lucide, 16 px, 1.5 px line.
@@ -54,7 +55,7 @@ The step from one half to the other must cost nothing:
 - `src/` holds the parts: `app.html`, `css/`, `js/`. `python3 scripts/build.py` joins them into one readable page, `app/index.html`. Edit `src/`, never `app/index.html`.
 - Every page is a function that returns HTML. `paint()` compares it with what is on screen and changes only what differs. So focus, scroll and half-typed text survive an update from a chat.
 - Clicks go through one listener: `data-do="name"` calls `DO.name`.
-- Pages have an address: `#today`, `#clients`, `#client-imp-08`, `#client-imp-08-messages`, `#client-imp-08-pack`, `#belts`, `#progress`, `#team`, `#stations`, `#tickets`, `#preferences`, `#session`. Back works.
+- Pages have an address: `#today`, `#clients`, `#client-imp-08`, `#client-imp-08-messages`, `#client-imp-08-pack`, `#client-imp-08-notes`, `#belts`, `#progress`, `#team`, `#stations`, `#tickets`, `#preferences`, `#session`. Back works.
 - `tests/` drives the real page in a real browser. `test_look.py` checks every page at eight widths, in light and dark, against axe-core.
 
 ## Credits
