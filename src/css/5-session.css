@@ -21,6 +21,7 @@
 .txt ul{list-style:disc}.txt ol{list-style:decimal}
 .txt li::marker{color:var(--ink-gray-5)}
 .txt .note{font-size:14px}
+.txt .mk{margin-right:6px;vertical-align:1px}
 .tw{overflow-x:auto}
 .tw table{border-collapse:collapse;font-size:14px}
 .tw th,.tw td{padding:5px 14px 5px 0;border-bottom:1px solid var(--outline-gray-1);text-align:left;font-weight:420}

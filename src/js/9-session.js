@@ -69,6 +69,8 @@ function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`(
     if(l.trim())out+=/^#{1,4} /.test(l)?'<p><b>'+il(l.replace(/^#+ /,''))+'</b></p>':'<p>'+il(l)+'</p>';i++}
   return out}
 
+// the lines of a site check: a green Pass or an amber Fix in front
+const marks=h=>h.replace(/(<(?:p|li|td)>\s*)(?:<b>(Pass|Fix)\s*:?<\/b>\s*:?|(Pass|Fix):)/g,(m,a,x,y)=>`${a}<span class="badge mk ${(x||y)=='Pass'?'green':'amber'}">${x||y}</span>`);
 const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[{n:'Screenshot',i:1}]).map(f=>`<li>${icon(f.i?'image':/\.(xlsx|csv|tsv)$/i.test(f.n)?'file-spreadsheet':'file-text')}<span>${esc(f.n)}</span></li>`).join('')}</ul>`:'';
 const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
 const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
@@ -81,7 +83,7 @@ function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
   if(s.mode!='case'){const t=noList(clean(x.content));return sen(t?md(t):think)+evList(x)+'</div></div>'}
   const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
-  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(md(noList(p.t)),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
   const older=c&&(s.oldAt??s.arch??0)>0;
   let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;

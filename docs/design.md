@@ -27,6 +27,7 @@ The first version had two halves: this app, and a Claude chat for the real work.
 - The talk is the page. Steps, pack, messages and notes stand beside it, because you need them while you talk.
 - People have voices. A client's words sit in a grey bubble with a name and a channel. Sensei speaks without a bubble. You always know who is talking.
 - Proof goes in where the talk is: drop a file, paste a picture. Sensei says first what it wants to see.
+- A site check reads like a list: a green Pass or an amber Fix in front of each line.
 - The app keeps the books. Sensei's hidden tags tick milestones, file messages, save checks, facts and scores. What changed is said in one quiet line under the message, never the tag itself.
 - The coach notes hold the answers. No screen ever shows them.
 - Time counts by itself. Leaving logs it, with an undo.

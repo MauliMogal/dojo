@@ -42,7 +42,7 @@ DO.newtalkyes=d=>{closeDlg();const r=LIVE[caseSid(d.id)];if(!r)return;const old=
 const CUT=40000;
 const cutText=t=>t.length>CUT?t.slice(0,CUT)+'\n(cut here: the file is longer)':t;
 async function takeFiles(list){for(const f of [...list].slice(0,10)){if(!SES)return;const n=f.name||'Screenshot';
-  try{if(/^image\//.test(f.type)){if(ATT.filter(a=>a.b).length>=6){toast('Six screenshots at a time. Send these first.');break}ATT.push({n,b:f,u:URL.createObjectURL(f)})}
+  try{if(/^image\//.test(f.type)){if(ATT.filter(a=>a.b).length>=4){toast('Four screenshots at a time. Send these first.');break}ATT.push({n,b:f,u:URL.createObjectURL(f)})}
     else if(/\.xlsx$/i.test(n))ATT.push({n,t:cutText(await sheetText(await f.arrayBuffer()))});
     else if(/\.(csv|tsv|txt|md|json|log)$/i.test(n)||/^text\/(plain|csv)/.test(f.type))ATT.push({n,t:cutText(await f.text())});
     else toast(n+': send a screenshot, or an Excel, CSV or text file.')}

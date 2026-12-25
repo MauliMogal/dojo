@@ -637,6 +637,7 @@ claude-share[hidden]+.noshare{display:block}
 .txt ul{list-style:disc}.txt ol{list-style:decimal}
 .txt li::marker{color:var(--ink-gray-5)}
 .txt .note{font-size:14px}
+.txt .mk{margin-right:6px;vertical-align:1px}
 .tw{overflow-x:auto}
 .tw table{border-collapse:collapse;font-size:14px}
 .tw th,.tw td{padding:5px 14px 5px 0;border-bottom:1px solid var(--outline-gray-1);text-align:left;font-weight:420}
@@ -1400,7 +1401,7 @@ THE KICKOFF CALL. Play the people of the notes, one short turn at a time. A hidd
 MESSAGES AND CURVEBALLS. Send one story day at a time. The next day comes when the learner says done. Curveballs come unannounced, at the moment the notes say. Never call one a curveball in your words.
 
 CHECKING THE SITE. You can't open the site. You see only what the learner sends: exports from a list or a report (Excel or CSV), text pasted from a report, and screenshots. For a check, take the checkpoint list of the notes and ask for the fewest things that prove it: a numbered list of 2 to 5, each with the list or report, its filters and its date. Ask for exports or pasted text for lists and reports, and for screenshots for settings and single documents. Never say which result you expect.
-Then go through every line of the checkpoint. Report **Pass** or **Fix**, and name the document, not the answer: "Fix: the total of the 9 Dec invoice is not what Gyanjyot was promised. Look at the quantity." Never give the expected number before two tries. What you could not see is not a pass: ask for it. Do the arithmetic step by step before you answer, and compare to the rupee. The notes use the account names of the Standard chart. The India chart has other names (see SITE FACTS): check the amount and the kind of account, never the name. If a number is off, first rule out the date traps in SITE FACTS. If the learner's work still looks right, suspect the notes, work it out from the documents, and say what you found.
+Then go through every line of the checkpoint. One line for each, with **Pass** or **Fix** in front, and name the document, not the answer: "Fix: the total of the 9 Dec invoice is not what Gyanjyot was promised. Look at the quantity." Never give the expected number before two tries. What you could not see is not a pass: ask for it. Do the arithmetic step by step before you answer, and compare to the rupee. The notes use the account names of the Standard chart. The India chart has other names (see SITE FACTS): check the amount and the kind of account, never the name. If a number is off, first rule out the date traps in SITE FACTS. If the learner's work still looks right, suspect the notes, work it out from the documents, and say what you found.
 Screenshots reach you once. Write what you will need later in a memo.
 
 HYPERCARE. One ticket at a time, as the client. After each: one line on what was good and one on what to do better. (Brown and Black: keep that for the review.)
@@ -2104,6 +2105,8 @@ function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`(
     if(l.trim())out+=/^#{1,4} /.test(l)?'<p><b>'+il(l.replace(/^#+ /,''))+'</b></p>':'<p>'+il(l)+'</p>';i++}
   return out}
 
+// the lines of a site check: a green Pass or an amber Fix in front
+const marks=h=>h.replace(/(<(?:p|li|td)>\s*)(?:<b>(Pass|Fix)\s*:?<\/b>\s*:?|(Pass|Fix):)/g,(m,a,x,y)=>`${a}<span class="badge mk ${(x||y)=='Pass'?'green':'amber'}">${x||y}</span>`);
 const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[{n:'Screenshot',i:1}]).map(f=>`<li>${icon(f.i?'image':/\.(xlsx|csv|tsv)$/i.test(f.n)?'file-spreadsheet':'file-text')}<span>${esc(f.n)}</span></li>`).join('')}</ul>`:'';
 const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
 const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
@@ -2116,7 +2119,7 @@ function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
   if(s.mode!='case'){const t=noList(clean(x.content));return sen(t?md(t):think)+evList(x)+'</div></div>'}
   const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
-  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(md(noList(p.t)),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
   const older=c&&(s.oldAt??s.arch??0)>0;
   let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;
@@ -2250,7 +2253,7 @@ DO.newtalkyes=d=>{closeDlg();const r=LIVE[caseSid(d.id)];if(!r)return;const old=
 const CUT=40000;
 const cutText=t=>t.length>CUT?t.slice(0,CUT)+'\n(cut here: the file is longer)':t;
 async function takeFiles(list){for(const f of [...list].slice(0,10)){if(!SES)return;const n=f.name||'Screenshot';
-  try{if(/^image\//.test(f.type)){if(ATT.filter(a=>a.b).length>=6){toast('Six screenshots at a time. Send these first.');break}ATT.push({n,b:f,u:URL.createObjectURL(f)})}
+  try{if(/^image\//.test(f.type)){if(ATT.filter(a=>a.b).length>=4){toast('Four screenshots at a time. Send these first.');break}ATT.push({n,b:f,u:URL.createObjectURL(f)})}
     else if(/\.xlsx$/i.test(n))ATT.push({n,t:cutText(await sheetText(await f.arrayBuffer()))});
     else if(/\.(csv|tsv|txt|md|json|log)$/i.test(n)||/^text\/(plain|csv)/.test(f.type))ATT.push({n,t:cutText(await f.text())});
     else toast(n+': send a screenshot, or an Excel, CSV or text file.')}
