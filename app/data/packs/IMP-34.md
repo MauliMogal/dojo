@@ -39,6 +39,7 @@ In their words:
 - Revathi: "He has paid 70%. Did we sell 70% of a boiler?"
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | A. Murugesan | Owner. Decides | His name on the boiler |
@@ -47,6 +48,7 @@ In their words:
 | Selvi Perumal | Store and purchase | Plates that are for *this* boiler |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, open bills, and the material that already stands in boiler B-205.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | The life of one boiler on paper, with the money beside it |

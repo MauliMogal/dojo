@@ -18,6 +18,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 **Hansaben Ribadia**, 71, owner. Built the firm after her husband died in 1994. Few words, sees everything. Tests people. **Dhruv**, 24, grandson, engineer: quick, proud of his Excel file, wants apps. **Jayesh Vekariya**, workshop: 26 years here, voice notes, knows each pump by its sound. **Sangita Joshi**, accounts, Rajkot. **Irfan Mansuri**, Indore branch, alone there, always in a hurry. If Mauli asks something that only one of them knows, answer after two more messages: "Jayesh says ..."
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Asked about |
 |---|---|---|
 | H1 | Two pumps in the stock sheet, NP3-40044 and NP3-40071, belong to customers. They are here for repair. The sheet only says "in repair" | Pumps, serial numbers, repair |
@@ -185,6 +186,7 @@ Prices stand in his file (sheet Prices): dealers pay NP-3 8,900, NP-5 12,400, pi
 **The ten minutes with the family:** Hansaben asks: "Where is pump 40130?" (Kampala, since 4 December. He looks, he doesn't guess.) Dhruv asks: "And my app?" ("Not in this. Here is the paper for the partner. Without a price.") Jayesh asks: "Do I have to type?" ("Two numbers a day.") The best end: she says nothing, and signs.
 
 ## 7. Scoring
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

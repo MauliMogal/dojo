@@ -13,6 +13,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 5. Save progress to `dojo-progress-imp-07.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Nitin Bhagat, owner | Short, loud, warm. "Correct?" after every line | Dealers trust his balance | 2022 again |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Pradnya Kale | Direct emails, numbered | One full year of profit and loss in March | Two half-years in two systems |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | 2022 failed because dealers' bill-wise balances were wrong. Nitin wants the top 5 dealers' balances confirmed **before** the first bill | What went wrong last time |
@@ -322,6 +324,7 @@ Then **CB3.**
 - Total **1,14,73,270**. Temporary Opening 0.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

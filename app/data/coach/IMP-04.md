@@ -12,6 +12,7 @@ Same rules as IMP-01. Changes for this case:
 4. Save progress to `dojo-progress-imp-04.md`.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Raghav Tummala, CEO | Fast, big words, sends messages at midnight, loves dashboards | Keep the 3 biggest customers | Losing Nizamora |
@@ -20,6 +21,7 @@ Same rules as IMP-01. Changes for this case:
 | Joel Kurian, accounts | One-line answers | Only billing mails | Being pulled into support |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Hours: Monday to Friday 10:00 to 19:00, Saturday 10:00 to 14:00, Sunday closed | Working hours |
@@ -136,6 +138,7 @@ Expected: a closing message to all six companies with what happened and what the
 - No ticket without a team. Nobody uses the Administrator login.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

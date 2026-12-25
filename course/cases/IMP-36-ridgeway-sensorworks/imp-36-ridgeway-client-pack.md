@@ -40,6 +40,7 @@ In their words:
 - Priscilla (CPA): "Send me a trial balance on January 5. From the 15th I'm on a boat."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Dana Whitcombe | Owner. Decides | Customers who come back |
@@ -47,6 +48,7 @@ In their words:
 | Priscilla Vance | Outside CPA | Clean books, sales tax papers |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 12 Nov, 8:30 pm your time | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, open items, and the inventory. There are two inventory numbers. One is in the books, one is in the shop.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | The life of one logger, from board to river to repair |

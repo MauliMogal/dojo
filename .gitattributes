@@ -1,0 +1,7 @@
+# built files: GitHub folds them in a diff and leaves them out of the language bar
+app/index.html linguist-generated=true
+app/data/** linguist-generated=true
+dist/** linguist-generated=true
+course/cases/README.md linguist-generated=true
+# the page for customers' sites is written here, not in dist/
+src/** linguist-generated=false

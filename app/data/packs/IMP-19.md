@@ -39,6 +39,7 @@ In their words:
 - Reception, Jayanagar: "The patient stands there with a numb mouth. The bill must take one minute."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Dr Meera Shenoy | Founder, decides | Fair shares, quiet Sundays |
@@ -48,6 +49,7 @@ In their words:
 | Umesh Puthran | Accounts and stores | Gloves that don't vanish |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the balances of the CA, the value of the count, and each evening the "Paid today" column of each clinic.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One page: what goes in, what stays out, who sees what |

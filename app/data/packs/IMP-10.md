@@ -39,6 +39,7 @@ In their words:
 - Suraj: "Customer wants four tablets. He will not wait for your computer."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Rohini Wagh | Owner, pharmacist. Project Champion | No wrong or expired medicine leaves the shop |
@@ -47,6 +48,7 @@ In their words:
 | CA Nikhil Kasar | External accountant | Stock at purchase rate, GST rate by product |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Tue 1 Dec | Kickoff call (M0) |
@@ -70,6 +72,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Marg's own total at the bottom of the stock file, at MRP, and the two totals in the outstanding file. Then turn MRP into cost, and explain the way from one number to the other.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Rohini said OK |

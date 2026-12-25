@@ -8,6 +8,7 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 - **Design rule:** there are more cases than anyone can finish. Core cases first, stretch cases when ahead. Finishing 60 to 70% of a hard course beats finishing 100% of an easy one.
 
 ## The words
+
 | Word | Meaning |
 |---|---|
 | **Belt** | A level: White, Yellow, Green, Brown, Black |
@@ -18,6 +19,7 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | **Library** | The original 161 stations, 125 tickets and the Kranti Motors company. Used for drills and lookups |
 
 ## Phases (Mauli's calendar)
+
 | Phase | Dates | Belt | Time (estimate) | Goal |
 |---|---|---|---|---|
 | 1 | Fri 25 to Sun 27 Dec | White | 3 full days, about 33 h | White Belt earned |
@@ -45,68 +47,73 @@ Core work: about 275 hours. Everything including stretch cases: about 465 hours.
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
-| ID | Client | What it teaches | Client's data | Type | Hours |
-|---|---|---|---|---|---|
-| IMP-01 | Pramukh Print Studio, Pune print shop | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Google Sheet rate card, customer list, photo of paper bill | Core (built) | 6 |
-| IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core (built) | 8 |
-| IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core (built) | 5 |
-| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core (built) | 5 |
-| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core (built) | 7 |
-| IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch (built) | 7 |
-| GR-W | White Belt grading | Unseen fresh setup, solo | | Grading (built) | 2 |
+
+| ID | Client | What it teaches | Client's data | Type | Hours | App |
+|---|---|---|---|---|---|---|
+| IMP-01 | Pramukh Print Studio, Pune print shop | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Google Sheet rate card, customer list, photo of paper bill | Core (built) | 6 | ERPNext |
+| IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core (built) | 8 | ERPNext |
+| IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core (built) | 5 | CRM |
+| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core (built) | 5 | Helpdesk |
+| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core (built) | 7 | HR |
+| IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch (built) | 7 | ERPNext |
+| GR-W | White Belt grading | Unseen fresh setup, solo | | Grading (built) | 2 | ERPNext |
 
 ### Yellow Belt: Small Migrations (masters and opening balances). Phase 2
-| ID | Client | What it teaches | Client's data | Type | Hours |
-|---|---|---|---|---|---|
-| IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core (built) | 10 |
-| IMP-08 | Tantuvika Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core (built) | 8 |
-| IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core (built) | 10 |
-| IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core (built) | 10 |
-| IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core (built) | 10 |
-| IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch (built) | 8 |
-| IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch (built) | 8 |
-| IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch (built) | 8 |
-| GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 |
+
+| ID | Client | What it teaches | Client's data | Type | Hours | App |
+|---|---|---|---|---|---|---|
+| IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core (built) | 10 | ERPNext |
+| IMP-08 | Tantuvika Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core (built) | 8 | ERPNext |
+| IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core (built) | 10 | ERPNext |
+| IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core (built) | 10 | ERPNext |
+| IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core (built) | 10 | ERPNext |
+| IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch (built) | 8 | ERPNext |
+| IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch (built) | 8 | ERPNext |
+| IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch (built) | 8 | ERPNext |
+| GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 | ERPNext |
 
 ### Green Belt: Compliance and Operations. Phase 3
-| ID | Client | What it teaches | Client's data | Type | Hours |
-|---|---|---|---|---|---|
-| IMP-15 | Dhanvarsha Agro Inputs, Rajkot | Full Tally migration, e-invoice and e-way bill in sandbox, batches, invalid GSTINs | Full Tally export set | Core (built) | 14 |
-| IMP-16 | Prabal Security Services, Pune | Frappe HR and India payroll for 450 staff, mid-year start with YTD figures, two PT states | Excel payroll register | Core (built) | 12 |
-| IMP-17 | Zestora Naturals, Bengaluru | D2C: Shopify orders, marketplace returns, second GSTIN mid-project | Zoho Inventory export, Shopify order CSV | Core (built) | 12 |
-| IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch (built) | 10 |
-| IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch (built) | 12 |
-| IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 |
-| GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 |
+
+| ID | Client | What it teaches | Client's data | Type | Hours | App |
+|---|---|---|---|---|---|---|
+| IMP-15 | Dhanvarsha Agro Inputs, Rajkot | Full Tally migration, e-invoice and e-way bill in sandbox, batches, invalid GSTINs | Full Tally export set | Core (built) | 14 | ERPNext |
+| IMP-16 | Prabal Security Services, Pune | Frappe HR and India payroll for 450 staff, mid-year start with YTD figures, two PT states | Excel payroll register | Core (built) | 12 | HR |
+| IMP-17 | Zestora Naturals, Bengaluru | D2C: Shopify orders, marketplace returns, second GSTIN mid-project | Zoho Inventory export, Shopify order CSV | Core (built) | 12 | ERPNext |
+| IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch (built) | 10 | ERPNext |
+| IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch (built) | 12 | ERPNext |
+| IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 | ERPNext |
+| GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 | ERPNext |
 
 ### Brown Belt: Manufacturing and Complex. Phase 4
-| ID | Client | What it teaches | Client's data | Type | Hours |
-|---|---|---|---|---|---|
-| IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core (built) | 15 |
-| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core (built) | 15 |
-| IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core (built) | 15 |
-| IMP-24 | Trivikram Group, Nashik | 3 companies, 3 Tally companies, inter-company balances, consolidation | 3 Tally export sets | Core (built) | 18 |
-| IMP-25 | Ksheera Valley Milk Producers, Anand | Process manufacturing, batches, short shelf life, route deliveries | Daily collection sheets | Stretch (built) | 14 |
-| IMP-26 | Ksharam Specialty Chemicals, Vapi | Quality inspection, by-products, job work inward, a failed batch already shipped | Tally plus QC register | Stretch (built) | 18 |
-| IMP-27 | Shilpanjali Infra Builders, Nashik | Projects, cost centres, material requests, RA bills, retention | Site stock sheets | Stretch (built) | 14 |
-| IMP-28 | Kashida Handicraft Exports, Moradabad | USD and EUR, LUT exports, packing list, exchange gain or loss | Tally plus buyer POs | Stretch (built) | 12 |
-| GR-B | Brown Belt grading | Unseen manufacturing case, solo | | Grading (built) | 4 |
+
+| ID | Client | What it teaches | Client's data | Type | Hours | App |
+|---|---|---|---|---|---|---|
+| IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core (built) | 15 | ERPNext |
+| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core (built) | 15 | ERPNext |
+| IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core (built) | 15 | ERPNext |
+| IMP-24 | Trivikram Group, Nashik | 3 companies, 3 Tally companies, inter-company balances, consolidation | 3 Tally export sets | Core (built) | 18 | ERPNext |
+| IMP-25 | Ksheera Valley Milk Producers, Anand | Process manufacturing, batches, short shelf life, route deliveries | Daily collection sheets | Stretch (built) | 14 | ERPNext |
+| IMP-26 | Ksharam Specialty Chemicals, Vapi | Quality inspection, by-products, job work inward, a failed batch already shipped | Tally plus QC register | Stretch (built) | 18 | ERPNext |
+| IMP-27 | Shilpanjali Infra Builders, Nashik | Projects, cost centres, material requests, RA bills, retention | Site stock sheets | Stretch (built) | 14 | ERPNext |
+| IMP-28 | Kashida Handicraft Exports, Moradabad | USD and EUR, LUT exports, packing list, exchange gain or loss | Tally plus buyer POs | Stretch (built) | 12 | ERPNext |
+| GR-B | Brown Belt grading | Unseen manufacturing case, solo | | Grading (built) | 4 | ERPNext |
 
 ### Black Belt: Real World. Phase 5
-| ID | Client | What it teaches | Client's data | Type | Hours |
-|---|---|---|---|---|---|
-| IMP-29 | Nirmiti Ceramics, Morbi | Rescue a half-built site: undocumented custom fields, wrong valuation | An existing messy site (built from a script) | Core (built) | 15 |
-| IMP-30 | Aushadhalaya Pharma Distributors, Indore | Marg distributor: schemes, near-expiry returns, drug licence fields, reused batch IDs | Marg exports | Core (built) | 18 |
-| IMP-31 | Vistarak Packaging, Daman | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | SAP B1 exports | Core (built) | 18 |
-| IMP-32 | Sahil Crest General Trading, Dubai | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | QuickBooks exports (layout guessed) | Core (built) | 12 |
-| IMP-33 | Suvarnabhoomi Foods, 6 plants | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Requirement workshops (role-play) | Core (built) | 10 |
-| IMP-34 | Ushmak Boilers, Coimbatore | Engineer-to-order, milestone billing, a feature sales promised that needs code | Excel project plan | Stretch (built) | 15 |
-| IMP-35 | Mlima Fresh Exporters, Nairobi | Horticulture exports, QuickBooks, Kenya e-invoicing needs a partner app (verify) | QuickBooks exports | Stretch (built) | 12 |
-| IMP-36 | Ridgeway Sensorworks, Colorado | QuickBooks Online plus inventory sheet, US sales tax out of scope | QuickBooks plus Excel | Stretch (built) | 12 |
-| IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch (built) | 10 |
-| IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch (built) | 10 |
-| IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch (built) | 12 |
-| GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading (built) | 10 |
+
+| ID | Client | What it teaches | Client's data | Type | Hours | App |
+|---|---|---|---|---|---|---|
+| IMP-29 | Nirmiti Ceramics, Morbi | Rescue a half-built site: undocumented custom fields, wrong valuation | An existing messy site (built from a script) | Core (built) | 15 | ERPNext |
+| IMP-30 | Aushadhalaya Pharma Distributors, Indore | Marg distributor: schemes, near-expiry returns, drug licence fields, reused batch IDs | Marg exports | Core (built) | 18 | ERPNext |
+| IMP-31 | Vistarak Packaging, Daman | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | SAP B1 exports | Core (built) | 18 | ERPNext |
+| IMP-32 | Sahil Crest General Trading, Dubai | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | QuickBooks exports (layout guessed) | Core (built) | 12 | ERPNext |
+| IMP-33 | Suvarnabhoomi Foods, 6 plants | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Requirement workshops (role-play) | Core (built) | 10 | ERPNext |
+| IMP-34 | Ushmak Boilers, Coimbatore | Engineer-to-order, milestone billing, a feature sales promised that needs code | Excel project plan | Stretch (built) | 15 | ERPNext |
+| IMP-35 | Mlima Fresh Exporters, Nairobi | Horticulture exports, QuickBooks, Kenya e-invoicing needs a partner app (verify) | QuickBooks exports | Stretch (built) | 12 | ERPNext |
+| IMP-36 | Ridgeway Sensorworks, Colorado | QuickBooks Online plus inventory sheet, US sales tax out of scope | QuickBooks plus Excel | Stretch (built) | 12 | ERPNext |
+| IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch (built) | 10 | ERPNext |
+| IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch (built) | 10 | ERPNext |
+| IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch (built) | 12 | ERPNext |
+| GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading (built) | 10 | ERPNext |
 
 ## Scenario banks
 - **Randori bank:** at least 120 cards, 10 for each of 12 kinds: discovery, scope creep, messy data, GST questions, pricing and Frappe Cloud questions (no per-user pricing), an angry owner, training and adoption, go-live incidents, partner handoff, change requests, international clients, and "Can ERPNext do this?" fit-gap.

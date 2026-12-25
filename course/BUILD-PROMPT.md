@@ -28,6 +28,7 @@ Dojo is my implementation-first course. Every unit of practice is a real impleme
 
 ## Deadlines: always one belt ahead of me
 I study full days on 25, 26 and 27 Dec. Cases come before the app and the skill.
+
 | Needed by | What |
 |---|---|
 | Fri 25 Dec, first hour | Copy the IMP-01 text files into the Learn project, so my practice chat can read them. Tell me when done |

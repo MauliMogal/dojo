@@ -40,6 +40,7 @@ In their words:
 - Neeta: "Tally says 46 kilos of bolts. The floor asks me for 480 pieces."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Abhijit Kalbhor | Partner, sales and prices. Decides | True cost, happy buyers |
@@ -49,6 +50,7 @@ In their words:
 | Mr D'Costa | Buyer at Shaktidharika Compressors | His parts on Tuesday |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 12 Nov | Kickoff call (M0) |
@@ -68,6 +70,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Tally's trial balance and stock total. If your stock is not Tally's, explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One product on paper, from the sheet to the truck, with kilos |

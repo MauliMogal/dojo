@@ -1,26 +1,26 @@
-SHEET: Parties
-Name,Type,City,State,GST No,Phone
-Saraswata Vidyapitha,School,Cuttack,Odisha,,55261 40418
-Saraswata Vidyapith,School,Cuttack,ODISHA,,55261 40418
-Nalabana Public School,School,Puri,Orissa,no gst,55267 11290
-Ushakothi Book House,Shop,Sambalpur,Odisha,21AAMFU7290J1ZW,55266 73002
-Dandakvan Traders,Shop,Jagdalpur,Odisha,22BPQPD6317M1ZP,55778 20946
-Hooghlika Paper Mart LLP,Supplier,Kolkata,W.B.,19AAGFH4685T1ZA,55332 61875
-Kalinganti Stationery Supplies,Supplier,Bhubaneswar,Odisha,21DNRPK1926S1ZC,55674 38120
-
-SHEET: Dues
-Bill date,Bill no,Party,Amount,We get / We pay
-12-03-2026,PS/131,Nalabana Public School,14200,We get
-06-09-2026,PS/61,Saraswata Vidyapitha,26400,We get
-15-10-2026,PS/74,Ushakothi Book House,35400,We get
-11-11-2026,PS/86,Saraswata Vidyapith,9800,We get
-24-11-2026,PS/90,Dandakvan Traders,21600,We get
-,,Total we get,107400,
-30-10-2026,HPM/3318,Hooghlika Paper Mart LLP,53100,We pay
-18-11-2026,KS/407,Kalinganti Stationery Supplies,18900,We pay
-,,Total we pay,72000,
-
-SHEET: Stock
+SHEET: Parties,,,,,,
+Name,Type,City,State,GST No,Phone,
+Saraswata Vidyapitha,School,Cuttack,Odisha,,55261 40418,
+Saraswata Vidyapith,School,Cuttack,ODISHA,,55261 40418,
+Nalabana Public School,School,Puri,Orissa,no gst,55267 11290,
+Ushakothi Book House,Shop,Sambalpur,Odisha,21AAMFU7290J1ZW,55266 73002,
+Dandakvan Traders,Shop,Jagdalpur,Odisha,22BPQPD6317M1ZP,55778 20946,
+Hooghlika Paper Mart LLP,Supplier,Kolkata,W.B.,19AAGFH4685T1ZA,55332 61875,
+Kalinganti Stationery Supplies,Supplier,Bhubaneswar,Odisha,21DNRPK1926S1ZC,55674 38120,
+,,,,,,
+SHEET: Dues,,,,,,
+Bill date,Bill no,Party,Amount,We get / We pay,,
+12-03-2026,PS/131,Nalabana Public School,14200,We get,,
+06-09-2026,PS/61,Saraswata Vidyapitha,26400,We get,,
+15-10-2026,PS/74,Ushakothi Book House,35400,We get,,
+11-11-2026,PS/86,Saraswata Vidyapith,9800,We get,,
+24-11-2026,PS/90,Dandakvan Traders,21600,We get,,
+,,Total we get,107400,,,
+30-10-2026,HPM/3318,Hooghlika Paper Mart LLP,53100,We pay,,
+18-11-2026,KS/407,Kalinganti Stationery Supplies,18900,We pay,,
+,,Total we pay,72000,,,
+,,,,,,
+SHEET: Stock,,,,,,
 Item,HSN,GST,Qty,Cost,Value,Selling price before GST
 Exercise Book 200 pages,48202000,Nil,2400,32,76800,40
 Exercise Book 100 pages,48202000,Nil,3000,18,54000,23
@@ -30,26 +30,26 @@ A4 Paper Ream,480256,18%,180,215,38700,255
 Stapler No 10,,18%,90,45,4050,60
 Pencil Box of 10,960910,Nil,400,28,11200,35
 Total,,,,,199870,
-
-SHEET: Trial Balance (Tally)
-Patrankit Stationers - Trial Balance 1-Apr-26 to 30-Nov-26
-Ledger,Debit,Credit
-Cash,12600,
-Utkal Bank A/c,186400,
-Sundry Debtors,102400,
-Shop Deposit,60000,
-Furniture,48000,
-Input CGST,2160,
-Input SGST,2160,
-Input IGST,4320,
-Opening Stock,210000,
-Purchase A/c,1520000,
-Salary,144000,
-Shop Rent,72000,
-Other Expenses,18600,
-Sundry Creditors,,72000
-Output CGST,,3780
-Output SGST,,3780
-Sales A/c,,1860000
-Capital A/c,,443080
-Total,2382640,2382640
+,,,,,,
+SHEET: Trial Balance (Tally),,,,,,
+Patrankit Stationers - Trial Balance 1-Apr-26 to 30-Nov-26,,,,,,
+Ledger,Debit,Credit,,,,
+Cash,12600,,,,,
+Utkal Bank A/c,186400,,,,,
+Sundry Debtors,102400,,,,,
+Shop Deposit,60000,,,,,
+Furniture,48000,,,,,
+Input CGST,2160,,,,,
+Input SGST,2160,,,,,
+Input IGST,4320,,,,,
+Opening Stock,210000,,,,,
+Purchase A/c,1520000,,,,,
+Salary,144000,,,,,
+Shop Rent,72000,,,,,
+Other Expenses,18600,,,,,
+Sundry Creditors,,72000,,,,
+Output CGST,,3780,,,,
+Output SGST,,3780,,,,
+Sales A/c,,1860000,,,,
+Capital A/c,,443080,,,,
+Total,2382640,2382640,,,,

@@ -31,6 +31,7 @@ In their words:
 - Hemal: "I need the PF file on time. How you make it is your business."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Ranjanben Trivedi | Founder | Fairness, staff staying, no shouting on salary day |
@@ -39,6 +40,7 @@ In their words:
 | Parul Solanki | Head of the Bopal centre | Her centre is different, and nobody remembers |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -59,6 +61,7 @@ They are not clean. Keep a cleaning log.
 **Reconcile against:** Darshan's October totals at the bottom of the salary sheet. Your trial payroll for October must match them, or you explain the difference person by person.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Darshan said OK |

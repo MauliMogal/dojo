@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-36.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Dana Whitcombe, owner | Friendly, brief, honest, dry jokes | Instruments that people trust | A recall she can't trace |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Priscilla Vance, CPA | Direct, busy, kind | No surprises in January | Clients with a new system in December |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | The difference of $2,118.40: 41 boards of revision A, no use since June. Dana set them to zero in her sheet, nobody told QuickBooks | Why two inventory numbers |
@@ -188,6 +190,7 @@ Basket answers:
 - Total **666,907.69**. Customers Blue Kettle Aquatics Inc 13,684; Longgrass Agronomy Co-op 9,378.36; Prairie Lantern University 6,122; Kitimat Lakes Monitoring Ltd 5,108. Suppliers Silverthread Circuit Assembly 6,100; Tamarack Cable Supply 738; High Plains Parcel 412.80.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-16.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Col. Hemant Rajwade | Short sentences, times in 24 hours, kind underneath | Every guard paid right on the 7th | A guard cheated by his own company |
@@ -24,6 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Sunil Tapkire, Pune | Too friendly, changes the subject | Not to be asked about Wagholi | The question of the bank account |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | November is 30 days, October 31. The weekly off is paid. One absent day costs one day of gross | How a month is counted |
@@ -48,6 +50,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Staff list: 453 rows. Real people on 31 October: 447**
+
 | What | Rows |
 |---|---|
 | Codes in the main list | 450 |
@@ -60,6 +63,7 @@ Basket answers:
 - Bank account, UAN and ESI number are text. In Excel they lose the zero in front. He checks this after the import.
 
 **October: register against trial** (450 codes, as paid)
+
 | | Register | Trial | Difference |
 |---|---|---|---|
 | Gross | 82,88,000 | 82,88,000 | 0 |
@@ -91,6 +95,7 @@ Payroll Payable needs the account type Payable. Each salary component needs an a
 **Checkpoint after M3:** 447 active employees on 31 October (Pune 320, Belagavi 127); none with an equal bank account; employee number = the old code; bank numbers start with 0.
 
 **M4 Salary rules**
+
 | Component | Type | Rule | Depends on payment days |
 |---|---|---|---|
 | Basic and DA | Earning | base x 0.75 | Yes |
@@ -107,6 +112,7 @@ ESI up: `ceil(round(gross_pay * 0.0075, 2))`. Without the inner round, a full ru
 **The trap:** once a salary component for income tax exists, the site wants an Income Tax Slab for **every** person, guards too: "Income Tax Slab not set in Salary Structure Assignment". Give all of them the slab. Their tax comes out as 0.
 
 **M5 Year to date.** On the Salary Structure Assignment of the two: taxable earnings till date, and tax deducted till date.
+
 | Person | Taxable Apr to Oct | Tax Apr to Oct | Tax for the year | November to March, a month |
 |---|---|---|---|---|
 | Shrikant Bhagwat | 9,45,000 | 56,000 | 1,16,220 | 12,044 |
@@ -134,6 +140,7 @@ If the opening figures are missing, the site thinks they earned nothing before N
 **Fri 4 Dec. Ramesh:** "Now the five totals please. Bank, PF, ESI, professional tax by state, income tax." Then **CB4.**
 
 **Checkpoint after M6: November 2026, 453 slips**
+
 | | Rs |
 |---|---|
 | Basic and DA | 61,29,000 |
@@ -152,6 +159,7 @@ If the opening figures are missing, the site thinks they earned nothing before N
 - Professional tax: Pune 55,400 from 277 people, Belagavi 1,200 from 6.
 
 **Slips to compare**
+
 | Who | Days | Gross | PF | ESI | PT | Tax | Net |
 |---|---|---|---|---|---|---|---|
 | P0113 Anil Sonawane (full) | 30 | 17,400 | 1,566 | 131 | 200 | 0 | 15,503 |
@@ -181,6 +189,7 @@ If the opening figures are missing, the site thinks they earned nothing before N
 **Final checkpoint (11 Dec):** November submitted with 453 slips and the totals above. No active employee without a bank account. Field officers can't open a salary slip. The old Excel is off WhatsApp, or Mauli has asked for it in writing.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

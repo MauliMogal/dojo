@@ -1,15 +1,15 @@
-Fabric and trims
-
-Item,Quantity,Unit,Rate
-Fabric Cotton Indigo 180 GSM,140,Kg,325
-Fabric Pique Maroon 220 GSM,260,Kg,348
-Label and Tag Set,6400,Nos,2.25
-
+Fabric and trims,,,,,
+,,,,,
+Item,Quantity,Unit,Rate,,
+Fabric Cotton Indigo 180 GSM,140,Kg,325,,
+Fabric Pique Maroon 220 GSM,260,Kg,348,,
+Label and Tag Set,6400,Nos,2.25,,
+,,,,,
 "Fabric for 100 pieces, kg",S,M,L,XL,XXL
 Round neck tee,17,18,19,20,22
 Polo,,24,25,26,28
-Labels,one set for each piece
-
-Stitching rate for a piece
-Tee,14
-Polo,26
+Labels,one set for each piece,,,,
+,,,,,
+Stitching rate for a piece,,,,,
+Tee,14,,,,
+Polo,26,,,,

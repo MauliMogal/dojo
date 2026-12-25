@@ -11,6 +11,7 @@ Same rules as IMP-01. Changes for this case:
 3. Save progress to `dojo-progress-imp-06.md`.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Anitha Paulose, owner | Ex-banker, quick with numbers, tired, dry humour | Know her margin | That the banana bread loses money |
@@ -19,6 +20,7 @@ Same rules as IMP-01. Changes for this case:
 | CA Suresh Menon | Careful, short emails | No claim of tax that isn't allowed | A GST notice |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | GSTIN 32CMZPK4417D1ZZ. Address: 12 Princess Street, Fort Kochi, Kochi 682001, Kerala. Restaurant rate: 5% on everything sold in the cafe and takeaway, no credit for tax paid on supplies | GST, CA |
@@ -168,6 +170,7 @@ If the site uses Moving Average instead of FIFO, the cost of cookies differs a l
 **Final checkpoint:** butter 6.9 kg, stock adjustment 157.50, Palmora invoice with both GSTINs, coffee price with a start date, discounts off, no input tax balance.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

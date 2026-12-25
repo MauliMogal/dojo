@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-29.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Bharat Detroja, owner | Short sentences, sighs, fair | To stop thinking about software | To be fooled twice |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Jignesh Bhalodia, yard | Loud, helpful, counts well | One number for one pallet | Paper |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Hemal still gets in. Last login 19 November, 23:38. That night he made "Truck No 2" and a script. He wants to be needed | Who made the field, who logged in |
@@ -262,6 +264,7 @@ Paper bill numbers: Komal's pad goes on after NC/258. If he asks, she reads the 
 - Total **3,50,78,906**. Customers Agarika Tiles 3,41,020; Punerika Floors 2,43,552; Jaipurika Stone House 2,38,832; Nagarika Bath Gallery 58,292. Suppliers Fritika Glazes Pvt Ltd 1,52,220; Gujaratika Clay Mines 1,40,385.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

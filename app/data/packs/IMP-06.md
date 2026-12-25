@@ -36,6 +36,7 @@ In their words:
 - Fathima, baker: "I know my recipes. Don't ask me to weigh salt."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Anitha Paulose | Owner, Project Champion | Knowing what makes money, cash that matches |
@@ -44,6 +45,7 @@ In their words:
 | CA Suresh Menon | External accountant | Restaurant GST done right |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 30 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ Keep a cleaning log.
 **Reconcile against:** the cash in Joseph's drawer each night, and the supplier's own total.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Anitha said OK |

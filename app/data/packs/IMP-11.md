@@ -35,6 +35,7 @@ In their words:
 - Devika: "I know which client eats our time. I can't prove it."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Rucha Phadke | Partner, creative | Happy team, happy clients, clean-looking invoices |
@@ -43,6 +44,7 @@ In their words:
 | CA Sagar Bhide | External accountant | Exports without GST done right, TDS that matches |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 19 Nov | Kickoff call (M0) |
@@ -69,6 +71,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Exchange rates in this story (made up):** 10 Nov 89.00, 24 Nov 89.50, 4 Dec 90.20, 5 Dec 90.00, 10 Dec 90.10.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Neeraj said OK |

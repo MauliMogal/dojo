@@ -40,6 +40,7 @@ In their words:
 - Neeta: "I want to close the month on the third, not on the fifteenth."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Rustom Daruwala | Managing director. Decides | Cost, and no stop in the plants |
@@ -49,6 +50,7 @@ In their words:
 | Alpa Tandel | HR | Who is who, who left |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 2 Nov | Kickoff call (M0) |
@@ -70,6 +72,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** SAP's trial balance total, open documents by partner, stock by warehouse, value of the open orders.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | You know what must not stop, and who can stop you |

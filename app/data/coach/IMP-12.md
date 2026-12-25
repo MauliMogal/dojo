@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-12.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Eknath Dabhade, owner | Slow, dry, exact about money. Remembers dates | His old dues stay old dues | A dealer saying "your computer says I owe nothing old" |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Omkar Jadhav | Short emails | One full year in March | Two sets of GST ledgers |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | In the first export, "Export closing balance as opening balance" was on **No**. So the file has the balances of 1 April. When he asks what she set, she looks, says sorry, and sends `Master 30 Nov.xml` | The export screen, the date of the balances, a total that does not fit |
@@ -49,6 +51,7 @@ Basket answers:
 **Which export is right.** Two quick tests: in `Master.xml` the SBI ledger is 88,350, in the Trial Balance it is 2,46,850. And Sales is empty in the first file. The first file is the opening of 1 April.
 
 **What the app's Check step says about `Master 30 Nov.xml`**
+
 | Message | What it is | What to do |
 |---|---|---|
 | Invalid GSTIN: Devgirija 27AAPFD3038M1Z4 | Two digits swapped (H3) | Type the right one in the box. Without it the customer comes in as Unregistered |
@@ -62,6 +65,7 @@ Basket answers:
 **GSTINs:** company 27AJKPD6029F1ZC. Kailaspati Infra Pvt Ltd 27AAICK5521D1ZQ; Devgirija Constructions LLP 27AAPFD3308M1Z4; Ajivika Interiors 27BKEPA7714R1ZR; Verulika Furniture Works 27CLNPV2260H1ZO; Harsulika Fabrication 27ADTFH9045Q1Z4; Satpurika Hardware Mart 23AMUPS4417C1ZZ; Lokarth Locks Pvt Ltd 09AABCL8832P1ZT; Sutlavi Fasteners 03AKJFS1196E1ZR; Chikhalika Wire Products 27AAKFC7705L1Z3; Ranjika Tools Agency 27BQXPR5583N1ZG.
 
 **Items (14, all 18%)**
+
 | Item | Unit | HSN | Shop | Godown | Cost | Retail | Contractor |
 |---|---|---|---|---|---|---|---|
 | Door Hinge SS 4 in | Nos | 830210 | 180 | 420 | 48 | 70 | 62 |
@@ -241,6 +245,7 @@ GST rates, HSN and SAC codes are practice values. VERIFY.
 - Total **50,38,626.40**.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

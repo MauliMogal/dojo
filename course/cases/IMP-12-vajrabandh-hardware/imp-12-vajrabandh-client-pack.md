@@ -37,6 +37,7 @@ In their words:
 - Eknath: "Kailaspati owes me since February. If your computer forgets that, I remember."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Eknath Dabhade | Owner | Who owes him, and since when |
@@ -45,6 +46,7 @@ In their words:
 | CA Omkar Jadhav | External accountant | Profit and loss for the full year in one place, GST ledgers that match |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 20 Nov | Kickoff call (M0) |
@@ -65,6 +67,7 @@ The XML has the tags that the app reads. A real export has many more, and they d
 **Reconcile against:** Tally's own Trial Balance, the Bills Receivable with its days, and the godown-wise Stock Summary. Not against the app's green ticks.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets and a cutover plan, Yash said OK |

@@ -8,14 +8,14 @@ Item ID,Item Name,SKU,HSN/SAC,Purchase Rate,Rate (incl. tax),Intra State Tax Rat
 4600017,Soap Bar Tulsika 75 g,ZN-SB75,34011190,22,110,GST5,IGST5,2150,Active
 4600041,Face Serum Kesarika 30ml (old label),ZN-FS30-OLD,33049990,118,540,GST18,IGST18,0,Active
 4600042,Gift Box Ritu,ZN-GB01,33049990,,990,GST18,IGST18,-12,Active
-
-"Count, Bengaluru godown, Mon 30 Nov 2026, 8 pm (Manjula)"
-
-SKU,Pieces
-ZN-FS30,1228
-ZN-SN50,860
-ZN-FW100,741
-ZN-LB10,410
-ZN-SH200,980
-ZN-HO100,621
-ZN-SB75,2150
+,,,,,,,,,
+"Count, Bengaluru godown, Mon 30 Nov 2026, 8 pm (Manjula)",,,,,,,,,
+,,,,,,,,,
+SKU,Pieces,,,,,,,,
+ZN-FS30,1228,,,,,,,,
+ZN-SN50,860,,,,,,,,
+ZN-FW100,741,,,,,,,,
+ZN-LB10,410,,,,,,,,
+ZN-SH200,980,,,,,,,,
+ZN-HO100,621,,,,,,,,
+ZN-SB75,2150,,,,,,,,

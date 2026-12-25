@@ -1,19 +1,19 @@
-Prakashpath Education Trust
-"Balances on 30 Nov 2026, from Vrunda's cash book"
-
-Account,Amount,Side
-HDFC Savings,752500,Dr
-SBI FCRA Account,868900,Dr
-Cash,14300,Dr
-Fixed Deposit: Corpus,1500000,Dr
-Vehicle: Science Van,1140000,Dr
-Computers,186000,Dr
-Advance: Faisal Inamdar,18000,Dr
-Corpus Fund,1500000,Cr
-General Fund,1610000,Cr
-
-"Income and spending, 1 Apr to 30 Nov 2026, by project"
-
+Prakashpath Education Trust,,,,,
+"Balances on 30 Nov 2026, from Vrunda's cash book",,,,,
+,,,,,
+Account,Amount,Side,,,
+HDFC Savings,752500,Dr,,,
+SBI FCRA Account,868900,Dr,,,
+Cash,14300,Dr,,,
+Fixed Deposit: Corpus,1500000,Dr,,,
+Vehicle: Science Van,1140000,Dr,,,
+Computers,186000,Dr,,,
+Advance: Faisal Inamdar,18000,Dr,,,
+Corpus Fund,1500000,Cr,,,
+General Fund,1610000,Cr,,,
+,,,,,
+"Income and spending, 1 Apr to 30 Nov 2026, by project",,,,,
+,,,,,
 Head,Night School,Science Van,Scholarships,Office,Total
 Project Grants,1200000,1850000,,,3050000
 Donations: Scholarships,,,436500,,436500

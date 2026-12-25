@@ -39,6 +39,7 @@ In their words:
 - Mangala: "Three stores, three handwritings. One of them writes in brass."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Vilas Aherrao | Owner. Decides | Which site earns, which one eats |
@@ -47,6 +48,7 @@ In their words:
 | Raju, Sopan, Bhika | Storekeepers at the three sites | A phone that works without signal |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, the stock value in Tally, and income and cost by site. The three sites together must give the trial balance.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | The way of one bag of cement and one cubic meter of concrete on paper |

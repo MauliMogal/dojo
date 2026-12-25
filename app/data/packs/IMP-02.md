@@ -37,6 +37,7 @@ In their words:
 - Devendra: "I sell by box, I sell by piece. System should not confuse my boys."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Devendra Rathore | Partner, runs sales | Speed, margins, never running out of fast items |
@@ -45,6 +46,7 @@ In their words:
 | CA Vaidehi Joshi | External accountant | Correct tax type on every bill, monthly numbers on time |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 19 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Meghna's own total for the first order, at the bottom of her plan. Your purchase orders must match it, or you must explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Meghna said OK |

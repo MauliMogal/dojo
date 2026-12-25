@@ -39,6 +39,7 @@ In their words:
 - Ashok: "Register is register. If it is not written, it did not come."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Madhavi Deshmane | Partner, money and customers. Decides | Losses seen on the day |
@@ -47,6 +48,7 @@ In their words:
 | Zuber Attar | Owner of Zincorika Platers | His count, his bill |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 11 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Tally's trial balance, and three lists for the stock outside: register, job workers, and what the parts tell you (260 grams of bar make one bush).
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | A map: each part, each stage, each shed |

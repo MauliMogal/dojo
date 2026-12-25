@@ -1,11 +1,11 @@
-Limits
-
-Product,Active,pH,Look
-Softener KS-40,Active 39.0 to 41.0 %,pH 4.5 to 5.5,"Look: milky, no lumps"
-Inhibitor CI-12,Active 12.0 to 13.0 %,pH 8.0 to 9.0,Look: clear
-
-"Laboratory book, November 2026 (Dr Naik)"
-
+Limits,,,,,,,
+,,,,,,,
+Product,Active,pH,Look,,,,
+Softener KS-40,Active 39.0 to 41.0 %,pH 4.5 to 5.5,"Look: milky, no lumps",,,,
+Inhibitor CI-12,Active 12.0 to 13.0 %,pH 8.0 to 9.0,Look: clear,,,,
+,,,,,,,
+"Laboratory book, November 2026 (Dr Naik)",,,,,,,
+,,,,,,,
 Batch,Product,Taken,Result ready,Active %,pH,Look,Signed
 KS-1126-09,Softener KS-40,24-Nov,25-Nov,40.1,5.0,ok,GN
 CI-1126-04,Inhibitor CI-12,18-Nov,19-Nov,12.4,8.4,clear,GN

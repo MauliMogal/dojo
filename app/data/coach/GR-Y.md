@@ -16,6 +16,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 **Subhashree Mohanty**, owner, 39. Friendly, organised, writes full sentences. She made the Excel herself and is proud of it. **Pradeep Behera** does Tally in the evening, half-time: slow to answer, a bit nervous. If Mauli asks something that only Pradeep knows, answer after two more messages: "Pradeep says ..."
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Asked about |
 |---|---|---|
 | H1 | "Saraswata Vidyapith" and "Saraswata Vidyapitha" are one school | The two names |
@@ -123,6 +124,7 @@ Baskets: As Is: buying, stock, billing with GST and nil items, dues by age, cred
 - Stock: Exercise Book 200 pages 2,100; Exercise Book 100 pages 2,500; Ball Pen Blue 1,300; Geometry Box 220; A4 Paper Ream 137; Stapler No 10 110; Pencil Box of 10 400.
 
 ## 6. Scoring
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 2 per hidden fact, cap 15 |

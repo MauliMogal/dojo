@@ -39,6 +39,7 @@ In their words:
 - Karthika: "Please, no more cells."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Ilango Subramaniam | Partner, sales and production. Decides | Fast answers, long friendships with stitchers |
@@ -47,6 +48,7 @@ In their words:
 | Palanivel | Owner of the stitching unit | His bill paid on Friday |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 12 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the total of pieces at the bottom of the size sheet, and Tally's trial balance.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One lot on paper: cloth out, shirts in, money out, with the losses |

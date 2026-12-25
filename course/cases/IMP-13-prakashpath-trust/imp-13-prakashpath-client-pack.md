@@ -34,6 +34,7 @@ In their words:
 - Faisal: "The van needs diesel at 6 in the morning. Not a form."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Shalini Gokhale | Managing trustee | Trust. No donor ever gets a wrong answer |
@@ -42,6 +43,7 @@ In their words:
 | CA Girish Limaye | Auditor's office | 80G list, foreign money apart, one trial balance |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 18 Nov | Kickoff call (M0) |
@@ -61,6 +63,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the total at the bottom of the donor register, the two donation lines in the project sheet, and the FCRA bank account against what is left of the science van's grant.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Shalini said OK |

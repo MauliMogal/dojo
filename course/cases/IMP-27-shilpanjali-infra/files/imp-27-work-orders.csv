@@ -1,22 +1,22 @@
-"School Wing: Dronika Shikshan Sanstha, work order DSS/WO/118"
+"School Wing: Dronika Shikshan Sanstha, work order DSS/WO/118",,,,,
 Work,Unit,Ordered,Rate,Amount,Measured till 30 Nov (all bills together)
 RCC Work,Cubic Meter,640,7850,5024000,356
 Brick Work,Cubic Meter,310,6240,1934400,96
 Plaster Work,Square Meter,4200,345,1449000,0
-Total,,,,8407400
-
-"Godown Sinnar: Varunika Godowns LLP, work order VG/2026/07"
+Total,,,,8407400,
+,,,,,
+"Godown Sinnar: Varunika Godowns LLP, work order VG/2026/07",,,,,
 Work,Unit,Ordered,Rate,Amount,Measured till 30 Nov (all bills together)
 Excavation,Cubic Meter,1450,285,413250,1450
 Plain Concrete,Cubic Meter,160,5900,944000,118
 RCC Work,Cubic Meter,420,8100,3402000,64
 Roof Sheet Work,Square Meter,2600,1180,3068000,0
-Total,,,,7827250
-
-"Road 17: Dindorika Nagar Parishad, work order DNP/PWD/17"
+Total,,,,7827250,
+,,,,,
+"Road 17: Dindorika Nagar Parishad, work order DNP/PWD/17",,,,,
 Work,Unit,Ordered,Rate,Amount,Measured till 30 Nov (all bills together)
 Excavation,Cubic Meter,2900,240,696000,1850
 Road Base,Cubic Meter,860,2350,2021000,420
 Concrete Road,Cubic Meter,510,6950,3544500,0
-Total,,,,6261500
-
+Total,,,,6261500,
+,,,,,

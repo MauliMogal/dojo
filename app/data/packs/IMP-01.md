@@ -38,6 +38,7 @@ Bhavesh's problems, in his words:
 Riya started this project. She wants the shop to look professional and to stop doing totals by hand.
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Bhavesh Patel | Owner, sponsor | Money coming in, not wasting time, not looking foolish in front of staff |
@@ -46,6 +47,7 @@ Riya started this project. She wants the shop to look professional and to stop d
 | CA Nilesh Deshmukh | Part-time accountant (external) | Clean books, GST done right, reports he trusts |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 4 Dec | Kickoff call (M0) |
@@ -66,6 +68,7 @@ Download these from the case page in the Dojo app, or from the course repo. CSV 
 Treat these like real client files. They are not clean. Find the problems, write them down, and ask the client when you need an answer. Don't guess.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | You ran the call, wrote a one-page requirements note with the three baskets (As Is / Minor Tweak / Code, goes to a partner), and Riya said OK |
@@ -106,6 +109,7 @@ Don't read these out like a form. Have a conversation. The coach rewards facts y
 6. Sign-off line: "Agreed by Riya Patel on behalf of Pramukh Print Studio, date ___."
 
 ## Scoring (100 points)
+
 | Area | Points |
 |---|---|
 | Discovery: facts uncovered in the kickoff call | 15 |

@@ -1,50 +1,50 @@
---- Parties ---
-Name,Type,City,State,Pin,GSTIN
-Ratnika Vidyamandir,Customer,Kolhapur,Maharashtra,416003,
-Panchgangika Sports Club,Customer,Kolhapur,Maharashtra,416008,27AAACP6219K1ZB
-Belagavika Office Mart,Customer,Belagavi,Karnataka,590001,29AAMFB3387H1Z1
-Shiroli Scrap Merchants,Customer,Shiroli,Maharashtra,416122,27BWEPS7102D1ZO
-Tubika Steels,Supplier,Ichalkaranji,Maharashtra,416115,27AAOFT5561C1ZZ
-Patrika Sheet Metals,Supplier,Kolhapur,Maharashtra,416122,27AAQFP1290L1ZO
-Rangika Powder Coaters,Supplier,Shiroli,Maharashtra,416122,27CDNPK4437G1ZB
-Hardwarika Stores,Supplier,Kolhapur,Maharashtra,416001,27AFZPH2816R1ZI
-Tubika Steel (Ichalkaranji),Supplier,Ichalkaranji,Maharashtra,416115,27AAOFT5561C1ZZ
-
---- Dues ---
-Date,Bill,Party,Amount,Days,
-12-Nov-2026,KF/318,Panchgangika Sports Club,97940,30,they owe
-28-Oct-2026,KF/301,Belagavika Office Mart,144550,30,they owe
-24-Nov-2026,KF/326,Shiroli Scrap Merchants,10620,7,they owe
-10-Nov-2026,TS/1140,Tubika Steel (Ichalkaranji),100536,30,we owe
-16-Nov-2026,PS/77,Patrika Sheet Metals,48144,30,we owe
-21-Nov-2026,RP/209,Rangika Powder Coaters,9086,15,we owe
-02-Nov-2026,HS/560,Hardwarika Stores,26432,30,we owe
-
---- Parts list ---
-"For one piece, by Raghu"
-
-Product,Needs,How much,Unit
-Desk Frame Raw,Steel Tube 25x25,0.92,kg
-,Welding Wire,0.12,kg
-,gives scrap,0.4,kg
-Desk Frame Coated,Desk Frame Raw,1,piece
-,"coating outside, Rangika, 110 a piece",,
-School Desk SD-2,Desk Frame Coated,1,piece
-,Laminate Top,1,piece
-,Screw Set,1,set
-Locker LK-6,Steel Sheet 0.8 mm,22,kg
-,Lock Set,6,set
-,Powder Paint,0.6,kg
-,gives scrap,1.4,kg
-
-"Work in our shed, for one piece"
-Desk Frame Raw,85
-School Desk SD-2,40
-Locker LK-6,260
-
-Last tube order: 920 kg for 100 frames. Scrap counts 30 a kg.
-
---- Stock ---
+--- Parties ---,,,,,,
+Name,Type,City,State,Pin,GSTIN,
+Ratnika Vidyamandir,Customer,Kolhapur,Maharashtra,416003,,
+Panchgangika Sports Club,Customer,Kolhapur,Maharashtra,416008,27AAACP6219K1ZB,
+Belagavika Office Mart,Customer,Belagavi,Karnataka,590001,29AAMFB3387H1Z1,
+Shiroli Scrap Merchants,Customer,Shiroli,Maharashtra,416122,27BWEPS7102D1ZO,
+Tubika Steels,Supplier,Ichalkaranji,Maharashtra,416115,27AAOFT5561C1ZZ,
+Patrika Sheet Metals,Supplier,Kolhapur,Maharashtra,416122,27AAQFP1290L1ZO,
+Rangika Powder Coaters,Supplier,Shiroli,Maharashtra,416122,27CDNPK4437G1ZB,
+Hardwarika Stores,Supplier,Kolhapur,Maharashtra,416001,27AFZPH2816R1ZI,
+Tubika Steel (Ichalkaranji),Supplier,Ichalkaranji,Maharashtra,416115,27AAOFT5561C1ZZ,
+,,,,,,
+--- Dues ---,,,,,,
+Date,Bill,Party,Amount,Days,,
+12-Nov-2026,KF/318,Panchgangika Sports Club,97940,30,they owe,
+28-Oct-2026,KF/301,Belagavika Office Mart,144550,30,they owe,
+24-Nov-2026,KF/326,Shiroli Scrap Merchants,10620,7,they owe,
+10-Nov-2026,TS/1140,Tubika Steel (Ichalkaranji),100536,30,we owe,
+16-Nov-2026,PS/77,Patrika Sheet Metals,48144,30,we owe,
+21-Nov-2026,RP/209,Rangika Powder Coaters,9086,15,we owe,
+02-Nov-2026,HS/560,Hardwarika Stores,26432,30,we owe,
+,,,,,,
+--- Parts list ---,,,,,,
+"For one piece, by Raghu",,,,,,
+,,,,,,
+Product,Needs,How much,Unit,,,
+Desk Frame Raw,Steel Tube 25x25,0.92,kg,,,
+,Welding Wire,0.12,kg,,,
+,gives scrap,0.4,kg,,,
+Desk Frame Coated,Desk Frame Raw,1,piece,,,
+,"coating outside, Rangika, 110 a piece",,,,,
+School Desk SD-2,Desk Frame Coated,1,piece,,,
+,Laminate Top,1,piece,,,
+,Screw Set,1,set,,,
+Locker LK-6,Steel Sheet 0.8 mm,22,kg,,,
+,Lock Set,6,set,,,
+,Powder Paint,0.6,kg,,,
+,gives scrap,1.4,kg,,,
+,,,,,,
+"Work in our shed, for one piece",,,,,,
+Desk Frame Raw,85,,,,,
+School Desk SD-2,40,,,,,
+Locker LK-6,260,,,,,
+,,,,,,
+Last tube order: 920 kg for 100 frames. Scrap counts 30 a kg.,,,,,,
+,,,,,,
+--- Stock ---,,,,,,
 Count of 30 Nov 2026,Place,Quantity,Unit,Rate,Value,Remark
 Steel Tube 25x25,Raw Store,520,Kg,71,36920,
 Steel Sheet 0.8 mm,Raw Store,610,Kg,68,41480,
@@ -60,31 +60,31 @@ School Desk SD-2,Finished Goods,11,Nos,1478,16258,
 Locker LK-6,Finished Goods,9,Nos,2230,20070,
 Locker LK-6,"Club, Kolhapur",4,Nos,2230,8920,"delivered 11 Nov, bill KF/318"
 Total,,,,,224670,
-
---- Tally ---
-Tally trial balance 30 Nov 2026,Dr,Cr
-Rankalika Bank CC,,212400
-Cash,9800,
-Machines,1180000,
-Shed Deposit,90000,
-Input Tax CGST,21460,
-Input Tax SGST,21460,
-Output Tax CGST,,33280
-Output Tax SGST,,33280
-Output Tax IGST,,11900
-Machine Loan,,420000
-Capital: Sunetra Mohite,,175072
-Sundry Debtors,253110,
-Sundry Creditors,,184198
-Opening Stock 1 April,214000,
-Purchases,3186000,
-Sales,,6240000
-Scrap Sales,,41200
-Coating Charges,214000,
-Workshop Wages,986000,
-Power,192000,
-Salaries,624000,
-Shed Rent,288000,
-Office Expenses,71500,
-Total,7351330,7351330
-
+,,,,,,
+--- Tally ---,,,,,,
+Tally trial balance 30 Nov 2026,Dr,Cr,,,,
+Rankalika Bank CC,,212400,,,,
+Cash,9800,,,,,
+Machines,1180000,,,,,
+Shed Deposit,90000,,,,,
+Input Tax CGST,21460,,,,,
+Input Tax SGST,21460,,,,,
+Output Tax CGST,,33280,,,,
+Output Tax SGST,,33280,,,,
+Output Tax IGST,,11900,,,,
+Machine Loan,,420000,,,,
+Capital: Sunetra Mohite,,175072,,,,
+Sundry Debtors,253110,,,,,
+Sundry Creditors,,184198,,,,
+Opening Stock 1 April,214000,,,,,
+Purchases,3186000,,,,,
+Sales,,6240000,,,,
+Scrap Sales,,41200,,,,
+Coating Charges,214000,,,,,
+Workshop Wages,986000,,,,,
+Power,192000,,,,,
+Salaries,624000,,,,,
+Shed Rent,288000,,,,,
+Office Expenses,71500,,,,,
+Total,7351330,7351330,,,,
+,,,,,,

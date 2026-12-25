@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-31.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Rustom Daruwala, managing director | Charming, impatient after ten minutes | 14 lakh less a year, plants that run | A Monday without trucks |
@@ -24,6 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Alpa Tandel, HR | Friendly, precise | Clean lists | Nobody asks her |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Rustom reads two lines: boxes sent yesterday in rupees, and money received yesterday | What he looks at each morning |
@@ -75,6 +77,7 @@ Basket answers:
   Value 11,19,740. SO-54102's second line is done. SO-53377 (March 2025, 50 boxes left): dead, ask, close. Purchase: 35,000 kg kraft 120 GSM, 500 kg ink.
 
 **User tests, sorted:**
+
 | No | Prakash's words | What it is |
 |---|---|---|
 | 2 | Site lets me save above the limit | **Real.** Limits were not set. Set them, the site stops the order |
@@ -255,6 +258,7 @@ Basket answers:
 - Total **1,57,36,93,471.50**. Customers Bengaluruka Snacks Pvt Ltd 3,83,59,200; Udaipurika Marble Exports 2,74,37,600; Mridulika Textiles 2,69,67,600; Chaturangika Tiles Ltd 2,51,43,910; Tejasvika Lights Pvt Ltd 2,10,48,600; Aarogyika Pharma Pack 2,02,45,460; Himgirika Beverages Pvt Ltd 53,75,046; Snigdhika Foods Ltd 49,56,820. Suppliers Reelika Kraft Pvt Ltd 1,19,67,440; Starchika Industries 45,16,720; Rangbhavika Inks 27,54,555; Daman Ganga Roadlines 25,09,780; Kagazika Paper Mills Ltd 16,93,300.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

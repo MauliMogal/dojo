@@ -37,6 +37,7 @@ In their words:
 - Harish, driver: "I need the advance at five in the morning. Not a password."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Ghanshyam Desai | Owner, decides | Profit for each truck |
@@ -45,6 +46,7 @@ In their words:
 | Ms Kruti Mehta | Accounts at Tapimatika Textiles, a customer | A bill she can pay without a phone call |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Tue 17 Nov | Kickoff call (M0) |
@@ -64,6 +66,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trucks' cost and depreciation in both tabs, and each evening the cash that drivers brought back.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One trip on paper, with every rupee and who carries it |

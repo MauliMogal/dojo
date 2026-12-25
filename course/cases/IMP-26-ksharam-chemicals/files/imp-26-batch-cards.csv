@@ -1,5 +1,5 @@
-Batch cards (Paresh)
-
+Batch cards (Paresh),,,
+,,,
 Product,Batch size kg,Material,Kg
 Softener KS-40,1000,Fatty Base F-18,430
 ,,Solvent S-3,340
@@ -9,8 +9,8 @@ Inhibitor CI-12,500,Amine Blend A-7,180
 ,,Solvent S-3,260
 ,,Additive P-2,22
 ,,Water,38
-
-Plant cost per kg
-Softener KS-40,11
-Inhibitor CI-12,18
-Recovered Solvent: value 40 a kg
+,,,
+Plant cost per kg,,,
+Softener KS-40,11,,
+Inhibitor CI-12,18,,
+Recovered Solvent: value 40 a kg,,,

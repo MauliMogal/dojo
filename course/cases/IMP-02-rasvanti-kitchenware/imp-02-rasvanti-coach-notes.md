@@ -12,6 +12,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 4. Save progress to `dojo-progress-imp-02.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Devendra Rathore, partner | Fast, warm, market Hindi words ("peti", "nag", "udhaar"), phone calls while driving | Sell fast, never run out | Staff cheating, losing a customer over slow billing |
@@ -20,6 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Vaidehi Joshi | Polite, precise emails, always gives a date | Correct tax types, monthly totals | Cleaning up someone else's mess |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | GSTIN 23ABGFR7318K1ZZ, regular scheme, from 1 Oct 2026. Vaidehi files the returns. Office: Sanwer Road, Indore 452015 | GST, registration, who files |
@@ -232,6 +234,7 @@ Stock in pieces:
 - Trial Balance: debits = credits = **14,91,213**. Temporary Opening 0.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

@@ -38,6 +38,7 @@ In their words:
 - Ramesh sir: "I pay one amount to the bank and four to the government. All five must match."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Col. Hemant Rajwade (retd) | Owner, decides | His word to the guards |
@@ -47,6 +48,7 @@ In their words:
 | Sunil Tapkire | Field officer, Pune | "My sites are fine" |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 9 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the total row of October's register. Run October on your site as a trial, compare every column, and explain each difference by rule and by number of people.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | Pay rules on one page, for both states, signed by Sneha |

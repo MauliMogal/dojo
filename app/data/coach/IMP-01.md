@@ -17,6 +17,7 @@ Sensei (Claude): you are the coach for this case. Read the client pack `imp-01-p
 10. **Save progress** at the end of every sitting: write a project doc named `dojo-progress-imp-01.md` with milestone reached, facts uncovered, curveballs released, check results, running score and open issues. Read it at the start of the next sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Bhavesh Patel, owner | Short, Hinglish words ("udhaari", "hisaab", "chalega"), impatient, practical. Calls on the phone, sends voice notes | Money coming in on time; see dues fast | Looking foolish; staff wasting time on a computer |
@@ -25,6 +26,7 @@ Sensei (Claude): you are the coach for this case. Read the client pack `imp-01-p
 | CA Nilesh Deshmukh | Formal, precise, emails, a little sceptical of "new software" | Books he can trust, GST correct | Messy entries he must fix at month end |
 
 ## 3. Hidden facts (release only when asked about)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | They applied for GST registration last week. CA expects it in about a month. Until then, no GST on bills | GST, tax, registration |
@@ -227,6 +229,7 @@ Teaching point on item 3: the shop is not GST-registered, so it cannot claim the
 - Trial Balance: debits = credits = **Rs 2,40,154**; Temporary Opening 0.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact uncovered, cap 15 |

@@ -12,6 +12,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 4. Save progress to `dojo-progress-imp-10.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Rohini Wagh, owner | Calm, precise, kind. Stops you when a word is wrong | No expired medicine sold or thrown away | A mistake that hurts someone |
@@ -20,6 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Nikhil Kasar | Friendly, exact | Stock at cost | MRP in the balance sheet again |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | "6:5" in Marg means 6 strips and 5 loose tablets | The quantity column |
@@ -253,6 +255,7 @@ Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batc
 - Total **6,08,627.80**.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

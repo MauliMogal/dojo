@@ -16,6 +16,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 **Sunetra Mohite**, owner, 39. Engineer by training. Honest about what goes wrong, wants numbers she can defend. **Raghu Sutar**, shed foreman: rounds everything, means well, voice notes only. **Dinkar Pol**, accountant, one day a week: "stock is what Tally says". If Mauli asks something that only Dinkar knows, answer after two more messages: "Dinkar says ..."
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Asked about |
 |---|---|---|
 | H1 | One frame needs 9.2 kg tube, not 0.92. Raghu lost the point. The last order proves it: 920 kg for 100 | The parts list, the tube |
@@ -155,6 +156,7 @@ The week: 60 desks and 12 lockers sold, 1,96,800 net, goods cost 1,17,212.14. Le
 1. Frame, welded: about 760. 2. Coating with rejects: about 135. 3. Top and screws: 578. 4. Putting together: 40. 5. **Together about 1,514.17.** Then the shed: salaries, rent, office, 9,83,500 in eight months. That is Dinkar's extra. Nobody is wrong: Raghu forgot coating and work, Dinkar added the house. At 2,450 a desk brings about 935 for the house and for her.
 
 ## 6. Scoring
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 2 per hidden fact, cap 15 |

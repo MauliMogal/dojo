@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-30.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Hemlata Nagar, owner | Exact, fast in her head, dry humour | Claims paid, cupboard empty | The inspector finds expired strips between good ones |
@@ -24,6 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Kirti Joshi, pharmacist | Careful, young, brave | That her signature is worth something | A recall |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Four batch numbers in Marg stand on two products each: A2601, A2608, N4460, S121. Makers number as they like. The same maker did it too | Are batch numbers unique |
@@ -233,6 +235,7 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 - Total **2,27,60,556.30**. Shops Khajranika Drug House 3,91,543; Pithampurika Medicals 2,59,820; Mhowika Medical Hall 2,57,250; Sanwerika Medico 2,21,410; Dewasika Pharmacy 2,06,159; Palasika Medicos 1,96,252; Rajwadika Medicals 1,49,434; Bhanwarika Chemists 1,41,850; Ujjainika Health Store 1,17,400; Navlakhika Chemist 1,04,045; Annapurnika Pharmacy 1,00,176. Suppliers Vaidurika Lifecare Pvt Ltd 4,06,656; Ojaskara Remedies 96,180; Kalpavika Surgicals 28,710. If he took back the 66 bottles, sales and dues are lower by that bill: right, he explains it.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

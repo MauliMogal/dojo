@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-24.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Shrikrishna Barve, chairman | Slow, kind, one sentence at a time | Peace, one picture | Dying before the two agree |
@@ -25,6 +26,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Pote kaka, Ventures | 68, by letter if he could | Quiet | The word "cloud" |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | In October 12 gate valves went back from Vadodara. Ketaki took 29,028 off the bill TV/441. The box stands unopened in Nashik. Swapnali never saw a debit note | TV/441, returns, or the box in the shed |
@@ -49,6 +51,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Valves against Flow Systems, 30 November**
+
 | | Rs |
 |---|---|
 | Valves says | 6,26,140 |
@@ -61,6 +64,7 @@ Basket answers:
 Both are right about the other one. That is the sentence for Anant and Ketaki.
 
 **Corrections, each in the book that needs it**
+
 | Book | Correction |
 |---|---|
 | Valves | Credit note for 12 gate valves: sales - 24,600, IGST - 4,428, and 12 valves back in stock at 1,640 |
@@ -82,6 +86,7 @@ Both are right about the other one. That is the sentence for Anant and Ketaki.
 1. Setup wizard with Ventures. Then tick "Is Group" on it.
 2. Valves and Flow Systems with Parent Company = Ventures, chart of accounts from the existing company.
 3. All extra accounts **in Ventures**. The site copies them to the children. In a child it refuses: "Please add the account to root level Company".
+
 | Company | Short | Address | GSTIN |
 |---|---|---|---|
 | Trivikram Ventures Private Limited | TVH | Plot 9, Ambad MIDC, Nashik | 27AAECT1187B1ZJ |
@@ -199,6 +204,7 @@ Flow Systems, total **1,45,70,252**:
 **Sat 5 Dec. Swapnali:** "We pay Ventures the interest, 2,40,000 less 10% TDS." Then **Barve saheb:** "Show me the house."
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Company | Total | Profit since April |
 |---|---|---|
 | Ventures | 2,30,55,780 | 3,93,400 |
@@ -283,6 +289,7 @@ Flow Systems:
 | Output Tax IGST |  | 57,780 |
 
 **The group on 5 December.** All three added, account by account: 5,73,41,576. Then take out:
+
 | What | Rs |
 |---|---|
 | Bills open between the companies (debtors and creditors) | 7,05,605 |
@@ -346,6 +353,7 @@ Flow Systems:
 **Final checkpoint (as on 11 Dec 2026):** totals 2,30,55,780 (Ventures), 2,49,33,653 (Valves), 1,46,85,695 (Flow Systems). Valves and Flow Systems agree: 4,95,211 in both books.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

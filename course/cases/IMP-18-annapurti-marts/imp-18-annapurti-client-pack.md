@@ -40,6 +40,7 @@ In their words:
 - Imran, cashier: "The queue is ten people long. Whatever you give me must beep."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Jaysingh Bhosale | Owner, decides | Cash, and no scenes in the shop |
@@ -49,6 +50,7 @@ In their words:
 | Mrs Desai | Warden, Vidyadevi Girls Hostel | One bill a month |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 18 Nov | Kickoff call (M0) |
@@ -68,6 +70,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the stock value of each place at the bottom of the item list, the CA's balances, and each night the cash that was counted.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One day in a shop on paper, from the morning van to the closing |

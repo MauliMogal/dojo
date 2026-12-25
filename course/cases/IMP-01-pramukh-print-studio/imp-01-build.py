@@ -1,9 +1,8 @@
 """Build the data files and expected values for IMP-01 Pramukh Print Studio.
 
 All companies, people, GSTINs and figures are fictional practice data.
-Run: python3 build_imp01.py OUTDIR
+Run: python3 imp-01-build.py            (writes files/ and prints the expected numbers)
 """
-import csv
 import json
 import os
 import random
@@ -14,8 +13,10 @@ import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
-os.makedirs(OUT, exist_ok=True)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+from caselib import outdir, write_csv  # noqa: E402
+
+OUT = outdir()
 
 # ---------------------------------------------------------------- GSTIN
 CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -255,10 +256,7 @@ for c in ws[1]:
 ws.freeze_panes = 'A2'
 autosize(ws)
 wb.save(os.path.join(OUT, 'Pramukh Rate Card - Google Sheet export.xlsx'))
-with open(os.path.join(OUT, 'Pramukh Rate Card - Google Sheet export.csv'), 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f)
-    w.writerow(hdr)
-    w.writerows(RATE_CARD)
+write_csv(os.path.join(OUT, 'imp-01-rate-card.csv'), [hdr, *RATE_CARD])
 
 # Customer diary: messy Excel with merged title, blank row, footer
 wb = openpyxl.Workbook()
@@ -280,14 +278,7 @@ ws.append([])
 ws.append(['', 'Total customers: 9'])
 autosize(ws)
 wb.save(os.path.join(OUT, 'Customer list - Riya.xlsx'))
-with open(os.path.join(OUT, 'Customer list - Riya.csv'), 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f)
-    w.writerow(['PRAMUKH PRINT STUDIO - REGULAR CUSTOMERS (updated by Riya)'])
-    w.writerow([])
-    w.writerow(dh)
-    w.writerows(DIARY)
-    w.writerow([])
-    w.writerow(['', 'Total customers: 9'])
+write_csv(os.path.join(OUT, 'imp-01-customer-list.csv'), [['PRAMUKH PRINT STUDIO - REGULAR CUSTOMERS (updated by Riya)'], [], dh, *DIARY, [], ['', 'Total customers: 9']])
 
 # ---------------------------------------------------------------- paper bill photo (#456)
 F = '/usr/share/fonts/truetype/dejavu/'
@@ -373,6 +364,4 @@ d.text((372, 105), 'PRAMUKH', font=font('DejaVuSans-Bold.ttf', 74), fill=(35, 31
 d.text((376, 190), 'PRINT  STUDIO', font=font('DejaVuSans.ttf', 40), fill=(236, 0, 140))
 logo.save(os.path.join(OUT, 'Pramukh logo.png'))
 
-with open(os.path.join(OUT, 'expected.json'), 'w') as f:
-    json.dump(E, f, indent=2, default=str)
 print(json.dumps(E, indent=2, default=str))

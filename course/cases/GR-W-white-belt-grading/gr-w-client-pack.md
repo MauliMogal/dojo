@@ -28,6 +28,7 @@ Don't open `gr-w-coach-notes.md`. If you have read it, tell Sensei: you get a di
 6. A five-line handover message to Sanjay in your own words: what is live, what he does daily, what is not included, who to call.
 
 ## The clock
+
 | Part | Minutes |
 |---|---|
 | Kickoff call | 10 |

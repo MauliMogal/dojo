@@ -39,6 +39,7 @@ The backup shows the evening of Monday 30 November. The talks before that day ha
 - **Promised date:** Tuesday 1 December 2026, one system.
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Bharat Detroja | Owner. Decides | A straight answer |
@@ -47,6 +48,7 @@ The backup shows the evening of Monday 30 November. The talks before that day ha
 | Jignesh Bhalodia | Yard and kiln | Boxes that are really there |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 20 Nov | Bharatbhai's mail |
@@ -68,6 +70,7 @@ Download these from the case page in the Dojo app, or from the course repo. The 
 **Reconcile against:** the accountant's trial balance total, his open bills, and the count. Find the cause of every difference. "It didn't match, so I made a journal" is not a cause.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | You know who did what until when, and who can still get in |

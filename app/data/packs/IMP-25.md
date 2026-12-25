@@ -39,6 +39,7 @@ In their words:
 - Imtiyaz: "Give me pouches from today for the hotels, from yesterday for the tea stalls. No … better the other way."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Savitaben Parmar | Chairwoman, a farmer. Decides | That each centre is paid right |
@@ -48,6 +49,7 @@ In their words:
 | Hetvi Patel | Accounts, Project Champion | Being one day behind, not three |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 13 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** each day: litres in, litres used, litres left in the silo. And the milk sheet against the bills of the centres.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One litre on paper, from the can to the tea stall |

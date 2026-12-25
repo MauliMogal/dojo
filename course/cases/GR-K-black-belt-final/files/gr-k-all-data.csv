@@ -1,4 +1,4 @@
---- Parties ---
+--- Parties ---,,,,,,
 Name,Type,City,State,Pin,GSTIN,Days
 Bhavnagarika Agro Agencies,Customer,Bhavnagar,Gujarat,364001,24AAGFB7718L1Z9,45
 Malwika Borewell Centre,Customer,Ujjain,Madhya Pradesh,456010,23AKNPU2245R1ZF,45
@@ -11,29 +11,29 @@ Laminika Stampings,Supplier,Rajkot,Gujarat,360002,24ABNFL3304G1ZJ,30
 Sealika Rubber Works,Supplier,Morbi,Gujarat,363641,24CEFPS6617H1ZB,30
 Jalvahika Pipes,Supplier,Indore,Madhya Pradesh,452015,23AANFJ8852E1Z6,30
 BHAVNAGARIKA AGRO,Customer,Bhavnagar,Gujarat,364001,24AAGFB7718L1Z9,45
-
---- Dues ---
-Date,Bill,Name,Amount,
-03-Oct-2026,NP/644,Bhavnagarika Agro Agencies,210040,they owe
-06-Nov-2026,NP/701,BHAVNAGARIKA AGRO,146320,they owe
-28-Oct-2026,NP/689,Hadotika Pump House,263376,they owe
-12-Nov-2026,NPI/88,Malwika Borewell Centre,75520,they owe
-19-Aug-2026,NPI/61,Narmadika Irrigation Stores,41064,they owe
-09-Nov-2026,RC/1190,Rajkotika Castings,188800,we owe
-14-Nov-2026,TW/5528,Tamraka Wires Pvt Ltd,306210,we owe
-20-Nov-2026,LS/337,Laminika Stampings,94400,we owe
-17-Nov-2026,JP/2044,Jalvahika Pipes,56640,we owe
-
---- Prices ---
-"Prices, plus GST 18%"
-
-Item,Dealer,Farmer at the counter,For
-Pump NP-3,8900,9900,one
-Pump NP-5,12400,13800,one
-Riser Pipe 3 m,640,720,one
-Flat Cable 3 Core,78,90,a meter
-
---- Stock ---
+,,,,,,
+--- Dues ---,,,,,,
+Date,Bill,Name,Amount,,,
+03-Oct-2026,NP/644,Bhavnagarika Agro Agencies,210040,they owe,,
+06-Nov-2026,NP/701,BHAVNAGARIKA AGRO,146320,they owe,,
+28-Oct-2026,NP/689,Hadotika Pump House,263376,they owe,,
+12-Nov-2026,NPI/88,Malwika Borewell Centre,75520,they owe,,
+19-Aug-2026,NPI/61,Narmadika Irrigation Stores,41064,they owe,,
+09-Nov-2026,RC/1190,Rajkotika Castings,188800,we owe,,
+14-Nov-2026,TW/5528,Tamraka Wires Pvt Ltd,306210,we owe,,
+20-Nov-2026,LS/337,Laminika Stampings,94400,we owe,,
+17-Nov-2026,JP/2044,Jalvahika Pipes,56640,we owe,,
+,,,,,,
+--- Prices ---,,,,,,
+"Prices, plus GST 18%",,,,,,
+,,,,,,
+Item,Dealer,Farmer at the counter,For,,,
+Pump NP-3,8900,9900,one,,,
+Pump NP-5,12400,13800,one,,,
+Riser Pipe 3 m,640,720,one,,,
+Flat Cable 3 Core,78,90,a meter,,,
+,,,,,,
+--- Stock ---,,,,,,
 Item,Place,Quantity,Unit,Cost,Value,Serial numbers
 Pump NP-3,Rajkot,64,Nos,6308,403712,"NP3-40101 to NP3-40162, and NP3-40044, NP3-40071 (in repair)"
 Pump NP-5,Rajkot,18,Nos,8669,156042,NP5-50201 to NP5-50218
@@ -49,64 +49,64 @@ Flat Cable 3 Core,Rajkot,2600,Meter,52,135200,
 Riser Pipe 3 m,Indore,90,Nos,455,40950,
 Flat Cable 3 Core,Indore,700,Meter,52,36400,
 Total,,,,,1430314,
-
---- Parts ---
-Parts for one pump (Jayesh)
-
-Pump,Part,How much
-Pump NP-3,Casting 3 HP,1
-,Copper Wire,3.2
-,Stamping Set 3 HP,1
-,Seal Kit,1
-,Bearing Pair,1
-Pump NP-5,Casting 5 HP,1
-,Copper Wire,"5.1 kg, or 4.6 kg"
-,Stamping Set 5 HP,1
-,Seal Kit,1
-,Bearing Pair,1
-"Work and power: 420 for NP-3, 520 for NP-5"
-
---- Tally ---
-"Tally trial balance 30 Nov 2026, Rajkot and Indore together",Dr,Cr
-Ajitika Bank CC,,528600
-Cash,14300,
-Winding Machines,1980000,
-Deposits,120000,
-Input Tax CGST,48200,
-Input Tax SGST,48200,
-Output Tax CGST,,39600
-Output Tax SGST,,39600
-Output Tax IGST,,52800
-Machine Loan,,740000
-Capital: Hansaben Ribadia,,301268
-Sundry Debtors,736320,
-Sundry Creditors,,646050
-Opening Stock 1 April,684000,
-Purchases,10475698,
-Sales,,14860000
-Workshop Wages,1286000,
-Power,264000,
-Warranty Cost,88400,
-Salaries,1092000,
-Indore Rent,192000,
-Office Expenses,147600,
-Bank Charges,31200,
-Total,17207918,17207918
-
---- Wishes ---
-"Wishes of the family, collected by Dhruv"
-
-No,Wish,Your basket,Why
-1,Two GST numbers in one system,,
-2,"Find a pump by its number: who has it, since when, warranty until",,
-3,Our 40 service mechanics get their jobs on a phone app with GPS and photo,,
-4,E-way bill for each truck,,
-5,"Price list for dealers, one for farmers",,
-6,The testing bench writes its values into the pump's record by itself,,
-7,Ask three suppliers for a price at once,,
-8,Salary for 31 people,,
-9,WhatsApp to the farmer when the pump is sold,,
-10,"A web shop for spare parts, with payment",,
-11,Stop dealers who are 60 days late,,
-12,All data since 2009,,
-
+,,,,,,
+--- Parts ---,,,,,,
+Parts for one pump (Jayesh),,,,,,
+,,,,,,
+Pump,Part,How much,,,,
+Pump NP-3,Casting 3 HP,1,,,,
+,Copper Wire,3.2,,,,
+,Stamping Set 3 HP,1,,,,
+,Seal Kit,1,,,,
+,Bearing Pair,1,,,,
+Pump NP-5,Casting 5 HP,1,,,,
+,Copper Wire,"5.1 kg, or 4.6 kg",,,,
+,Stamping Set 5 HP,1,,,,
+,Seal Kit,1,,,,
+,Bearing Pair,1,,,,
+"Work and power: 420 for NP-3, 520 for NP-5",,,,,,
+,,,,,,
+--- Tally ---,,,,,,
+"Tally trial balance 30 Nov 2026, Rajkot and Indore together",Dr,Cr,,,,
+Ajitika Bank CC,,528600,,,,
+Cash,14300,,,,,
+Winding Machines,1980000,,,,,
+Deposits,120000,,,,,
+Input Tax CGST,48200,,,,,
+Input Tax SGST,48200,,,,,
+Output Tax CGST,,39600,,,,
+Output Tax SGST,,39600,,,,
+Output Tax IGST,,52800,,,,
+Machine Loan,,740000,,,,
+Capital: Hansaben Ribadia,,301268,,,,
+Sundry Debtors,736320,,,,,
+Sundry Creditors,,646050,,,,
+Opening Stock 1 April,684000,,,,,
+Purchases,10475698,,,,,
+Sales,,14860000,,,,
+Workshop Wages,1286000,,,,,
+Power,264000,,,,,
+Warranty Cost,88400,,,,,
+Salaries,1092000,,,,,
+Indore Rent,192000,,,,,
+Office Expenses,147600,,,,,
+Bank Charges,31200,,,,,
+Total,17207918,17207918,,,,
+,,,,,,
+--- Wishes ---,,,,,,
+"Wishes of the family, collected by Dhruv",,,,,,
+,,,,,,
+No,Wish,Your basket,Why,,,
+1,Two GST numbers in one system,,,,,
+2,"Find a pump by its number: who has it, since when, warranty until",,,,,
+3,Our 40 service mechanics get their jobs on a phone app with GPS and photo,,,,,
+4,E-way bill for each truck,,,,,
+5,"Price list for dealers, one for farmers",,,,,
+6,The testing bench writes its values into the pump's record by itself,,,,,
+7,Ask three suppliers for a price at once,,,,,
+8,Salary for 31 people,,,,,
+9,WhatsApp to the farmer when the pump is sold,,,,,
+10,"A web shop for spare parts, with payment",,,,,
+11,Stop dealers who are 60 days late,,,,,
+12,All data since 2009,,,,,
+,,,,,,

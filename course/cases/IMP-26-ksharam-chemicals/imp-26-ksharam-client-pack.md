@@ -39,6 +39,7 @@ In their words:
 - Bharatbhai: "The batch card is in my pocket. It has been there since 1998."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Paresh Lakhani | Owner. Decides | Vans that leave on time |
@@ -47,6 +48,7 @@ In their words:
 | Mitali Desai | Accounts, Project Champion | A month end without paper piles |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 13 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, the open bills by party, and the stock value. Tally's opening stock and purchases are not the stock you have now. Ask yourself what is.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | The way of one batch on paper, with every place where it can stop |

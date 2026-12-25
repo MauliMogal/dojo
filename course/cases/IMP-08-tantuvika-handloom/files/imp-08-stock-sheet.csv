@@ -1,4 +1,4 @@
-TAB: Shop
+TAB: Shop,,,,,,
 Item,Size,Colour,Qty,Cost,Value,Note
 Cotton Kurta,S,Indigo,3,950,2850,
 Kurta cotton,M,indigo blue,5,950,4750,
@@ -30,8 +30,8 @@ Dupatta Chanderi,-,Mehroon,5,640,3200,
 Chanderi Dupatta,,Mustard,8,Rs 640/-,#VALUE!,
 Dupatta Chanderi,Free,white,4,640,2560,
 Potli Bag,,,20,190,3800,
-
-TAB: Store room
+,,,,,,
+TAB: Store room,,,,,,
 Item,Size,Colour,Qty,Cost,Value,Note
 cotton kurta ,S,Indigo,4,950,3800,
 Cotton Kurta,Medium,indigo blue,8,950,7600,
@@ -65,21 +65,21 @@ Dupatta Chanderi,,white,10,640,6400,
 Potli Bag,,,30,190,5700,
 Paper carry bag with logo,,,300,8,2400,
 TOTAL (Shop + Store room),,,,,#REF!,was fine last week??
-
-TAB: Exhibition
-"Craft fair Nov 2025, what we took"
-Item,Size,Colour,Qty,Note
-Dupatta,Free,Neel,15,"all balance came back, added in Store room"
-Dupatta,Free,Mehroon,10,
-Saree BP,,Cream,4,
-Potli Bag,,,40,
-
-TAB: Prices
-Item,Price,Remark
-Cotton Kurta,1800,+ GST
-Handloom Shirt,1600,+ GST
-Quilted Jacket,2900,+ GST
-Block Print Saree,4600,+ GST
-Chanderi Dupatta,1200,+ GST
-Potli Bag,Rs. 400,+ GST
-"Colour names: Neel = Indigo, Haldi = Mustard, Cream = Off White"
+,,,,,,
+TAB: Exhibition,,,,,,
+"Craft fair Nov 2025, what we took",,,,,,
+Item,Size,Colour,Qty,Note,,
+Dupatta,Free,Neel,15,"all balance came back, added in Store room",,
+Dupatta,Free,Mehroon,10,,,
+Saree BP,,Cream,4,,,
+Potli Bag,,,40,,,
+,,,,,,
+TAB: Prices,,,,,,
+Item,Price,Remark,,,,
+Cotton Kurta,1800,+ GST,,,,
+Handloom Shirt,1600,+ GST,,,,
+Quilted Jacket,2900,+ GST,,,,
+Block Print Saree,4600,+ GST,,,,
+Chanderi Dupatta,1200,+ GST,,,,
+Potli Bag,Rs. 400,+ GST,,,,
+"Colour names: Neel = Indigo, Haldi = Mustard, Cream = Off White",,,,,,

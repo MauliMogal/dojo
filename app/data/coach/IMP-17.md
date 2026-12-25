@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-17.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Nikhil Alva, founder | Fast, English with slogans, always "quick question" | Cash and growth | A customer complaining on Instagram |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Srinidhi Rao | Precise, asks for tables | Two GSTINs, two clean returns | "Approx" |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | The gift box "Ritu" is 1 serum and 2 hair oils. Zoho sold 12 and took nothing from the shelf | The gift box with minus 12, or the count |
@@ -47,6 +49,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Zoho against the count**
+
 | | Pieces | Value |
 |---|---|---|
 | Zoho | | 4,40,140 |
@@ -60,6 +63,7 @@ Basket answers:
 - Two lines he doesn't bring as stock items: the serum with the old label (0 pieces), and the gift box (Product Bundle, later).
 
 **Money on its way on 30 November**
+
 | Account | Amount | What it is |
 |---|---|---|
 | Payvahini Clearing | 84,300 | Card and UPI orders of the last days |
@@ -67,6 +71,7 @@ Basket answers:
 | Bazarika | 1,12,400 | November's last statement |
 
 **The order file:** 57 orders, of which 54 are sales.
+
 | Order | Why not a sale |
 |---|---|
 | #Z4199 | Test order by Nikhil. 590 really came in: his money (we put it with "Loan from Founders") |
@@ -154,6 +159,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 (The receiving bill: Purchase Invoice from the internal supplier, billing address Bhiwandi, no stock in it. IGST in = IGST out. **The trap:** with two company addresses the site fills one in by itself. In our test it took Bhiwandi for bills from Bengaluru. He checks the company address on every import. Payvahini: 6,128 less fee = 5,983.38, with Nikhil's test order in it.)
 
 **Fri 4 Dec. Prerna:** "Bazarika's statement 49 is here, with the money. Their commission bill is BZK/COM/49. Payvahini paid Wednesday: 6,758.64." Then **CB4.**
+
 | Statement 49 | Rs |
 |---|---|
 | Sales, 4 states | 12,440 |
@@ -256,6 +262,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 - Total **2,40,90,611.92**. Suppliers: Rasoushadhi Labs Pvt Ltd 5,16,560; Vegavahini Couriers Pvt Ltd 7,840; Payvahini Payments Pvt Ltd 2,537.13 (gateway and courier are debit balances: fees waiting for a bill).
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

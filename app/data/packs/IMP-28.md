@@ -39,6 +39,7 @@ In their words:
 - Rubina: "At month end I hunt twelve rupees. Always."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Nazia Kashif | Owner, buyers. Decides | Shipping dates, buyers who come back |
@@ -47,6 +48,7 @@ In their words:
 | Rubina Khatoon | Accounts, Project Champion | Bills that match the bank |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, the foreign customers in rupees **and** in their own currency, the stock value.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | The way of one order, from the buyer's mail to the bank |

@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-18.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Jaysingh Bhosale, owner | Friendly, loud, decides standing up | Know the cash at 10 pm | Theft by somebody he trusts |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Nitin, cashier | Quiet, hurt when he understands | His name clean | Losing the job |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | On Wednesday and Friday Nitin pays the loader of the vegetable van from the till, 480 and 520. The old manager told him to. No slip | Only when he asks **Nitin** (or asks to talk to him), not when he asks the owner |
@@ -46,6 +48,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Items**
+
 | Item | Problem | Right |
 |---|---|---|
 | Noodles Zatpatika 4 pack | Same barcode as Biscuits Khuskhushit 200 g | 2000000042367 (Madhura reads it from the packet) |
@@ -130,6 +133,7 @@ The site refuses the second item with the same barcode: "Barcode … already use
 - **Sat 5 Dec:** from Shiroli to Rajarampuri: 36 Milk 1 L, 96 Biscuits Khuskhushit 200 g. Krushnavati's oldest bill paid, 1,84,300. Then **CB3.**
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Shop | Sales with GST | Cash | UPI and card | Short |
 |---|---|---|---|---|
 | Rajarampuri | 40,989 | 17,405 | 23,584 | 1000 |
@@ -216,6 +220,7 @@ The site refuses the second item with the same barcode: "Barcode … already use
 - Total **2,39,79,241.97**. Suppliers Sahyagirika Foods Pvt Ltd 1,90,008; Krushnavati Distributors 1,41,303; Mansinghika Agencies 74,525.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

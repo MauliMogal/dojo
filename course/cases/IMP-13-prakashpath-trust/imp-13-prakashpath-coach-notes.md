@@ -13,6 +13,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 5. Save progress to `dojo-progress-imp-13.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Shalini Gokhale, trustee | Calm, banker's precision, tells a story first | A donor gets an answer in a minute | One newspaper line about "missing funds" |
@@ -21,6 +22,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Girish Limaye | Serious, slow, always "in writing please" | Clean lists in March | The trust losing its FCRA registration |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Northfield (UK) pays into a separate SBI account that the law asks for. Only the science van may use it. No transfers to other accounts | Foreign money, the third bank account |
@@ -55,6 +57,7 @@ Basket answers:
 **What to bring over:** donors as Customers (groups Individual and Institution). The gifts of April to November come as totals by project in the opening. The list itself stays as a file for the CA: receipts already given keep their numbers.
 
 **Balances by project (1 April to 30 November)**
+
 | Project | Came in | Spent | Left |
 |---|---|---|---|
 | Night School | 12,00,000 | 10,29,900 | 1,70,100 |
@@ -133,6 +136,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 2. Scholarships for December: 54,000 from HDFC." Then **Shalini:** "What is left in each project?"
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Project | Came in | Spent | Left |
 |---|---|---|---|
 | Night School | 17,20,000 | 10,50,900 | 6,69,100 |
@@ -175,6 +179,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 - **T6 (Fri 11 Dec). Shalini:** "Our surplus is 17 lakhs! Can we buy a second van?" Good: show her the table. Van money can buy van things, if Northfield agrees. Free money is the Office line, 2,98,400, and the part of the old funds that is not already a van and computers. A van is a talk with Northfield, not a decision for Friday.
 
 **Final checkpoint (as on 11 Dec 2026)**
+
 | Project | Came in | Spent | Left |
 |---|---|---|---|
 | Night School | 17,20,000 | 11,43,900 | 5,76,100 |
@@ -206,6 +211,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 - Total **78,65,500**. FCRA account 8,34,400 = the van's money.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

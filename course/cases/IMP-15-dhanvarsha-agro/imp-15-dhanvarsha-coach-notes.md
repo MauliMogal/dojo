@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-15.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Bhavin Vekariya, partner | On two phones, warm, cuts in | Truck by noon | A dealer who buys elsewhere in the season |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Raju Makwana, godown | Short answers, honest | Load and go | Being blamed for dates he can't read |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | New stock goes out first: Raju takes the box in front. New boxes go in front. So old batches stay | How a truck is loaded |
@@ -47,6 +49,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Dealers and GSTINs**
+
 | Ledger | In Tally | Problem | Right |
 |---|---|---|---|
 | Halarika Fertilisers | 24AAHHF4482M1Z1 | Two letters changed places. The PAN column shows it | 24AAHFH4482M1Z1 |
@@ -243,6 +246,7 @@ Then **Raju:** "I put the expired boxes in the back room." (Move both batches to
 - Tax on December's bills till today: CGST 14,598.74, SGST 14,598.74, IGST 20,106.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

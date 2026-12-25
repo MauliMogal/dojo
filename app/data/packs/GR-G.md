@@ -32,6 +32,7 @@ Sensei gives you both when you start the clock. The rest comes from the kickoff 
 7. A handover message to Ashwini in your own words: what is live, what matched, what she does daily, what is not included.
 
 ## The clock
+
 | Part | Minutes |
 |---|---|
 | Kickoff call and note | 15 |

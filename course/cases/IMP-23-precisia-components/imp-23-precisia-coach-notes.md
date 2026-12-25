@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-23.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Madhavi Deshmane, partner | Calm, sharp, asks "since when?" | Loss seen on the day | A tax notice for old challans |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Zuber Attar, plater | Jokes, counts twice | His Friday payment | Paying for pins he never got |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Challan C/1388: 6,000 pins out in September, 5,700 back. 300 are gone. Zuber: "I sent all that I had." They were lost in his shed. He agrees to pay the material after a talk | The 300 pending, or why register and plater differ |
@@ -46,6 +48,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Open challans on 30 November**
+
 | Challan | Register says pending | Job worker says | Truth |
 |---|---|---|---|
 | C/1141, 14 Nov 2025, hex bar | nothing written | 40 kg | 40 kg are there: 280 sent, 912 bushes back at 0.26 kg = 237 |
@@ -54,6 +57,7 @@ Basket answers:
 | C/1495, 26 Nov, pins | 4,200 | 4,200 | 4,200 |
 
 **Cost by stage** (BOM for 100)
+
 | Part | Material | Work | Scrap back | For one piece |
 |---|---|---|---|---|
 | Pin machined | 18 kg EN8 at 75 | 3.00 inside | 5 kg at 26 | 15.20 |
@@ -214,6 +218,7 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 - Total **1,97,51,975**. Customers Chakanika Auto Systems Pvt Ltd 4,43,798; Sanandika Drives Ltd 3,46,802; Khedika Metal Traders 29,736. Suppliers Dehurika Bright Bars Pvt Ltd 2,17,356; Alandika Turning Works 48,675; Moshika Tools Centre 39,648; Zincorika Platers 2,750.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

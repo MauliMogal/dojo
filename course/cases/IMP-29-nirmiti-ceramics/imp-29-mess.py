@@ -93,9 +93,7 @@ R = {'Trial Balance': [['#Trial balance from the site, 30 November 2026'], [], [
      'Users': [['#User', 'Name', 'On', 'System Manager', 'Last login']] + [[a.name, a.full_name, a.enabled, 'yes' if 'System Manager' in frappe.get_roles(a.name) else '', str(a.last_login or 'never')] for a in frappe.get_all('User', filters={'name': ['not in', ['Guest', 'Administrator']]}, fields=['*'], order_by='creation')]}
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'scripts')); import caselib
 caselib.sheet(os.path.join(HERE, 'files', 'Reports from the messy site.xlsx'), R)
-with open(os.path.join(HERE, 'files', 'imp-29-reports-from-the-messy-site.csv'), 'w', newline='', encoding='utf-8') as h:
-    w = csv.writer(h, lineterminator='\n')
-    for k, v in R.items(): w.writerow([f'--- {k} ---']); [w.writerow([str(x).lstrip('#') if i == 0 else x for i, x in enumerate(r)]) for r in v]; w.writerow([])
+caselib.write_csv(os.path.join(HERE, 'files', 'imp-29-reports-from-the-messy-site.csv'), [r for k, v in R.items() for r in [[f'--- {k} ---'], *[[str(x).lstrip('#') if i == 0 else x for i, x in enumerate(r)] for r in v], []]], eol='\n')
 for t in ('Error Log', 'Activity Log', 'Version', 'Access Log', 'Route History', 'Scheduled Job Log', 'Email Queue', 'Comment', 'View Log'):
     if frappe.db.table_exists(t): frappe.db.sql(f'delete from `tab{t}`')
 frappe.db.sql("delete from `__Auth`"); frappe.db.sql("delete from tabSessions"); frappe.db.commit()

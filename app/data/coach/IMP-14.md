@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-14.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Vaishali Deshmukh, principal | Warm, firm, corrects your grammar once | Fair rules, same for all | A child hearing about money in class |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Parents | In a hurry, at the counter | A right bill | Paying twice |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Riya Phalke's cheque for term 2 (15,200) came back on 18 November. The slip is in the drawer. The register still says paid. The bank balance in the file is right | Cheques, or the bank against the register |
@@ -46,6 +48,7 @@ Basket answers:
 
 ## 4. Data file answers
 **The register**
+
 | Step | Rs |
 |---|---|
 | Total typed at the bottom | 1,27,300 |
@@ -62,6 +65,7 @@ Basket answers:
 - Fees check: 59 children for both terms and Tanuja for one, at the fee card, less the 5,000 of H4 = **12,87,300**. Bus fees **1,41,600**. Both match the balances.
 
 **Kinds of children who pay** (50 of 60: nine on free seats, one left)
+
 | Class | Category | Children | One term, without bus |
 |---|---|---|---|
 | V | General | 11 | 11,000 |
@@ -208,6 +212,7 @@ Sum **1,83,000**. The two advances, 31,000, as opening credit on Tejas Jadhav (1
 - Total **54,16,465**. Myra Ghorpade owes 10,100.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-37.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Shobha Kadam, chief executive | Warm, firm, 200 calls a day | Members who stay | A farmer who was paid wrong and tells the village |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | A farmer (often Vithoba Sonwane) | Slow, exact, remembers every rupee | His money on Saturday | To look stupid |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Moisture: above the limit one kilo less a quintal for each point. Limit 10 for soybean and tur, 8 for cotton. Agreed in the yearly meeting of 2024 | The moisture rule |
@@ -219,6 +221,7 @@ Basket answers:
 - Total **4,31,01,443.40**. Customers Manjarika Oil Mills Pvt Ltd 25,24,076; Nizamika Dal Industries 6,57,040; Parlika Ginning and Pressing 5,18,196; Kondiba Kadre (shop M-122) 6,410; Maroti Karle (shop M-108) 5,051. Suppliers Kerabai Sonwane M-129 1,84,000; Sojarbai Karle M-133 1,77,600; Haribhau Mundhe M-125 1,47,000; Janabai Bhise M-131 1,18,400; Maroti Karle M-108 99,360.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

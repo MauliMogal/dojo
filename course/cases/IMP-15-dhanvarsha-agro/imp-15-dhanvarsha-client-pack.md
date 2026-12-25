@@ -40,6 +40,7 @@ In their words:
 - Raju: "Batch number? It is on the box. Why do you want it?"
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Bhavin Vekariya | Partner, sales. Decides | Trucks on the road, dealers happy |
@@ -48,6 +49,7 @@ In their words:
 | Raju Makwana | Godown | Loading fast, no paper |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -69,6 +71,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance (debtors, creditors, every other ledger), the two bill totals, the total of the batch sheet. Tally's trial balance shows opening stock and purchases. Yours will show closing stock and cost of goods sold. Explain the difference on one page.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | Requirements note with three baskets, and a cutover plan by the hour |

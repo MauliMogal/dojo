@@ -3,6 +3,7 @@
 **The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and 34 clients and all five gradings were entered there again, from the first item to the last ticket: every total matches the coach notes. Not entered on 16.60: IMP-03 (Frappe CRM), IMP-04 (Helpdesk), IMP-12 (Tally Migrator) and IMP-14 (Education). Those apps have versions of their own. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About. A backup goes into the same version or a newer one, never into an older one.
 
 **What newer sites have, and 16.60 has not.** Everything else that this course names is the same.
+
 | On 16.60 | On newer sites (16.61 and later) |
 |---|---|
 | GST India: one long side menu (Purchase Reconciliation Tool, GST Settings, Bill of Entry, GSTR-1, "GSTR 3B Report", "GST Invoice Management System"), then Reports | Groups: Returns, Input Tax Credit, Reports. "IMS" and "GSTR-3B" are the short names |
@@ -20,6 +21,7 @@ The first half is for every case. **"By topic"** below is for Green, Brown and B
 
 ## Story dates (every case)
 The story is in the past, and the site fills in the real today. This causes most of the strange numbers.
+
 | What you see | Why | What to do |
 |---|---|---|
 | Rate is 0 on a bill, an order or a quotation. The site lets you submit it | Item Price "Valid From" is the real today: by hand, by import with the column empty, and with "Standard Selling Rate" on a new item | Set Valid From to 1 Apr 2026 on all prices. Fix the bills already made |
@@ -41,6 +43,7 @@ The story is in the past, and the site fills in the real today. This causes most
 
 ## India chart or Standard chart
 The wizard offers "India - Chart of Accounts". "Standard" and "Standard with Numbers" are in the list too. Both work. All White and Yellow cases gave the same totals with both, except IMP-12, which was tried with Standard only. The Green, Brown and Black notes were tried with Standard. Only the names differ:
+
 | The notes say | On the India chart |
 |---|---|
 | Round Off | Rounded Off |
@@ -54,6 +57,7 @@ A check is about the amount and the kind of account. A different name is never a
 ## Where things are (menu map, 16.60)
 The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe HR if it is there. ERPNext opens with a narrow bar of icons on the left: Setup, Accounts, Selling, Buying, Stock, Manufacturing, Projects, Assets, Quality. Each has its own side menu.
 **The fastest way anywhere: Ctrl+K (Cmd+K on a Mac), then type the name.** It also finds what is in no menu: Opening Invoice Creation Tool, Payment Reconciliation, Item Price, Address, Auto Email Report.
+
 | Menu | What is in it |
 |---|---|
 | Setup | Company, Users. Organization: Branch, Department, Holiday List. Access: Role, Role Permissions, User Permissions. Printing: Letter Head, Print Format. Email: Email Account, Email Template. Data: Data Import. Last: System Settings, Global Defaults |
@@ -74,6 +78,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - **A bill with a price that was wrong:** after the price is fixed, pick the item in the line again. The old rate stays otherwise.
 
 ## Who may do what (ready-made roles, tried by signing in as each one)
+
 | Role | Can | Can't |
 |---|---|---|
 | Sales User | Make customers, quotations, orders, delivery notes. Rates fill in by themselves | Open or make a **Sales Invoice**, see dues, profit, bank, stock balance, the price list |
@@ -102,6 +107,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - Overseas bills: off, until GST Settings allows overseas transactions.
 
 ## Messages and what they mean
+
 | Message | Meaning |
 |---|---|
 | "HSN/SAC Code is required", "should be 6 or 8 digits long" | Needed on every item you sell, also before GST registration |
@@ -184,6 +190,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - Landed Cost Voucher works on a purchase invoice with Update Stock. It changes the cost on the day of the bill.
 
 **Outside India (ERPNext without India Compliance)**
+
 | Country | What the wizard makes | Watch |
 |---|---|---|
 | United Arab Emirates | VAT 5%, Zero, Exempted, Excise. Fields VAT Emirate, Company TRN, Arabic name. Report UAE VAT 201 | The company address needs its Emirate, and "UAE VAT Settings" the account. Zero-rated counts only customers abroad. Box 9 needs a field on each purchase bill |

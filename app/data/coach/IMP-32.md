@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-32.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Farid Rahmani, owner | Generous, quick, tells stories, calls at 22:00 | To know his real margin | That a container eats the money |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Ms Haddadi, tax agent | Formal, short, wants facts | Papers for each 0% | Clients who decide alone |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Dates in the export are American: 11/12/2026 is 12 November | Date format |
@@ -186,6 +188,7 @@ Basket answers:
 - Total **2,544,558.85**. Customers Marsa Bridgeway Contracting LLC 97,580.70; Crestline Storage FZE 22,200; Muscat Harbourline SPC 18,180; Deira Lampworks Trading LLC 14,931; Fixwell Corner Hardware LLC 13,482. Suppliers Ningbo Brightharbour Lighting Co 61,330.75; Yiwu Toolspring Import and Export 35,439.62; Ras Cablekite Industries LLC 13,912.50; Creekside Freight Services LLC 12,600.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

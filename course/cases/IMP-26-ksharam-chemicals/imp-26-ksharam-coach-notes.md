@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-26.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Paresh Lakhani, owner | Loud, quick, generous after five | Vans at five in the morning | A mill that changes the supplier |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Mitali Desai, accounts | Friendly, organised | No paper piles | That stock and Tally differ again |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | A result takes a day. Sometimes two, when a sample must stand overnight | Time of the laboratory |
@@ -230,6 +232,7 @@ Basket answers:
 - "Blocked Batches" holds 416 kg of CI-1226-01. No kilo of it in Finished Goods.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

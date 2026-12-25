@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-39.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Tan Siew Ling, owner | Fast, funny, three languages in one sentence | To be the name that hotels don't check | A sick guest |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Mr Lim, accountant | Dry, on the phone only on Mondays | No surprises | Exchange rates |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | "Udang Harimau 16/20, TP2610, 42 ctn" is the same lot as TP-2610: 42 cartons of 10 kg | Two names, cartons |
@@ -200,6 +202,7 @@ Basket answers:
 - Rate result of these two weeks: -168.25 (minus means gain).
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

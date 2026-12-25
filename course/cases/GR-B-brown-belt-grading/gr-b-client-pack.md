@@ -34,6 +34,7 @@ Sensei gives you both when you start the clock. The rest comes from the kickoff 
 9. A handover message to Sunetra in your own words.
 
 ## The clock
+
 | Part | Minutes |
 |---|---|
 | Kickoff call, note, the promise | 30 |

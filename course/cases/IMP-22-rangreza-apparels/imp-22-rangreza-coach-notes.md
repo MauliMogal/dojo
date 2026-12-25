@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-22.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Ilango Subramaniam, partner | Warm, quick, decides on the phone | An answer for the buyer, now | Losing Palanivel to another factory |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Palanivel, stitcher | Polite, never gives a number first | His money on Friday | A cut nobody told him about |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Only 574 size and colour pairs have stock. The rest of the 2,016 was never made or is long sold | Which ones are alive |
@@ -215,6 +217,7 @@ Basket answers:
 - Total **2,75,57,438**. Customers Urbavika Brands LLP 3,74,640; Kadalkarika Retail Pvt Ltd 3,67,564; Yamunavika Traders 2,77,599; Vaigaika Garments 1,61,784. Suppliers Noyyalika Knits 3,38,625; Palanivelika Stitching Unit 59,470; Etiketika Labels 18,900; Saradhika Garment Works 16,271.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

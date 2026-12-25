@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-34.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | A. Murugesan, owner | Slow, proud, exact about words | A name that lasts | A boiler that fails |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Selvi Perumal, store | Practical, quick jokes | The right plate in the right bay | Kavin's changes at five o'clock |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | The salesman showed Kavin a video of another product. Kavin has the video | What was promised, and how |
@@ -197,6 +199,7 @@ Basket answers:
 - Total **2,50,12,432**. Customers Kongunadika Spinners Ltd 33,60,000; Davangerika Rice Mills 3,60,000; Palakkadika Laundry Services 2,59,600; Singanallurika Scrap 1,21,540. Suppliers Plateika Steel Yard 9,29,250; Seamlessika Tubes Pvt Ltd 6,36,492; Flamika Burners 2,47,800; Weldtestika Laboratory 75,520.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

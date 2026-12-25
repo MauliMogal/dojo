@@ -41,6 +41,7 @@ In their words:
 - Suresh: "I know my racks. Don't make me type."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Hemlata Nagar | Owner, money. Decides | Claims that get paid |
@@ -50,6 +51,7 @@ In their words:
 | Kirti Joshi | Pharmacist and accounts, Project Champion | Licences, batches, the inspector |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 12 Nov | Kickoff call (M0) |
@@ -68,6 +70,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, both totals of the open bills, the stock value. And the number of batches.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | The life of one strip on paper, also the sad one |

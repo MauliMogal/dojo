@@ -1,5 +1,5 @@
-Salary register October 2026 (31 days). Paid 7 Nov
-
+Salary register October 2026 (31 days). Paid 7 Nov,,,,,,,,,,,
+,,,,,,,,,,,
 Code,Name,Days,Basic and DA,HRA,Uniform,Gross,PF,ESI,PT,TDS,Net paid
 P0101,Shrikant Bhagwat,31,101250,20250,13500,135000,1800,0,200,8000,125000
 P0102,Ramesh Iyengar,31,84000,16800,11200,112000,1800,0,200,5980,104020
@@ -451,6 +451,6 @@ P0547,Sanjay Yaligar,31,19500,3900,2600,26000,1800,0,200,0,24000
 P0548,Sandip Kumbar,31,19500,3900,2600,26000,1800,0,200,0,24000
 P0549,Ajay Badiger,31,19500,3900,2600,26000,1800,0,200,0,24000
 P0550,Gajanan Madar,31,19500,3900,2600,26000,1800,0,200,0,24000
-
+,,,,,,,,,,,
 TOTAL,,,6216000,1243200,828800,8288000,706176,51365,90000,13980,7426479
-"PF 12% of basic, max 1,800. ESI 0.75%. PT 200 for all."
+"PF 12% of basic, max 1,800. ESI 0.75%. PT 200 for all.",,,,,,,,,,,

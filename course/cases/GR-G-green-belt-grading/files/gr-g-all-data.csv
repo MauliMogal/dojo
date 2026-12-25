@@ -1,31 +1,31 @@
---- Parties ---
-Name,Type,City,State,Pin,GSTIN,Pays in
-Ambazarika Medicos,Customer,Nagpur,Maharashtra,440010,27AFJPM4417D1ZL,30
-Koradika Health Store,Customer,Koradi,Maharashtra,441111,27BKSPR8802L1Z7,30
-Gondvanika Pharma,Customer,Raipur,Maharashtra,492001,27AAWFG3364K1Z0,30
-Mahanadika Wellness LLP,Customer,Raipur,Chhattisgarh,492007,22ABNFM7751P1ZK,30
-Seonika Chemists,Customer,Seoni,Madhya Pradesh,480661,23CDLPS2209H1ZL,30
-Fitness Counter Customers,Customer,Nagpur,Maharashtra,440001,,30
-AMBAZARIKA MEDICOS (NGP),Customer,Nagpur,Maharashtra,440010,27AFJPM4417D1ZL,30
-Nimgirika Nutraceuticals Ltd,Supplier,Pune,Maharashtra,411019,27AACCN5568J1Z1,
-Tadobika Foods Pvt Ltd,Supplier,Indore,Madhya Pradesh,452010,23AADCT9913E1ZG,
-Wainganga Roadways,Supplier,Nagpur,Maharashtra,440002,,
-
---- Dues ---
-Date,Bill,Party,Amount
-12-Nov-2026,VN/801,AMBAZARIKA MEDICOS (NGP),74340
-24-Oct-2026,VN/742,Koradika Health Store,38220
-19-Nov-2026,VN/819,Gondvanika Pharma,56700
-28-Aug-2026,VN/560,Mahanadika Wellness LLP,91350
-21-Nov-2026,VN/826,Seonika Chemists,29400
-26-Nov-2026,"cheque, no bill named",Koradika Health Store,-10000
-,,Receivable,280010
-
-14-Nov-2026,NN/3307,Nimgirika Nutraceuticals Ltd,168000
-03-Nov-2026,TF/915,Tadobika Foods Pvt Ltd,75600
-,,Payable,243600
-
---- Stock ---
+--- Parties ---,,,,,,,,,
+Name,Type,City,State,Pin,GSTIN,Pays in,,,
+Ambazarika Medicos,Customer,Nagpur,Maharashtra,440010,27AFJPM4417D1ZL,30,,,
+Koradika Health Store,Customer,Koradi,Maharashtra,441111,27BKSPR8802L1Z7,30,,,
+Gondvanika Pharma,Customer,Raipur,Maharashtra,492001,27AAWFG3364K1Z0,30,,,
+Mahanadika Wellness LLP,Customer,Raipur,Chhattisgarh,492007,22ABNFM7751P1ZK,30,,,
+Seonika Chemists,Customer,Seoni,Madhya Pradesh,480661,23CDLPS2209H1ZL,30,,,
+Fitness Counter Customers,Customer,Nagpur,Maharashtra,440001,,30,,,
+AMBAZARIKA MEDICOS (NGP),Customer,Nagpur,Maharashtra,440010,27AFJPM4417D1ZL,30,,,
+Nimgirika Nutraceuticals Ltd,Supplier,Pune,Maharashtra,411019,27AACCN5568J1Z1,,,,
+Tadobika Foods Pvt Ltd,Supplier,Indore,Madhya Pradesh,452010,23AADCT9913E1ZG,,,,
+Wainganga Roadways,Supplier,Nagpur,Maharashtra,440002,,,,,
+,,,,,,,,,
+--- Dues ---,,,,,,,,,
+Date,Bill,Party,Amount,,,,,,
+12-Nov-2026,VN/801,AMBAZARIKA MEDICOS (NGP),74340,,,,,,
+24-Oct-2026,VN/742,Koradika Health Store,38220,,,,,,
+19-Nov-2026,VN/819,Gondvanika Pharma,56700,,,,,,
+28-Aug-2026,VN/560,Mahanadika Wellness LLP,91350,,,,,,
+21-Nov-2026,VN/826,Seonika Chemists,29400,,,,,,
+26-Nov-2026,"cheque, no bill named",Koradika Health Store,-10000,,,,,,
+,,Receivable,280010,,,,,,
+,,,,,,,,,
+14-Nov-2026,NN/3307,Nimgirika Nutraceuticals Ltd,168000,,,,,,
+03-Nov-2026,TF/915,Tadobika Foods Pvt Ltd,75600,,,,,,
+,,Payable,243600,,,,,,
+,,,,,,,,,
+--- Stock ---,,,,,,,,,
 Item,HSN,GST %,Batch,Made,Ends,Nagpur,Raipur,Cost,Dealer price
 Protein Powder Balvarsha 1 kg,21061000,5,BV-611,4 Apr 2026,3 Apr 2028,96,0,980,1240
 Protein Powder Balvarsha 1 kg,21061000,5,BV-640,1 Sep 2026,31 Aug 2028,60,24,980,1240
@@ -36,29 +36,29 @@ Energy Bar Box of 12,21069099,5,EB-91,1 Oct 2026,31 Mar 2027,90,20,360,468
 Baby Cereal Balgodika 300 g,19011090,5,BG-15,12 Jul 2026,11 Jul 2027,300,60,148,186
 Kitchen Scale Digital,84238190,18,,,,44,10,410,540
 Value,,,,,,,,354540,
-
---- Tally ---
-Tally trial balance 30 Nov 2026,Dr,Cr
-Orangika Bank CA,263480,
-Cash,18650,
-Racks and Computers,184000,
-Godown Deposits,120000,
-Input Tax CGST,6420,
-Input Tax SGST,6420,
-Input Tax IGST,3150,
-Output Tax CGST,,11840
-Output Tax SGST,,11840
-Output Tax IGST,,4960
-Bank Loan,,300000
-Capital: Ashwini Deotale,,358590
-Sundry Debtors,280010,
-Sundry Creditors,,243600
-Opening Stock 1 April,412000,
-Purchases,5486000,
-Sales,,6894000
-Salaries,624000,
-Godown Rent,256000,
-Freight,118400,
-Office Expenses,46300,
-Total,7824830,7824830
-
+,,,,,,,,,
+--- Tally ---,,,,,,,,,
+Tally trial balance 30 Nov 2026,Dr,Cr,,,,,,,
+Orangika Bank CA,263480,,,,,,,,
+Cash,18650,,,,,,,,
+Racks and Computers,184000,,,,,,,,
+Godown Deposits,120000,,,,,,,,
+Input Tax CGST,6420,,,,,,,,
+Input Tax SGST,6420,,,,,,,,
+Input Tax IGST,3150,,,,,,,,
+Output Tax CGST,,11840,,,,,,,
+Output Tax SGST,,11840,,,,,,,
+Output Tax IGST,,4960,,,,,,,
+Bank Loan,,300000,,,,,,,
+Capital: Ashwini Deotale,,358590,,,,,,,
+Sundry Debtors,280010,,,,,,,,
+Sundry Creditors,,243600,,,,,,,
+Opening Stock 1 April,412000,,,,,,,,
+Purchases,5486000,,,,,,,,
+Sales,,6894000,,,,,,,
+Salaries,624000,,,,,,,,
+Godown Rent,256000,,,,,,,,
+Freight,118400,,,,,,,,
+Office Expenses,46300,,,,,,,,
+Total,7824830,7824830,,,,,,,
+,,,,,,,,,

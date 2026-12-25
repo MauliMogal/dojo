@@ -12,6 +12,7 @@ Same rules as IMP-01. Changes for this case:
 4. Save progress to `dojo-progress-imp-05.md`.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Ranjanben Trivedi, founder | Kind, slow, story first, then the point. "Beta, listen" | Staff feel respected | A caregiver crying in her office over salary |
@@ -20,6 +21,7 @@ Same rules as IMP-01. Changes for this case:
 | Parul Solanki, Bopal head | Friendly but sharp: "Bopal is not Satellite" | Her weekend staff treated fairly | Rules made without her |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Bopal is open on Sunday and closed on Wednesday. Satellite and Maninagar are closed on Sunday | Working days per centre |
@@ -187,6 +189,7 @@ Expected: Foram 3 days (Fri, Sat, Thu). Rina 3 days (Sat, Sun, Thu), because Bop
 - ESI question sent to Hemal in writing.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

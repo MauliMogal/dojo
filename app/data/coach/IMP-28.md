@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-28.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Nazia Kashif, owner | Quick, elegant, calls from airports | Buyers for ten years, not for one order | A container that misses the ship |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Rubina Khatoon, accounts | Careful, a little afraid of rates | A month end without a hunt | The bank's letter |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Portland orders in dozens. The site and the packing hall count pieces | Units of the order |
@@ -214,6 +216,7 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 - Rate gains of these two weeks: -21,933 (minus means gain).
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

@@ -12,6 +12,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 4. Save progress to `dojo-progress-imp-09.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Harleen Kaur, owner | Clear, curious, asks "why" twice | To know her margin per item | Finding out her father's stock was never there |
@@ -20,6 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Ritika Jain | Fast, exact, sends voice notes | Rates and stock value that hold up | Items still at the old 12% |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Himdhara's goods left on 27 Nov with challan CH/771. The rate is still being discussed. Busy already took them out of stock | Goods without a bill, the challan file |
@@ -272,6 +274,7 @@ GST in all: 4,293, 5,364, 3,150, 6,237 and 477.
 - Total **18,05,921**.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

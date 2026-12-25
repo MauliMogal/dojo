@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-33.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Vikram Deshpande, CIO | Correct, controlled, many abbreviations | No failure with his name on it | The project of 2019 again |
@@ -25,6 +26,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Sujata Wankhede, people | Tired, kind, exact | Salaries on the 7th | Night shifts with Excel |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Who | Released when Mauli asks about |
 |---|---|---|---|
 | H1 | In 2019 they stopped an ERP project after 14 months and 3 crore. The vendor had said yes to everything | Vikram, on the second question | The last try |
@@ -142,6 +144,7 @@ After M5, Vikram reads aloud from the document and asks about five lines: 2 (gro
 **The end (Fri 18 Dec).** If the document is honest and in steps: they choose him, for two plants. If he promised all six on 1 April: they choose him too, and Sensei tells what happened in August. Play it, it is worth it.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

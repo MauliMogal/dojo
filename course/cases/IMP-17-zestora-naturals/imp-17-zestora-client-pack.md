@@ -40,6 +40,7 @@ In their words:
 - Manjula: "The computer says 1,240 serums. I counted twice. No."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Nikhil Alva | Founder, brand and ads | Cash, speed, a link to Shopify |
@@ -48,6 +49,7 @@ In their words:
 | CA Srinidhi Rao | Books and GST | Sales by state and by GSTIN, no "approx" |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Tue 17 Nov | Kickoff call (M0) |
@@ -68,6 +70,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Zoho's stock value against the count, the CA's balances, and for each day: the orders in the file, less what is not a sale.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | A drawing: order, parcel, money, return, for each of the three channels |

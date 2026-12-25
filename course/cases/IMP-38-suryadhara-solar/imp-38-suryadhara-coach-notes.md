@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-38.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Ritu Rathore, owner | Quick with numbers, former banker | To grow without borrowing | A summer with 30 roofs and no overview |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Mr Bagruka, cold storage | Loud first, fair later | What he paid for | To be the stupid one |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | The subsidy, 78,000 for these sizes, goes from the government to the house owner's bank. Some owners pay the last part only when it has come | Subsidy |
@@ -202,6 +204,7 @@ Basket answers:
 - Total **2,18,57,052**. Customers Amerika Garden Hotel 13,99,050; Sanganerika Public School 5,58,000; Dr Sunil Mathur 2,29,988; Bagruka Cold Storage 1,32,000; Pushpa Kumawat 78,000; Kamla Meena 53,400. Suppliers Suryakiranika Modules Ltd 26,51,250; Lohagarhika Structures 94,400; Ramkishor Fitting Team 23,000.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

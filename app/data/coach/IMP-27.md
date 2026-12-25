@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-27.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Vilas Aherrao, owner | Always in the car, bad signal, decides fast | To know each month which site earns | The bank limit |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Raju, Sopan, Bhika, storekeepers | Short voice notes, wind in the background | To be left alone | To be called thieves |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Every customer keeps back 5% of the work value until 12 to 24 months after the end. In Tally it is one line without names | Money kept back |
@@ -48,6 +50,7 @@ Basket answers:
 **Orders:** School Wing 84,07,400, Godown Sinnar 78,27,250, Road 17 62,61,500 (without GST).
 
 **The stores, in one language:**
+
 | Written | Means |
 |---|---|
 | School, 202 rods | 202 x 10.66 = 2,153 kg. Books say 2,150. Fine, take the books |
@@ -237,6 +240,7 @@ Stock value **10,56,880**, the same as "Site Stock" in Tally.
 - Kept back by the customers, 5% of the work so far: School Wing 2,03,176, Godown Sinnar 81,392.50, Road 17 99,755. (A part of it is still inside ROAD/RA3.)
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

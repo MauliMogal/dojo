@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-25.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Savitaben Parmar, chairwoman | Few words, all of them count | 840 families paid right | That the farmers stop trusting the scale |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Hetvi Patel, accounts | Young, exact | One day behind, not three | Farmers at her window |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | On Thursday the milk of Vadod came with fat 3.4 and SNF 7.2. That is water in the can. The collector's brother runs a tea stall next to the pump | Thin milk, or the strange line on Thursday |
@@ -212,6 +214,7 @@ Basket answers:
 - If he sold a part of Saturday's pouches on Monday, his spoiled figure is lower: right.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

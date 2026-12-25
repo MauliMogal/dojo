@@ -13,6 +13,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 5. Save progress to `dojo-progress-imp-08.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Vasudha Rathi, owner | Warm, visual, jumps between topics, voice notes | Know what is left without calling anyone | Looking unprofessional to a client |
@@ -21,6 +22,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Dinesh Khandal | Formal email, short | The right rate per piece | 18% goods billed at 5% |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Number sizes are old chest sizes: 36 is S, 38 is M, 40 is L, 42 is XL | Sizes |
@@ -254,6 +256,7 @@ Plus Wednesday's exchange: 1,890 back and 1,890 out.
 - Total **8,15,414**.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

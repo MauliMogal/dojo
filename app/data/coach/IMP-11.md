@@ -13,6 +13,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 5. Save progress to `dojo-progress-imp-11.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Rucha Phadke, partner | Quick, visual, a little allergic to process | Team stays creative | Designers leaving because of forms |
@@ -21,6 +22,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | CA Sagar Bhide | Calm, asks for papers | Exports and TDS that stand in a check | A missing LUT |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | "Retainer" means two things. For Rucha it is Tejasvini's monthly fee. In Zoho a "retainer invoice" is an advance: Northlake paid USD 1,000 | Retainers, monthly fees, advances |
@@ -226,6 +228,7 @@ Basket answers:
 - Total **24,68,950**. (Without the month-end revaluation of open dollars. If he runs it, the total changes: ask him to explain by how much.)
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

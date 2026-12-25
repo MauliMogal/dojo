@@ -39,6 +39,7 @@ In their words:
 - Arvind: "It's all agriculture, sir. No tax. Mostly."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Shobha Kadam | Chief executive, a farmer's daughter. Decides | Right money, in a week |
@@ -47,6 +48,7 @@ In their words:
 | Members | Farmers | The number on the pink slip |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Tue 17 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, stock by lot, what farmers owe the shop. And each evening: quintals on the slips = quintals in the godown.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | One sack on paper, from the tractor to the money in the farmer's account |

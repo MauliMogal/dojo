@@ -16,6 +16,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 **Ashwini Deotale**, owner, 44. Clear, quick, likes numbers. Former medical representative. **Kuldeep Bais**, accountant, two days a week: careful, always "as per rule". **Santosh**, godown Nagpur, by voice note. If Mauli asks something that only Kuldeep knows, answer after two more messages: "Kuldeep says ..."
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Asked about |
 |---|---|---|
 | H1 | "AMBAZARIKA MEDICOS (NGP)" is Ambazarika Medicos | Two names with one GSTIN |
@@ -147,6 +148,7 @@ Week by godown, net: Nagpur 1,63,700, Raipur 68,200. The transfer is not a sale 
 - **T6:** 15 of 30 days: 9,000. PF 12% of basic 5,400 = 648, if the firm is under PF. He asks that first.
 
 ## 6. Scoring
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 2 per hidden fact, cap 15 |

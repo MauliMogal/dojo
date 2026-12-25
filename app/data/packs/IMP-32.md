@@ -40,6 +40,7 @@ In their words:
 - Shaji: "Container comes on Friday, sir. I need numbers on boxes."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Farid Rahmani | Owner. Decides | True profit of a container |
@@ -48,6 +49,7 @@ In their words:
 | Ms Haddadi | Outside tax agent | Papers, and clear questions |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Thu 12 Nov | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, open invoices and bills, the inventory value. And the dollars: what do the two Chinese suppliers really get?
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | You know the container's way, and what you will not answer |

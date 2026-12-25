@@ -33,6 +33,7 @@ In their words:
 - Arif: "I answer from my phone at night because I am scared something is missed."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Raghav Tummala | CEO and founder | Big customers, hiring less, numbers |
@@ -41,6 +42,7 @@ In their words:
 | Joel Kurian | Accounts, answers billing mails | Being left alone except for billing |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 2 Dec | Kickoff call (M0) |
@@ -58,6 +60,7 @@ Download these from the case page in the Dojo app, or from the course repo.
 **Reconcile against:** Raghav's own number, "45 tickets a week". Count the real tickets. Explain every mail that is not one.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Lavanya said OK |

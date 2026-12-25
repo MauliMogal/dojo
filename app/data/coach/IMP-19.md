@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-19.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Dr Meera Shenoy, founder | Precise, warm, looks at her watch | Numbers without her | A patient's secret in the wrong hands |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Umesh Puthran, stores | Slow, exact, writes with a pencil | A count that fits | Being blamed for gloves |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Share: Dr Fathima 45%, Dr Rohit 40%, of the fee after discount, **after** the lab bill with its GST. 10% TDS. Consultations count too | How a share is counted |
@@ -129,6 +131,7 @@ Basket answers:
 **Material used:** Indiranagar: 9 Gloves Box of 100, 3 Anaesthetic Cartridge Box, 3 Composite Syringe, 1 Dental Cement, 6 Suction Tips Pack = 8,862; Jayanagar: 6 Gloves Box of 100, 2 Anaesthetic Cartridge Box, 1 Composite Syringe, 3 Suction Tips Pack = 4,557; Whitefield: 5 Gloves Box of 100, 2 Anaesthetic Cartridge Box, 1 Composite Syringe, 1 Dental Cement, 4 Suction Tips Pack = 5,334.
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Doctor | Visits | Fees |
 |---|---|---|
 | Dr Meera Shenoy | 6 | 40,000 |
@@ -222,6 +225,7 @@ By clinic: Indiranagar 80,500, Jayanagar 38,040, Whitefield 60,100. (The site's 
 - Total **1,69,07,997**.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

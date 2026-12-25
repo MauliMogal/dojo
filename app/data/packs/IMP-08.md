@@ -37,6 +37,7 @@ In their words:
 - Payal: "Can I just do it from my phone?"
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Vasudha Rathi | Owner and designer | Which size and colour is left, and where. Clean brand, clean bill |
@@ -45,6 +46,7 @@ In their words:
 | CA Dinesh Khandal | External accountant | Right GST rate on every piece |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Tue 1 Dec | Kickoff call (M0) |
@@ -66,6 +68,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the total of the sheet is broken. Vasudha has last week's total in her head: "Rs 2,32,840 for shop and store room together. Nothing has changed since then." Your stock value must match it, or you explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Vasudha said OK |

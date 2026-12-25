@@ -1,11 +1,11 @@
-"Purchase order PW-2291, Pinewick & Daughters, Portland"
-
+"Purchase order PW-2291, Pinewick & Daughters, Portland",,,,,
+,,,,,
 Your code,Item,Quantity,Unit,Price USD,Amount USD
 KH-101,Lantern KH-101,80,dozen,168,13440
 KH-204,Candle Stand KH-204,100,dozen,67.20,6720
 KH-310,Planter KH-310,240,pieces,9.50,2280
 Total goods,,,,,22440
-
-"Price: delivered to the port of Seattle, freight and insurance on your bill"
-"Payment: 30% now (7,200 with freight), 70% in 45 days after shipping"
-"Order total with freight, about USD 24,000"
+,,,,,
+"Price: delivered to the port of Seattle, freight and insurance on your bill",,,,,
+"Payment: 30% now (7,200 with freight), 70% in 45 days after shipping",,,,,
+"Order total with freight, about USD 24,000",,,,,

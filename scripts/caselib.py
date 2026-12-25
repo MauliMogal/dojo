@@ -641,9 +641,12 @@ except ImportError:  # no openpyxl: fine for cases without Excel files
     pass
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, eol='\r\n'):
+    """Every row gets the same number of cells, as Excel does it. Else GitHub can't show the file as a table."""
+    rows = [list(r) for r in rows]
+    w = max(map(len, rows))
     with open(path, 'w', newline='', encoding='utf-8') as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f, lineterminator=eol).writerows(r + [''] * (w - len(r)) for r in rows)
 
 
 def autosize(ws, start=1, cap=46):

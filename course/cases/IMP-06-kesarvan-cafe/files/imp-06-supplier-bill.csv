@@ -1,4 +1,4 @@
-"VEMBANORA PROVISIONS, Kochi",GSTIN 32AAPFV6120L1ZX,Bill VP/3307,4 Dec 2026
+"VEMBANORA PROVISIONS, Kochi",GSTIN 32AAPFV6120L1ZX,Bill VP/3307,4 Dec 2026,,
 Item,Qty,Unit,Rate,Amount,GST %
 Maida,25,Kg,40,1000,5
 Sugar,15,Kg,40,600,5
@@ -7,7 +7,7 @@ Cocoa Powder,2,Kg,600,1200,5
 Desiccated Coconut,5,Kg,200,1000,5
 Cookie Pouch,100,Nos,4,400,5
 Cake Box,50,Nos,20,1000,5
-Taxable value,,,,10200
-CGST,,,,255.00
-SGST,,,,255.00
-Total,,,,10710
+Taxable value,,,,10200,
+CGST,,,,255.00,
+SGST,,,,255.00,
+Total,,,,10710,

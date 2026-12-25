@@ -35,6 +35,7 @@ In their words:
 - The trustee: "How much is due? One number. Today's."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Vaishali Deshmukh | Principal, decides | Fair to every child, no shouting at the counter |
@@ -43,6 +44,7 @@ In their words:
 | Parents | They pay | A right bill, and a receipt |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 20 Nov | Kickoff call (M0) |
@@ -62,6 +64,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the total at the bottom of the register, and the school fees and bus fees in the balances. Children times fee card must give the same fees.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, the principal said OK |

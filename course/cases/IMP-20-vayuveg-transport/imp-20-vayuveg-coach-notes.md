@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-20.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Ghanshyam Desai, owner | Deep voice, road stories, clear questions | Which truck to sell | The bank calling about the limit |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Kruti Mehta, Tapimatika | Formal mails, bullet points | A bill that passes audit | GST trouble |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Vayuveg has not opted to pay GST itself. So registered customers pay 5% under reverse charge. For the government the choice counts for a whole year | GST on freight |
@@ -127,6 +129,7 @@ Driver Advances: an account of type Receivable, party type Employee.
 | LR 7209 Suresh Pal | 6,000 | 2,900 | 3,100 |
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Truck | Freight | Cost of trips | Left |
 |---|---|---|---|
 | Hired Trucks | 1,76,000 | 1,58,500 | 17,500 |
@@ -221,6 +224,7 @@ Driver Advances: an account of type Receivable, party type Employee.
 - Total **4,33,53,910**. Nine trucks, 2,37,00,000. Suppliers: Palsanika Fuel Station 1,40,400; Jignesh Trucks, owner 31,000; Balwant Carriers, owner 17,500.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

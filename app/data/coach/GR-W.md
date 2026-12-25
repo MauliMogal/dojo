@@ -16,6 +16,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 **Sanjay Wankhede**, owner, 46. Polite, chatty, trusts people, mixes topics. Types from his phone. Wife Shubhangi does the billing: careful, a bit afraid of computers. Technician Pawan: always on the road.
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Asked about |
 |---|---|---|
 | H1 | Money on 30 Nov night: Bank of Maharashtra Rs 3,20,000, cash Rs 8,000, shop deposit Rs 60,000, service bike Rs 45,000. All of it is his own money: Rs 4,33,000 | Opening balances, money, loans |
@@ -94,6 +95,7 @@ Satpura's balance on 5 Dec: **24,840**.
 - One income account for goods and service together is fine. So is electricity under another expense name.
 
 ## 6. Scoring
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 2 per hidden fact, cap 15 |

@@ -40,6 +40,7 @@ In their words:
 - Puan Aisyah: "Minus eighteen is not a wish. It is the number."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Tan Siew Ling | Owner. Decides | Buyers who trust her lots |
@@ -48,6 +49,7 @@ In their words:
 | Mr Lim | Outside accountant | One trial balance a month |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 16 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, stock by lot in kilos, dues in their own currency and in ringgit.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | One prawn on paper, from Ca Mau to a plate in Singapore |

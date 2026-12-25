@@ -15,6 +15,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 7. Save progress to `dojo-progress-imp-35.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Njeri Kamau, founder | Quick, warm, always on two phones | To be the packhouse that buyers trust | A pallet refused on a Friday |
@@ -23,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Pieter Vermaat, buyer | Friendly, direct, bargains always | Good beans at a low price | Empty shelves |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Each export bill first goes into the tax office's system (eTIMS). The number it gives back goes on the customs papers. Since May 2026 the export lines in the VAT return come from customs, with these numbers | The order of the papers |
@@ -208,6 +210,7 @@ Basket answers:
 - Rate gains of these two weeks: -21,813 (minus means gain).
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

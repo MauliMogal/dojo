@@ -13,6 +13,7 @@ Same rules as IMP-01. Changes for this case:
 5. Save progress to `dojo-progress-imp-03.md`.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Ishita Salvi, founder | Quick, warm, thinks out loud, sends voice notes at night | Know what the ads gave her | Losing Farhan, looking unprofessional to clients |
@@ -21,6 +22,7 @@ Same rules as IMP-01. Changes for this case:
 | Neel Vartak, coordinator, champion | Organised, a bit shy, writes lists | One list for everyone | Farhan ignoring him |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | About 40 form fills a month from ads, 5 or 6 from references, 2 from the website | Sources, volume |
@@ -83,6 +85,7 @@ Basket answers:
 **M1 Site and users.** CRM only. The first person with admin rights who opens the CRM gets a guided setup: email, leads, team. "Skip setup" is fine for this case, all of it is in Settings. Ishita and Neel: Sales Manager (Neel also System Manager as admin). Farhan and Tanvi: Sales User. The other four need no login now.
 
 **M2 The pipeline.** Release **Curveball 1** here. The agreed answer:
+
 | Deal stage | Type | Chance | Meaning in one line |
 |---|---|---|---|
 | Site Visit | **Open** | 20% | We have seen the home, or a date is fixed |
@@ -153,6 +156,7 @@ Ask for a "how we use the CRM" page: 5 rules, one page.
 - Assignment rules back to normal. Export taken away from Sales Users, or a clear written decision not to.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

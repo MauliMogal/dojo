@@ -38,6 +38,7 @@ In their words:
 - Pooja: "Is the subsidy ours? Then where do I book it?"
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Ritu Rathore | Owner. Decides | Money that comes before the next module bill |
@@ -46,6 +47,7 @@ In their words:
 | Mr Bagruka | Cold storage in Bagru | 60 kilowatts, as written |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 18 Nov | Kickoff call (M0) |
@@ -65,6 +67,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, open bills and advances by name, stock. And the sheet against Tally: does each roof appear in both?
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | One roof on paper, with four dates and five amounts |

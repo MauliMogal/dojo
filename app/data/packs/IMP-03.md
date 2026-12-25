@@ -32,6 +32,7 @@ In their words:
 - Tanvi: "I am on site all day. If it doesn't work on my phone, I won't use it."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Ishita Salvi | Founder, principal designer | Every ad rupee explained, the studio's name |
@@ -40,6 +41,7 @@ In their words:
 | Neel Vartak | Studio coordinator, Project Champion | Order, one list for everyone |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 30 Nov | Kickoff call (M0) |
@@ -61,6 +63,7 @@ They are not clean. Keep a cleaning log.
 **Reconcile against:** Farhan's own total at the bottom of his sheet, "TOTAL PIPELINE". Your open pipeline in the CRM will be lower. Explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets, Neel said OK |

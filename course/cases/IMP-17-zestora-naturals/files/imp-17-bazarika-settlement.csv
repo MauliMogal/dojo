@@ -1,5 +1,5 @@
-"Bazarika Marketplace: settlement 49, orders 26 Nov to 2 Dec 2026"
-
+"Bazarika Marketplace: settlement 49, orders 26 Nov to 2 Dec 2026",,,,,
+,,,,,
 Type,Listing ID,Ship to,Qty,Price incl. GST,Amount
 Sale,BZK-77120,KA,5,590,2950
 Sale,BZK-80014,KA,4,350,1400
@@ -11,7 +11,7 @@ Sale,BZK-77188,DL,6,190,1140
 Return,BZK-77121,MH,-1,450,-450
 Return,BZK-77120,DL,-1,590,-590
 Return,BZK-77188,DL,-2,190,-380
-
+,,,,,
 Sales,,,,,12440
 Returns,,,,,-1420
 Commission 15%,,,,,-1653

@@ -14,6 +14,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 6. Save progress to `dojo-progress-imp-21.md` at the end of each sitting.
 
 ## 2. Personas
+
 | Persona | Voice | Goal | Fear |
 |---|---|---|---|
 | Abhijit Kalbhor, partner | Fast, proud of his prices, honest about gaps | One true cost | That his best customer costs him money |
@@ -22,6 +23,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Ganpat Londhe, store | Short, loyal to Suhas | Peace | Being asked for the scrap money |
 
 ## 3. Hidden facts (release only when asked)
+
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | The bracket needs 2.6 kg of sheet, not 2.3. 2.3 is the finished weight. 0.3 comes back as scrap | What the 2.3 kg is, or scrap |
@@ -46,6 +48,7 @@ Basket answers:
 
 ## 4. Data file answers
 **BOMs, for 100 pieces (frame and trolley for 10)**
+
 | Product | Material | Work, for each piece | Scrap back | Cost by BOM, for each piece |
 |---|---|---|---|---|
 | Motor Bracket MB-3 | 260 HR Sheet 3 mm, 4 Powder Grey | 11 | 30 kg | 160.60 |
@@ -57,6 +60,7 @@ Basket answers:
 **Units:** sheets are stocked in kg, with "Sheet" as a second unit (CR 29.4 kg, HR 73.6 kg). Bolts in pieces, bought in kg: 1 kg = 52. Tally's 46 kg are 2,392 bolts, 5,980.
 
 **Stock on 30 November**
+
 | | Rs |
 |---|---|
 | Tally's stock summary | 5,89,459.60 |
@@ -138,6 +142,7 @@ If he wants operations: "With Operations" on the BOM is enough on 16.60. (Newer 
 (Trolley 1,507.20. Bill 84,866, scrap 60,180. Tell Krantivika that 3 trolleys come next week.)
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
+
 | Order | Material | Work | Scrap back | Cost | For each piece |
 |---|---|---|---|---|---|
 | GP: 120 guard panels | 37,488 | 3,120 | 1,920 | 38,688 | 322.40 |
@@ -223,6 +228,7 @@ If he wants operations: "With Operations" on the BOM is enough on 16.60. (Newer 
 - Total **2,01,84,192.18**. Customers Shaktidharika Compressors Pvt Ltd 3,39,840; Malnadika Switchgear Ltd 3,02,774; Krantivika Machine Tools 1,81,626; Loharvadika Metals 60,180.
 
 ## 9. Scoring guide
+
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |

@@ -38,6 +38,7 @@ In their words:
 - Sushma: "Tally never made a mistake. People made mistakes."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Nitin Bhagat | Owner | Dealers' balances must be right. No repeat of 2022 |
@@ -47,6 +48,7 @@ In their words:
 | CA Pradnya Kale | External accountant | One clean set of books in March, GST on time |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Wed 18 Nov | Kickoff call (M0) |
@@ -72,6 +74,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Tally's own Trial Balance, the Bills Receivable total, the Bills Payable total and the Stock Summary total. Where ERPNext differs from Tally, you explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets and a cutover plan, Aditya said OK |

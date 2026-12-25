@@ -36,6 +36,7 @@ In their words:
 - Balwinder: "Goods go first. Paper comes later. That is this business."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Harleen Kaur | Owner. Project Champion | Real stock, real profit, who gets which price |
@@ -44,6 +45,7 @@ In their words:
 | CA Ritika Jain | External accountant | GST rate on every item, stock value she can defend |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 20 Nov | Kickoff call (M0) |
@@ -67,6 +69,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** Busy's stock total, its two outstanding totals, and its profit till date. Your opening profit will differ from Busy's. Explain the difference to the rupee.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One-page note with three baskets and a cutover plan, Harleen said OK |

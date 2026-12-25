@@ -42,6 +42,7 @@ In their words:
 - Ketaki: "Anant sends valves that I return, and bills that I have not seen."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Shrikrishna Barve | Chairman, decides | One picture, and peace at dinner |
@@ -52,6 +53,7 @@ In their words:
 | CA Milind Phadnis | Auditor of all three | A consolidation he can sign |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 2 Nov | Kickoff call (M0) |
@@ -71,6 +73,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** each Tally trial balance, and then each pair of companies against each other: bills, loan, interest, rent. Do the second part **before** the opening.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call and requirements | One page: who owns whom, who sells to whom, who lends to whom |

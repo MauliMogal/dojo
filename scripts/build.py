@@ -18,7 +18,9 @@ It does six things:
 5. Packs the skill into dist/dojo.skill, ready to add to Claude, and the same
    file as dist/dojo-skill.zip for places that only take a .zip.
 6. Checks the content: no em dashes, unique case IDs, every case and
-   prerequisite points to a real node, 120 or more randori cards.
+   prerequisite points to a real node, 120 or more randori cards. Then
+   scripts/check_repo.py looks for what GitHub can't show: CSV files with
+   rows of different lengths, tables without a line above, dead links.
 Exit code 1 if a check fails.
 """
 import json
@@ -92,10 +94,10 @@ course = {"start": "2026-12-25", "end": "2027-03-31", "core_hours": 275, "phases
 for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phase \d\n(.*?)(?=^### |^## )", plan, re.M | re.S):
     belt, title, body = m.group(1), re.sub(r"\s*\(.*\)$", "", m.group(2)), m.group(3)
     course["belts"].append({"id": belt, "title": title})
-    for cid, client, teaches, data_, typ, hrs in rows(body, r"(?:IMP-\d+|GR-[A-Z])"):
+    for cid, client, teaches, data_, typ, hrs, app_ in rows(body, r"(?:IMP-\d+|GR-[A-Z])"):
         name, _, about = client.partition(", ")
         c = {"id": cid, "belt": belt, "name": name, "about": about, "teaches": teaches, "data": data_,
-             "type": typ.split(" ")[0], "hours": int(hrs), "built": False}
+             "type": typ.split(" ")[0], "hours": int(hrs), "app": app_, "built": False}
         for folder in sorted((COURSE / "cases").glob(cid + "-*")):
             pack = next(iter(folder.glob("*client-pack.md")), None)
             notes = next(iter(folder.glob("*coach-notes.md")), None)
@@ -138,8 +140,12 @@ for block in re.split(r"^### ", rand, flags=re.M)[1:]:
     course["randori"].append({"id": rid, "kind": kind, "lv": int(lv), **{k.lower(): v for k, v in f.items()}})
 if len(course["randori"]) < 120 or len({r["id"] for r in course["randori"]}) != len(course["randori"]):
     problems.append("randori.md: fewer than 120 cards, or an ID appears twice")
-if len([c for c in course["cases"] if c["type"] != "Grading"]) != 39 or len(course["belts"]) != 5:
-    problems.append("PLAN.md: expected 39 cases in 5 belts")
+clients = [c for c in course["cases"] if c["type"] != "Grading"]
+said = re.search(r"^## The catalogue: (\d+) cases and (\d+) gradings", plan, re.M)
+if not said or (len(clients), len(course["cases"]) - len(clients)) != (int(said.group(1)), int(said.group(2))) or len(course["belts"]) != 5:
+    problems.append(f"PLAN.md: the catalogue title doesn't match its tables ({len(clients)} cases)")
+if len({c["id"] for c in course["cases"]}) != len(course["cases"]):
+    problems.append("PLAN.md: a case ID appears twice")
 data["data/course.json"] = json.dumps(course, ensure_ascii=False, separators=(",", ":"))
 (APP / "data" / "course.json").write_text(data["data/course.json"], encoding="utf-8")
 # the address of your own app, for the project instructions it writes. Empty here: each copy has its own.
@@ -229,6 +235,28 @@ zpath = DIST / "dojo.skill"
 for z in (zpath, DIST / "dojo-skill.zip"):
     make_zip(z, [(p.relative_to(SKILL.parent).as_posix(), p.read_bytes()) for p in SKILL.rglob("*") if p.is_file()])
 
+# 5b. A page for everyone who browses the folders on GitHub
+where = {c["id"]: next(iter(sorted((COURSE / "cases").glob(c["id"] + "-*"))), None) for c in course["cases"]}
+lines = ["# The clients", "", f"{len(clients)} made-up clients and {len(course['cases']) - len(clients)} gradings. Each has a folder of its own. `scripts/build.py` writes this page.", "",
+         "| In a folder | What it is |", "|---|---|", "| `...client-pack.md` | What you get as the implementer. **Read this** |", "| `...coach-notes.md` | The hidden facts and the answers. Sensei reads them. **Don't read them if you want to practise** |",
+         "| `files/` | What the client sends. **They are messy on purpose:** a title above the table, empty rows, doubles, wrong numbers. Finding that is part of the job |", "| `...build.py` | Makes the files and works out every expected number. It holds answers too |", ""]
+for b in course["belts"]:
+    lines += [f"## {b['id']} Belt: {b['title']}", "", "| Client | App | You learn | Type | Hours |", "|---|---|---|---|---|"]
+    lines += [f"| [{c['id']} {c['name']}{', ' + c['about'] if c['about'] else ''}]({where[c['id']].name}) | {c['app']} | {c['teaches']} | {c['type']} | {c['hours']} |" for c in course["cases"] if c["belt"] == b["id"] and where[c["id"]]]
+    lines.append("")
+(COURSE / "cases" / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+(DIST / "README.md").write_text("""# Ready files
+
+`scripts/build.py` makes everything in this folder. To get a file, open it and press the download button (**Download raw file**).
+
+| File | What it is |
+|---|---|
+| `dojo-app.html` | The whole app in one file. Give it to Claude, see [SETUP.md](../SETUP.md). It is too big for GitHub to show, so download it |
+| `first-week.html` | The page for a customer's practice site, see [the guide](../docs/first-week.md) |
+| `dojo.skill`, `dojo-skill.zip` | The skill for a normal Claude chat. Both hold the same |
+| `files/` | One zip with all files of a client |
+""", encoding="utf-8")
+
 # 6. Content checks
 skill_map = data["data/skill-map.md"]
 nodes = set(re.findall(r"^\| ((?:[A-Z]+-\d+)|BOSS-[A-Z]+|FINAL BOSS) \|", skill_map, re.M))
@@ -245,6 +273,11 @@ for row in re.findall(r"^\| ([A-Z]+-\d+) \| [^|]+ \| ([^|]+) \|", skill_map, re.
             problems.append(f"skill-map.md: {row[0]} needs unknown node {ref}")
 for p in list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md")):
     check_text(p)
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_repo import check  # noqa: E402
+
+problems += check(ROOT)  # tables that don't show, dead links, broken files
 
 built = [c["id"] for c in course["cases"] if c["built"]]
 print(f"nodes {len(nodes)}, tickets {len(cases)}, clients {len(course['cases'])}, built {len(built)}: {', '.join(built)}")

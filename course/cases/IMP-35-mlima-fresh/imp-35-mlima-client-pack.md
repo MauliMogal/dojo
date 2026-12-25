@@ -41,6 +41,7 @@ In their words:
 - Otieno: "Without the number from the tax office no box flies."
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Njeri Kamau | Founder. Decides | Space on the plane, buyers who pay |
@@ -49,6 +50,7 @@ In their words:
 | Pieter Vermaat | Buyer in Rotterdam | Quality, and a reason to pay less |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Fri 13 Nov | Kickoff call (M0) |
@@ -68,6 +70,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 **Reconcile against:** the trial balance total, open items in their own currency **and** in shillings, the stock. And for each lot: kilos in, kilos in boxes, second grade, waste.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | One box on paper, from the plot to the shop in Bristol |

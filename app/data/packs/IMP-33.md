@@ -25,6 +25,7 @@ You read this file. Don't open `imp-33-suvarnabhoomi-coach-notes.md`: it holds t
 - **Your job:** seven talks of 45 minutes, a fit-gap in three baskets, an answer to the CIO, a partner who can take over.
 
 ## People you will meet
+
 | Person | Role | What they care about |
 |---|---|---|
 | Vikram Deshpande | CIO | A system that never makes the newspaper |
@@ -36,6 +37,7 @@ You read this file. Don't open `imp-33-suvarnabhoomi-coach-notes.md`: it holds t
 | Sujata Wankhede | People | 1,900 salaries on the 7th |
 
 ## Story calendar
+
 | Date (2026) | What happens |
 |---|---|
 | Mon 9 Nov | The CIO's mail |
@@ -58,6 +60,7 @@ The list is not clean. Ask about each line: who wants it, and what happens witho
 **The three baskets:** *As Is* (it is there, switch it on), *Minor Tweak* (a field, a print, a workflow, a report, no code), *Partner* (code, an interface, an app). And a short honest list: *we don't do this*.
 
 ## Milestones
+
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | First call | You know why they change, who decides, and what happened to the last try |
