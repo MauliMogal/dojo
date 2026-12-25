@@ -1,0 +1,47 @@
+"""Random clicks: every control, typing, Back, reload, a chat that writes, a save file that fails now and then.
+It looks for crashes, broken words ("undefined", "NaN") and pages that scroll sideways.
+Run: python3 tests/test_random.py [seed] [steps for each screen]"""
+import sys,random; from harness import *
+seed=int(sys.argv[1]) if len(sys.argv)>1 else 1; steps=int(sys.argv[2]) if len(sys.argv)>2 else 100
+random.seed(seed); serve(); errs=[]; found=[]
+BAD=('undefined','NaN','[object','Invalid Date','null ')
+WIDE="()=>{const W=document.documentElement.clientWidth;return document.documentElement.scrollWidth>W+1?document.documentElement.scrollWidth+' > '+W:''}"
+# what a person could press now: in the open dialog, else in the session, else on the page
+CONTROLS="""()=>{const top=document.querySelector('#pal[open]')||document.querySelector('#dlg[open]')||(document.querySelector('#sess').hidden?document.body:document.querySelector('#sess'));
+ return [...top.querySelectorAll('button,a,input:not([type=file]),select,textarea,summary')].map((e,i)=>{e.dataset.mk=i;return[i,e.tagName,e.dataset.do||e.dataset.on||e.dataset.in||e.getAttribute('href')||e.id||'',e.type||'',e.checkVisibility()&&e.getBoundingClientRect().width>0&&!e.disabled&&!e.readOnly&&!e.closest('[inert]')]}).filter(x=>x[4])}"""
+def step(p,st):
+    r=random.random()
+    if r<.04: p.go_back(timeout=1500); return 'back'
+    if r<.07: p.reload(); p.wait_for_timeout(500); return 'reload'
+    if r<.10: p.keyboard.press('Escape'); return 'escape'
+    if r<.12: p.keyboard.press('Control+k'); p.keyboard.type(random.choice(['kata','imp-1','gst','log','belt','zz'])); p.keyboard.press('Enter'); return 'search'
+    if r<.15 and 'dojo/course' in st.d:
+        d=copy.deepcopy(st.d['dojo/course']); c=random.choice(CO['cases'])['id']; d['cases'].setdefault(c,{'status':'active','ms':{},'checks':{},'inbox':[]}).setdefault('inbox',[]).append({'d':'2027-01-06','from':'Riya','kind':'message','t':'Hello "there"','done':False}); d['rev']=d.get('rev',0)+1; st.call('set','dojo/course',d); return 'the chat writes'
+    if r<.17: st.fail=set() if st.fail else {'set'}; return 'the save file fails' if st.fail else 'the save file is back'
+    els=[x for x in p.evaluate(CONTROLS) if x[2] not in ('shot','check','photo')]
+    if not els: return 'nothing to press'
+    i,tag,name,typ,_=random.choice(els); e=p.locator(f'[data-mk="{i}"]').first
+    if tag=='TEXTAREA' or tag=='INPUT' and typ in ('text','search','url'): e.fill(random.choice(['2','abc','x.frappe.cloud','https://claude.ai/project/a','']),timeout=700); random.random()<.5 and p.keyboard.press('Enter')
+    elif typ=='number': e.fill(random.choice(['1','0','20']),timeout=700)
+    elif typ=='date': e.fill(random.choice(['2027-01-05','2026-12-25','2027-03-01']),timeout=700)
+    elif tag=='SELECT': e.select_option(index=random.randrange(2),timeout=700)
+    else: e.click(timeout=700)
+    return tag.lower()+' '+name
+with sync_playwright() as pw:
+    b=pw.chromium.launch()
+    RUNS=[('halfway',1280,800,mid),('halfway',390,844,mid),('on day one',1280,800,fresh),('a new person',390,844,Store),('with every belt',1280,800,lambda:Store({'dojo/state':LIVE_STATE,'dojo/course':full(5),'dojo/profile':{'name':'Mauli'}}))]
+    for who,w,h,mk in RUNS:
+        st=mk(); p=page(b,st,errs,w,h,date='2027-01-06T09:30:00'); before=len(found)
+        for n in range(steps):
+            if f':{PORT}' not in p.url or not p.locator('#sess').count(): p.goto(f'http://127.0.0.1:{PORT}/index.html'); p.wait_for_timeout(600)
+            try: act=step(p,st)
+            except Exception as x: act='(could not: '+str(x).split('\n')[0][:80]+')' # the control moved or went away: not a fault of the page
+            p.wait_for_timeout(random.choice([5,15,60])); t=p.evaluate("document.body.innerText"); at=p.evaluate('location.hash')
+            for x in BAD:
+                if x in t: found.append((n,act,at,x,t[max(0,t.index(x)-60):t.index(x)+30].replace('\n',' ')))
+            o=p.evaluate(WIDE)
+            if o: found.append((n,act,at,'scrolls sideways',o))
+            if errs: found.append((n,act,at,'crash',errs[:2])); errs.clear()
+        ck(f'{steps} random steps at {w} px, {who}',len(found)==before,found[before:before+3]); p.context.close()
+    b.close()
+done(errs)
