@@ -158,6 +158,7 @@ Then 4 supplier bills and 3 customer bills as opening invoices, and one Opening 
 2. 4 tablet Udarex. UPI.
 3. 2 strip Telmivaan, 2 strip Udarex. UPI."
 Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batch PB2410, expiry 09/28. Madhumet 40 strips at 27.50, batch MM601, expiry 05/28. Plus 4 free. Total 3,360." Then **CB2.**
+(Coach only, the 4 free strips: a second Madhumet row, 4 strips, batch MM601, rate 0. **On 16.60 the first save can turn that 0 into 27.50**, because the site has just learned the price from the row above. The bill then shows 3,475.50. Let him find it: the paper says 3,360. Fix: in the draft, type 0 in the rate again and save. Now it stays 0, with 100% discount. Newer sites keep the 0.)
 
 **Tue 8 Dec. Suraj:**
 "1. Kavyanjali Nursing Home, on account: 5 strip Amoxivara, 4 Kasavex, 20 Pravahi.

@@ -10,6 +10,7 @@
 | Manufacturing Settings has no tick for operations. "With Operations" on the BOM is enough | "Enable Operations & Job Cards" in Manufacturing Settings. It is off |
 | A bill has no tick "Out of Scope of GST" | It has one (India Compliance 16.13) |
 | An expired batch without a manufacturing date is saved, with today as that date | It is refused |
+| Free goods on the first bill of an item: the first save can fill the free row (rate 0) with the price of the row above. Type 0 again in the draft and save: it stays | The 0 stays |
 | A credit note without a bill brings goods in at their old cost, also with "Allow Zero Valuation Rate" | With that tick they come in at 0 |
 | Job work with rejected pieces: their charge is taken from Cost of Goods Sold | It is taken from the job work account. The totals are the same |
 

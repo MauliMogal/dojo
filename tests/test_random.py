@@ -1,4 +1,4 @@
-"""Random clicks: every control, typing, Back, reload, a chat that writes, a save file that fails now and then.
+"""Random clicks: every control, typing, Back, reload, odd answers from Sensei, another device that writes, a save file that fails now and then.
 It looks for crashes, broken words ("undefined", "NaN") and pages that scroll sideways.
 Run: python3 tests/test_random.py [seed] [steps for each screen]"""
 import sys,random; from harness import *
@@ -9,8 +9,11 @@ WIDE="()=>{const W=document.documentElement.clientWidth;return document.document
 # what a person could press now: in the open dialog, else in the session, else on the page
 CONTROLS="""()=>{const top=document.querySelector('#pal[open]')||document.querySelector('#dlg[open]')||(document.querySelector('#sess').hidden?document.body:document.querySelector('#sess'));
  return [...top.querySelectorAll('button,a,input:not([type=file]),select,textarea,summary')].map((e,i)=>{e.dataset.mk=i;return[i,e.tagName,e.dataset.do||e.dataset.on||e.dataset.in||e.getAttribute('href')||e.id||'',e.type||'',e.checkVisibility()&&e.getBoundingClientRect().width>0&&!e.disabled&&!e.readOnly&&!e.closest('[inert]')]}).filter(x=>x[4])}"""
+# what Sensei might write, also when it forgets how
+REPL=['[[from Riya Patel|WhatsApp|message]]\nGood morning!\n1. One\n2. Two\n\n[[from Sensei]]\nWhat first?\n[[options The quote|The bill]]\n[[ms M0]]','**Riya (call):** Yes?\n[[facts 3]]\n[[memo x]]','**Fix:** a thing\n[[check M3 pass 4 fix 2|look at ]]','| a | b |\n|---|---|\n| 1 | 2 |\n[[check M3: 9, 0]]\n[[handled 1, 2]]','[[from','Sort:\n1. A\n2. B\n[[pick X|Y]]','Name:\n1. A\n2. B\n[[fill]]','[[score 12 12 20 15 12 8]]\n[[retro ok]]\n[[ttfv 9]]','[[ms M1]]','[[from |]] [[from A|B|C|D]] text ]] [[','word '*900,'[[site x.frappe.cloud]] [[hours 2]] done','[[from Bhavesh Patel|voice note|curveball]]\n<b>Put</b> it "in"']
 def step(p,st):
     r=random.random()
+    if r>.9: p.evaluate("r=>{window.__replies=[r]}",random.choice(REPL))
     if r<.04: p.go_back(timeout=1500); return 'back'
     if r<.07: p.reload(); p.wait_for_timeout(500); return 'reload'
     if r<.10: p.keyboard.press('Escape'); return 'escape'
