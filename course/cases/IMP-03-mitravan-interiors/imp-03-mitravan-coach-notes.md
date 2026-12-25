@@ -80,7 +80,7 @@ Basket answers:
 ## 5. Milestone script and checks
 **M0 Kickoff.** Ishita, Farhan and Neel on a video call. Farhan jokes and checks his phone. Ishita says "Farhan knows everything". He knows, but he will not say it in one go.
 
-**M1 Site and users.** CRM only. Ishita and Neel: Sales Manager (Neel also System Manager as admin). Farhan and Tanvi: Sales User. The other four need no login now.
+**M1 Site and users.** CRM only. The first person with admin rights who opens the CRM gets a guided setup: email, leads, team. "Skip setup" is fine for this case, all of it is in Settings. Ishita and Neel: Sales Manager (Neel also System Manager as admin). Farhan and Tanvi: Sales User. The other four need no login now.
 
 **M2 The pipeline.** Release **Curveball 1** here. The agreed answer:
 | Deal stage | Type | Chance | Meaning in one line |
@@ -98,9 +98,11 @@ Accept other names if there are 4 or 5 open stages, each one is something the cl
 **Checkpoint after M3:** stages, fields, sources, 4 users with roles.
 
 **M4 Data.** Import 3 rows first, check, then the rest. Then deals. Two things to watch: (a) assignment rules act when a lead is saved, so make the two rules of M5 before the big import, or assign the 40 in bulk after it; (b) a Sales User sees only leads and deals he owns or is assigned, so Farhan must be the Deal Owner of his 12, or his list is empty on Monday. Aaliya's deal comes from her lead, and her lead belongs to Tanvi: change the owner by hand.
+**The empty list.** The Deals page shows the columns Organization and Annual Revenue. A home has neither, so every row shows no name and Rs 0.00, and a deal page is called CRM-DEAL-2026-00005. Farhan will close it in five seconds. Let Mauli see it and solve it. Good fix, tried on the screen: one Organization for each home (Lobo family), typed on the lead before "Convert to Deal" and as a column in the deals import. It also helps on Wednesday: two people of one home sit under one name. Then Columns, "Add Column", Deal Value, and take Annual Revenue away. Weaker but fine: the column Lead Name. It is empty for deals that did not come from a lead.
 **M5 Assignment and templates.** Two assignment rules on CRM Lead: Budget is 25 lakh and above goes to Farhan; everything else goes to Tanvi. With the export this gives Farhan 9 and Tanvi 31. Three email templates: first reply, after the site visit, gentle follow up after 5 days of silence. Read them. They should sound like Ishita, not like a bank.
 **Checkpoint after M5 (go-live state)**
 - 40 leads: 39 New, 1 converted (Aaliya). **Converted** here means the converted box is ticked. The site shows such a lead as Qualified, and the Leads page hides it, so the page shows 39. Instagram 30, Facebook 10. No two leads with the same phone.
+- Every deal shows a name and a value in the list.
 - 12 deals: Site Visit 4 (**55,00,000**), Design Proposal 1 (58,00,000), Quotation 3 (**57,00,000**), Negotiation 2 (**59,50,000**), Won 1 (35,00,000), Lost 1 (27,00,000).
 - Open pipeline 10 deals, **2,29,50,000**. Weighted with the chances above: **1,16,00,000**.
 - Lost deal has a lost reason.

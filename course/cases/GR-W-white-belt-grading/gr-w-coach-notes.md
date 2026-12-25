@@ -90,6 +90,7 @@ Satpura's balance on 5 Dec: **24,840**.
 - Income 66,900. Profit 21,700.
 - Output GST **12,042**, input **15,732**.
 - Stock: 4 purifiers, 19 kits, 6 membranes. Low stock: check the reorder row on the purifier (level 5, quantity 10). The request itself comes from a daily job, so it may only show the next day.
+- **Pawan's login (H5):** right is any setup where he sees the job and the address and no rates. For example Projects User, with one Task for each installation. Sales User and Stock User both show him prices: 2 of the 4 points for users.
 - One income account for goods and service together is fine. So is electricity under another expense name.
 
 ## 6. Scoring
