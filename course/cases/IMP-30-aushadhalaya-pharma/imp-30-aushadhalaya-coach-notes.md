@@ -103,7 +103,7 @@ Basket answers:
 | Output Tax CGST |  | 52,180 |
 | Output Tax SGST |  | 52,180 |
 
-- Total **2,29,31,342**. Temporary Opening 0. Profit since April 13,48,400. Shops: Khajranika Drug House 3,92,230; Pithampurika Medicals 2,59,820; Mhowika Medical Hall 2,46,860; Sanwerika Medico 2,21,410; Rajwadika Medicals 2,09,975; Dewasika Pharmacy 1,93,685; Palasika Medicos 1,92,955; Bhanwarika Chemists 1,41,850; Ratlamika Drug Centre 1,11,590; Ujjainika Health Store 1,04,670; Navlakhika Chemist 1,04,045; Annapurnika Pharmacy 86,635.
+- Total **2,29,31,342**. Temporary Opening 0. Profit since April 13,48,400. Companies: Vaidurika Lifecare Pvt Ltd 3,83,060; Nirvedika Labs Ltd 3,02,850; Suprabhika Healthcare Ltd 1,87,900; Ojaskara Remedies 96,180; Kalpavika Surgicals 28,710. Shops: Khajranika Drug House 3,92,230; Pithampurika Medicals 2,59,820; Mhowika Medical Hall 2,46,860; Sanwerika Medico 2,21,410; Rajwadika Medicals 2,09,975; Dewasika Pharmacy 1,93,685; Palasika Medicos 1,92,955; Bhanwarika Chemists 1,41,850; Ratlamika Drug Centre 1,11,590; Ujjainika Health Store 1,04,670; Navlakhika Chemist 1,04,045; Annapurnika Pharmacy 86,635.
 
 **M6 Week 1.** Section 7. **M7 Training.** Kirti says a batch number, Suresh finds it on the screen, walks, comes back: "It is there. Where the screen said." Sign-off by Hemlata.
 

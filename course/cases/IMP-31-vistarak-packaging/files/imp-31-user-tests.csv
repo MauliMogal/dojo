@@ -1,0 +1,17 @@
+No,Script,Tester,Result,His words
+1,Quotation to order,Sales,Passed,
+2,Order with credit limit crossed,Sales,Failed,Site lets me save the order. SAP stops me
+3,Delivery from Plant 2,Dispatch,Passed,
+4,Bill with IGST,Accounts,Passed,
+5,Return with credit note,Accounts,Passed,
+6,Purchase order with approval above 5 lakh,Purchase,Failed,Nobody was asked. Went through
+7,"Goods receipt, short by 200 kg",Stores,Passed,
+8,Production entry for boxes,Production,Passed,
+9,Stock report by GSM,Stores,Failed,My report has GSM in column 4. Here it is in column 7
+10,Month end sales analysis,Prakash,Failed,Not like my report. Colours missing
+11,Payment against three bills,Accounts,Passed,
+12,Item search by code,Prakash,Failed,Needs one click more than SAP
+13,Bill print with buyer order number,Dispatch,Passed,
+14,Aged receivables,Accounts,Passed,
+15,Drill down from trial balance to bill,Prakash,Not done,I had no time
+16,Two people edit one order,Prakash,Failed,The second one gets an error message. Unacceptable

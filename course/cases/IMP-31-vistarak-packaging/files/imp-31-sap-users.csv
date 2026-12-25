@@ -1,0 +1,209 @@
+USER_CODE,U_NAME,Department,E_Mail,Locked,LastLogin,SuperUser
+BHAV001,Bhavna Macchi,Sales Office,bhavna.macchi@vistarak.example,N,20261129,N
+ASHA002,Asha Barot,Sales Office,asha.barot@vistarak.example,N,20261125,N
+GIRI003,Girish Kamli,Sales Office,girish.kamli@vistarak.example,N,20261117,N
+HETA004,Hetal Dodia,Sales Office,hetal.dodia@vistarak.example,N,20261113,N
+GOPA005,Gopal Rana,Sales Office,gopal.rana@vistarak.example,N,20261115,N
+GIRI006,Girish Barot,Sales Office,girish.barot@vistarak.example,N,20261123,N
+SARI007,Sarika Kokani,Sales Office,sarika.kokani@vistarak.example,N,20261110,N
+HETA008,Hetal Solanki,Sales Office,hetal.solanki@vistarak.example,N,20261115,N
+ASHA009,Asha Halpati,Sales Office,asha.halpati@vistarak.example,N,20261105,Y
+BHAV010,Bhavna Rohit,Sales Office,bhavna.rohit@vistarak.example,N,20261109,N
+URMI011,Urmila Solanki,Sales Office,urmila.solanki@vistarak.example,N,20261123,N
+ISHW012,Ishwar Gamit,Sales Office,ishwar.gamit@vistarak.example,N,20261112,Y
+DINE013,Dinesh Naik,Sales Office,dinesh.naik@vistarak.example,N,20261114,N
+GIRI014,Girish Dodia,Sales Office,girish.dodia@vistarak.example,N,20261110,Y
+BHAV015,Bhavna Chauhan,Sales Office,bhavna.chauhan@vistarak.example,N,20261130,Y
+MANI016,Manish Varli,Sales Office,manish.varli@vistarak.example,N,20261129,N
+HETA017,Hetal Varli,Sales Office,hetal.varli@vistarak.example,N,20241013,N
+KALP018,Kalpesh Naik,Sales Office,kalpesh.naik@vistarak.example,N,20261119,Y
+JYOT019,Jyotsna Naik,Sales Office,jyotsna.naik@vistarak.example,N,20261111,N
+DARS020,Darshana Varli,Sales Office,darshana.varli@vistarak.example,N,20241129,N
+CHIR021,Chirag Mangela,Sales Office,chirag.mangela@vistarak.example,N,20250901,N
+GOPA022,Gopal Pawar,Sales Office,gopal.pawar@vistarak.example,N,20261111,N
+ZUBI023,Zubin Rohit,Sales Office,zubin.rohit@vistarak.example,N,20250929,N
+GOPA024,Gopal Rohit,Sales Office,gopal.rohit@vistarak.example,N,20261126,N
+OMKA025,Omkar Solanki,Stores,omkar.solanki@vistarak.example,N,20261129,N
+YAMI026,Yamini Dhodi,Stores,yamini.dhodi@vistarak.example,N,20261116,N
+NISH027,Nisha Halpati,Stores,nisha.halpati@vistarak.example,N,20261126,Y
+CHIR028,Chirag Rohit,Stores,chirag.rohit@vistarak.example,N,20261112,N
+EKNA029,Eknath Rana,Stores,eknath.rana@vistarak.example,N,20261112,N
+CHAR030,Charu Rohit,Stores,charu.rohit@vistarak.example,N,20261111,N
+DINE031,Dinesh Tandel,Stores,dinesh.tandel@vistarak.example,N,20260119,Y
+AARA032,Aarav Solanki,Stores,aarav.solanki@vistarak.example,N,20241109,N
+MANI033,Manish Solanki,Stores,manish.solanki@vistarak.example,N,20261118,N
+BHAR034,Bharat Rana,Stores,bharat.rana@vistarak.example,N,20261110,N
+JYOT035,Jyotsna Mangela,Stores,jyotsna.mangela@vistarak.example,N,20240922,N
+TUSH036,Tushar Rana,Stores,tushar.rana@vistarak.example,N,20261119,N
+MANI037,Manish Mangela,Stores,manish.mangela@vistarak.example,N,20261128,N
+HETA038,Hetal Pawar,Stores,hetal.pawar@vistarak.example,N,20261106,N
+EKNA039,Eknath Gamit,Stores,eknath.gamit@vistarak.example,N,20261122,N
+BHAR040,Bharat Panchal,Stores,bharat.panchal@vistarak.example,N,20250106,Y
+ELA041,Ela Macchi,Stores,ela.macchi@vistarak.example,N,20261120,N
+YAMI042,Yamini Kokani,Stores,yamini.kokani@vistarak.example,N,20261114,N
+ZUBI043,Zubin Varli,Stores,zubin.varli@vistarak.example,N,20261105,N
+AARA044,Aarav Naik,Stores,aarav.naik@vistarak.example,N,20261121,N
+HINA045,Hina Gamit,Stores,hina.gamit@vistarak.example,N,20261109,N
+PALL046,Pallavi Rana,Stores,pallavi.rana@vistarak.example,N,20261113,N
+YAMI047,Yamini Rohit,Stores,yamini.rohit@vistarak.example,N,20261111,N
+RAME048,Ramesh Solanki,Stores,ramesh.solanki@vistarak.example,N,20261118,N
+JYOT049,Jyotsna Dodia,Stores,jyotsna.dodia@vistarak.example,N,20261114,N
+SARI050,Sarika Mangela,Stores,sarika.mangela@vistarak.example,N,20261119,N
+BHAR051,Bharat Barot,Stores,bharat.barot@vistarak.example,N,20261127,Y
+BHAV052,Bhavna Kokani,Stores,bhavna.kokani@vistarak.example,N,20261118,N
+HETA053,Hetal Mangela,Stores,hetal.mangela@vistarak.example,N,20261113,N
+BHAV054,Bhavna Barot,Stores,bhavna.barot@vistarak.example,N,20261129,N
+YAMI055,Yamini Panchal,Stores,yamini.panchal@vistarak.example,N,20261126,N
+ISHW056,Ishwar Macchi,Production Plant 1,ishwar.macchi@vistarak.example,N,20261119,Y
+CHAR057,Charu Gamit,Production Plant 1,charu.gamit@vistarak.example,N,20261130,N
+BHAV058,Bhavna Panchal,Production Plant 1,bhavna.panchal@vistarak.example,N,20261126,N
+HETA059,Hetal Rohit,Production Plant 1,hetal.rohit@vistarak.example,N,20261106,N
+EKNA060,Eknath Halpati,Production Plant 1,eknath.halpati@vistarak.example,N,20261123,N
+JYOT061,Jyotsna Panchal,Production Plant 1,jyotsna.panchal@vistarak.example,N,20261127,N
+CHAR062,Charu Halpati,Production Plant 1,charu.halpati@vistarak.example,N,20261115,N
+HINA063,Hina Barot,Production Plant 1,hina.barot@vistarak.example,N,20261126,N
+HETA064,Hetal Gamit,Production Plant 1,hetal.gamit@vistarak.example,N,20261107,N
+ELA065,Ela Chauhan,Production Plant 1,ela.chauhan@vistarak.example,N,20261106,Y
+SARI066,Sarika Kamli,Production Plant 1,sarika.kamli@vistarak.example,N,20251022,N
+CHIR067,Chirag Tandel,Production Plant 1,chirag.tandel@vistarak.example,N,20261109,N
+PALL068,Pallavi Rohit,Production Plant 1,pallavi.rohit@vistarak.example,N,20261119,N
+YAMI069,Yamini Tandel,Production Plant 1,yamini.tandel@vistarak.example,N,20261112,N
+GOPA070,Gopal Panchal,Production Plant 1,gopal.panchal@vistarak.example,N,20261105,N
+HETA071,Hetal Dhodi,Production Plant 1,hetal.dhodi@vistarak.example,N,20261124,N
+CHIR072,Chirag Chauhan,Production Plant 1,chirag.chauhan@vistarak.example,N,20261108,N
+ELA073,Ela Naik,Production Plant 1,ela.naik@vistarak.example,N,20261120,N
+MANI074,Manish Panchal,Production Plant 1,manish.panchal@vistarak.example,N,20260425,N
+URMI075,Urmila Dodia,Production Plant 1,urmila.dodia@vistarak.example,N,20261122,N
+HETA076,Hetal Halpati,Production Plant 1,hetal.halpati@vistarak.example,N,20261109,N
+YAMI077,Yamini Chauhan,Production Plant 1,yamini.chauhan@vistarak.example,N,20261122,N
+OMKA078,Omkar Dodia,Production Plant 1,omkar.dodia@vistarak.example,N,20261118,Y
+EKNA079,Eknath Ahir,Production Plant 1,eknath.ahir@vistarak.example,N,20261118,N
+HINA080,Hina Panchal,Production Plant 1,hina.panchal@vistarak.example,N,20261121,N
+NISH081,Nisha Mangela,Production Plant 1,nisha.mangela@vistarak.example,N,20261105,N
+SARI082,Sarika Solanki,Production Plant 1,sarika.solanki@vistarak.example,N,20261114,N
+CHAR083,Charu Bhandari,Production Plant 1,charu.bhandari@vistarak.example,N,20250428,N
+OMKA084,Omkar Halpati,Production Plant 1,omkar.halpati@vistarak.example,N,20251011,N
+EKNA085,Eknath Kokani,Production Plant 1,eknath.kokani@vistarak.example,N,20261120,N
+JYOT086,Jyotsna Varli,Production Plant 1,jyotsna.varli@vistarak.example,N,20261124,N
+EKNA087,Eknath Dodia,Production Plant 1,eknath.dodia@vistarak.example,N,20261128,N
+OMKA088,Omkar Mangela,Production Plant 1,omkar.mangela@vistarak.example,N,20261108,N
+ISHW089,Ishwar Panchal,Production Plant 1,ishwar.panchal@vistarak.example,N,20261110,N
+KALP090,Kalpesh Barot,Production Plant 1,kalpesh.barot@vistarak.example,N,20261109,N
+DINE091,Dinesh Solanki,Production Plant 1,dinesh.solanki@vistarak.example,N,20261117,N
+URMI092,Urmila Chauhan,Production Plant 1,urmila.chauhan@vistarak.example,N,20261112,N
+DINE093,Dinesh Barot,Production Plant 1,dinesh.barot@vistarak.example,N,20261120,N
+KALP094,Kalpesh Bhandari,Production Plant 1,kalpesh.bhandari@vistarak.example,N,20261108,N
+FALG095,Falguni Mangela,Production Plant 1,falguni.mangela@vistarak.example,N,20240726,N
+GOPA096,Gopal Solanki,Production Plant 1,gopal.solanki@vistarak.example,N,20261122,N
+DINE097,Dinesh Dhodi,Production Plant 1,dinesh.dhodi@vistarak.example,N,20241104,N
+DARS098,Darshana Macchi,Production Plant 1,darshana.macchi@vistarak.example,N,20261126,Y
+ZUBI099,Zubin Rana,Production Plant 1,zubin.rana@vistarak.example,N,20261105,N
+ISHW100,Ishwar Chauhan,Production Plant 2,ishwar.chauhan@vistarak.example,N,20261109,N
+NISH101,Nisha Varli,Production Plant 2,nisha.varli@vistarak.example,N,20261106,N
+CHIR102,Chirag Ahir,Production Plant 2,chirag.ahir@vistarak.example,N,20261105,N
+DARS103,Darshana Panchal,Production Plant 2,darshana.panchal@vistarak.example,N,20261123,N
+ELA104,Ela Rohit,Production Plant 2,ela.rohit@vistarak.example,N,20261113,N
+PALL105,Pallavi Naik,Production Plant 2,pallavi.naik@vistarak.example,N,20261116,N
+EKNA106,Eknath Barot,Production Plant 2,eknath.barot@vistarak.example,N,20261108,N
+PALL107,Pallavi Kamli,Production Plant 2,pallavi.kamli@vistarak.example,N,20261128,N
+BHAV108,Bhavna Solanki,Production Plant 2,bhavna.solanki@vistarak.example,N,20261108,N
+URMI109,Urmila Panchal,Production Plant 2,urmila.panchal@vistarak.example,N,20261129,N
+KALP110,Kalpesh Rana,Production Plant 2,kalpesh.rana@vistarak.example,N,20261114,N
+SARI111,Sarika Halpati,Production Plant 2,sarika.halpati@vistarak.example,N,20261121,N
+DARS112,Darshana Pawar,Production Plant 2,darshana.pawar@vistarak.example,N,20261119,N
+DINE113,Dinesh Mangela,Production Plant 2,dinesh.mangela@vistarak.example,N,20261108,Y
+SARI114,Sarika Ahir,Production Plant 2,sarika.ahir@vistarak.example,N,20261107,N
+TUSH115,Tushar Kokani,Production Plant 2,tushar.kokani@vistarak.example,N,20241204,N
+BHAR116,Bharat Dhodi,Production Plant 2,bharat.dhodi@vistarak.example,N,20261120,N
+ISHW117,Ishwar Kamli,Production Plant 2,ishwar.kamli@vistarak.example,N,20261111,N
+SARI118,Sarika Rana,Production Plant 2,sarika.rana@vistarak.example,N,20261106,N
+CHAR119,Charu Dodia,Production Plant 2,charu.dodia@vistarak.example,N,20261122,N
+SARI120,Sarika Panchal,Production Plant 2,sarika.panchal@vistarak.example,N,20261122,N
+ELA121,Ela Pawar,Production Plant 2,ela.pawar@vistarak.example,N,20261119,N
+YAMI122,Yamini Solanki,Production Plant 2,yamini.solanki@vistarak.example,N,20261114,N
+ASHA123,Asha Bhandari,Production Plant 2,asha.bhandari@vistarak.example,N,20261117,N
+VIPU124,Vipul Pawar,Production Plant 2,vipul.pawar@vistarak.example,N,20261112,N
+FALG125,Falguni Kamli,Production Plant 2,falguni.kamli@vistarak.example,N,20261112,Y
+ZUBI126,Zubin Kamli,Production Plant 2,zubin.kamli@vistarak.example,N,20261130,N
+PALL127,Pallavi Gamit,Production Plant 2,pallavi.gamit@vistarak.example,N,20261110,N
+ASHA128,Asha Kamli,Production Plant 2,asha.kamli@vistarak.example,N,20261111,N
+NISH129,Nisha Chauhan,Production Plant 2,nisha.chauhan@vistarak.example,N,20261105,N
+FALG130,Falguni Dhodi,Production Plant 2,falguni.dhodi@vistarak.example,N,20261112,N
+OMKA131,Omkar Ahir,Production Plant 2,omkar.ahir@vistarak.example,N,20261124,N
+LATA132,Lata Dodia,Production Plant 2,lata.dodia@vistarak.example,N,20261116,N
+PALL133,Pallavi Varli,Production Plant 2,pallavi.varli@vistarak.example,N,20261112,N
+DINE134,Dinesh Rohit,Production Plant 2,dinesh.rohit@vistarak.example,N,20261120,Y
+KALP135,Kalpesh Tandel,Production Plant 2,kalpesh.tandel@vistarak.example,N,20261128,N
+YAMI136,Yamini Varli,Production Plant 2,yamini.varli@vistarak.example,N,20261114,N
+FALG137,Falguni Varli,Production Plant 2,falguni.varli@vistarak.example,N,20261110,N
+ZUBI138,Zubin Macchi,Dispatch,zubin.macchi@vistarak.example,N,20261121,N
+ASHA139,Asha Chauhan,Dispatch,asha.chauhan@vistarak.example,N,20261120,N
+TUSH140,Tushar Rohit,Dispatch,tushar.rohit@vistarak.example,N,20261119,N
+LATA141,Lata Kamli,Dispatch,lata.kamli@vistarak.example,N,20261118,Y
+BHAR142,Bharat Pawar,Dispatch,bharat.pawar@vistarak.example,N,20261130,N
+JYOT143,Jyotsna Dhodi,Dispatch,jyotsna.dhodi@vistarak.example,N,20250407,N
+CHIR144,Chirag Macchi,Dispatch,chirag.macchi@vistarak.example,N,20261129,N
+AARA145,Aarav Halpati,Dispatch,aarav.halpati@vistarak.example,N,20261108,Y
+TUSH146,Tushar Dhodi,Dispatch,tushar.dhodi@vistarak.example,N,20261110,Y
+HETA147,Hetal Bhandari,Dispatch,hetal.bhandari@vistarak.example,N,20261130,N
+LATA148,Lata Barot,Dispatch,lata.barot@vistarak.example,N,20261128,N
+NISH149,Nisha Rana,Dispatch,nisha.rana@vistarak.example,N,20261111,N
+RAME150,Ramesh Halpati,Dispatch,ramesh.halpati@vistarak.example,N,20261112,N
+DINE151,Dinesh Macchi,Dispatch,dinesh.macchi@vistarak.example,N,20261107,N
+MANI152,Manish Dhodi,Dispatch,manish.dhodi@vistarak.example,N,20261121,N
+RAME153,Ramesh Rana,Dispatch,ramesh.rana@vistarak.example,N,20261124,N
+FALG154,Falguni Halpati,Dispatch,falguni.halpati@vistarak.example,N,20261117,N
+LATA155,Lata Bhandari,Dispatch,lata.bhandari@vistarak.example,N,20261117,N
+MANI156,Manish Rana,Dispatch,manish.rana@vistarak.example,N,20261108,N
+KALP157,Kalpesh Mangela,Dispatch,kalpesh.mangela@vistarak.example,N,20261115,N
+RAME158,Ramesh Barot,Dispatch,ramesh.barot@vistarak.example,N,20261117,N
+NISH159,Nisha Dhodi,Dispatch,nisha.dhodi@vistarak.example,N,20240826,N
+ISHW160,Ishwar Tandel,Purchase,ishwar.tandel@vistarak.example,N,20261120,N
+VIPU161,Vipul Gamit,Purchase,vipul.gamit@vistarak.example,N,20261107,N
+TUSH162,Tushar Tandel,Purchase,tushar.tandel@vistarak.example,N,20261107,N
+EKNA163,Eknath Pawar,Purchase,eknath.pawar@vistarak.example,N,20261125,N
+VIPU164,Vipul Macchi,Purchase,vipul.macchi@vistarak.example,N,20261127,N
+PALL165,Pallavi Mangela,Purchase,pallavi.mangela@vistarak.example,N,20261111,N
+LATA166,Lata Chauhan,Purchase,lata.chauhan@vistarak.example,N,20261107,N
+FALG167,Falguni Rana,Purchase,falguni.rana@vistarak.example,N,20261129,N
+OMKA168,Omkar Naik,Purchase,omkar.naik@vistarak.example,N,20261123,N
+VIPU169,Vipul Naik,Accounts,vipul.naik@vistarak.example,N,20261111,N
+GOPA170,Gopal Chauhan,Accounts,gopal.chauhan@vistarak.example,N,20261128,N
+KALP171,Kalpesh Dodia,Accounts,kalpesh.dodia@vistarak.example,N,20261124,N
+NISH172,Nisha Kokani,Accounts,nisha.kokani@vistarak.example,N,20261118,Y
+AARA173,Aarav Chauhan,Accounts,aarav.chauhan@vistarak.example,N,20261128,N
+RAME174,Ramesh Kokani,Accounts,ramesh.kokani@vistarak.example,N,20261117,N
+NISH175,Nisha Bhandari,Accounts,nisha.bhandari@vistarak.example,N,20261112,N
+RAME176,Ramesh Pawar,Accounts,ramesh.pawar@vistarak.example,N,20261114,N
+ZUBI177,Zubin Kokani,Accounts,zubin.kokani@vistarak.example,N,20261108,N
+RAME178,Ramesh Gamit,Accounts,ramesh.gamit@vistarak.example,N,20261115,N
+AARA179,Aarav Tandel,Accounts,aarav.tandel@vistarak.example,N,20261109,N
+HETA180,Hetal Ahir,Accounts,hetal.ahir@vistarak.example,N,20261122,N
+ZUBI181,Zubin Halpati,Accounts,zubin.halpati@vistarak.example,N,20261113,N
+BHAR182,Bharat Dodia,Accounts,bharat.dodia@vistarak.example,N,20261125,Y
+ISHW183,Ishwar Bhandari,Quality,ishwar.bhandari@vistarak.example,N,20261109,N
+FALG184,Falguni Chauhan,Quality,falguni.chauhan@vistarak.example,N,20261127,N
+URMI185,Urmila Mangela,Quality,urmila.mangela@vistarak.example,N,20261113,N
+HETA186,Hetal Kamli,Quality,hetal.kamli@vistarak.example,N,20261110,N
+URMI187,Urmila Pawar,Quality,urmila.pawar@vistarak.example,N,20261123,N
+KALP188,Kalpesh Halpati,Quality,kalpesh.halpati@vistarak.example,N,20261117,N
+ISHW189,Ishwar Solanki,Quality,ishwar.solanki@vistarak.example,N,20261119,N
+AARA190,Aarav Dodia,Quality,aarav.dodia@vistarak.example,N,20261117,N
+MANI191,Manish Halpati,Quality,manish.halpati@vistarak.example,N,20261109,Y
+OMKA192,Omkar Gamit,Quality,omkar.gamit@vistarak.example,N,20261129,N
+DARS193,Darshana Chauhan,Quality,darshana.chauhan@vistarak.example,N,20261114,Y
+DARS194,Darshana Ahir,Management,darshana.ahir@vistarak.example,N,20261122,N
+HINA195,Hina Dhodi,Management,hina.dhodi@vistarak.example,N,20261122,N
+CHIR196,Chirag Panchal,Management,chirag.panchal@vistarak.example,N,20261125,Y
+LATA197,Lata Dhodi,Management,lata.dhodi@vistarak.example,N,20261130,Y
+URMI198,Urmila Rana,Management,urmila.rana@vistarak.example,N,20261107,Y
+LATA199,Lata Solanki,Management,lata.solanki@vistarak.example,N,20261120,N
+GOPA200,Gopal Kamli,Management,gopal.kamli@vistarak.example,N,20261112,N
+STORE1,STORE1,,,N,20261129,N
+STORE2,STORE2,,,N,20261125,N
+DISP,DISP,,,N,20261124,N
+PROD1,PROD1,,,N,20261122,N
+PROD2,PROD2,,,N,20261122,N
+manager,manager,,,N,20261128,Y
+B1i,B1i,,,N,20261121,Y
+CONSULT,CONSULT,,,N,20261125,Y

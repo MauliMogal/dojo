@@ -1,0 +1,16 @@
+CardCode,CardName,CardType,City,State,ZipCode,U_GSTIN,CreditDays,CreditLine,validFor
+C10014,Snigdhika Foods Ltd,C,Vapi,Gujarat,396191,24AACCS4417E1ZR,60,60000000,Y
+C10022,Aarogyika Pharma Pack,C,Daman,Dadra and Nagar Haveli and Daman and Diu,396210,26AAGCA9023P1ZA,45,30000000,Y
+C10031,Chaturangika Tiles Ltd,C,Morbi,Gujarat,363642,24AADCC1175R1ZE,60,25000000,Y
+C10047,Himgirika Beverages Pvt Ltd,C,Palghar,Maharashtra,401404,27AAECH6630L1ZC,60,40000000,Y
+C10058,Mridulika Textiles,C,Surat,Gujarat,394221,24AAPFM2094T1ZE,45,15000000,Y
+C10063,Udaipurika Marble Exports,C,Udaipur,Rajasthan,313003,08AAHFU7782C1ZU,30,10000000,Y
+C10071,Tejasvika Lights Pvt Ltd,C,Bhiwandi,Maharashtra,421302,27AAICT3349J1ZY,60,30000000,Y
+C10085,Bengaluruka Snacks Pvt Ltd,C,Bengaluru,Karnataka,562123,29AAKCB5518F1ZK,75,35000000,Y
+V20003,Kagazika Paper Mills Ltd,S,Vapi,Gujarat,396195,24AABCK2206M1ZS,45,,Y
+V20011,Reelika Kraft Pvt Ltd,S,Kolhapur,Maharashtra,416234,27AAFCR8841D1Z9,45,,Y
+V20019,Starchika Industries,S,Himatnagar,Gujarat,383001,24AAMFS1093Q1ZK,30,,Y
+V20026,Rangbhavika Inks,S,Vasai,Maharashtra,401208,27AAVFR6627H1ZJ,30,,Y
+V20030,Daman Ganga Roadlines,S,Daman,Dadra and Nagar Haveli and Daman and Diu,396210,26AARFD4452K1Z1,15,,Y
+C10092,Snigdhika Foods Limited,C,Vapi,Gujarat,396191,24AACCS4417E1ZR,60,0,Y
+C10003,CASH SALES DAMAN,C,Daman,Dadra and Nagar Haveli and Daman and Diu,,,0,0,N
