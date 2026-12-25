@@ -43,7 +43,7 @@ Core work: about 275 hours. Everything including stretch cases: about 465 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 43 cases and 5 gradings
+## The catalogue: 44 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -72,6 +72,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch (built) | 8 | ERPNext |
 | IMP-40 | Taralipi Software, Kochi and Pune | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Leave tracker in Excel, chat messages | Stretch (built) | 8 | HR |
 | IMP-41 | Sukshmadarsh Scientific, Ambala | A move from another cloud CRM: companies, people, 194 deals of a year with the right dates, enquiries, notes, who sees what, a forecast that holds | Five CSV files from the old tool | Core (built) | 8 | CRM |
+| IMP-42 | Pavanika Home Appliances, Rajkot | Helpdesk for customers who only have a phone: 418 register lines, which calls are really open, extra fields, warranty, a promise with a lunch break, a help page | Excel service register | Stretch (built) | 6 | Helpdesk |
 | GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 | ERPNext |
 
 ### Green Belt: Compliance and Operations. Phase 3

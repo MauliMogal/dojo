@@ -1,6 +1,6 @@
 # The clients
 
-43 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+44 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -35,6 +35,7 @@
 | [IMP-14 Vidyankur Public School, Satara](IMP-14-vidyankur-school) | ERPNext | Fee structures, instalments, late fees, sibling discount | Stretch | 8 |
 | [IMP-40 Taralipi Software, Kochi and Pune](IMP-40-taralipi-software) | HR | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Stretch | 8 |
 | [IMP-41 Sukshmadarsh Scientific, Ambala](IMP-41-sukshmadarsh-scientific) | CRM | A move from another cloud CRM: companies, people, 194 deals of a year with the right dates, enquiries, notes, who sees what, a forecast that holds | Core | 8 |
+| [IMP-42 Pavanika Home Appliances, Rajkot](IMP-42-pavanika-appliances) | Helpdesk | Helpdesk for customers who only have a phone: 418 register lines, which calls are really open, extra fields, warranty, a promise with a lunch break, a help page | Stretch | 6 |
 | [GR-Y Yellow Belt grading](GR-Y-yellow-belt-grading) | ERPNext | Unseen small migration, solo | Grading | 3 |
 
 ## Green Belt: Compliance and Operations

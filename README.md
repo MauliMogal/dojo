@@ -29,7 +29,7 @@ Think of it like learning to drive. You can read the manual, but you learn on th
 
 Every case runs the same way: kickoff call, requirements in three baskets (as is, minor tweak, needs code), setup, data cleaning and migration, opening balances, go-live, training, support tickets after go-live, and a scored retrospective. Every expected number is computed in code, so the checks are exact.
 
-The full plan, with 43 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.md). The research behind it is in [course/RESEARCH.md](course/RESEARCH.md).
+The full plan, with 44 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.md). The research behind it is in [course/RESEARCH.md](course/RESEARCH.md).
 
 ## The app
 
@@ -78,7 +78,7 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | Part | Status |
 |---|---|
 | Course plan and research | Done |
-| **All five belts:** 43 cases and 5 gradings | Done. IMP-33 has no site: it is about scoping |
+| **All five belts:** 44 cases and 5 gradings | Done. IMP-33 has no site: it is about scoping |
 | **Version 16.60** | The menus, forms, messages and roles were compared on a private 16.60 site. Then 34 clients and all 5 gradings were entered there by script, from the first item to the last ticket: every total matches the coach notes. Five things behave differently from newer versions. The notes carry the numbers of 16.60 and name the newer ones. Tried on their own, newer app versions: Frappe CRM (IMP-03), Helpdesk (IMP-04), the Tally Migrator (IMP-12) and Education (IMP-14) |
 | Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed |
 | Real screens | Key steps of the White Belt were clicked through on real screens (wizard, bill, payment, credit note, opening entry, roles), and so were the till, Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
@@ -91,7 +91,7 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 
 <!-- clients: scripts/build.py writes this part -->
 <details>
-<summary><b>All 43 cases and 5 gradings</b></summary>
+<summary><b>All 44 cases and 5 gradings</b></summary>
 
 **White Belt**
 
@@ -119,6 +119,7 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | [IMP-14 Vidyankur Public School, Satara](course/cases/IMP-14-vidyankur-school) | ERPNext | Fee structures, instalments, late fees, sibling discount | Stretch | 8 |
 | [IMP-40 Taralipi Software, Kochi and Pune](course/cases/IMP-40-taralipi-software) | HR | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Stretch | 8 |
 | [IMP-41 Sukshmadarsh Scientific, Ambala](course/cases/IMP-41-sukshmadarsh-scientific) | CRM | A move from another cloud CRM: companies, people, 194 deals of a year with the right dates, enquiries, notes, who sees what, a forecast that holds | Core | 8 |
+| [IMP-42 Pavanika Home Appliances, Rajkot](course/cases/IMP-42-pavanika-appliances) | Helpdesk | Helpdesk for customers who only have a phone: 418 register lines, which calls are really open, extra fields, warranty, a promise with a lunch break, a help page | Stretch | 6 |
 | [GR-Y Yellow Belt grading](course/cases/GR-Y-yellow-belt-grading) | ERPNext | Unseen small migration, solo | Grading | 3 |
 
 **Green Belt**
