@@ -419,7 +419,9 @@ class Firm:
         self.doc[name] = dict(party=cust, net=net, tax=taxes, gst=sum(taxes.values()), total=total, cost=money(cost), avg=avg, date=d, round=rnd)
         self._op('sell', d=d, name=name, party=cust, lines=given, ret=ret, stock=stock, tax=tax, incl=incl, pay=pay, total=total, kw=kw)
         if pay:
-            self._post(d, name + ' paid', [(pay, sign * total), ('Debtors', -sign * total, cust)])
+            split = pay if isinstance(pay, list) else [(pay, total)]  # one account, or [(account, amount)]
+            assert sum(D(x[1]) for x in split) == total, (name, total, split)
+            self._post(d, name + ' paid', [(a, sign * D(v)) for a, v in split] + [('Debtors', -sign * total, cust)])
         return self.doc[name]
 
     def _gst(self, l):
@@ -429,24 +431,29 @@ class Firm:
     def buy(self, d, name, supp, lines, ret=None, tds=None, tax=True, stock=True, **kw):
         """tds: (account, amount) kept back from the supplier. name is the supplier's bill number."""
         sign, orig = (-1, self.doc[ret]) if ret else (1, None)
-        net, taxes = self._tax(supp, lines, True, tax)
-        total, rnd = self._round(name, net + sum(taxes.values()))
+        inel = {}  # items whose GST can't be claimed: the tax becomes part of the cost
+        for i, l in enumerate(lines):
+            if self.items[l[0]].get('inel') and tax and self.gstin and self.parties[supp]['gstin']:
+                inel[i] = sum(self._tax(supp, [l], True)[1].values())
+        net, taxes = self._tax(supp, [l for i, l in enumerate(lines) if i not in inel], True, tax)
+        net += sum(money(D(lines[i][1]) * D(lines[i][2])) for i in inel)
+        total, rnd = self._round(name, net + sum(taxes.values()) + sum(inel.values()))
         t = D(tds[1]) if tds else D(0)
         post = [('Creditors', -sign * (total - t), supp)] + ([(tds[0], -sign * t)] if tds else [])
-        for l in lines:
-            o, it, a = self._o(l), self.items[l[0]], money(D(l[1]) * D(l[2]))
+        for i, l in enumerate(lines):
+            o, it, a = self._o(l), self.items[l[0]], money(D(l[1]) * D(l[2])) + inel.get(i, 0)
             if it['stock'] and stock:
                 wh = o.get('wh', self.wh)
                 if ret:
-                    assert money(self._take(l[0], wh, l[1], o.get('batch'), l[2])) == a
+                    assert money(self._take(l[0], wh, l[1], o.get('batch'), a / D(l[1]) if i in inel else l[2])) == a
                 else:
-                    self._add(l[0], wh, l[1], l[2], o.get('batch'))
+                    self._add(l[0], wh, l[1], a / D(l[1]) if i in inel else l[2], o.get('batch'))
                 post.append(('Stock In Hand', sign * a))
             else:
                 post.append((o.get('acct') or it['expense'], sign * a, None, self._dim(o)))
         post += [(k, sign * v) for k, v in taxes.items()] + ([('Round Off', sign * rnd)] if rnd else [])
         self._post(d, name, post)
-        self.doc[name] = dict(party=supp, net=net, tax=taxes, gst=sum(taxes.values()), total=total, pay=total - t, tds=t, date=d, round=rnd)
+        self.doc[name] = dict(party=supp, net=net, tax=taxes, gst=sum(taxes.values()), inel=sum(inel.values()), total=total, pay=total - t, tds=t, date=d, round=rnd)
         self._op('buy', d=d, name=name, party=supp, lines=lines, ret=ret, tds=tds, tax=tax, stock=stock, total=total, kw=kw)
         return self.doc[name]
 

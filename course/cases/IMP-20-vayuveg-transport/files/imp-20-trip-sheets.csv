@@ -1,0 +1,14 @@
+"Trip sheets, 1 to 5 December 2026 (Prakash)"
+
+LR No,Truck,Driver / owner,Out,Back,Party,Route,Weight,Freight,Advance,Allowance,Loading,Repair,Diesel litres,Toll (tag),Cash back,Remark
+LR 7201,GJ05ZQ1101,Harish Rabari,01-12-26,02-12-26,Tapimatika Textiles Pvt Ltd,Surat - Bhiwandi,9000,24000,5000,900,1200,,118,1460,2900,
+LR 7202,Vayu 3,Mansukh,01-12-26,04-12-26,Kamrejika Chemicals Ltd,Surat - Delhi,16 T,86000,15000,3200,1800,2400,402,6850,,keeps rest for next trip
+LR 7203,1203,Rafiq Shaikh,01-12-26,03-12-26,Sachinika Yarns LLP,Surat - Pune,12 T,38000,6000,1400,1500,,176,2240,3100,
+LR 7204,market,"Jignesh Trucks, owner",01-12-26,04-12-26,Kamrejika Chemicals Ltd,Surat - Bengaluru,18 T,112000,70000,,,,,,,hire 101000
+LR 7205,GJ05ZQ1102,Dinesh Yadav,02-12-26,03-12-26,Ringrodika Fabrics,Surat - Bhiwandi,9 T,24000,4000,900,1200,650,121,1460,1250,
+LR 7203,Vayu 5,Rafiq,01-12-26,03-12-26,Sachinika Yarns LLP,Surat - Pune,12 T,38000,6000,1400,1500,,,,3100,copy for office
+LR 7206,Vayu 6,Bharat,02-12-26,05-12-26,Tapimatika Textiles Pvt Ltd,Surat - Bengaluru,15 T,98000,18000,3600,1500,,468,5920,12900,
+LR 7207,market,"Balwant Carriers, owner",02-12-26,04-12-26,Ringrodika Fabrics,Surat - Nagpur,16 T,64000,40000,,,,,,,hire 57500
+LR 7208,GJ05 ZQ 1101,Harish,03-12-26,04-12-26,Kamrejika Chemicals Ltd,Surat - Ahmedabad,14 T,21000,4000,700,1400,,104,980,1900,
+LR 7209,GJ05ZQ1290,Suresh Pal,03-12-26,05-12-26,Sachinika Yarns LLP,Surat - Pune,12 T,38000,6000,1400,1500,,171,2240,3100,
+-,Vayu 6,Bharat,04-12-26,05-12-26,"cash party, Peenya",Bengaluru - Surat,10 T,31000,,,,,in 7206,in 7206,31000,"return load, cash given to office"

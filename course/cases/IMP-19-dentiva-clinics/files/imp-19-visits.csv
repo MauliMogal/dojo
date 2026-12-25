@@ -1,0 +1,47 @@
+"Dentiva, visits 1 to 5 December 2026"
+
+Visit,Date,Clinic,Patient ID,Patient,Phone,Doctor,Treatment,Fee,Discount %,Also bought,Price,Paid today,How,Medical note
+V001,01/12/2026,Indiranagar,DT-1051,Kiran Rai,5654723933,Dr Meera,Teeth Whitening,9000,,,,10620,Cash,
+V002,01/12/2026,Indiranagar,DT-1052,Ravi Shetty,5395562500,Dr. F Noor,RCT,6500,,,,6500,UPI,
+V003,01/12/2026,Jayanagar,DT-1053,Chitra Kulal,5058260145,Dr Pai,Consultation,500,,Brush Kit Dantasukhi,252,752,Card,BP tablets
+V004,01/12/2026,Jayanagar,DT-1048,Hema Kulal,5326579904,Arvind,Braces EMI,5800,,,,5800,Card,
+V005,01/12/2026,Jayanagar,DT-1054,Ravi Cariappa,5511664151,Dr Rohit,Extraction,2200,,,,2200,Card,"diabetic, check sugar"
+V006,01/12/2026,Jayanagar,DT-1055,Farida Hebbar,5850429886,rohit g,Extraction,2200,,Brush Kit Dantasukhi,252,2452,UPI,
+V007,01/12/2026,Whitefield,DT-1056,Uday Shetty,5350723997,Dr Kavitha,Scaling and Polishing,1500,,Toothpaste Sensitive 100 g,168,1668,UPI,heart valve 2019
+V008,01/12/2026,Whitefield,DT-1057,Latha Upadhya,5663598157,Dr. F Noor,Consultation,500,,,,7000,UPI,
+,,,,,,Dr. F Noor,RCT,6500,,,,,,
+V009,02/12/2026,Indiranagar,DT-1058,Omana Rai,5573631409,Dr Meera,Crown Zirconia,12000,,Brush Kit Dantasukhi,252,6126,Half now,afraid of needle
+V010,02/12/2026,Indiranagar,DT-1059,Gopal Naik,5488296291,MS,Consultation,500,,,,500,Card,
+V011,02/12/2026,Indiranagar,DT-1060,Farida Kulal,5660371939,Dr Fathima,Consultation,500,,,,7000,Cash,"epilepsy, call Dr first"
+,,,,,,Dr Fathima,Root Canal,6500,,,,,,
+V012,02/12/2026,Jayanagar,DT-1046,Indu Murthy,5649689949,Arvind,Braces EMI,5800,,,,0,Paid ahead,
+V013,02/12/2026,Jayanagar,DT-1062,Shwetha Naik,5266980232,Dr Pai,Braces Instalment,5800,,,,5800,UPI,
+V014,02/12/2026,Jayanagar,DT-1063,Manju Fernandes,5492293098,rohit g,Filling,1800,20,,,1440,UPI,on blood thinner
+V015,02/12/2026,Whitefield,DT-1064,Manju Upadhya,5193203248,Dr Kavitha,Filling,1800,,Toothpaste Sensitive 100 g,168,1968,Card,
+V016,02/12/2026,Whitefield,DT-1065,Omana Poojary,5092781478,Dr. F Noor,RCT,6500,,,,6500,UPI,
+V017,02/12/2026,Whitefield,DT-1066,Latha Iyengar,5236194574,Dr Fathima,Root Canal,6500,,,,6500,Cash,BP tablets
+V018,03/12/2026,Indiranagar,DT-1067,Vani Poojary,5025195924,MS,Consultation,500,,Toothpaste Sensitive 100 g,168,668,UPI,
+V019,03/12/2026,Indiranagar,DT-1068,Ezhil Bangera,5877209484,Dr Fathima,Root Canal,6500,,Brush Kit Dantasukhi,252,6752,Cash,"diabetic, check sugar"
+V020,03/12/2026,Indiranagar,DT-1069,Ezhil Hebbar,5295099965,Dr. F Noor,RCT,6500,,Toothpaste Sensitive 100 g,168,6668,Card,
+V021,03/12/2026,Jayanagar,DT-1070,Uday Rai,5122101879,Dr Pai,Consultation,500,,Brush Kit Dantasukhi,252,752,Card,heart valve 2019
+V022,03/12/2026,Jayanagar,DT-1071,Basavanna Rai,5170812714,rohit g,Filling,1800,,,,1800,Cash,
+V023,03/12/2026,Whitefield,DT-1072,Latha Rai,5990113360,Dr Kavitha,Scaling and Polishing,1500,,Brush Kit Dantasukhi,252,1752,Card,afraid of needle
+V024,03/12/2026,Whitefield,DT-1073,Basavanna Shetty,5508218497,Dr. F Noor,Crown Zr,12000,,,,12000,Cash,
+V025,03/12/2026,Whitefield,DT-1074,Omana Kulal,5724539868,Dr Fathima,Root Canal,6500,,,,6500,UPI,"epilepsy, call Dr first"
+V026,04/12/2026,Indiranagar,DT-1075,Ravi Kulal,5837550044,MS,Teeth Whitening,9000,,,,10620,UPI,
+V027,04/12/2026,Indiranagar,DT-1076,Aruna Cariappa,5726983347,Dr Fathima,Consultation,500,,Brush Kit Dantasukhi,252,752,UPI,
+V028,04/12/2026,Indiranagar,DT-1077,Shwetha Rai,5217521482,Dr. F Noor,Consultation,500,,,,7000,UPI,on blood thinner
+,,,,,,Dr. F Noor,RCT,6500,,,,,,
+V029,04/12/2026,Jayanagar,DT-1078,Hema Fernandes,5350516990,Dr Pai,Consultation,500,,,,500,Cash,
+V030,04/12/2026,Jayanagar,DT-1079,Nagesh Hebbar,5004053042,rohit g,Scaling,1500,,Toothpaste Sensitive 100 g,168,1668,UPI,
+V031,04/12/2026,Jayanagar,DT-1080,Chitra Upadhya,5883566109,Dr Rohit,Extraction,2200,,Toothpaste Sensitive 100 g,168,2368,Cash,BP tablets
+V032,04/12/2026,Whitefield,DT-1081,Ravi Naik,5554003259,KR,Filling,1800,,,,1800,UPI,
+V033,04/12/2026,Whitefield,DT-1082,Ezhil Murthy,5809385010,Dr Fathima,Consultation,500,,Toothpaste Sensitive 100 g,168,7168,UPI,"diabetic, check sugar"
+,,,,,,Dr Fathima,Root Canal,6500,,,,,,
+V034,05/12/2026,Indiranagar,DT-1083,Shwetha Gowda,5429790814,MS,Teeth Whitening,9000,,,,10620,Cash,
+V035,05/12/2026,Indiranagar,DT-1084,Ravi Poojary,5758511120,Dr Fathima,Root Canal,6500,,,,6500,Cash,heart valve 2019
+V036,05/12/2026,Jayanagar,DT-1085,Ravi Fernandes,5912184305,Arvind,Braces EMI,5800,,Brush Kit Dantasukhi,252,6052,UPI,
+V037,05/12/2026,Jayanagar,DT-1086,Basavanna Bangera,5600400335,Dr Pai,Consultation,500,,,,500,UPI,afraid of needle
+V038,05/12/2026,Jayanagar,DT-1087,Ezhil Kulal,5534370567,rohit g,Scaling,1500,,Brush Kit Dantasukhi,252,1752,Cash,
+V039,05/12/2026,Whitefield,DT-1088,Basavanna Cariappa,5555213581,Dr Kavitha,Scaling and Polishing,1500,,,,1500,Cash,"epilepsy, call Dr first"
+V040,05/12/2026,Whitefield,DT-1089,Kiran Upadhya,5252291389,Dr. F Noor,RCT,6500,,Brush Kit Dantasukhi,252,6752,UPI,
