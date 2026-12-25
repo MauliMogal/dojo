@@ -97,7 +97,7 @@ About us. We sell nutrition products to medical shops and health stores. Our mai
 - Raipur: {G2}, Tatibandh, Raipur 492001
 Raipur dealers get their goods from Raipur. All others from Nagpur.
 
-Our sales last year were 7.1 crore. Kuldeep says there is a rule about e-invoices, but he is not sure. Please check what we must do, and set up what can be set up. We have no portal password yet.
+Our sales last year were 96 lakh, the best year so far. Kuldeep says there is a rule about e-invoices, but he is not sure. Please check what we must do, and set up only what we need.
 
 Prices in the file are for dealers, without GST.
 

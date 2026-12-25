@@ -59,7 +59,7 @@ In their words:
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo.
-1. `Zoho and balances 30 Nov.xlsx`: tabs with Zoho's items and stock, Manjula's count, and the CA's balances (text copies `imp-17-zoho-items-and-count.csv`, `imp-17-balances.csv`).
+1. `Zoho and balances 30 Nov.xlsx`: tabs with Zoho's items and stock, Manjula's count, and the CA's balances and suppliers (text copies `imp-17-….csv`).
 2. `orders_export_1_to_5_Dec.csv`: Shopify's order export. Use each day on its day.
 3. `Bazarika settlement 49.xlsx`: the marketplace's statement. It comes on Friday 4 December (text copy `imp-17-bazarika-settlement.csv`).
 

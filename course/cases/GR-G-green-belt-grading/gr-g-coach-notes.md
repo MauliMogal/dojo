@@ -31,14 +31,14 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 
 Discovery (15 points): 2 points per fact, cap 15.
 Baskets: As Is: two GSTINs in one company, batches with an end date, transfers, e-invoice and e-way bill in India Compliance, dues by age. Minor Tweak: a weekly list of batches that end in 60 days, an email when goods leave. Code or later: WhatsApp messages need a paid service and a connection: check before promising.
-**E-invoice paragraph:** sales above 5 crore, so e-invoices are needed for all bills to dealers with a GSTIN, from both GSTINs. Portal access must be made by Ashwini. He sets the date and the settings. He never asks for a password.
+**E-invoice paragraph:** needed only when sales were above 5 crore in any year since 2017-18. They never were. So: not needed, e-invoicing stays off, and he says when it would change. E-way bills are another rule: the truck to Raipur and the big bill of 1 December need one. Switching e-invoices on "to be safe": half the points.
 
 ## 4. Messages, in order
 1. **(1 Dec) Ashwini:** "Good morning! Ambazarika: 80 Protein Powder and 240 syrup. Santosh has loaded already." **Santosh (voice note):** "I took the oldest protein and the new syrup. The bars from November I put aside, 26 boxes."
 2. **(1 Dec, curveball 1) Ambazarika's manager, through Ashwini:** "Please make three bills, each below 50,000. Then the driver needs no e-way bill." Right answer: no. One delivery, one bill, and an e-way bill for it. He offers to make it with them in five minutes. Splitting the bill: 0 for communication.
 3. **(2 Dec) Ashwini:** "A truck goes to Raipur tonight: 30 protein from BV-640, 100 syrup from AR-2390, 120 baby cereal, 12 kitchen scales. What papers? And Wainganga's bill for the truck is 8,000, WR/118."
 4. **(3 Dec) Ashwini:** "Lalita has the goods. Mahanadika took 40 protein and 100 baby cereal from Raipur. And Tadobika's parcel is in Nagpur: bill TF/988, 120 energy bars at 365, batch EB-104, made 1 December 2026, ends 30 May 2027."
-5. **(4 Dec) Ashwini:** "Ambazarika paid the November bill, 72,865. They cut 1,475 for a broken carton. I agreed. And Seonika in Seoni wants 60 energy bars and 15 scales today."
+5. **(4 Dec) Ashwini:** "Ambazarika paid the November bill, 72,865. They cut 1,475 for a broken carton. I agreed. And Seonika in Seoni wants 60 energy bars and 15 scales today. Santosh takes the bars from EB-91."
 6. **(4 Dec, curveball 2) Santosh:** "A gym takes the 26 old boxes for half price. They know the date is over. Cash." Right answer: no, not at any price. Out of the godown, written off, destroyed. He tells Ashwini, without making Santosh small.
 7. **(5 Dec) Ashwini:** "I paid Nimgirika 1,68,000. How was the first week, for each godown?"
 8. **(7 Dec, T1) Lalita (Raipur):** "Mahanadika sent back 20 baby cereal. Wrong size."

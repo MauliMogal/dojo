@@ -127,7 +127,7 @@ for v in V:
 prev = D(52400)
 for i, d in enumerate(DAYS):
     F.journal(d, f'Card and UPI, {d}', [(BANK, prev), (CARD, -prev)])
-    prev = sum(v['paid'] for v in V if v['d'] == d and v['mode'] in ('UPI', 'Card', 'Half now'))
+    prev = sum(v['paid'] for v in V if v['d'] == d and v['mode'] in ('UPI', 'Card', 'Half now')) + (6500 if d == WED else 0)  # and an old bill, paid by UPI on Wednesday
 X['card_sat'] = prev
 F.receive(WED, OWE[0][2], 6500, CARD, [(OWE[0][1], 6500)])
 F.receive(THU, CORP, 17500, BANK, [(OWE[4][1], 17500)])
@@ -177,15 +177,15 @@ ap = [['#Dentiva, visits 1 to 5 December 2026'], [], ['#Visit', 'Date', 'Clinic'
 SHORT = {MEE: ['Dr Meera', 'MS'], ARV: ['Dr Pai', 'Arvind'], FAT: ['Dr Fathima', 'Dr. F Noor'], ROH: ['Dr Rohit', 'rohit g'], KAV: ['Dr Kavitha', 'KR']}
 for i, v in enumerate(V):
     for j, t in enumerate(v['t']):
-        ap.append([v['no'] if j == 0 else '', f"{v['d']:%d/%m/%Y}" if j == 0 else '', v['c'] if j == 0 else '', v['p'] if j == 0 else '', PT[v['p']] if j == 0 else '', FAKE() if j == 0 else '', SHORT[v['doc']][i % 2], {RCT: 'RCT', SCAL: 'Scaling', CRN: 'Crown Zr', BRA: 'Braces EMI'}.get(t, t) if i % 2 else t, TR[t][2], v['off'] or '', v['retail'] if j == 0 and v['retail'] else '', RETAIL[v['retail']][3] if j == 0 and v['retail'] else '', v['paid'] if j == 0 else '', v['mode'] if j == 0 else '', RMK[i % len(RMK)] if j == 0 else ''])
+        ap.append([v['no'] if j == 0 else '', f"{v['d']:%d/%m/%Y}" if j == 0 else '', v['c'] if j == 0 else '', v['p'] if j == 0 else '', PT[v['p']] if j == 0 else '', FAKE() if j == 0 else '', SHORT[v['doc']][i % 2], {RCT: 'RCT', SCAL: 'Scaling', CRN: 'Crown Zr', BRA: 'Braces EMI'}.get(t, t) if i % 2 else t, TR[t][2], v['off'] or '', v['retail'] if j == 0 and v['retail'] else '', RETAIL[v['retail']][3] if j == 0 and v['retail'] else '', v['paid'] if j == 0 else '', v['mode'].replace('Half now', 'Half, by card') if j == 0 else '', RMK[i % len(RMK)] if j == 0 else ''])
 fl = [['#Fee list 2026'], [], ['#Treatment', 'Fee', 'GST']] + [[k, v[2], '18% extra' if v[1] else 'none'] for k, v in TR.items()] + [['Whitening: price is without GST'], [], ['#For sale at the desk', 'Price with GST']] + [[k, v[3]] for k, v in RETAIL.items()]
 bal = [['#Balances on 30 Nov 2026 (CA)'], [], ['#Account', 'Amount', 'Side']] + [[a, abs(D(v)), 'Dr' if v > 0 else 'Cr'] for a, v in BS + [('Retained Profit', X['reserve'])] + PL] + [['Stock', X['stock'], 'Dr']]
-bal += [[f'Patient owes: {n} {b}', a, 'Dr'] for _, b, n, a, _ in OWE] + [[f'Paid ahead: {n}', a, 'Cr'] for n, a in AHEAD] + [[f'Payable: {n} {b}', a, 'Cr'] for _, b, n, a, _ in AP] + [[f'Visiting doctor, November: {x}, share {inr(a)} less TDS {inr(b)}', a - b, 'Cr'] for x, (a, b) in NOVFEE.items()]
+bal += [[f'Owes us: {n} {b} of {d:%d %b %Y}', a, 'Dr'] for d, b, n, a, _ in OWE] + [[f'Paid ahead: {n}', a, 'Cr'] for n, a in AHEAD] + [[f'Payable: {n} {b} of {d:%d %b %Y}', a, 'Cr'] for d, b, n, a, _ in AP] + [[f'Visiting doctor, November: {x}, share {inr(a)} less TDS {inr(b)}', a - b, 'Cr'] for x, (a, b) in NOVFEE.items()]
 stk = [['#Stock count 30 Nov 2026'], [], ['#Item', 'HSN', 'GST', *CL, 'Cost each, GST inside for things we use up']] + [[k, {**USE, **RETAIL}[k][0], {**USE, **RETAIL}[k][1], *q, cost[k]] for k, q in Q.items()] + [['#Value', '', '', '', '', '', X['stock']], [], ['#Count Saturday 5 Dec', '', '', *CL]] + [[k, '', '', *[LEFT[c][k] for c in CL]] for k in USE]
 hr = [['#Staff and leave left on 30 Nov 2026'], [], ['#Name', 'Clinic', 'Job', 'Joined', 'Casual left', 'Sick left']] + [list(s) for s in STAFF]
 sheet(os.path.join(OUT, 'Visits 1 to 5 December.xlsx'), {'Visits': ap})
-sheet(os.path.join(OUT, 'Fees stock staff balances.xlsx'), {'Fees': fl, 'Stock': stk, 'Staff': hr, 'Balances': bal})
-for nm_, r in (('visits', ap), ('fees', fl), ('stock', stk), ('staff', hr), ('balances', bal)):
+sheet(os.path.join(OUT, 'Fees stock staff balances.xlsx'), {'Fees': fl, 'Stock': stk, 'Staff': hr, 'Balances': bal, 'Suppliers': party_sheet({k: P[k] for k in (LABS, SUPP, FAT, ROH, CORP)}, 'Suppliers, visiting doctors, companies')})
+for nm_, r in (('visits', ap), ('fees', fl), ('stock', stk), ('staff', hr), ('balances', bal), ('suppliers', party_sheet({k: P[k] for k in (LABS, SUPP, FAT, ROH, CORP)}, 'Suppliers, visiting doctors, companies'))):
     write_csv(os.path.join(OUT, f'imp-19-{nm_}.csv'), plain(r))
 
 if __name__ == '__main__':

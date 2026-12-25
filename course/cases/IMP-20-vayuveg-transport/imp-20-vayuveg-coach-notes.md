@@ -104,9 +104,9 @@ Driver Advances: an account of type Receivable, party type Employee.
 - **CB3 (Fri 4 Dec), Prakash:** "Mansukh's diesel looks high: 402 litres to Delhi. Shall I cut 1,000 from him?" Expected: facts first. 402 litres for that road and 16 tonnes: compare with his other trips and other drivers. One trip proves nothing. A table of litres per trip from now on.
 
 ## 7. Week 1 (send one day at a time)
-**Tue 1 Dec. Prakash:** "Good morning. I took 60,000 cash from the bank and filled the FASTag with 40,000. Out today: LR 7201 (Harish, advance 5,000), LR 7202 (Mansukh, advance 15,000), LR 7203 (Rafiq, advance 6,000). LR 7204 goes with Jignesh Trucks: hire 1,01,000, 70,000 paid now."
+**Tue 1 Dec. Prakash:** "Good morning. From the bank: 60,000 cash for the office, and 40,000 onto the FASTag. Out today: LR 7201 (Harish, advance 5,000), LR 7202 (Mansukh, advance 15,000), LR 7203 (Rafiq, advance 6,000). LR 7204 goes with Jignesh Trucks: hire 1,01,000, 70,000 paid now from the bank."
 
-**Wed 2 Dec. Prakash:** "Harish is back. Tapimatika paid VTC/611, but only 1,45,040. Out: LR 7205 (Dinesh, 4,000), LR 7206 (Bharat, 18,000). LR 7207 with Balwant: hire 57,500, 40,000 now." Then **CB2.** (TDS 2,960: an asset, "TDS Receivable".)
+**Wed 2 Dec. Prakash:** "Harish is back. Tapimatika paid VTC/611, but only 1,45,040. Out: LR 7205 (Dinesh, 4,000), LR 7206 (Bharat, 18,000). LR 7207 with Balwant: hire 57,500, 40,000 now, bank." Then **CB2.** (TDS 2,960: an asset, "TDS Receivable".)
 
 **Thu 3 Dec. Prakash:** "Back: LR 7203 and 7205. Dinesh had a puncture, 650. Kamrejika paid 2,12,000. We paid the pump for November, 1,86,300. Out: LR 7208 (Harish, 4,000), LR 7209 (Suresh, 6,000)."
 
@@ -175,7 +175,7 @@ Driver Advances: an account of type Receivable, party type Employee.
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Kruti Mehta:** "Your bill shows CGST and SGST, but the total is without. Is that a mistake?" Good: no. Reverse charge: she pays 5% to the government and takes the credit, if she may. One sentence, with the line on the bill.
-- **T2 (Tue 8 Dec). Ghanshyambhai:** "The new truck is here! Bill HM/2214, 30 lakh plus 18%. The loan paid 28 lakh to the dealer, I paid the rest from the bank." Good: the GST can't be claimed when customers pay the tax on freight (CA). So the truck costs 35,40,000. **The trap:** with a normal purchase bill, the 5,40,000 land in "GST Expense". With "Update Stock" ticked and assets made by the item, they land in the truck. Then he completes and submits the asset.
+- **T2 (Tue 8 Dec). Ghanshyambhai:** "The new truck is here! Vayu 9, GJ05ZQ1355. Bill HM/2214, 30 lakh plus 18%. The loan paid 28 lakh to the dealer, I paid the rest from the bank." Good: the GST can't be claimed when customers pay the tax on freight (CA). So the truck costs 35,40,000. **The trap:** with a normal purchase bill, the 5,40,000 land in "GST Expense". With "Update Stock" ticked and assets made by the item, they land in the truck. Then he completes and submits the asset.
 - **T3 (Wed 9 Dec). Prakash:** "A new clutch cable for Vayu 8, 3,850 cash. And the insurance ends when?" Good: cost to Vayu 8. Insurance: 14 December, five days. He says: decide before you pay for another year.
 - **T4 (Thu 10 Dec). Prakash:** "Jignesh wants his 24,000 of November." Good: pay Hire 636. For December's trip he still gets 31,000.
 - **T5 (Thu 10 Dec). Harish:** "The customer in Kamrej kept me two days. Do I get something?" Good: allowance is a rule of the owner. And the customer owes 1,500 a day after 24 hours: put it on the bill from now on (H3).

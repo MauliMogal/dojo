@@ -25,7 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | In the first export, "Export closing balance as opening balance" was on **No**. So the file has the balances of 1 April. When he asks what she set, she looks, says sorry, and sends `Master 30 Nov.xml` | The export screen, the date of the balances, a total that does not fit |
-| H2 | "VERULIKA FURNITURE" and "Verulika Furniture Works" are one customer | The two names |
+| H2 | (Second export only.) "VERULIKA FURNITURE" and "Verulika Furniture Works" are one customer | The two names |
 | H3 | Devgirija's right GSTIN: 27AAPFD3308M1Z4 | The GSTIN the app refuses |
 | H4 | Satpurika is in Burhanpur, Madhya Pradesh. Rukhsana picked Maharashtra from habit | The state |
 | H5 | The hammer has no HSN. CA Omkar: 82052000 | The item without HSN |
@@ -86,7 +86,7 @@ GST rates, HSN and SAC codes are practice values. VERIFY.
 
 **M1 Site and app.** Vajrabandh Hardware, abbreviation VBH, fiscal year 1 Apr 2026 to 31 Mar 2027, address 9 Gulmandi Road, Chhatrapati Sambhajinagar 431001, Maharashtra, GSTIN 27AJKPD6029F1ZC: if he asks, Rukhsana sends both. How to get the app on Frappe Cloud: he asks support or looks in the Marketplace. A public bench takes only Marketplace apps. A private bench can take it from GitHub.
 
-**M3 The right export.** Hand over `Master 30 Nov.xml` only after he asks what was set on the export screen, or shows that the balances don't fit.
+**M3 The right export.** (The day in the file's name is the day of the balances. The story runs a few days ahead here: say so if he asks.) Hand over `Master 30 Nov.xml` only after he asks what was set on the export screen, or shows that the balances don't fit.
 **Curveball 1 (during M3), Yash.** See section 6.
 
 **M4 Trial run.** On a second company or site. **Checkpoint after M4:** he has a written list with at least five of these:
@@ -205,7 +205,7 @@ GST rates, HSN and SAC codes are practice values. VERIFY.
 - **T2 (Mon 7 Dec). Eknath:** "Every bill says 7 days old. I want the real days, like in Tally." Good: say why: the app gives all bills one date. Then a choice. For 7 open bills the clean way is short: cancel those opening bills, and enter them again with their real dates in the Opening Invoice Creation Tool, with the number changed a little (VH/388-A), because the old number is taken. For 600 bills nobody does that: keep Tally's list of 30 November beside the report until the old bills are paid. The best answer adds: "Next time I decide this before the run." The books don't move by a rupee.
 - **T3 (Wed 9 Dec). CA Omkar (email):** "I see CGST Input and Input Tax CGST. Which one do I read for the return? And November?" Good: only the India Compliance accounts from 1 December. If the six balances were not moved, he moves them now. November's return comes from Tally.
 - **T4 (Wed 9 Dec). Rukhsana:** "Electricity bill, 2,950, paid from SBI. Which account? I see Electricity and Utility Expenses." Good: one of them, the same one always. The app brought Tally's "Electricity", so use it, and disable the other. Check for more twins: Salary and Salaries, Freight.
-- **T5 (Thu 10 Dec). Yash:** "Nails: the screen says 610 kg in all. We weighed 604." Good: weigh once more, then a Stock Reconciliation for the godown, minus 6 kg: **Rs 468**.
+- **T5 (Thu 10 Dec). Yash:** "Nails: the screen says 610 kg in the godown. We weighed 604." Good: weigh once more, then a Material Issue of 6 kg to Stock Adjustment: **Rs 468**. With a Stock Reconciliation and no rate typed, the site takes the average rate: Rs 473.90. Both are fine.
 - **T6 (Fri 11 Dec). Yash:** "New bills come with rate 0! I pick the hinge, nothing comes." Good: the app made the lists "Retail" and "Contractor". The bill looks in "Standard Selling", which is empty. Set the right list on the customer group, and a default selling list in Selling Settings.
 
 **Final checkpoint (as on 11 Dec 2026)**

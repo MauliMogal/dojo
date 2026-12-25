@@ -25,7 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 ## 3. Hidden facts (release only when asked)
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
-| H1 | Old stock first: Raju takes the box in front. New boxes go in front. So old batches stay | How a truck is loaded |
+| H1 | New stock goes out first: Raju takes the box in front. New boxes go in front. So old batches stay | How a truck is loaded |
 | H2 | Mancovarsha batch MC4-077 is minus 4 in the shop: Raju carried 4 packets over and told nobody. Together 56 | The minus in the batch sheet |
 | H3 | Two batches have already expired: TV25-90 (sesame, 84) and MC4-077. Together 56,448. Kiritbhai does not know | Expired stock |
 | H4 | Kshetrapala takes back expired crop protection within 90 days of the date, for a credit note. Beejankur takes no seeds back | What suppliers do with expired goods |
@@ -133,7 +133,7 @@ By supplier: Urvarakshi Fertilisers Ltd 7,43,400; Kshetrapala Crop Science Ltd 5
 ## 7. Week 1 messages (send one day at a time)
 **Tue 1 Dec. Bhavin:** "Good morning! Two trucks.
 1. Khedutmitra: 120 DAP, 48 Imidavarsha, 60 Mancovarsha. Vehicle GJ 03 AB 1234, 40 km.
-2. Malwika, Ratlam: 100 Chlorovarsha, 120 Glyvarsha. By transporter."
+2. Malwika, Ratlam: 100 Chlorovarsha, 120 Glyvarsha. By Gondalika Roadlines, vehicle GJ 03 CD 5678, 520 km."
 Then **Raju:** "I put the expired boxes in the back room." (Move both batches to Expired and Returns.) Then **CB2.**
 (1,88,312 and, with IGST, 1,31,806. Oldest good batch: DP6-4411, IM5-660 is the oldest Imidavarsha, but it ends in 12 days. He asks. Komal: "Take IM6-105 for dealers.")
 
@@ -150,7 +150,7 @@ Then **Raju:** "I put the expired boxes in the back room." (Move both batches to
 (1,56,468 and 2,42,865.)
 
 **Fri 4 Dec. Bhavin:** "Halarika: 60 DAP, 24 Glyvarsha. His number is fixed now, no?" **Komal:**
-"1. Khedutmitra sends back 12 Mancovarsha. The packets were wet.
+"1. Khedutmitra sends back 12 Mancovarsha. He ordered too many. The packets are fine, back to the godown.
 2. The bank returned Vadvanshi's cheque. They took 354 from us." Then **CB4.**
 (Halarika 89,023. Return 4,036, against the first bill, same batch. The cheque: Vadvanshi owes 54,800 again. He tells Bhavin today: yesterday's truck went to the same dealer.)
 

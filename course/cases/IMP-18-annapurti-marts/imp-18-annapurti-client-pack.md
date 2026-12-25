@@ -18,7 +18,7 @@ You read this file. Don't open `imp-18-annapurti-coach-notes.md`: it holds the h
 - **Time:** about 10 hours, in 3 or 4 sittings.
 
 ## What is new here
-- **Barcodes:** a cashier never types an item name. One wrong barcode sells noodles as biscuits, all day.
+- **Barcodes:** a cashier never types an item name. One wrong barcode sells coffee as candles, all day.
 - **Shops are places and tills:** each shop has its own stock, its own cash box and its own person at the till.
 - **Closing:** every night, what the site says must meet what the hand counts. The difference is a story. You find the story, not a culprit.
 - **A godown that feeds four shops** every morning at seven.
@@ -32,7 +32,7 @@ You read this file. Don't open `imp-18-annapurti-coach-notes.md`: it holds the h
 - **Promised date:** all four shops open on ERPNext on Tuesday 1 December 2026.
 
 ## Client brief
-Jaysingh opened the first shop in 2014 and drives between four of them now. Each night he gets four sheets on WhatsApp. He reads only one line: short or not short. In November 38,450 rupees went missing since April. His sister Madhura keeps the books and says: "It is small money every day. That is why nobody looks."
+Jaysingh opened the first shop in 2014 and drives between four of them now. Each night he gets four sheets on WhatsApp. He reads only one line: short or not short. By November, 38,450 rupees had gone missing since April. His sister Madhura keeps the books and says: "It is small money every day. That is why nobody looks."
 
 In their words:
 - Jaysingh: "I trust people. I count money. Both."
@@ -60,7 +60,7 @@ In their words:
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo.
-1. `Busy items and balances.xlsx`: tab "Items" with barcodes, prices and stock in five places, tab "Balances" (text copies `imp-18-items.csv`, `imp-18-balances.csv`).
+1. `Busy items and balances.xlsx`: tab "Items" with barcodes, prices and stock in five places, tab "Balances", tab "Parties" (text copies `imp-18-….csv`).
 2. `Closing sheets 1 to 5 Dec.xlsx`: one block for each shop and day (text copy `imp-18-closing-sheets.csv`). Use each day on its day.
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.

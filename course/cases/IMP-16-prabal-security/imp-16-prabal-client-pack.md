@@ -102,4 +102,4 @@ A critical failure caps the score at 60: a salary for somebody who does not work
 2. Time to first value: site created to the first correct trial slip, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about checking people, one about state rules, one about salary day.
-5. Teach back: explain to a lady guard in Pune why she gets 200 more than in October.
+5. Teach back: take one slip that changed since October, and explain it to that guard in three sentences.

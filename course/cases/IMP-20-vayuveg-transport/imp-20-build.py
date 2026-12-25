@@ -31,7 +31,7 @@ ACC = {BANK: ('Bank Accounts', 'Bank'), FAST: ('Bank Accounts', 'Bank'), 'Trucks
 F = Firm('Vayuveg Transport Co', 'VTC', GJ, 'Surat', '395010', '7 Transport Nagar, Puna Kumbharia Road', I, P, ACC, pan='AAKFV6630H', income='Freight Income')
 CUT = day('Mon 30 Nov 2026')
 # truck: (plate, bought, cost, monthly depreciation, months done by 30 Nov 2026)
-TK = {f'Vayu {i + 1}': v for i, v in enumerate([('GJ05ZQ1101', '10 Jun 2022', 2400000, 25000, 53), ('GJ05ZQ1102', '10 Jun 2022', 2400000, 25000, 53), ('GJ05ZQ1144', '5 Apr 2023', 2544000, 26500, 43), ('GJ05ZQ1178', '5 Apr 2023', 2544000, 26500, 43), ('GJ05ZQ1203', '12 Jan 2024', 2736000, 28500, 34), ('GJ05ZQ1204', '12 Jan 2024', 2736000, 28500, 34), ('GJ05ZQ1290', '3 Mar 2025', 2880000, 30000, 20), ('GJ05ZQ1066', '8 Aug 2018', 1920000, 20000, 96)])}
+TK = {f'Vayu {i + 1}': v for i, v in enumerate([('GJ05ZQ1101', '10 Jun 2022', 2400000, 25000, 53), ('GJ05ZQ1102', '10 Jun 2022', 2400000, 25000, 53), ('GJ05ZQ1144', '5 Apr 2023', 2544000, 26500, 43), ('GJ05ZQ1178', '5 Apr 2023', 2544000, 26500, 43), ('GJ05ZQ1203', '12 Jan 2024', 2736000, 28500, 34), ('GJ05ZQ1204', '12 Jan 2024', 2736000, 28500, 34), ('GJ05ZQ1290', '3 Mar 2025', 2880000, 30000, 20), ('GJ05ZQ1066', '8 Feb 2018', 1920000, 20000, 96)])}
 HIRE = 'Hired Trucks'
 X['cost'], X['dep'] = D(sum(v[2] for v in TK.values())), D(sum(v[3] * v[4] for v in TK.values()))
 X['dep_month'] = D(sum(v[3] for v in TK.values() if v[4] < 96))
@@ -139,8 +139,8 @@ tk += [[k, *v, INS[i]] for i, (k, v) in enumerate(TK.items())]
 bal = [['#Balances on 30 Nov 2026 (accountant)'], [], ['#Account', 'Amount', 'Side']] + [[a, abs(D(v)), 'Dr' if v > 0 else 'Cr'] for a, v in BS + [('Capital: Ghanshyam Desai', -X['capital'])] + PL]
 bal += [[f'Party owes: {n} {b} of {d:%d %b %Y}', a, 'Dr'] for d, b, n, a, _ in AR] + [[f'We owe: {n} {b}', a, 'Cr'] for _, b, n, a, _ in AP] + [[f'Driver {k}', abs(v), 'Dr' if v > 0 else 'Cr'] for k, v in DA.items()]
 sheet(os.path.join(OUT, 'Trip sheets 1 to 5 Dec.xlsx'), {'Trips': ts})
-sheet(os.path.join(OUT, 'Trucks and balances.xlsx'), {'Trucks': tk, 'Balances': bal})
-for nm_, r in (('trip-sheets', ts), ('trucks', tk), ('balances', bal)):
+sheet(os.path.join(OUT, 'Trucks and balances.xlsx'), {'Trucks': tk, 'Balances': bal, 'Parties': party_sheet(P)})
+for nm_, r in (('trip-sheets', ts), ('trucks', tk), ('balances', bal), ('parties', party_sheet(P))):
     write_csv(os.path.join(OUT, f'imp-20-{nm_}.csv'), plain(r))
 
 if __name__ == '__main__':

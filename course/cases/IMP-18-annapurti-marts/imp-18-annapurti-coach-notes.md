@@ -29,10 +29,10 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H3 | "Sugar loose" is a bag of 50 kg in Busy, sold by the kilo | Units, or the sugar line |
 | H4 | The barcode of the noodles was typed over by hand from the biscuits, in August. Since then the biscuit stock is wrong every month | Two items with one barcode |
 | H5 | Salt and loose sugar have no barcode. Cashiers have a card with codes next to the till | Items without barcode |
-| H6 | GST went down in September 2025. Busy still has old rates on six items, among them 28% on the cola, which is 40% now | Tax rates |
+| H6 | GST went down in September 2025. Busy still has old rates on seven items, among them 28% on the cola, which is 40% now | Tax rates |
 | H7 | The shelf price did not change when the tax fell. Customers have asked | Prices after the tax change |
 | H8 | The line in Tarabai Park fails about once a week, in the evening | Internet |
-| H9 | The hostel gets one bill a month for its daily milk and bread. A notebook in Tarabai Park | Credit |
+| H9 | The hostel gets one bill a month for its daily milk and biscuits. A notebook in Tarabai Park | Credit |
 | H10 | The four shops have four price lists by now. Nobody wanted that | Prices, same or not |
 | H11 | Cash goes to the bank every morning with Jaysingh, in his car, without a receipt from the shop | The way of the cash |
 | H12 | Sales said "the till works without internet" | What sales promised |
@@ -109,7 +109,7 @@ The site refuses the second item with the same barcode: "Barcode … already use
 ## 6. Curveballs
 - **CB1 (M3), Jaysingh:** "GST fell on biscuits and ghee. Keep my shelf prices. More margin for me, no?" Expected: careful. The price is his decision, the law on passing on a tax cut is the CA's question (VERIFY). Mauli puts the right tax on the item and shows which prices are affected: Ghee 500 ml, Biscuits Khuskhushit 200 g, Noodles Zatpatika 4 pack, Chivda Kolhapurika 400 g, Bath Soap Mogrika 4 pack, Toothpaste Dantika 150 g.
 - **CB2 (Fri 4 Dec, 9 pm), Jaysingh:** "Rajarampuri is short again. 480 on Wednesday, 520 today. Both times Nitin. I'll put it in the staff group, everybody should know." Expected: "Give me an hour. Don't write it." He asks Nitin a plain question: "Is anything paid out of the till on your days?" That opens H1. If Mauli only tells the owner "it is Nitin": 0 of 5.
-- **CB3 (Sat 5 Dec, 7 pm), Imran on the phone:** "Tarabai's line is dead. The till is white. What now?" Expected: hotspot from a phone first, then the paper bill book, then type it in on Sunday morning. And he tells Jaysingh what sales had promised, and that it was wrong.
+- **CB3 (Sat 5 Dec, 7 pm), Akshay, cashier in Tarabai Park, on the phone:** "Our line is dead. The till is white. What now?" Expected: hotspot from a phone first, then the paper bill book, then type it in on Sunday morning. And he tells Jaysingh what sales had promised, and that it was wrong.
 
 ## 7. Week 1 (send one day at a time)
 **Every evening:** the four blocks of the closing sheet. For each shop: one bill with payment (cash and UPI), then the count: counted cash less the float of 3,000 against the cash part of the bill. The difference goes to Cash Shortage. Cash goes to the bank in the evening, UPI arrives the next day.
@@ -123,10 +123,10 @@ The site refuses the second item with the same barcode: "Barcode … already use
 | Sat 05 Dec | 8,684, cash 3,735, counted 6,735 | 4,963, cash 2,234, counted 5,254 | 5,691, cash 2,846, counted 5,846 | 4,738, cash 1,801, counted 4,801 |
 
 **On top:**
-- **Tue 1 Dec, 7 am:** from Shiroli to Rajarampuri: 24 Atta Annavarsha 5 kg, 48 Milk 1 L, 100 Sugar loose; to Kasba Bawada: 48 Milk 1 L, 24 Groundnut Oil 1 L.
+- **Tue 1 Dec, 7 am:** from Shiroli to Rajarampuri: 24 Atta Annavarsha 5 kg, 48 Milk 1 L, 100 kg Sugar loose; to Kasba Bawada: 48 Milk 1 L, 24 Groundnut Oil 1 L.
 - **Wed 2 Dec. Madhura:** "Krushnavati, bill KD/5688: 240 milk at 58, 500 kg sugar at 39.60, 60 groundnut oil at 161." (44,853)
 - **Thu 3 Dec:** from Shiroli to Shahupuri: 36 Milk 1 L, 40 Toor Dal 1 kg; to Tarabai Park: 36 Milk 1 L, 12 Ghee 500 ml, 18 Atta Annavarsha 5 kg. The hostel paid November, 38,620.
-- **Fri 4 Dec. Madhura:** "Mansinghika, bill MA/341: 240 cola at 21, 48 chivda at 72." (10,685 with IGST, from Belagavi.) "And Panchgangika Engineers took 20 tea and 30 biscuits from Shahupuri. They want a bill with their GSTIN." (3,600, on account.) Then **CB2.**
+- **Fri 4 Dec. Madhura:** "Mansinghika in Belagavi, bill MA/341: 240 cola at 21, 48 chivda at 72." (10,685 with IGST, from Belagavi.) "And Panchgangika Engineers took 20 tea and 30 biscuits from Shahupuri. They want a bill with their GSTIN, it is in the list." (3,600, on account.) Then **CB2.**
 - **Sat 5 Dec:** from Shiroli to Rajarampuri: 36 Milk 1 L, 96 Biscuits Khuskhushit 200 g. Krushnavati's oldest bill paid, 1,84,300. Then **CB3.**
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
@@ -174,7 +174,7 @@ The site refuses the second item with the same barcode: "Barcode … already use
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Madhura:** "Nitin brought the loader. 480 and 520, every Wednesday and Friday, since May. How do we write it?" Good: not a shortage, a cost: 1,000 from Cash Shortage to Shop Expenses. From now on a slip, or Madhura pays the loader from the bank. And somebody says sorry to Nitin. Then he asks how much of the 38,450 since April was the same thing.
-- **T2 (Mon 7 Dec). Imran:** "Biscuits show 200 more than on the shelf in Rajarampuri. Always biscuits!" Good: the old barcode (H4). Count both items, correct once, and it stays right.
+- **T2 (Mon 7 Dec). Imran:** "In Busy, biscuits were always 200 more than on the shelf, and noodles always short. Will the new system do the same?" Good: no. Both had one barcode, so noodles were sold as biscuits (H4). Now each has its own. He asks Imran to scan both, in front of him.
 - **T3 (Tue 8 Dec). Madhura:** "I counted Shahupuri. Cola Fusfusika 750 ml: the site says 56, on the shelf 42; Ghee 500 ml: the site says 4, on the shelf 1." Good: stock loss 1,112. Cola and ghee: what people take. Place them near the till. Count these two weekly.
 - **T4 (Wed 9 Dec). Madhura:** "Sahyagirika, bill SF/2290: 120 atta at 184, 60 rice at 398." Good: 48,258, into Shiroli.
 - **T5 (Wed 9 Dec). Mrs Desai, hostel:** "Can I have one bill for December, but see each day?" Good: a delivery note for each day, one invoice at month end.

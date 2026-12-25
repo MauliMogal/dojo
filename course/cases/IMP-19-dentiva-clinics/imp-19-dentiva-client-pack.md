@@ -59,7 +59,7 @@ In their words:
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo. Each sheet also has a text copy (`imp-19-….csv`).
-1. `Fees stock staff balances.xlsx`: fee list, stock count, staff with leave, balances.
+1. `Fees stock staff balances.xlsx`: fee list, stock count, staff with leave, balances, suppliers.
 2. `Visits 1 to 5 December.xlsx`: the reception's sheet. Use each day on its day.
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.

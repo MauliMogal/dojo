@@ -51,7 +51,7 @@ Basket answers:
 - A visit with two treatments has two rows. The second has no visit number.
 - Doctors are written in ten ways ("MS", "Dr. F Noor", "rohit g"). Treatments too ("RCT", "Crown Zr").
 - V014: 20% off, 1,440 instead of 1,800 (H7).
-- V009: 12,252, paid half, 6,126 open.
+- V009: 12,252, half paid by card, 6,126 open.
 - V012: "Paid ahead", 0 today (H6).
 - Prices of brush and paste have GST inside. Whitening is without: 9,000 + 1,620.
 
@@ -150,15 +150,15 @@ By clinic: Indiranagar 80,500, Jayanagar 38,040, Whitefield 60,100. (The site's 
 | Lab Charges | 10,55,552 |  |
 | Clinic Deposits | 9,00,000 |  |
 | Consumables Used | 8,81,153 |  |
-| Kaverika Bank CA | 7,52,874 |  |
+| Kaverika Bank CA | 7,59,374 |  |
 | Electricity and Water | 2,46,800 |  |
 | Stock In Hand | 1,09,643 |  |
 | Cost of Goods Sold | 1,00,368 |  |
 | Cash Indiranagar | 55,742 |  |
 | Cash Whitefield | 31,900 |  |
-| Card and UPI on the way | 19,804 |  |
 | Cash Jayanagar | 15,020 |  |
 | Debtors | 14,126 |  |
+| Card and UPI on the way | 13,304 |  |
 | Input Tax CGST | 1,928.50 |  |
 | Input Tax SGST | 1,928.50 |  |
 | Treatment Fees |  | 1,16,64,640 |
@@ -200,7 +200,7 @@ By clinic: Indiranagar 80,500, Jayanagar 38,040, Whitefield 60,100. (The site's 
 | Lab Charges | 10,55,552 |  |
 | Clinic Deposits | 9,00,000 |  |
 | Consumables Used | 8,81,153 |  |
-| Kaverika Bank CA | 7,61,704 |  |
+| Kaverika Bank CA | 7,68,204 |  |
 | Electricity and Water | 2,46,800 |  |
 | Stock In Hand | 1,09,643 |  |
 | Cost of Goods Sold | 1,00,368 |  |
@@ -208,7 +208,6 @@ By clinic: Indiranagar 80,500, Jayanagar 38,040, Whitefield 60,100. (The site's 
 | Cash Whitefield | 31,900 |  |
 | Cash Jayanagar | 15,020 |  |
 | Debtors | 8,000 |  |
-| Card and UPI on the way | 6,500 |  |
 | Input Tax CGST | 1,928.50 |  |
 | Input Tax SGST | 1,928.50 |  |
 | Treatment Fees |  | 1,16,64,640 |

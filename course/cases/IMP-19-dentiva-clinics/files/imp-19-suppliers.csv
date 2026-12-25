@@ -1,0 +1,8 @@
+"Suppliers, visiting doctors, companies"
+
+Name,Type,City,State,PIN,GSTIN
+Dantamitrika Lab,Supplier,Bengaluru,Karnataka,560027,29AHTPD5528K1ZR
+Chikitsika Dental Supplies,Supplier,Bengaluru,Karnataka,560002,29AAQFC3391E1Z6
+Dr Fathima Noor,Supplier,Bengaluru,Karnataka,560045,none
+Dr Rohit Gowda,Supplier,Bengaluru,Karnataka,560085,none
+Nandinika Infotech Pvt Ltd,Customer,Bengaluru,Karnataka,560066,29AAICN7705R1ZK

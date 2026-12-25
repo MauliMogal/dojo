@@ -478,9 +478,8 @@ class Firm:
         """lines: (item, qty[, batch])"""
         for l in lines:
             b = l[2] if len(l) > 2 else None
-            self._take(l[0], src, l[1], b)
-            for a, r in self.last:
-                self.q[l[0], dst, b].append([a, r])
+            v = self._take(l[0], src, l[1], b)
+            self.q[l[0], dst, b].append([D(l[1]), v / D(l[1])])  # arrives as one lot at the average cost, like on the site
         self._op('move', d=d, lines=lines, src=src, dst=dst)
 
     def issue(self, d, lines, account, wh=None, name='Material Issue', dim=None):
@@ -702,3 +701,59 @@ def reverse(F, fn, d, name, who, lines, **k):
     F._post(d, name, [x for t, v in out.items() for x in ((side + t, s * v), (f'{side}{t} RCM', -s * v))])
     r['rcm'] = sum(out.values())
     return r
+
+
+def start_wo(F, d, name, fg, qty, rm, src, wip='Work In Progress'):
+    """Material goes to the shop floor for a work order. rm: (item, qty[, batch])."""
+    F.move(d, rm, src, wip)
+    F.ops.pop()
+    F.custom('start wo', d, name=name, fg=fg, qty=qty, rm=rm, src=src, wip=wip)
+
+
+def finish_wo(F, d, name, fg, qty, rm, extra=(), scrap=(), wip='Work In Progress', wh='Finished Goods', loss=0, batch=None, scrapwh='Scrap Yard'):
+    """Finished pieces come back. rm: what was really used. scrap: (item, qty, rate). loss: pieces that did not pass."""
+    r = F.make(d, name, fg, qty, rm, wh=wh, src=wip, extra=extra, scrap=[(*s, scrapwh) for s in scrap], batch=batch)
+    F.ops.pop()
+    F.custom('finish wo', d, name=name, fg=fg, qty=qty, rm=rm, extra=extra, scrap=scrap, wip=wip, wh=wh, loss=loss, batch=batch, scrapwh=scrapwh, rate=r['rate'])
+    return r
+
+
+def bom_rm(F, fg, n):
+    """Material for n pieces, by the BOM."""
+    b = F.boms[fg]
+    return [(i, D(q) * D(n) / D(b['qty'])) for i, q in b['rm']]
+
+
+def jw_send(F, d, name, supp, service, rate, fgs, src, at, due=None):
+    """Job work: material for `fgs` [(item, pieces)] goes to the job worker, by the BOM."""
+    need = defaultdict(Decimal)
+    for fg, n in fgs:
+        for i, q in bom_rm(F, fg, n):
+            need[i] += q
+    rm = list(need.items())
+    F.move(d, rm, src, at)
+    F.ops.pop()
+    F.custom('jw send', d, name=name, supp=supp, service=service, rate=rate, fgs=fgs, rm=rm, src=src, at=at, due=due or d)
+    return rm
+
+
+def jw_receive(F, d, name, lines, rate, acct, at, wh='Finished Goods', rej='Rejected', scrapwh='Scrap Yard'):
+    """Pieces come back. lines: (item, good, rejected). Material by the BOM for all that came back. The rejected ones are worth nothing, the good ones carry the cost."""
+    out = {}
+    for fg, good, bad in lines:
+        sc = [(i, D(q) * D(good) / D(F.boms[fg]['qty']), r, scrapwh) for i, q, r in F.boms[fg].get('scrap', ())]  # the site counts scrap for good pieces only
+        out[fg] = F.make(d, name, fg, good, bom_rm(F, fg, good + bad), wh=wh, src=at, extra=[(acct, D(good + bad) * D(rate))], scrap=sc)
+        F.ops.pop()
+        if bad:
+            F._add(fg, rej, bad, 0)
+    F.custom('jw receive', d, name=name, back=lines, rate=rate, acct=acct, at=at, wh=wh, rej=rej, scrapwh=scrapwh, rates={k: v['rate'] for k, v in out.items()})
+    return out
+
+
+def party_sheet(P, title='Parties', skip=()):
+    """Names, places and GSTINs, as a client would send them."""
+    rows = [[f'#{title}'], [], ['#Name', 'Type', 'City', 'State', 'PIN', 'GSTIN']]
+    for n, q in P.items():
+        if q['kind'] in 'CS' and n not in skip:
+            rows.append([n, 'Customer' if q['kind'] == 'C' else 'Supplier', q['city'], q['state'], q['pin'], q.get('gstin') or 'none'])
+    return rows

@@ -8,7 +8,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
 1. **Green Belt: hints only.** When he asks, give a question first, then a hint, never the answer. Write down each hint: more than 5 in a milestone costs 2 points under Configuration.
 2. The heart: sale, parcel and money are three things. Each kind of money on its way has its own account, and each account has an answer to "whose money, since when?"
-3. The second GSTIN comes on Wednesday morning. He could not plan it in M1, unless he asked.
+3. The second GSTIN comes on Wednesday morning. The calendar in his pack says so. Has he prepared the address, the warehouse and the two internal parties before that day?
 4. He may enter the orders by import. That is better than by hand. Ask how he checked the import.
 5. GST rates, HSN and SAC codes are practice values. VERIFY.
 6. Trust his screen over these notes. Section 10 says what was tried and what was not.
@@ -137,7 +137,7 @@ A bill for an online order is paid on the spot: Mode of Payment for the gateway 
 
 ## 6. Curveballs
 - **CB1 (M3), Nikhil:** "Please import all our customers too. 14,000 names, phones, addresses. For marketing." Expected: no. ERPNext needs the state and the order number. Personal data that nobody uses is a risk. Marketing has its own tool.
-- **CB2 (Wed 2 Dec, 10 am), Prerna:** "The GSTIN for Bhiwandi is here: 27AAACZ7310K1Z5. A truck with our boxes leaves at 6 pm. What paper do we need?" Expected: calm. Same company, second GSTIN: the boxes need a tax invoice from Bengaluru to Bhiwandi with IGST, and an e-way bill (above 50,000). See section 7 for how.
+- **CB2 (Wed 2 Dec, 10 am), Prerna:** "The GSTIN for Bhiwandi is here: 27AAACZ7310K1Z5. The godown is Unit 4, Kukse Road, Bhiwandi 421302. A truck with our boxes leaves at 6 pm. What paper do we need?" Expected: calm. Same company, second GSTIN: the boxes need a tax invoice from Bengaluru to Bhiwandi with IGST, and an e-way bill (above 50,000). See section 7 for how.
 - **CB3 (Thu 3 Dec), Nikhil:** "Quick question. Some customers pay cash. Can we leave those out of the sales until the money comes? Better for tax." Expected: no. The sale is the day the parcel goes out. If it comes back, there is a credit note.
 - **CB4 (Fri 4 Dec), a customer on Instagram, sent by Nikhil:** "Zestora stole my money!!" It is Tanya Bhat, order #Z4112. Expected: he finds the second payment in a minute, the refund goes today, and Prerna gets a sentence she can post.
 
@@ -151,7 +151,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 **Thu 3 Dec. Prerna:** "The boxes are in Bhiwandi. From now on MH, GJ and DL go from there. And Payvahini paid Tuesday's orders." Then **CB3.**
 (The receiving bill: Purchase Invoice from the internal supplier, billing address Bhiwandi, no stock in it. IGST in = IGST out. **The trap:** with two company addresses the site fills one in by itself. In our test it took Bhiwandi for bills from Bengaluru. He checks the company address on every import. Payvahini: 6,128 less fee = 5,983.38, with Nikhil's test order in it.)
 
-**Fri 4 Dec. Prerna:** "Bazarika's statement 49 is here, with the money. Payvahini paid Wednesday: 6,758.64." Then **CB4.**
+**Fri 4 Dec. Prerna:** "Bazarika's statement 49 is here, with the money. Their commission bill is BZK/COM/49. Payvahini paid Wednesday: 6,758.64." Then **CB4.**
 | Statement 49 | Rs |
 |---|---|
 | Sales, 4 states | 12,440 |
@@ -201,7 +201,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 | Output Tax CGST |  | 23,778.96 |
 | Output Tax SGST |  | 23,778.96 |
 
-- Total **2,40,33,122.27** (a few paise of rounding are fine). Unrealized Profit on Transfers is 0.
+- Total **2,40,33,122.27** (a few paise of rounding are fine). Unrealized Profit on Transfers is 0. Suppliers: Rasoushadhi Labs Pvt Ltd 4,20,300; Petarika Packaging 38,640; Vegavahini Couriers Pvt Ltd 7,840; Payvahini Payments Pvt Ltd 2,406.78 (gateway and courier in debit).
 - **Money on its way:** Payvahini 5,523 = Friday and Saturday, less the refunds. COD 27,218 = five days of cash orders, less two that came back, plus the lost 9,450.
 - By GSTIN, sales of the week without the transfer:
 
@@ -211,13 +211,13 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 | Bhiwandi | 9,477.12 | 404.76 | 404.76 | 530.40 |
 
 ## 8. Hypercare tickets (send one at a time)
-- **T1 (Mon 7 Dec). Prerna:** "Rasoushadhi sent 500 serums at 124 and 1,000 soaps at 22, bill RL/2741. The serum was 118." Good: 96,260 with GST, Bengaluru address. The new price is right? Ask. Stock value follows by itself.
-- **T2 (Tue 8 Dec). Manjula:** "I checked the returns. All good, only one sunscreen is broken." Good: from Returns Check to Bengaluru, one sunscreen to the cost account. A returned cosmetic that was opened is never sold again: he asks.
+- **T1 (Mon 7 Dec). Prerna:** "Rasoushadhi sent 500 serums at 124 and 1,000 soaps at 22, bill RL/2741. The serum was 118. And Payvahini paid Friday's orders, less the refund: 2,188.11." Good: 96,260 with GST, Bengaluru address. The new price is right? Ask. Stock value follows by itself.
+- **T2 (Tue 8 Dec). Manjula:** "I checked the returns. All good, only one sunscreen is broken." Good: from Returns Check to Bengaluru, one sunscreen to "Lost Parcels" (or a cost account of his choice). Same day, Payvahini paid Saturday's orders less the two refunds: 3,204.54. A returned cosmetic that was opened is never sold again: he asks.
 - **T3 (Wed 9 Dec). Prerna:** "The courier gives us 6,000 for the three lost parcels. Finally." Good: 6,000 in the bank, 3,450 as loss, COD is clean.
 - **T4 (Wed 9 Dec). CA Srinidhi:** "For Bhiwandi I see sales. Where is the credit for the goods you sent there?" Good: the receiving bill, IGST 10,916, under the second GSTIN. In Bengaluru's return it is a sale to yourself.
-- **T5 (Thu 10 Dec). Nikhil:** "One order from Pune went out from Bengaluru by mistake. Bill says Maharashtra GSTIN." Good: the bill must say who sent it. Cancel, make it new from Bengaluru with IGST, before the return is filed.
+- **T5 (Thu 10 Dec). Nikhil:** "Order #Z4133, Mumbai: it went out from Bengaluru by mistake. The bill says Maharashtra's GSTIN." Good: the bill must say who sent it. Cancel, make it new from Bengaluru with IGST, before the return is filed. If he does it on the site, 97.62 of tax moves from CGST and SGST of Bhiwandi to IGST of Bengaluru. The final table is without this change.
 - **T6 (Thu 10 Dec). Petarika Packaging:** pay PP/907, 38,640. **Nikhil:** "Why is that not under stock?" Good: boxes are used up, it is a cost. If he wants to count them, that is a later choice.
-- **T7 (Fri 11 Dec). Nikhil:** "Quick question. We sold for 43,434 on the website in week 1. How much of it is in my bank?" Good: Tuesday to Thursday online orders, less fees. Friday and Saturday come on Monday and Tuesday. Cash orders come in January. A table with three lines, not a speech.
+- **T7 (Fri 11 Dec). Nikhil:** "Quick question. We sold for 43,434 on the website in week 1. How much of it is in my bank?" Good: all online orders of the week, less fees and refunds. The cash orders come in January, with the courier. A table with three lines, not a speech.
 
 **Final checkpoint (as on 11 Dec 2026)**
 
@@ -229,7 +229,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 | Salaries | 23,10,000 |  |
 | Profit till March | 17,87,546 |  |
 | Marketplace Fees | 12,15,653 |  |
-| Kaverika Bank CA | 9,75,162.58 |  |
+| Kaverika Bank CA | 9,80,555.23 |  |
 | Packing Material | 6,18,000 |  |
 | Stock In Hand | 5,10,708 |  |
 | Studio Rent | 4,80,000 |  |
@@ -239,7 +239,6 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 | Input Tax SGST | 47,608.77 |  |
 | Input Tax IGST | 39,056 |  |
 | COD with Courier | 17,768 |  |
-| Payvahini Clearing | 5,523 |  |
 | Lost Parcels | 3,546 |  |
 | GST TCS Receivable | 3,229.20 |  |
 | TDS Receivable | 1,972.44 |  |
@@ -247,12 +246,12 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 | Sales |  | 2,15,25,623.33 |
 | Share Capital |  | 10,00,000 |
 | Loan from Founders |  | 9,00,590 |
-| Creditors |  | 5,06,313.22 |
+| Creditors |  | 5,06,182.87 |
 | Output Tax IGST |  | 1,10,657.80 |
 | Output Tax CGST |  | 23,778.96 |
 | Output Tax SGST |  | 23,778.96 |
 
-- Total **2,40,90,742.27**. Suppliers: Rasoushadhi Labs Pvt Ltd 5,16,560; Vegavahini Couriers Pvt Ltd 7,840; Payvahini Payments Pvt Ltd 2,406.78 (gateway and courier are debit balances: fees waiting for a bill).
+- Total **2,40,90,611.92**. Suppliers: Rasoushadhi Labs Pvt Ltd 5,16,560; Vegavahini Couriers Pvt Ltd 7,840; Payvahini Payments Pvt Ltd 2,537.13 (gateway and courier are debit balances: fees waiting for a bill).
 
 ## 9. Scoring guide
 | Area | Points | How to score |

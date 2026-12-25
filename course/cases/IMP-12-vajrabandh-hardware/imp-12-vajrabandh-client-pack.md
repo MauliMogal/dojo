@@ -57,7 +57,7 @@ In their words:
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo.
 1. `Master.xml`: Rukhsana's export from Tally.
-2. `Master 30 Nov.xml`: a second export. **Don't open it until Sensei gives it to you.** You get it when you ask Rukhsana the right question.
+2. `Master 30 Nov.xml`: a second export. **Don't open it before Sensei gives it to you.**
 3. `Tally reports 30 Nov.xlsx`: Trial Balance, Bills Receivable, Stock Summary (text copy `imp-12-tally-reports.csv`).
 
 The XML has the tags that the app reads. A real export has many more, and they don't matter here.

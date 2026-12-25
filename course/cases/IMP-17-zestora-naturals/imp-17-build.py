@@ -178,6 +178,12 @@ assert X['gway'] == sum(X['day'][d][1] for d in (FRI, SAT)) + 0 - sum(r[4] for r
 
 # ---------------------------------------------------------------- hypercare
 X['p_lab'] = F.buy(day('Mon 7 Dec 2026'), 'RL/2741', LAB, [('ZN-FS30', 500, 124), ('ZN-SB75', 1000, 22)])
+X['late'] = {}
+for d, src, less in ((day('Mon 7 Dec 2026'), FRI, X['dup']), (day('Tue 8 Dec 2026'), SAT, sum(r[4] for r in X['ret']))):
+    a = X['day'][src][1] - less
+    f, g = fee(a)
+    F.journal(d, f'Payvahini, {src}', [(BANK, a - f - g), ('Creditors', f + g, PAY), (GWAY, -a)])
+    X['late'][src] = (a, a - f - g)
 F.move(day('Tue 8 Dec 2026'), [(k, F.qty(k, RET)) for k in SK if F.qty(k, RET)], RET, BLR)
 F.issue(day('Tue 8 Dec 2026'), [('ZN-SN50', 1)], 'Lost Parcels')
 F.journal(day('Wed 9 Dec 2026'), 'Three lost parcels, courier pays 6,000', [(BANK, 6000), ('Lost Parcels', X['prov']['lost'] - 6000), (COD, -X['prov']['lost'])])
@@ -194,9 +200,9 @@ for o in ORDER_FILE:
     tax = sum(money(price(o, k) * q * IT[k][2] / (100 + IT[k][2])) for k, q in o['L'])
     h, mi = o['t'].split(':')
     for j, (k, q) in enumerate(o['L']):
-        base = [o['no'], o['mail'], o['status'], 'fulfilled' if o['status'] != 'voided' and not o.get('test') else 'unfulfilled', 'INR', amt(o), 0, tax, amt(o), 'WELCOME10' if o['off'] else '', full - amt(o), f"{o['d']} {int(h):02d}:{mi}:00 +0530"] if j == 0 else [o['no'], o['mail']] + [''] * 10
+        base = [o['no'], o['mail'], o['status'], 'fulfilled' if o['status'] != 'voided' and not o.get('test') and not o.get('dup') else 'unfulfilled', 'INR', amt(o), 0, tax, amt(o), 'WELCOME10' if o['off'] else '', full - amt(o), f"{o['d']} {int(h):02d}:{mi}:00 +0530"] if j == 0 else [o['no'], o['mail']] + [''] * 10
         rows.append(base + [q, IT[k][0], IT[k][4], SHOP.get(k, k)] + ([o['name'], *CITY[o['st']], CODE[o['st']], 'Cash on Delivery (COD)' if o['cod'] else 'Payvahini', 'test' if o.get('test') else ''] if j == 0 else [''] * 6))
-write_csv(os.path.join(OUT, 'orders_export_1_to_5_Dec.csv'), plain(rows))
+write_csv(os.path.join(OUT, 'orders_export_1_to_5_Dec.csv'), [[int(v) if isinstance(v, Decimal) and v == int(v) else v for v in r] for r in rows])
 zi = [['#Item ID', 'Item Name', 'SKU', 'HSN/SAC', 'Purchase Rate', 'Rate (incl. tax)', 'Intra State Tax Rate', 'Inter State Tax Rate', 'Stock On Hand', 'Status']]
 for i, (k, v) in enumerate(IT.items()):
     r = {'ZN-SH200': 18, 'ZN-HO100': 18}.get(k, v[2])
@@ -204,7 +210,7 @@ for i, (k, v) in enumerate(IT.items()):
 zi += [['4600041', 'Face Serum Kesarika 30ml (old label)', 'ZN-FS30-OLD', '33049990', 118, 540, 'GST18', 'IGST18', 0, 'Active'], ['4600042', 'Gift Box Ritu', 'ZN-GB01', '33049990', '', 990, 'GST18', 'IGST18', -12, 'Active']]
 cnt = [['#Count, Bengaluru godown, Mon 30 Nov 2026, 8 pm (Manjula)'], [], ['#SKU', 'Pieces']] + [[k, v[6]] for k, v in IT.items()]
 bal = [['#Balances on 30 Nov 2026 (CA office)'], [], ['#Account', 'Amount', 'Side']] + [[a, abs(D(v)), 'Dr' if v > 0 else 'Cr'] for a, v in BS + [('Profit till March', X['reserve'])] + PL]
-bal += [['Receivable: Bazarika Marketplace (November)', 112400, 'Dr']] + [[f'Payable: {n} {b}', a, 'Cr'] for d, b, n, a, _ in AP] + [['Stock as per Zoho Inventory', X['zoho_stock'], 'Dr']]
+bal += [['Receivable: Bazarika Marketplace (November)', 112400, 'Dr']] + [[f'Payable: {n} {b} of {d:%d %b %Y}', a, 'Cr'] for d, b, n, a, _ in AP] + [['Stock as per Zoho Inventory', X['zoho_stock'], 'Dr']]
 st = [['#Bazarika Marketplace: settlement 49, orders 26 Nov to 2 Dec 2026'], [], ['#Type', 'Listing ID', 'Ship to', 'Qty', 'Price incl. GST', 'Amount']]
 for s, L in MKT:
     st += [['Sale', BZ[k], CODE[s], q, IT[k][4], q * IT[k][4]] for k, q in L]
@@ -212,10 +218,11 @@ for s, L in BACK:
     st += [['Return', BZ[k], CODE[s], -q, IT[k][4], -q * IT[k][4]] for k, q in L]
 b = X['bz']
 st += [[], ['#Sales', '', '', '', '', b['sales']], ['Returns', '', '', '', '', -b['ret']], ['Commission 15%', '', '', '', '', -b['com']], ['GST on commission 18%', '', '', '', '', -b['comgst'] - b['rnd']], ['TCS (GST) 0.5%', '', '', '', '', -b['tcs']], ['TDS 0.1%', '', '', '', '', -b['tds']], ['#Paid to bank on 4 Dec', '', '', '', '', b['net']]]
-sheet(os.path.join(OUT, 'Zoho and balances 30 Nov.xlsx'), {'Zoho Inventory items': zi, 'Count': cnt, 'Balances': bal})
+sheet(os.path.join(OUT, 'Zoho and balances 30 Nov.xlsx'), {'Zoho Inventory items': zi, 'Count': cnt, 'Balances': bal, 'Suppliers': party_sheet({k: v for k, v in P.items() if v['kind'] == 'S'}, 'Suppliers')})
 sheet(os.path.join(OUT, 'Bazarika settlement 49.xlsx'), {'Settlement': st})
 write_csv(os.path.join(OUT, 'imp-17-zoho-items-and-count.csv'), plain(zi) + [[]] + plain(cnt))
 write_csv(os.path.join(OUT, 'imp-17-balances.csv'), plain(bal))
+write_csv(os.path.join(OUT, 'imp-17-suppliers.csv'), plain(party_sheet({k: v for k, v in P.items() if v['kind'] == 'S'}, 'Suppliers')))
 write_csv(os.path.join(OUT, 'imp-17-bazarika-settlement.csv'), plain(st))
 
 if __name__ == '__main__':

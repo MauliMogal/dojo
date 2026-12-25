@@ -135,16 +135,17 @@ for k, v in IT.items():
     rows.append([k, b, v[0] if k != 'Detergent Shubhrika 1 kg' else '3402', v[6], v[2] if k != 'Sugar loose' else 'Bag', v[5], v[3] if k != 'Sugar loose' else 1950, v[4], *[(D(q[w]) / 50 if k == 'Sugar loose' else q[w]) for w in [SHI] + SH]])
 rows += [['#', '', '', '', '', '', '', 'Stock value', *[X['stock_by'][w] for w in [SHI] + SH]], ['#', '', '', '', '', '', '', 'All places', X['stock']]]
 bal = [['#Balances on 30 Nov 2026 (CA)'], [], ['#Account', 'Amount', 'Side']] + [[a, abs(D(v)), 'Dr' if v > 0 else 'Cr'] for a, v in BS + [('Capital: Jaysingh Bhosale', -X['capital'])] + PL]
-bal += [[f'Payable: {n} {b}', a, 'Cr'] for _, b, n, a, _ in AP] + [[f'Receivable: {n} ({b})', a, 'Dr'] for _, b, n, a, _ in AR]
+bal += [[f'Payable: {n} {b} of {d:%d %b %Y}', a, 'Cr'] for d, b, n, a, _ in AP] + [[f'Receivable: {n} ({b}) of {d:%d %b %Y}', a, 'Dr'] for d, b, n, a, _ in AR]
 cl = [['#Closing sheets, 1 to 5 December 2026. Prices with GST. Float in each till: 3,000'], []]
 for d in DAYS:
     for s in SH:
         z = Z[s, d]
         cl += [[f'#{d:%a %d %b}', s, f"Cashier: {z['who']}"]] + [['', k, q, p, q * p] for k, q, p, _ in z['lines']] + [['', 'Sales', '', '', z['total']], ['', 'UPI and card', '', '', z['upi']], ['', 'Cash counted with float', '', '', z['counted']], []]
-sheet(os.path.join(OUT, 'Busy items and balances.xlsx'), {'Items': rows, 'Balances': bal})
+sheet(os.path.join(OUT, 'Busy items and balances.xlsx'), {'Items': rows, 'Balances': bal, 'Parties': party_sheet(P, skip=(WALK,))})
 sheet(os.path.join(OUT, 'Closing sheets 1 to 5 Dec.xlsx'), {'Closing': cl})
 write_csv(os.path.join(OUT, 'imp-18-items.csv'), plain(rows))
 write_csv(os.path.join(OUT, 'imp-18-balances.csv'), plain(bal))
+write_csv(os.path.join(OUT, 'imp-18-parties.csv'), plain(party_sheet(P, skip=(WALK,))))
 write_csv(os.path.join(OUT, 'imp-18-closing-sheets.csv'), plain(cl))
 
 if __name__ == '__main__':

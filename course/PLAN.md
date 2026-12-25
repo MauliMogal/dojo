@@ -82,9 +82,9 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 ### Brown Belt: Manufacturing and Complex. Phase 4
 | ID | Client | What it teaches | Client's data | Type | Hours |
 |---|---|---|---|---|---|
-| IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core | 15 |
-| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core | 15 |
-| IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core | 15 |
+| IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core (built) | 15 |
+| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core (built) | 15 |
+| IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core (built) | 15 |
 | IMP-24 | Trivikram Group, Nashik | 3 companies, 3 Tally companies, inter-company balances, consolidation | 3 Tally export sets | Core | 18 |
 | IMP-25 | Ksheera Valley Milk Producers, Anand | Process manufacturing, batches, short shelf life, route deliveries | Daily collection sheets | Stretch | 14 |
 | IMP-26 | Ksharam Specialty Chemicals, Vapi | Quality inspection, by-products, job work inward, a failed batch already shipped | Tally plus QC register | Stretch | 18 |

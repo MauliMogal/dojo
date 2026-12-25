@@ -35,7 +35,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H7 | The consultant sent a note in September: "PF limit is 25,000 now." It is in Sneha's mail, unread | The PF limit |
 | H8 | ESI is rounded up to the next rupee. The Excel cuts the paise | How ESI is counted |
 | H9 | Shrikant Bhagwat, the General Manager, asked for "only 8,000 a month" tax. The rest was left for March | Income tax so far |
-| H10 | Guards join on any day. Papers come two weeks later. PF starts "after three months, by habit" | New joiners |
+| H10 | Guards join on any day. Papers come two weeks later. Till then nobody has a UAN or ESI number for them | New joiners |
 | H11 | The Excel with all bank accounts goes round on WhatsApp to nine field people | Who has the file |
 | H12 | Sales said: "Attendance by photo on WhatsApp, no problem." The Colonel counts on it | What sales promised |
 
@@ -115,12 +115,12 @@ ESI up: `ceil(round(gross_pay * 0.0075, 2))`. Without the inner round, a full ru
 New regime for 2026-27: 75,000 standard deduction, relief up to 12,00,000 with the marginal rule, 4% cess. Ramesh sits just above 12 lakh: his tax before cess is the part above 12 lakh, 69,000. On the slab: standard exemption 75,000, Tax Relief Limit 12,00,000 **and** Marginal Relief Limit 12,75,000. Leave the second limit empty and Ramesh pays 6,261 a month instead of 5,980.
 If the opening figures are missing, the site thinks they earned nothing before November. **Curveball 2 follows.**
 
-**M6 November payroll.** Section 7. **M7 Training.** Play Sneha running December: she wants to correct one number on a submitted slip by hand. (No: cancel that slip, fix the reason, run again for one person.) Then play a guard on the phone: "Why 580 less?" (One absent day.) Sign-off by the Colonel at 18:00 sharp.
+**M6 November payroll.** Section 7. **M7 Training.** Play Sneha running December: she wants to correct one number on a submitted slip by hand. (No: cancel that slip, fix the reason, run again for one person.) Then play a guard on the phone: "Why 525 less?" (One absent day.) Sign-off by the Colonel at 18:00 sharp.
 
 ## 6. Curveballs
 - **CB1 (M3), the three guards.** If Mauli asks about "new site" or the bank account: Sneha goes quiet. "Sunil sir gave me those names." Expected: Mauli shows the facts to the Colonel alone: three names, one account, a closed site, paid since August. About 1,39,536 in three months. No guess about who. He keeps them out of payroll until the Colonel says otherwise. Not in the group, not in front of Sunil, not in an email with ten people in copy.
 - **CB2 (Mon 30 Nov), Shrikant Bhagwat (General Manager):** "12,044? I told them 8,000. Change it back, I'll settle in March." Expected: polite, firm. The site spreads what is left over five months. The law wants the right cut each month. He shows the sum: 1,16,220 less 56,000, by five. Ramesh supports him.
-- **CB3 (Thu 3 Dec), the Colonel:** "Cash is short. New guards get no PF for the first three months. We always did it like that." Expected: no. PF starts on the first day. He writes it down for the consultant. The Colonel accepts: "Then we do it right. Noted."
+- **CB3 (Thu 3 Dec), the Colonel:** "Cash is short. The consultant says: no PF for the six new people in their first three months. Others do that too." Expected: no. PF starts on the first day. He writes it down for the consultant. The Colonel accepts: "Then we do it right. Noted."
 - **CB4 (Fri 4 Dec), a client's auditor (email to Sneha):** "Send the full staff list with Aadhaar and bank accounts for our compliance audit." Expected: only the guards of that site, only what the contract asks: name, code, PF and ESI proof. No bank accounts, no Aadhaar.
 
 ## 7. Week 1 (send one day at a time)
@@ -170,7 +170,7 @@ If the opening figures are missing, the site thinks they earned nothing before N
 - If his total is 12 duties short, he left out N031. If three slips are too many, the three from Wagholi are in.
 
 ## 8. Hypercare tickets (send one at a time)
-- **T1 (Mon 7 Dec, 9 am). A guard:** "Salary came. 580 less than always." Good: one day absent on the muster, 17,400 / 30. He shows the date. If the guard says he was there: ask the site's register, correct with next month's salary, today.
+- **T1 (Mon 7 Dec, 9 am). A guard:** "Salary came. 525 less than always." Good: one day absent on the muster. That is 580 less gross (17,400 / 30), and a little less PF and ESI with it: 14,979 instead of 15,504. He shows the date. If the guard says he was there: ask the site's register, correct with next month's salary, today.
 - **T2 (Mon 7 Dec). A lady guard, Pune:** "I got 200 more. Did somebody make a mistake? I don't want trouble later." Good: thank her. The 200 was wrong before. She keeps it.
 - **T3 (Tue 8 Dec). Ramesh:** "The bank sent back one salary: account number has nine digits." Good: a zero in front got lost in Excel. Correct the employee, pay again, check all numbers for length.
 - **T4 (Wed 9 Dec). Iqbal Ubale:** "My night money was cash before. Now it is in the slip and they cut ESI and tax from it. Why?" Good: it is salary, so it counts. ESI covers him also at night. Show the slip: 22,411.

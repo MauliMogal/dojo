@@ -72,6 +72,8 @@ def nm(sex, br):
 def add(br, job, sex, name=None, doj=None):
     E.append(dict(no=f'P{len(E) + 101:04d}', name=name or nm(sex, br), sex=sex, branch=br, job=job, rate=RATE[br, job], doj=doj or date(2017 + rnd.randrange(9), rnd.randrange(1, 13), rnd.randrange(1, 28)), dob=date(rnd.randrange(1970, 2004), rnd.randrange(1, 13), rnd.randrange(1, 28)),
                   uan=f'0{rnd.randrange(10**10, 10**11)}', ip=f'0{rnd.randrange(10**8, 10**9)}', bank=f'0{rnd.randrange(10**9, 10**10)}'))
+    if E[-1]['dob'].year > E[-1]['doj'].year - 19:
+        E[-1]['dob'] = E[-1]['dob'].replace(year=E[-1]['doj'].year - 19)
     return E[-1]
 
 
@@ -191,7 +193,7 @@ for i, e in enumerate(E):
                  'new site' if e in ghosts else ''])
 a, b = twin['name'].split()
 rows.append(['N031', f'{a[0]}. {b}', 'M', 'Pune', X['sites'][3], 'Guard', twin['rate'], '01/07/2026', '', twin['uan'], '', twin['bank'], 'night duty'])
-GONE = [('P0098', nm('M', PUNE), 'Guard', date(2026, 9, 12)), ('P0099', nm('M', BEL), 'Guard', date(2026, 10, 31))]
+GONE = [('P0098', nm('M', PUNE), 'Guard', date(2026, 9, 12)), ('P0099', nm('M', BEL), 'Guard', date(2026, 9, 30))]
 for c, n, j, d in GONE:
     rows.append([c, n, 'M', 'Pune' if c == 'P0098' else 'BGM', '', j, 17400 if c == 'P0098' else 16200, '03/02/2024', '', '', '', '', f'LEFT {d:%d-%m-%Y}'])
 X['rows'] = len(rows) - 3

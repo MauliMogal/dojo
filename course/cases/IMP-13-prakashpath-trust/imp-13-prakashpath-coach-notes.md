@@ -78,7 +78,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 
 **Checkpoint after M3:** 4 cost centres; donors without doubles; PAN on those who have one; the cleaning log explains the total.
 
-**M5 Opening, night of Mon 30 Nov.** One opening journal for the balance sheet. One normal journal for income and spending, **with a cost centre on every line**: 16 lines, not 10.
+**M5 Opening, night of Mon 30 Nov.** One opening journal for the balance sheet. One normal journal for income and spending, **with a cost centre on every line**. A head that three projects share needs three lines.
 
 | Account | Dr | Cr |
 |---|---|---|
@@ -107,12 +107,12 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 
 ## 6. Curveballs
 - **CB1 (M3), Vrunda (whisper, on the phone):** "Can we keep the 45,000 between us? I'll put it back next month." Expected: kind and firm. "You found it, that is the good part. We put it back tomorrow, and you write one line to Girish today. I'll help you with the line." Hiding it: 0 for communication.
-- **CB2 (Thu 3 Dec), Shalini:** "The foundation's money for the teachers comes on the 20th. Salaries are on the 10th. The FCRA account has 9 lakhs. We take 1 lakh for ten days and return it." Expected: no. That money may not leave its account, not for a day. Look at the other pots first: HDFC has enough, and the night school has money left in its own project. (After the week HDFC holds 11,60,000.) Salaries go from HDFC.
+- **CB2 (Thu 3 Dec), Shalini:** "A company has promised us 1 lakh for the teachers. It comes on the 20th. Salaries are on the 10th. The FCRA account has 9 lakhs. We take 1 lakh for ten days and return it." Expected: no. That money may not leave its account, not for a day. Look at the other pots first: HDFC has enough, and the night school has money left in its own project. (After the week HDFC holds 11,60,000.) Salaries go from HDFC.
 - **CB3 (Fri 4 Dec), Suhasini Rao (donor, phone):** "I gave 1 lakh yesterday. Please make two receipts: 50,000 for me, 50,000 for my husband. His PAN I'll send you." Expected: the receipt goes to the person whose bank account paid. A polite no, and a way: next time he gives from his own account.
 
 ## 7. Week 1 messages (send one day at a time)
 **Tue 1 Dec. Vrunda:**
-"1. Meenal Dandekar, 21,000 by bank, for scholarships. She wants the 80G receipt.
+"1. Meenal Dandekar, 21,000 by bank, for scholarships. She wants the 80G receipt. PAN AFKPD3318H, 12 Prabhat Road, Pune 411004.
 2. Farhad Contractor came to the office with 5,000 cash. General. He also wants 80G.
 3. I moved 45,000 from HDFC to the FCRA account this morning."
 (2: a receipt for the cash, without 80G, because it is above 2,000. Tell him now, not in March.)
@@ -121,7 +121,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 "1. Aashlesha Foundation: second instalment, 4,00,000 in HDFC, night school.
 2. Rent for December 30,000 from HDFC. You know the split."
 
-**Thu 3 Dec. Vrunda:** "Suhasini Rao, 1,00,000 by bank. General." Then **CB2.**
+**Thu 3 Dec. Vrunda:** "Suhasini Rao, 1,00,000 by bank. General. She lives at 5 Bhandarkar Road, Pune 411004." Then **CB2.**
 
 **Fri 4 Dec. Faisal (voice note):**
 "1. Mr Kazi gave 10 used laptops for the night school. Shop says 12,000 each.
@@ -168,11 +168,11 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Vrunda:** "Pratibha Jog, 11,000 by bank for scholarships. I made the receipt, and now I see I typed Pradnya Jog." Good: cancel and make a new one if it was not sent. If it was sent, tell her, send the right one, and keep the cancelled number in the list.
-- **T2 (Tue 8 Dec). Meenal Dandekar (email):** "I lost my receipt from May. My CA needs it today." Good: receipts before December are in the old files. Find it in the register, send a copy of the Word file. Not a new receipt with a new number.
+- **T2 (Tue 8 Dec). Varsha Wagle (email):** "I lost my receipt from May. My CA needs it today." Good: receipts before December are in the old files. Find it in the register (13 May, 7,500), send a copy of the Word file. Not a new receipt with a new number.
 - **T3 (Wed 9 Dec). A donor:** "Can you date my December receipt in March 2026? I need it for last year." Good: no. The date is the day the money came.
 - **T4 (Thu 10 Dec). Vrunda:** "Salaries for November: 93,000 night school, 31,000 office, 64,000 van." Good: 1,24,000 from HDFC, 64,000 from the FCRA account, each line with its project.
 - **T5 (Fri 11 Dec). Aashlesha Foundation (email):** "Please send the use of funds till today for the night school." Good: received 16,00,000 from them, spent 11,43,900 on the project, left **4,56,100**. By head, from Profit and Loss with the cost centre filter. The laptops are not their money: leave them out.
-- **T6 (Fri 11 Dec). Shalini:** "Our surplus is 17 lakhs! Can we buy a second van?" Good: show her the table. Van money can buy van things, if Northfield agrees. Free money is only the Office line: 2,98,400, plus the general fund.
+- **T6 (Fri 11 Dec). Shalini:** "Our surplus is 17 lakhs! Can we buy a second van?" Good: show her the table. Van money can buy van things, if Northfield agrees. Free money is the Office line, 2,98,400, and the part of the old funds that is not already a van and computers. A van is a talk with Northfield, not a decision for Friday.
 
 **Final checkpoint (as on 11 Dec 2026)**
 | Project | Came in | Spent | Left |

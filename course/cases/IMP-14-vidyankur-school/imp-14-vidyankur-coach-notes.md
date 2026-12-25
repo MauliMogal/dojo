@@ -174,14 +174,14 @@ Sum **1,83,000**. The two advances, 31,000, as opening credit on Tejas Jadhav (1
 | Caution Money |  | 60,000 |
 | Late Fees |  | 7,900 |
 
-- Total **54,17,365**. Money from parents this week: 1,41,400.
+- Total **54,17,365**. Money from parents this week: 1,56,600.
 - Debtors include 79,515 from the Zilla Parishad.
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Riya Phalke's mother:** "I gave a cheque in October! Why do you write that term 2 is open?" Good: calm. The cheque came back on 18 November, here is the slip. No word about it in front of the child. She can pay another way.
 - **T2 (Tue 8 Dec). Mrs Ghorpade:** "Myra is Advait's sister. Where is her 10%? And Parth in class VIII is their cousin, he should get it too." Good: Myra yes, 900 off term 3 with a credit note. Parth no: a cousin is not a brother. The principal says from this term on, not for the past. Change Myra's category, or term 1 next year is wrong again.
 - **T3 (Wed 9 Dec). Gaikwad:** "Saanvi Kadam's father is here with 15,200 cash for term 2. Do I add the late fee? And he says the receipt still shows 15,200 due." Good: no late fee, today is day 60 and the rule says more than 60. The 15,200 on the receipt is term 3, due tomorrow. Same number, other bill. Show him both.
-- **T4 (Thu 10 Dec). Vaishali:** "Diesel for the buses, 18,600, paid from the bank." Then: "Salim says Kiara moved from zone 3 to zone 1 today. New bill?" Good: enter the diesel. The bus fee changes from the next term. That is a rule: write it on the fee card.
+- **T4 (Thu 10 Dec). Vaishali:** "Diesel for the buses, 18,600, paid from the bank." Then: "Salim, our bus driver, says Kiara moved from zone 3 to zone 1 today. New bill?" Good: enter the diesel. The bus fee changes from the next term. That is a rule: write it on the fee card.
 - **T5 (Fri 11 Dec). Tanuja Lohar's father:** "We left in October. I want the leaving certificate and our deposit." Good: she owes nothing, the 12,500 in the old register was wrong. The deposit is 1,000, from Caution Money, after the principal's yes.
 - **T6 (Fri 11 Dec). Vaishali:** "Who gets the late fee today? Give me names, I'll decide." Good: term 2 is now 62 days late. Eight children, and Swara Phalke for two terms: nine times 500. Before that, ask her about Riya (cheque) and Aarav Shinde of class V (4,000 left). He makes no bill before her yes. If he finds that these are the same rules for everybody, Gaikwad's friends included, that is the point of the whole case.
 - **T7 (Fri 11 Dec). The trustee:** "One number. Dues." Good: 6,90,500 from parents, of which 1,10,000 is from terms 1 and 2. Term 3 was due yesterday. By class: V 1,69,300, VIII 2,09,850, X 3,11,350. And 79,515 from the state.

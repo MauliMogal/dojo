@@ -56,7 +56,7 @@ In their words:
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo. Each sheet also has a text copy (`imp-20-….csv`).
-1. `Trucks and balances.xlsx`: eight trucks with cost and depreciation, balances of 30 November.
+1. `Trucks and balances.xlsx`: eight trucks with cost and depreciation, balances of 30 November, parties with GSTIN.
 2. `Trip sheets 1 to 5 Dec.xlsx`: Prakash's sheet for week 1. A trip is billed on the day the truck is back.
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.
@@ -72,7 +72,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 | M3 | Parties and trucks | Customers, pump, drivers, eight trucks as assets |
 | M4 | One trip through every step | Advance, settlement, diesel, bill. Then cancelled |
 | M5 | Opening | Books as on 30 Nov, trucks match, drivers match |
-| M6 | Week 1 | Nine trips and a return load, profit by truck |
+| M6 | Week 1 | Every trip of the week, profit by truck |
 | M7 | Training and sign-off | Prakash settles a driver in three minutes |
 | M8 | Hypercare | All support requests handled |
 | M9 | Retrospective | Scored, with your checklist improved |
@@ -100,4 +100,4 @@ A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary 
 2. Time to first value: site created to the first settled trip, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about driver money, one about assets, one about reverse charge.
-5. Teach back: explain to Ghanshyambhai why a truck that is paid off can still be his worst truck.
+5. Teach back: explain to Ghanshyambhai what a truck costs him on a day when it stands still.
