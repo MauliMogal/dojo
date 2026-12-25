@@ -30,7 +30,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H3 | M-137 is M-111. He came with his brother's phone and got a new number | Members with the same name |
 | H4 | Some slips are written in kilos, when the big scale is off | Units on the slip |
 | H5 | What a member owes the shop is taken from his crop money, but only when he says yes | Shop dues and payments |
-| H6 | Money goes to the farmer's bank on Saturday for all slips till Thursday evening. Friday's slips wait a week | The payment day |
+| H6 | Money goes to the farmer's bank on Saturday. First come those with a slip of Monday or Tuesday, and those who settle the shop that day: they get all their slips. The others wait one Saturday more | The payment day |
 | H7 | The mill weighs again. Up to half a percent less is normal and stays with the company | Weight at the mill |
 | H8 | Lots are by day and crop. In November a truck came back because of stones. Nobody knew whose sacks | Lots |
 | H9 | Of 412 members about 140 sell to them in a season. 11 have died, their shares are open | How many are active |
@@ -133,7 +133,7 @@ Basket answers:
 | Tukaram Lomte M-117 | 43,012 |  | 43,012 |
 | Anjana Jogdande M-102 | 1,42,712 |  | 1,42,712 |
 
-  (M-111: with Friday's slip. By rule it waits a week. Shobhatai: "He needs it for a wedding." If Mauli asks for her yes in writing: good.) The others get their money next Saturday. Then **CB4.**
+  Why these five: H6. M-108, M-131, M-125, M-133 and M-129 get their money next Saturday. If Mauli asks who gets money today and why, before he pays: good. Then **CB4.**
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
 
