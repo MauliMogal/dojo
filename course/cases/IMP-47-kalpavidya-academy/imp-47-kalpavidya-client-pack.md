@@ -66,12 +66,12 @@ In their words:
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo.
-1. `imp-47-studypath.csv`: portal StudyPath, 210 rupees for a lead. 1,297 rows.
-2. `imp-47-careermela.csv`: portal CareerMela, 95 rupees for a lead. 1,468 rows.
+1. `imp-47-vidyapanthika.csv`: portal Vidyapanthika, 210 rupees for a lead. 1,297 rows.
+2. `imp-47-jivikamela.csv`: portal Jivikamela, 95 rupees for a lead. 1,468 rows.
 3. `imp-47-social-ads.csv`: the form behind the ads, about 140 rupees for a lead. 1,450 rows.
 4. `Counsellor sheets.xlsx`: six sheets, one for each counsellor, 2,229 rows. The sheet "Words" is Sirisha's: what they write and what it means. (Text copies: `imp-47-counsellor-sheets.csv`, `imp-47-words.csv`.)
 5. `imp-47-fee-register.csv`: who has paid, 177 receipts. From accounts.
-6. `imp-47-week1-studypath-4dec.csv`: the file of Friday 4 December. Don't open it before week 1.
+6. `imp-47-week1-vidyapanthika-4dec.csv`: the file of Friday 4 December. Don't open it before week 1.
 
 Keep a cleaning log: each step, how many rows before, how many after, and who said yes.
 

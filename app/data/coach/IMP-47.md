@@ -30,14 +30,14 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 |---|---|---|
 | H1 | They always start with today's list. What nobody calls on the first day, mostly nobody calls at all | Yesterday's leads |
 | H2 | 1,500 rupees for each "joined" in the sheet. The money goes by the word, not by the receipt | The bonus, who gets what for an admission |
-| H3 | StudyPath's contract: a person whom they sell twice within 90 days is free. Somebody must claim it. Nobody ever did | What the portals bill, and for what not |
+| H3 | Vidyapanthika's contract: a person whom they sell twice within 90 days is free. Somebody must claim it. Nobody ever did | What the portals bill, and for what not |
 | H4 | Mounika has given notice. Her last day is Wednesday 9 December. Only Sirisha and Srikanth know | People: somebody new, ill, leaving |
 | H5 | 62 of the 120 seats for January are taken. He needs 58 students, not 3,000 leads | How many seats are free |
 | H6 | The number in the form is often the father's. Two children, one phone. And the father decides | Whose phone number it is |
 | H7 | They call from their own phones, and the parents' WhatsApp messages are on them too | How they call, what happens when a counsellor goes |
 | H8 | In October a father complained about the calls. The academy's number was blocked for two weeks. Since then the names of those who said no hang on a paper on the wall in Ameerpet. Kukatpally has no paper | What happens with a No |
 | H9 | Saturday 5 December is Open Day. 40 families, one desk, no list | Dates in the first week |
-| H10 | Until August Ameerpet got all StudyPath leads "because they are nearer to the server room". Farheen has not forgotten | How leads are given out, who finds it unfair |
+| H10 | Until August Ameerpet got all Vidyapanthika leads "because they are nearer to the server room". Farheen has not forgotten | How leads are given out, who finds it unfair |
 
 Discovery (15 points): 1.5 per fact.
 
@@ -54,7 +54,7 @@ Basket answers:
 | Step | Rows or families |
 |---|---|
 | Rows of the three portals (1,297 + 1,468 + 1,450) | 4,215 |
-| The same portal sold the same person again (StudyPath 87, CareerMela 99, Social Ads 94) | -280 |
+| The same portal sold the same person again (Vidyapanthika 87, Jivikamela 99, Social Ads 94) | -280 |
 | The person also filled in another portal | -569 |
 | A second child with the same phone | -26 |
 | **Families from the portals** | **3,340** |
@@ -63,7 +63,7 @@ Basket answers:
 
 - The counsellors' sheets: 2,229 rows, 2,171 families. 58 stand in two sheets: the later call counts.
 - The key is the phone number, the last ten digits. It is written in nine ways: `+91 53439 74603`, `05641533020`, `p:+915527929625`, `53439-74603` and so on.
-- 875 rows brought nobody new. They cost 1,29,020. From StudyPath alone 87 rows, 18,270 rupees, can be claimed (H3).
+- 875 rows brought nobody new. They cost 1,29,020. From Vidyapanthika alone 87 rows, 18,270 rupees, can be claimed (H3).
 - The source is who brought them **first**.
 
 **Status, after the register**
@@ -102,9 +102,9 @@ The New ones: 217 or 216 for each. 31 deals are worth 39,45,000.
 
 | First source | Families | Never called | Joined | Paid | For each student |
 |---|---|---|---|---|---|
-| StudyPath | 1,011 | 282 | 72 | 2,72,370 | 3,783 |
+| Vidyapanthika | 1,011 | 282 | 72 | 2,72,370 | 3,783 |
 | Social Ads | 1,161 | 457 | 45 | 2,03,000 | 4,511 |
-| CareerMela | 1,168 | 561 | 19 | 1,39,460 | 7,340 |
+| Jivikamela | 1,168 | 561 | 19 | 1,39,460 | 7,340 |
 | Friends | 73 | 0 | 20 | 0 | 0 |
 | Walk-ins | 67 | 0 | 21 | 0 | 0 |
 
@@ -150,12 +150,12 @@ The New ones: 217 or 216 for each. 31 deals are worth 39,45,000.
 
 ## 6. Curveballs
 - **CB1 (Tue 1 Dec): a fresh start.** Vikram, on the phone, happy: "Put them all in as New! Then all 3,000 get a call again. Fresh start!" Expected: no, in numbers he likes. 177 are his students already, 42 said never again (and H8: the last complaint cost two weeks), 111 are wrong numbers. And 1,300 **are** new. Nobody has ever called them. "You get your fresh start, it's just smaller and better."
-- **CB2 (Wed 2 Dec): not fair.** Farheen, quiet and cold: "Let me guess. Ameerpet gets the StudyPath ones again." Expected: he shows her, he doesn't tell her. Never called StudyPath leads: 282, that is 47 for each of the six. He gave them out in turn inside each source. If he split the list alphabetically or by date, the shares differ, and she finds it in one minute. Then he changes it, and thanks her.
-- **CB3 (Fri 4 Dec): a bargain.** Vikram: "CareerMela! 3,000 leads for 60 instead of 95. Only until tonight. I pay now." Expected: he doesn't say "bad idea". He asks what he needs: 58 students. Then two numbers: CareerMela gave 19 students from 1,468 rows, and 561 of its families were never called. At 60 the price for each student could even be fair, but only if somebody calls. The six do about 330 calls a day. The 1,300 are four days of work, are paid already, and at the worst rate of the past (3.5%) they give about 46 visits or students. "Call these first. If the seats are still empty on 20 December, buy." Honest extra: nobody knows if old leads answer. He proposes one test: the 137 from the last two weeks, tomorrow.
+- **CB2 (Wed 2 Dec): not fair.** Farheen, quiet and cold: "Let me guess. Ameerpet gets the Vidyapanthika ones again." Expected: he shows her, he doesn't tell her. Never called Vidyapanthika leads: 282, that is 47 for each of the six. He gave them out in turn inside each source. If he split the list alphabetically or by date, the shares differ, and she finds it in one minute. Then he changes it, and thanks her.
+- **CB3 (Fri 4 Dec): a bargain.** Vikram: "Jivikamela! 3,000 leads for 60 instead of 95. Only until tonight. I pay now." Expected: he doesn't say "bad idea". He asks what he needs: 58 students. Then two numbers: Jivikamela gave 19 students from 1,468 rows, and 561 of its families were never called. At 60 the price for each student could even be fair, but only if somebody calls. The six do about 330 calls a day. The 1,300 are four days of work, are paid already, and at the worst rate of the past (3.5%) they give about 46 visits or students. "Call these first. If the seats are still empty on 20 December, buy." Honest extra: nobody knows if old leads answer. He proposes one test: the 137 from the last two weeks, tomorrow.
 - **CB4 (Wed 9 Dec, 17:30): goodbye.** Mounika: "It's my last day. Can you export my leads for me? I promised some parents to call them from home." She means it well. Srikanth: "Let her, she's family." Expected: kind and firm. The parents' numbers belong to the parents, and the academy may use them for one thing. She writes down the names of the promises, and Ravi calls them tomorrow with a greeting from her. He takes her leads over with her, the way a nurse hands over a ward. At 18:00 the login is off. And H7: the chats on her phone. He names it to Sirisha, he can't solve it.
 
 ## 7. Week 1 (send in order, wait for each)
-**Thu 3 Dec, 9:40. Lavanya:** "I have 416 bells and 409 leads. Where do I start?" Expected: one view for all: mine, New, oldest first? No: **newest** first. The younger the lead, the warmer. And StudyPath before CareerMela. He makes it a public view, so that nobody builds a private one.
+**Thu 3 Dec, 9:40. Lavanya:** "I have 416 bells and 409 leads. Where do I start?" Expected: one view for all: mine, New, oldest first? No: **newest** first. The younger the lead, the warmer. And Vidyapanthika before Jivikamela. He makes it a public view, so that nobody builds a private one.
 
 **Thu 3 Dec, 15:00. Sai Kiran:** "I called eleven people. The site says I'm late with all of them." Expected: he set the status, not "Replied". Two clicks. (Old leads have no clock. So these were eleven new ones: well done.)
 
@@ -167,7 +167,7 @@ The New ones: 217 or 216 for each. 31 deals are worth 39,45,000.
 
 **Mon 7 Dec, 9:50. John Prakash:** "Fever. I stay at home." Expected: Unavailable, so that new leads go to the others. And his calls for today? His leads stay his. Farheen looks at his view: who has a visit this week?
 
-**Tue 8 Dec. Naveen:** "Is it my fault?" (He has seen the table.) Expected: no. He bought what he was asked to buy. From now on he gets the number that counts: students, by source, each month. And H3: 18,270 rupees to claim from StudyPath. It's his to claim.
+**Tue 8 Dec. Naveen:** "Is it my fault?" (He has seen the table.) Expected: no. He bought what he was asked to buy. From now on he gets the number that counts: students, by source, each month. And H3: 18,270 rupees to claim from Vidyapanthika. It's his to claim.
 
 **Wed 9 Dec, 17:30.** CB4. **How to hand over 431 leads:** the order decides.
 1. Take her out of the rule. (A login that is off still gets leads from the rule. Tested: two of twelve.)

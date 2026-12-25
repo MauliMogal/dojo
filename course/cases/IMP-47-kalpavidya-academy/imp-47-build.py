@@ -18,7 +18,7 @@ rnd = random.Random(4747)
 X = {}
 A, Z = date(2026, 6, 1), date(2026, 11, 28)
 FEE = {'3D Animation': 145000, 'VFX': 120000, 'Game Art': 160000, 'Motion Graphics': 48000}
-PRICE = {'StudyPath': 210, 'CareerMela': 95, 'Social Ads': 140}
+PRICE = {'Vidyapanthika': 210, 'Jivikamela': 95, 'Social Ads': 140}
 C6 = ['Lavanya Addanki', 'Ravi Teja Muppala', 'Mounika Gaddam', 'Sai Kiran Bandi', 'John Prakash Yerra', 'Divya Racharla']
 LEAD_ = {'Srikanth Nalla': C6[:3], 'Farheen Sultana': C6[3:]}
 STAT = {'New': 'Open', 'No Answer': 'Ongoing', 'Interested': 'Ongoing', 'Visited': 'Ongoing', 'Joined': 'Won', 'Not Interested': 'Lost', 'Wrong Number': 'Lost', 'Do Not Call': 'Lost'}
@@ -45,7 +45,7 @@ day = lambda: A + timedelta(days=int(181 * rnd.random() ** .8))
 stamp = lambda d: datetime.combine(d, time(rnd.choices(range(24), [1, 1, 0, 0, 0, 1, 2, 3, 4, 5, 6, 6, 6, 5, 5, 6, 7, 8, 9, 10, 10, 9, 6, 3])[0], rnd.randrange(60), rnd.randrange(60)))
 FAM = []
 for i in range(3480):
-    src = rnd.choices(['StudyPath', 'CareerMela', 'Social Ads', 'Walk-in', 'Friend'], [30, 33, 33, 2, 2])[0]
+    src = rnd.choices(['Vidyapanthika', 'Jivikamela', 'Social Ads', 'Walk-in', 'Friend'], [30, 33, 33, 2, 2])[0]
     f, l = rnd.choice(F), rnd.choice(L)
     age = rnd.choices([15, 16, 17, 18, 19, 20, 21, 22, 24, 26, 29], [1, 6, 14, 18, 17, 14, 11, 8, 5, 4, 2])[0]
     m = dict(id=i, ph=phone(), first=f, last=l, age=age, area=rnd.choice(AREA), course=rnd.choices(list(FEE), [38, 26, 22, 14])[0], src=src, t=stamp(day()), rows=[], sib='')
@@ -65,8 +65,8 @@ for m in FAM:
     m['rows'] = [r for r in m['rows'] if r[1].date() <= Z]
 
 # ---------------------------------------------------------------- what the counsellors did with them
-P_CALL = {'StudyPath': .74, 'CareerMela': .52, 'Social Ads': .60, 'Walk-in': 1, 'Friend': 1}
-GOOD = {'StudyPath': 1.0, 'CareerMela': .16, 'Social Ads': .55, 'Walk-in': 3.2, 'Friend': 3.6}
+P_CALL = {'Vidyapanthika': .74, 'Jivikamela': .52, 'Social Ads': .60, 'Walk-in': 1, 'Friend': 1}
+GOOD = {'Vidyapanthika': 1.0, 'Jivikamela': .16, 'Social Ads': .55, 'Walk-in': 3.2, 'Friend': 3.6}
 for m in FAM:
     m['called'] = rnd.random() < P_CALL[m['src']]
     m['st'], m['why'], m['who'] = 'New', '', ''
@@ -105,10 +105,10 @@ ROWS = {s: sorted([(t, m, n, c) for m in FAM for (src, t, n, c) in m['rows'] if 
 SP = {'3D Animation': 'Diploma in 3D Animation', 'VFX': 'VFX & Compositing', 'Game Art': 'Game Art and Design', 'Motion Graphics': 'Motion Graphics (Short)'}
 CM = {'3D Animation': ['ANIMATION', '3D', '3D ANIMATION'], 'VFX': ['VFX', 'VFX COURSE'], 'Game Art': ['GAMING', 'GAME DESIGN'], 'Motion Graphics': ['MOTION GRAPHICS', 'EDITING']}
 AD = {'3D Animation': 'animation', 'VFX': 'vfx', 'Game Art': 'game_art', 'Motion Graphics': 'motion_graphics'}
-out = [['Lead ID', 'Received', 'Student', 'Mobile', 'Email', 'Course', 'City', 'Age']] + [[f'SP{70001 + i}', f'{t:%Y-%m-%dT%H:%M:%S}', f'{n} {m["last"]}', f'+91 {m["ph"][:5]} {m["ph"][5:]}', m['mail'], SP[c], m['area'], m['age']] for i, (t, m, n, c) in enumerate(ROWS['StudyPath'])]
-write_csv(os.path.join(OUT, 'imp-47-studypath.csv'), plain(out))
-out = [['DATE', 'NAME', 'MOBILE', 'COURSE OF INTEREST', 'PLACE']] + [[f'{t:%d/%m/%Y %H:%M}', f'{n} {m["last"]}'.upper(), f'0{m["ph"]}', rnd.choice(CM[c]), m['area'].upper()] for t, m, n, c in ROWS['CareerMela']]
-write_csv(os.path.join(OUT, 'imp-47-careermela.csv'), plain(out))
+out = [['Lead ID', 'Received', 'Student', 'Mobile', 'Email', 'Course', 'City', 'Age']] + [[f'SP{70001 + i}', f'{t:%Y-%m-%dT%H:%M:%S}', f'{n} {m["last"]}', f'+91 {m["ph"][:5]} {m["ph"][5:]}', m['mail'], SP[c], m['area'], m['age']] for i, (t, m, n, c) in enumerate(ROWS['Vidyapanthika'])]
+write_csv(os.path.join(OUT, 'imp-47-vidyapanthika.csv'), plain(out))
+out = [['DATE', 'NAME', 'MOBILE', 'COURSE OF INTEREST', 'PLACE']] + [[f'{t:%d/%m/%Y %H:%M}', f'{n} {m["last"]}'.upper(), f'0{m["ph"]}', rnd.choice(CM[c]), m['area'].upper()] for t, m, n, c in ROWS['Jivikamela']]
+write_csv(os.path.join(OUT, 'imp-47-jivikamela.csv'), plain(out))
 out = [['created_time', 'full_name', 'phone_number', 'email', 'which_course', 'your_age']] + [[f'{t:%Y-%m-%dT%H:%M:%S}+05:30', f'{n} {m["last"]}', f'p:+91{m["ph"]}', m['mail'], AD[c], m['age']] for t, m, n, c in ROWS['Social Ads']]
 write_csv(os.path.join(OUT, 'imp-47-social-ads.csv'), plain(out))
 
@@ -164,7 +164,7 @@ X['reg'], X['reg_missed'], X['false'] = len(REG), sum('old' in m for m in REG), 
 c_ = [m for m in FAM if m['called'] and m['src'] in PRICE]
 good = lambda M: sum(m['st'] in ('Joined', 'Visited') for m in M)
 X['fast'] = [(k, len(q), good(q), round(100 * good(q) / len(q), 1)) for k, q in (('0-1', [m for m in c_ if m['delay'] <= 1]), ('2-3', [m for m in c_ if 2 <= m['delay'] <= 3]), ('4+', [m for m in c_ if m['delay'] >= 4]))]
-X['minor'] = sum(m['age'] < 18 for m in FAM if m['source'] in ('StudyPath', 'Social Ads') and m['st'] not in ('Not Interested', 'Wrong Number', 'Do Not Call', 'Joined'))
+X['minor'] = sum(m['age'] < 18 for m in FAM if m['source'] in ('Vidyapanthika', 'Social Ads') and m['st'] not in ('Not Interested', 'Wrong Number', 'Do Not Call', 'Joined'))
 VIS = [m for m in FAM if m['st'] == 'Visited']
 X['visited'], X['visited_fee'] = len(VIS), sum(FEE[m['course']] for m in VIS)
 X['vis_course'] = Counter(m['course'] for m in VIS)
@@ -185,9 +185,9 @@ for m in FAM:
     for i, q in enumerate(r):
         if any(q[0] == o[0] and q[2] == o[2] for o in r[:i]):
             X['twice'][q[0]] += 1
-X['twice_sp'] = X['twice']['StudyPath'] * PRICE['StudyPath']
+X['twice_sp'] = X['twice']['Vidyapanthika'] * PRICE['Vidyapanthika']
 
-# ---------------------------------------------------------------- week 1: Friday's file from StudyPath, 62 rows
+# ---------------------------------------------------------------- week 1: Friday's file from Vidyapanthika, 62 rows
 rw = random.Random(474747)
 known = [('Do Not Call', 2), ('Joined', 1), ('Not Interested', 3), ('Interested', 2), ('No Answer', 2), ('New', 2)]
 KN = [m for st, n in known for m in rw.sample([m for m in FAM if m['st'] == st and m['rows'] and not m['sib'] and m not in FALSE], n)]
@@ -209,7 +209,7 @@ t = datetime(2026, 12, 3, 10, 4)
 for i, (p, f, l, c, a, g) in enumerate(line):
     t += timedelta(minutes=rw.randrange(3, 38), seconds=rw.randrange(60))
     day4.append([f'SP{71401 + i}', f'{t:%Y-%m-%dT%H:%M:%S}', f'{f} {l}', f'+91 {p[:5]} {p[5:]}', f'{f}.{l}@mail.example'.lower(), SP[c], a, g])
-write_csv(os.path.join(OUT, 'imp-47-week1-studypath-4dec.csv'), plain(day4))
+write_csv(os.path.join(OUT, 'imp-47-week1-vidyapanthika-4dec.csv'), plain(day4))
 X['fri_rows'], X['fri_new'], X['fri_known'], X['fri_dbl'] = len(day4) - 1, len(FR), len(KN), len(dbl)
 X['kn'] = [(m['st'], m['first'] + ' ' + m['last'], m['ph']) for m in KN]
 
@@ -239,10 +239,10 @@ if __name__ == '__main__':
     for k, v in X.items():
         print(k, dict(v) if isinstance(v, Counter) else v)
     n = inr
-    F_ = dict(rows=n(X['rows_all']), all_rows=n(X['rows_all'] + X['sheet_rows']), fam=f'**{n(X["families"])}**', portal=f'**{n(X["portal_fam"])}**', again=n(X['again']), again_money=n(X['again_money']), twice=f'(StudyPath {X["twice"]["StudyPath"]}, CareerMela {X["twice"]["CareerMela"]}, Social Ads {X["twice"]["Social Ads"]})', twice_all=f'-{sum(X["twice"].values())}', other=f'-{X["again"] - sum(X["twice"].values()) - X["sib"]}', sib=f'-{X["sib"]}', claim=n(X['twice_sp']),
+    F_ = dict(rows=n(X['rows_all']), all_rows=n(X['rows_all'] + X['sheet_rows']), fam=f'**{n(X["families"])}**', portal=f'**{n(X["portal_fam"])}**', again=n(X['again']), again_money=n(X['again_money']), twice=f'(Vidyapanthika {X["twice"]["Vidyapanthika"]}, Jivikamela {X["twice"]["Jivikamela"]}, Social Ads {X["twice"]["Social Ads"]})', twice_all=f'-{sum(X["twice"].values())}', other=f'-{X["again"] - sum(X["twice"].values()) - X["sib"]}', sib=f'-{X["sib"]}', claim=n(X['twice_sp']),
               touched=f'{n(X["sheet_rows"])} rows, {n(sum(m["touched"] for m in FAM))} families', two=f'{len(TWO)} stand in two sheets', walk=f'Walk-ins {X["by_src"]["Walk-in"]} and friends {X["by_src"]["Friend"]}', new=f'| {n(X["never"])} | Open |', noans=f'| {X["status"]["No Answer"]} | Ongoing |', inter=f'| {X["status"]["Interested"]} | Ongoing |', visited=f'| {X["visited"]} | Ongoing, become deals |', joined=f'| {X["status"]["Joined"]} | Won |', notint=f'| {X["status"]["Not Interested"]} | Lost (No Interest', wrong=f'| {X["status"]["Wrong Number"]} | Lost |', dnc=f'| {X["status"]["Do Not Call"]} | Lost |',
               missed=f'**{X["reg_missed"]} students stand in no sheet as joined**', false=f'**{X["false"]} "joined" have no receipt.**', minor=f'{X["minor"]} open leads are younger than 18', open_=f'Open: {n(X["open"])} families. Closed: {X["closed"]}', leads=f'**{n(X["leads_open"])}**', fee=n(X['visited_fee']), paid_all=n(X['paid_all']), never_money=f'**{n(X["never_money"])}**', team=f'the {n(X["team"]["Farheen Sultana"])} of her team',
-              hers=f'She had {X["hers"]} ({X["mou"]} and Friday\'s {X["fri_each"]})', crm_all=f'{n(X["crm_all"])} leads', after=n(X['leads_after']), fri=f'{X["fri_rows"]} rows. {X["fri_new"]} are new families, {X["fri_known"]} are known, {X["fri_dbl"]} stand in the file twice', seats=f'He needs {X["seats"]} students', could=f'about {X["could"]} visits', sp_each=f'StudyPath leads: {X["new_src"]["StudyPath"]}, that is {X["new_src"]["StudyPath"] // 6} for each of the six',
+              hers=f'She had {X["hers"]} ({X["mou"]} and Friday\'s {X["fri_each"]})', crm_all=f'{n(X["crm_all"])} leads', after=n(X['leads_after']), fri=f'{X["fri_rows"]} rows. {X["fri_new"]} are new families, {X["fri_known"]} are known, {X["fri_dbl"]} stand in the file twice', seats=f'He needs {X["seats"]} students', could=f'about {X["could"]} visits', sp_each=f'Vidyapanthika leads: {X["new_src"]["Vidyapanthika"]}, that is {X["new_src"]["Vidyapanthika"] // 6} for each of the six',
               fast=f'{X["fast"][0][2]} of {X["fast"][0][1]} ({X["fast"][0][3]}%)', mid=f'{X["fast"][1][2]} of {X["fast"][1][1]} ({X["fast"][1][3]}%)', slow=f'{X["fast"][2][2]} of {X["fast"][2][1]} ({X["fast"][2][3]}%)', recent=f'the {sum(m["st"] == "New" and m["t"].date() >= date(2026, 11, 15) for m in FAM)} from the last two weeks')
     for s_ in PRICE:
         F_[f'src_{s_}'] = f'| {s_} | {n(X["by_src"][s_])} | {X["new_src"][s_]} | {X["join_src"][s_]} | {n(X["paid"][s_])} | {n(X["cost"][s_])} |'
@@ -254,4 +254,4 @@ if __name__ == '__main__':
             F_[f'after_{lab}'] = f'{lab} {X["after"][c][0]} or {X["after"][c][1]}'
     for r_, v_ in Counter(m['why'] for m in FAM if m['st'] == 'Not Interested').items():
         F_[f'why_{r_}'] = f'{r_} {v_}'
-    check_notes(('imp-47-kalpavidya-coach-notes.md', F_), ('imp-47-kalpavidya-client-pack.md', dict(sp=n(X['rows']['StudyPath']), cm=n(X['rows']['CareerMela']), ad=n(X['rows']['Social Ads']), sh=n(X['sheet_rows']), reg=X['reg'], all=n(X['rows_all']))))
+    check_notes(('imp-47-kalpavidya-coach-notes.md', F_), ('imp-47-kalpavidya-client-pack.md', dict(sp=n(X['rows']['Vidyapanthika']), cm=n(X['rows']['Jivikamela']), ad=n(X['rows']['Social Ads']), sh=n(X['sheet_rows']), reg=X['reg'], all=n(X['rows_all']))))

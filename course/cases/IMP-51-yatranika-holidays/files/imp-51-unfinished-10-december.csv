@@ -1,0 +1,212 @@
+Ticket ID,Subject,Status,Source,Product,Created,Requester,Email,Phone,Booking
+17198,Call: Flight TV-945,Pending,Phone,Tirthavali,2026-08-01 09:38,Santosh Lodha,santosh.lodha4@mail.example,5486261149,TV-945
+17436,"Bill, booking YH-1928",Pending,Email,Yatranika,2026-08-08 22:34,Harish Khandelwal,harish.khandelwal5@mail.example,5877695343,YH-1928
+17566,Call: Left behind TV-993,Pending,Phone,Tirthavali,2026-08-13 20:19,Asha Maheshwari,asha.maheshwari@mail.example,5644409313,TV-993
+17887,Call: Bill YH-1954,Pending,Phone,Yatranika,2026-08-24 14:03,Deepak Surana,deepak.surana@mail.example,5079116355,YH-1954
+18042,"Left behind, booking YH-2259",Pending,Portal,Yatranika,2026-08-29 20:20,Usha Purohit,usha.purohit@mail.example,5915593736,YH-2259
+18108,Call: Lost bag YH-2207,Pending,Phone,Yatranika,2026-09-01 14:49,Usha Lodha,usha.lodha3@mail.example,5580893741,YH-2207
+18133,"Lost bag, booking YH-2262",Pending,Email,Yatranika,2026-09-02 08:47,Suresh Purohit,suresh.purohit4@mail.example,5048371211,YH-2262
+18142,Call: Complaint TV-1068,Pending,Phone,Tirthavali,2026-09-02 13:33,Kamla Mathur,kamla.mathur3@mail.example,5229767333,TV-1068
+18475,"Hotel room, booking TV-1144",Pending,Email,Tirthavali,2026-09-13 03:41,Asha Ojha,asha.ojha3@mail.example,5663261134,TV-1144
+18494,"Bill, booking YH-2198",Pending,Email,Yatranika,2026-09-13 16:42,Yogesh Ojha,yogesh.ojha4@mail.example,5500641314,YH-2198
+18576,Call: Complaint TV-1088,Pending,Phone,Tirthavali,2026-09-16 10:19,Yogesh Gehlot,yogesh.gehlot4@mail.example,5225116417,TV-1088
+18787,Call: Complaint YH-2385,Pending,Phone,Yatranika,2026-09-23 10:25,Sharda Khandelwal,sharda.khandelwal2@mail.example,5439609018,YH-2385
+18857,"Lost bag, booking TV-1257",Pending,Portal,Tirthavali,2026-09-25 17:34,Maya Sharma,maya.sharma2@mail.example,5244641765,TV-1257
+19202,"Pick up, booking YH-3210",Pending,Email,Yatranika,2026-10-06 10:06,Asha Bohra,asha.bohra3@mail.example,5300700258,YH-3210
+19335,Call: Date change YH-2797,Pending,Phone,Yatranika,2026-10-10 14:38,Suresh Kothari,suresh.kothari5@mail.example,5112037612,YH-2797
+19484,"Bill, booking YH-2331",Waiting on Third Party,Email,Yatranika,2026-10-15 13:18,Jagdish Vyas,jagdish.vyas2@mail.example,5579921142,YH-2331
+19501,Call: Lost thing YH-2579,Open,Phone,Yatranika,2026-10-16 10:42,Geeta Ojha,geeta.ojha2@mail.example,5648079116,YH-2579
+19604,"Not well, booking YH-2794",Pending,Email,Yatranika,2026-10-19 07:07,Suresh Agarwal,suresh.agarwal4@mail.example,5369442742,YH-2794
+19644,"Bill, booking TV-1332",Pending,Email,Tirthavali,2026-10-20 08:02,Gopal Agarwal,gopal.agarwal3@mail.example,5209968874,TV-1332
+19717,"Lost thing, booking YH-2404",Waiting on Third Party,Email,Yatranika,2026-10-22 16:57,Seema Khandelwal,seema.khandelwal7@mail.example,5337899343,YH-2404
+19760,Call: Bill TV-1262,Pending,Phone,Tirthavali,2026-10-23 19:56,Tarun Joshi,tarun.joshi7@mail.example,5706929724,TV-1262
+19850,Call: Flight TV-1407,Pending,Phone,Tirthavali,2026-10-26 20:05,Usha Pareek,usha.pareek3@mail.example,5678398579,TV-1407
+19908,Call: Complaint YH-2605,Waiting on Third Party,Phone,Yatranika,2026-10-29 15:35,Kamla Lodha,kamla.lodha4@mail.example,5345387689,YH-2605
+19913,Call: Lost thing TV-1265,Pending,Phone,Tirthavali,2026-10-29 16:53,Kamla Lodha,kamla.lodha3@mail.example,5707732258,TV-1265
+19997,Call: Refund TV-1429,Pending,Phone,Tirthavali,2026-11-01 17:52,Vimal Mundhra,vimal.mundhra5@mail.example,5004331767,TV-1429
+20042,"Papers, booking YH-3089",Pending,Email,Yatranika,2026-11-03 11:33,Mohan Bhandari,mohan.bhandari3@mail.example,5594695344,YH-3089
+20049,Call: Room YH-3152,Pending,Phone,Yatranika,2026-11-03 17:03,Seema Rathi,seema.rathi4@mail.example,5140223173,YH-3152
+20061,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-04 02:00,Automatic reply,noreply5@promo.example,,
+20062,Grow your travel business 10x,Open,Email,Yatranika,2026-11-04 04:00,Grow your travel business 10x,news32@sales.example,,
+20069,"Lost bag, booking YH-2897",Pending,Portal,Yatranika,2026-11-04 09:52,Nirmala Lodha,nirmala.lodha8@mail.example,5259495484,YH-2897
+20082,Call: Bill TV-1261,Pending,Phone,Tirthavali,2026-11-04 17:02,Seema Vyas,seema.vyas2@mail.example,5429084770,TV-1261
+20093,Invoice 88213 attached,Open,Email,Tirthavali,2026-11-05 04:00,Invoice 88213 attached,news27@post.example,,
+20153,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-07 00:00,Automatic reply,noreply8@promo.example,,
+20154,Call: Lost bag TV-1484,Pending,Phone,Tirthavali,2026-11-07 06:46,Yogesh Rathi,yogesh.rathi2@mail.example,5733711309,TV-1484
+20178,Out of office,Open,Email,Yatranika,2026-11-07 20:00,Out of office,noreply22@sales.example,,
+20197,Call: Papers TV-1559,Pending,Phone,Tirthavali,2026-11-08 11:54,Rekha Lodha,rekha.lodha6@mail.example,5408224095,TV-1559
+20199,Automatic reply: Your booking,Open,Email,Tirthavali,2026-11-08 13:00,Automatic reply,noreply3@post.example,,
+20218,"Hotel room, booking TV-1472",Pending,Portal,Tirthavali,2026-11-09 07:34,Suman Solanki,suman.solanki4@mail.example,5281172254,TV-1472
+20230,Call: Date change TV-1550,Pending,Phone,Tirthavali,2026-11-09 14:45,Sharda Dave,sharda.dave7@mail.example,5928437660,TV-1550
+20231,Call: Lost thing YH-2837,Open,Phone,Yatranika,2026-11-09 15:08,Harish Sharma,harish.sharma2@mail.example,5827664709,YH-2837
+20246,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-09 21:00,Automatic reply,noreply10@promo.example,,
+20274,Out of office,Open,Email,Yatranika,2026-11-11 01:00,Out of office,noreply25@sales.example,,
+20287,Call: Thanks TV-1301,Pending,Phone,Tirthavali,2026-11-11 19:47,Maya Toshniwal,maya.toshniwal6@mail.example,5718256455,TV-1301
+20333,"Lost thing, booking YH-2923",Open,Email,Yatranika,2026-11-13 09:00,Nirmala Mundhra,nirmala.mundhra4@mail.example,5891252237,YH-2923
+20342,Call: Bill TV-1420,Waiting on Third Party,Phone,Tirthavali,2026-11-13 15:28,Girish Rathi,girish.rathi4@mail.example,5544604731,TV-1420
+20348,"Date change, booking YH-2978",Pending,Email,Yatranika,2026-11-13 16:51,Leela Bohra,leela.bohra4@mail.example,5014068337,YH-2978
+20364,Newsletter: hotel tech today,Open,Email,Tirthavali,2026-11-14 06:00,Newsletter,news21@promo.example,,
+20367,Newsletter: hotel tech today,Open,Email,Yatranika,2026-11-14 09:00,Newsletter,news13@promo.example,,
+20378,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-14 13:00,Automatic reply,noreply28@sales.example,,
+20425,Automatic reply: Your booking,Open,Email,Tirthavali,2026-11-16 08:00,Automatic reply,noreply18@promo.example,,
+20436,Call: Bill TV-1359,Pending,Phone,Tirthavali,2026-11-16 13:54,Bina Vyas,bina.vyas3@mail.example,5150059557,TV-1359
+20438,Newsletter: hotel tech today,Open,Email,Yatranika,2026-11-16 15:00,Newsletter,news2@promo.example,,
+20454,Newsletter: hotel tech today,Open,Email,Tirthavali,2026-11-16 21:00,Newsletter,news36@post.example,,
+20455,Call: Lost thing YH-2867,Pending,Phone,Yatranika,2026-11-16 21:19,Vimal Joshi,vimal.joshi2@mail.example,5248896759,YH-2867
+20464,Newsletter: hotel tech today,Open,Email,Yatranika,2026-11-17 10:00,Newsletter,news31@post.example,,
+20467,Call: Seat YH-3166,Pending,Phone,Yatranika,2026-11-17 11:54,Seema Mathur,seema.mathur4@mail.example,5154011791,YH-3166
+20473,"Bill, booking YH-2888",Pending,Portal,Yatranika,2026-11-17 13:19,Girish Bhandari,girish.bhandari3@mail.example,5945860623,YH-2888
+20484,Call: Lost thing YH-2964,Waiting on Third Party,Phone,Yatranika,2026-11-17 19:54,Harish Lodha,harish.lodha7@mail.example,5091188795,YH-2964
+20492,Invoice 88213 attached,Open,Email,Yatranika,2026-11-18 06:00,Invoice 88213 attached,news17@post.example,,
+20524,"Not well, booking YH-3010",Pending,Email,Yatranika,2026-11-19 07:28,Ashok Solanki,ashok.solanki2@mail.example,5406778557,YH-3010
+20542,"Lost thing, booking YH-2910",Pending,Portal,Yatranika,2026-11-19 21:40,Bharat Rathi,bharat.rathi6@mail.example,5984056176,YH-2910
+20555,Call: Bill TV-1528,Open,Phone,Tirthavali,2026-11-20 13:05,Gopal Agarwal,gopal.agarwal4@mail.example,5535480729,TV-1528
+20558,Call: Bill TV-1465,Waiting on Third Party,Phone,Tirthavali,2026-11-20 14:53,Nirmala Solanki,nirmala.solanki5@mail.example,5871873701,TV-1465
+20605,"Payment, booking TV-1624",Pending,Email,Tirthavali,2026-11-21 23:51,Hemant Panwar,hemant.panwar@mail.example,5943334802,TV-1624
+20607,You have won,Open,Email,Tirthavali,2026-11-22 04:00,You have won,news9@sales.example,,
+20617,"Lost thing, booking YH-2718",Pending,Email,Yatranika,2026-11-22 11:50,Prem Kothari,prem.kothari2@mail.example,5982378027,YH-2718
+20637,Call: Room YH-3280,Pending,Phone,Yatranika,2026-11-22 20:21,Anil Sharma,anil.sharma5@mail.example,5320931740,YH-3280
+20662,Call: Seat YH-3544,Pending,Phone,Yatranika,2026-11-23 17:01,Asha Ojha,asha.ojha9@mail.example,5174440984,YH-3544
+20670,Grow your travel business 10x,Open,Email,Yatranika,2026-11-24 06:00,Grow your travel business 10x,news1@post.example,,
+20684,Call: Complaint YH-2975,Pending,Phone,Yatranika,2026-11-24 11:50,Ganesh Purohit,ganesh.purohit5@mail.example,5875765916,YH-2975
+20690,Automatic reply: Your booking,Open,Email,Tirthavali,2026-11-24 14:00,Automatic reply,noreply6@post.example,,
+20706,Out of office,Open,Email,Yatranika,2026-11-24 22:00,Out of office,noreply11@promo.example,,
+20710,Out of office,Open,Email,Yatranika,2026-11-25 06:00,Out of office,noreply4@post.example,,
+20719,You have won,Open,Email,Yatranika,2026-11-25 12:00,You have won,news14@sales.example,,
+20722,Call: Lost thing TV-1419,Pending,Phone,Tirthavali,2026-11-25 13:20,Jagdish Mundhra,jagdish.mundhra2@mail.example,5173160177,TV-1419
+20724,Call: Papers TV-1661,Pending,Phone,Tirthavali,2026-11-25 13:39,Mohan Maheshwari,mohan.maheshwari5@mail.example,5406257897,TV-1661
+20728,Call: Refund TV-1522,Open,Phone,Tirthavali,2026-11-25 15:32,Lata Bhandari,lata.bhandari4@mail.example,5469591175,TV-1522
+20737,"Refund, booking YH-2850",Pending,Portal,Yatranika,2026-11-25 20:57,Mohan Lodha,mohan.lodha3@mail.example,5154827223,YH-2850
+20741,"Lost bag, booking YH-3076",Pending,Portal,Yatranika,2026-11-26 00:43,Pushpa Vyas,pushpa.vyas4@mail.example,5451462139,YH-3076
+20742,Out of office,Open,Email,Yatranika,2026-11-26 02:00,Out of office,noreply29@promo.example,,
+20747,"Lost bag, booking YH-3040",Pending,Email,Yatranika,2026-11-26 08:27,Pushpa Pareek,pushpa.pareek2@mail.example,5326113263,YH-3040
+20750,"Lost thing, booking YH-2847",Pending,Email,Yatranika,2026-11-26 09:20,Sharda Bhandari,sharda.bhandari3@mail.example,5858865294,YH-2847
+20754,"Payment, booking YH-3181",Waiting on Third Party,Email,Yatranika,2026-11-26 12:32,Deepak Maheshwari,deepak.maheshwari5@mail.example,5715745714,YH-3181
+20756,"Refund, booking YH-3012",Pending,Email,Yatranika,2026-11-26 13:19,Tarun Lodha,tarun.lodha3@mail.example,5163902545,YH-3012
+20759,"Lost thing, booking YH-2839",Open,Email,Yatranika,2026-11-26 14:42,Lata Surana,lata.surana4@mail.example,5125960296,YH-2839
+20763,Call: Food TV-1640,Waiting on Third Party,Phone,Tirthavali,2026-11-26 18:45,Maya Bohra,maya.bohra6@mail.example,5728888046,TV-1640
+20764,Newsletter: hotel tech today,Open,Email,Tirthavali,2026-11-26 19:00,Newsletter,news33@sales.example,,
+20774,Call: Lost thing YH-2839,Open,Phone,Yatranika,2026-11-27 00:18,Lata Surana,lata.surana4@mail.example,5125960296,YH-2839
+20775,Out of office,Open,Email,Tirthavali,2026-11-27 02:00,Out of office,noreply15@sales.example,,
+20776,Automatic reply: Your booking,Open,Email,Tirthavali,2026-11-27 05:00,Automatic reply,noreply24@post.example,,
+20780,Newsletter: hotel tech today,Open,Email,Yatranika,2026-11-27 07:00,Newsletter,news20@sales.example,,
+20781,"Food, booking YH-3332",Pending,Email,Yatranika,2026-11-27 07:01,Suresh Maheshwari,suresh.maheshwari6@mail.example,5680342949,YH-3332
+20786,"Lost thing, booking YH-3111",Pending,Email,Yatranika,2026-11-27 09:34,Jagdish Chopra,jagdish.chopra3@mail.example,5878763561,YH-3111
+20798,Call: Date change YH-3463,Open,Phone,Yatranika,2026-11-27 14:18,Ashok Surana,ashok.surana6@mail.example,5724190666,YH-3463
+20804,"Lost thing, booking YH-2982",Pending,Email,Yatranika,2026-11-27 16:10,Lata Surana,lata.surana6@mail.example,5207734184,YH-2982
+20809,"Payment, booking YH-3198",Waiting on Third Party,Email,Yatranika,2026-11-27 17:34,Hemant Khandelwal,hemant.khandelwal@mail.example,5239338196,YH-3198
+20831,"Refund, booking YH-3040",Open,Email,Yatranika,2026-11-28 11:12,Pushpa Pareek,pushpa.pareek2@mail.example,5326113263,YH-3040
+20832,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-28 12:00,Automatic reply,noreply23@promo.example,,
+20834,Call: Lost thing YH-3111,Open,Phone,Yatranika,2026-11-28 12:20,Jagdish Chopra,jagdish.chopra3@mail.example,5878763561,YH-3111
+20835,"Lost thing, booking YH-2961",Pending,Email,Yatranika,2026-11-28 13:55,Ashok Solanki,ashok.solanki2@mail.example,5406778557,YH-2961
+20837,"Lost thing, booking YH-3051",Open,Portal,Yatranika,2026-11-28 14:32,Tarun Kothari,tarun.kothari4@mail.example,5119704089,YH-3051
+20850,"Bill, booking YH-2930",Waiting on Third Party,Email,Yatranika,2026-11-28 20:52,Sharda Lodha,sharda.lodha5@mail.example,5871292561,YH-2930
+20852,Call: Lost thing YH-2982,Open,Phone,Yatranika,2026-11-28 22:05,Lata Surana,lata.surana6@mail.example,5207734184,YH-2982
+20856,Call: Lost thing YH-2961,Open,Phone,Yatranika,2026-11-29 02:58,Ashok Solanki,ashok.solanki2@mail.example,5406778557,YH-2961
+20857,Out of office,Open,Email,Yatranika,2026-11-29 06:00,Out of office,noreply34@post.example,,
+20866,"Papers, booking YH-3415",Pending,Email,Yatranika,2026-11-29 11:53,Lata Maheshwari,lata.maheshwari4@mail.example,5781508999,YH-3415
+20871,You have won,Open,Email,Yatranika,2026-11-29 14:00,You have won,news19@post.example,,
+20873,Call: Refund TV-1562,Waiting on Third Party,Phone,Tirthavali,2026-11-29 15:01,Bina Maheshwari,bina.maheshwari7@mail.example,5902710720,TV-1562
+20881,You have won,Open,Email,Tirthavali,2026-11-29 21:00,You have won,news30@sales.example,,
+20890,Call: Papers TV-1712,Open,Phone,Tirthavali,2026-11-30 00:37,Rekha Bohra,rekha.bohra2@mail.example,5045709522,TV-1712
+20896,Call: Food TV-1767,Waiting on Third Party,Phone,Tirthavali,2026-11-30 09:17,Vimal Purohit,vimal.purohit3@mail.example,5316830137,TV-1767
+20900,"Complaint, booking YH-3001",Open,Email,Yatranika,2026-11-30 12:10,Girish Mathur,girish.mathur4@mail.example,5630319051,YH-3001
+20903,Call: Refund TV-1440,Waiting on Third Party,Phone,Tirthavali,2026-11-30 13:23,Bina Tak,bina.tak6@mail.example,5136816033,TV-1440
+20908,Call: Food YH-3331,Open,Phone,Yatranika,2026-11-30 17:38,Suman Chopra,suman.chopra4@mail.example,5405335113,YH-3331
+20910,Call: Lost thing TV-1611,Waiting on Third Party,Phone,Tirthavali,2026-11-30 18:48,Naresh Bhandari,naresh.bhandari6@mail.example,5998150769,TV-1611
+20912,Automatic reply: Your booking,Open,Email,Yatranika,2026-11-30 19:00,Automatic reply,noreply35@promo.example,,
+20913,Call: Papers YH-3320,Open,Phone,Yatranika,2026-11-30 19:31,Sharda Kothari,sharda.kothari6@mail.example,5630870602,YH-3320
+20916,"Payment, booking YH-3306",Pending,Email,Yatranika,2026-11-30 19:45,Naresh Kothari,naresh.kothari8@mail.example,5295011691,YH-3306
+20919,You have won,Open,Email,Yatranika,2026-12-01 00:00,You have won,news7@post.example,,
+20927,"Date change, booking YH-3252",Open,Email,Yatranika,2026-12-01 11:22,Kusum Pareek,kusum.pareek3@mail.example,5042517457,YH-3252
+20928,"Date change, booking YH-3512",Open,Portal,Yatranika,2026-12-01 12:23,Manju Lodha,manju.lodha4@mail.example,5943332222,YH-3512
+20938,"Complaint, booking YH-2840",Pending,Email,Yatranika,2026-12-01 18:35,Santosh Maheshwari,santosh.maheshwari5@mail.example,5707871271,YH-2840
+20959,Call: Refund TV-1488,Open,Phone,Tirthavali,2026-12-02 14:35,Bharat Toshniwal,bharat.toshniwal2@mail.example,5786980197,TV-1488
+20962,"Pick up, booking YH-3203",Pending,Email,Yatranika,2026-12-02 17:55,Suman Tak,suman.tak3@mail.example,5369451475,YH-3203
+20964,"Date change, booking YH-3200",Pending,Email,Yatranika,2026-12-02 18:21,Manju Khandelwal,manju.khandelwal4@mail.example,5154770332,YH-3200
+20971,Call: Complaint TV-1543,Waiting on Third Party,Phone,Tirthavali,2026-12-02 21:18,Tarun Agarwal,tarun.agarwal6@mail.example,5278683246,TV-1543
+20974,Out of office,Open,Email,Yatranika,2026-12-03 00:00,Out of office,noreply26@sales.example,,
+20975,"Papers, booking YH-3266",Pending,Portal,Yatranika,2026-12-03 00:51,Girish Gehlot,girish.gehlot5@mail.example,5342943007,YH-3266
+20990,Call: Pick up YH-3203,Open,Phone,Yatranika,2026-12-03 15:53,Suman Tak,suman.tak3@mail.example,5369451475,YH-3203
+20991,"Food, booking YH-3552",Open,Email,Yatranika,2026-12-03 16:35,Vimal Gehlot,vimal.gehlot9@mail.example,5570255675,YH-3552
+21001,"Complaint, booking YH-2880",Waiting on Third Party,Email,Yatranika,2026-12-03 21:04,Ashok Chopra,ashok.chopra6@mail.example,5885855191,YH-2880
+21010,Call: Lost thing YH-3059,Pending,Phone,Yatranika,2026-12-04 10:58,Mohan Tak,mohan.tak5@mail.example,5541645119,YH-3059
+21013,Call: Refund YH-3031,Open,Phone,Yatranika,2026-12-04 11:38,Suman Khandelwal,suman.khandelwal4@mail.example,5978911196,YH-3031
+21015,"Lost thing, booking YH-3114",Pending,Email,Yatranika,2026-12-04 11:55,Nirmala Sharma,nirmala.sharma5@mail.example,5030020930,YH-3114
+21016,Call: Payment TV-1731,Pending,Phone,Tirthavali,2026-12-04 12:52,Geeta Bohra,geeta.bohra6@mail.example,5966205012,TV-1731
+21019,Call: Lost thing TV-1646,Open,Phone,Tirthavali,2026-12-04 13:39,Mohan Bohra,mohan.bohra8@mail.example,5512722011,TV-1646
+21021,"Refund, booking YH-2878",Open,Email,Yatranika,2026-12-04 14:45,Naresh Tak,naresh.tak9@mail.example,5302026890,YH-2878
+21024,Call: Complaint YH-2814,Pending,Phone,Yatranika,2026-12-04 17:02,Sharda Rathi,sharda.rathi3@mail.example,5025569663,YH-2814
+21026,Call: Refund YH-2878,Open,Phone,Yatranika,2026-12-04 17:45,Naresh Tak,naresh.tak9@mail.example,5302026890,YH-2878
+21035,Call: Refund YH-3199,Pending,Phone,Yatranika,2026-12-05 09:09,Asha Rathi,asha.rathi4@mail.example,5892655610,YH-3199
+21036,"Refund, booking YH-3003",Open,Email,Yatranika,2026-12-05 09:49,Kusum Panwar,kusum.panwar6@mail.example,5498327906,YH-3003
+21046,"Complaint, booking YH-3190",Waiting on Third Party,Email,Yatranika,2026-12-05 13:44,Geeta Solanki,geeta.solanki6@mail.example,5393449995,YH-3190
+21049,"Room, booking YH-3344",Open,Email,Yatranika,2026-12-05 15:19,Deepak Maheshwari,deepak.maheshwari6@mail.example,5444405156,YH-3344
+21052,Call: Seat YH-3255,Open,Phone,Yatranika,2026-12-05 17:29,Girish Mathur,girish.mathur5@mail.example,5928438008,YH-3255
+21054,"Pick up, booking TV-1856",Pending,Email,Tirthavali,2026-12-05 19:24,Hemant Mathur,hemant.mathur6@mail.example,5046790376,TV-1856
+21056,"Payment, booking YH-3588",Waiting on Third Party,Portal,Yatranika,2026-12-05 20:55,Bina Chopra,bina.chopra5@mail.example,5370297681,YH-3588
+21057,Call: Lost thing TV-1524,Waiting on Third Party,Phone,Tirthavali,2026-12-05 21:15,Bina Sharma,bina.sharma@mail.example,5260635450,TV-1524
+21058,"Room, booking YH-3318",Open,Email,Yatranika,2026-12-05 21:59,Suresh Pareek,suresh.pareek8@mail.example,5837007433,YH-3318
+21061,Call: Room YH-3344,Open,Phone,Yatranika,2026-12-05 23:00,Deepak Maheshwari,deepak.maheshwari6@mail.example,5444405156,YH-3344
+21065,"Hotel room, booking YH-3209",Waiting on Third Party,Email,Yatranika,2026-12-06 08:17,Kamla Agarwal,kamla.agarwal3@mail.example,5162334764,YH-3209
+21066,"Refund, booking YH-2872",Open,Email,Yatranika,2026-12-06 08:22,Radha Joshi,radha.joshi3@mail.example,5694451203,YH-2872
+21067,Call: Payment TV-1822,Open,Phone,Tirthavali,2026-12-06 09:09,Harish Lodha,harish.lodha8@mail.example,5982437834,TV-1822
+21068,"Food, booking TV-1774",Pending,Email,Tirthavali,2026-12-06 09:14,Ganesh Tak,ganesh.tak@mail.example,5214621010,TV-1774
+21071,Call: Refund YH-3130,Open,Phone,Yatranika,2026-12-06 13:26,Girish Bohra,girish.bohra5@mail.example,5676418866,YH-3130
+21072,Call: Lost thing TV-1455,Pending,Phone,Tirthavali,2026-12-06 13:31,Pushpa Toshniwal,pushpa.toshniwal4@mail.example,5790131350,TV-1455
+21074,"Seat, booking YH-3453",Waiting on Third Party,Email,Yatranika,2026-12-06 14:41,Rekha Pareek,rekha.pareek4@mail.example,5248792471,YH-3453
+21096,Call: Refund TV-1514,Pending,Phone,Tirthavali,2026-12-07 11:10,Jagdish Ojha,jagdish.ojha7@mail.example,5691909343,TV-1514
+21103,"Complaint, booking YH-3133",Pending,Email,Yatranika,2026-12-07 15:39,Bina Chopra,bina.chopra4@mail.example,5206161213,YH-3133
+21107,Call: Complaint YH-3109,Pending,Phone,Yatranika,2026-12-07 18:37,Radha Mathur,radha.mathur2@mail.example,5316871221,YH-3109
+21110,"Seat, booking YH-3574",Pending,Email,Yatranika,2026-12-07 20:18,Maya Bohra,maya.bohra7@mail.example,5129407794,YH-3574
+21113,"Lost thing, booking TV-1645",Pending,Email,Tirthavali,2026-12-07 21:34,Rekha Khandelwal,rekha.khandelwal2@mail.example,5467279087,TV-1645
+21115,"Left behind, booking YH-3261",Pending,Email,Yatranika,2026-12-08 06:09,Tarun Toshniwal,tarun.toshniwal6@mail.example,5151765513,YH-3261
+21117,"Seat, booking YH-3297",Waiting on Third Party,Email,Yatranika,2026-12-08 09:06,Kamla Joshi,kamla.joshi3@mail.example,5529571940,YH-3297
+21118,"Lost thing, booking YH-3014",Open,Email,Yatranika,2026-12-08 09:24,Santosh Agarwal,santosh.agarwal3@mail.example,5124550191,YH-3014
+21121,"Papers, booking YH-3445",Waiting on Third Party,Email,Yatranika,2026-12-08 11:52,Radha Toshniwal,radha.toshniwal7@mail.example,5125971241,YH-3445
+21125,Call: Food TV-1685,Pending,Phone,Tirthavali,2026-12-08 14:24,Ashok Solanki,ashok.solanki4@mail.example,5766455171,TV-1685
+21127,"Complaint, booking YH-2949",Waiting on Third Party,Email,Yatranika,2026-12-08 15:39,Santosh Lodha,santosh.lodha5@mail.example,5739616826,YH-2949
+21129,"Bill, booking YH-2811",Waiting on Third Party,Email,Yatranika,2026-12-08 16:25,Suman Kothari,suman.kothari3@mail.example,5036474831,YH-2811
+21130,Call: Room TV-1683,Waiting on Third Party,Phone,Tirthavali,2026-12-08 17:53,Kamla Mundhra,kamla.mundhra7@mail.example,5424144980,TV-1683
+21131,Call: Bill YH-2996,Pending,Phone,Yatranika,2026-12-08 18:22,Jagdish Agarwal,jagdish.agarwal6@mail.example,5794923777,YH-2996
+21132,Call: Papers YH-3445,Open,Phone,Yatranika,2026-12-08 21:24,Radha Toshniwal,radha.toshniwal7@mail.example,5125971241,YH-3445
+21135,Call: Payment TV-1779,Open,Phone,Tirthavali,2026-12-08 22:42,Manju Khandelwal,manju.khandelwal6@mail.example,5482277691,TV-1779
+21136,Newsletter: hotel tech today,Open,Email,Yatranika,2026-12-09 01:00,Newsletter,news16@sales.example,,
+21137,Call: Seat YH-3297,Open,Phone,Yatranika,2026-12-09 02:06,Kamla Joshi,kamla.joshi3@mail.example,5529571940,YH-3297
+21138,"Food, booking TV-1696",Pending,Email,Tirthavali,2026-12-09 07:01,Deepak Pareek,deepak.pareek6@mail.example,5791569935,TV-1696
+21139,Out of office,Open,Email,Tirthavali,2026-12-09 08:00,Out of office,noreply0@sales.example,,
+21140,Call: Date change YH-3229,Pending,Phone,Yatranika,2026-12-09 08:44,Naresh Rathi,naresh.rathi3@mail.example,5922557963,YH-3229
+21143,"Seat, booking YH-3227",Waiting on Third Party,Email,Yatranika,2026-12-09 10:14,Gopal Toshniwal,gopal.toshniwal8@mail.example,5441203284,YH-3227
+21144,Call: Payment YH-3277,Waiting on Third Party,Phone,Yatranika,2026-12-09 10:37,Radha Chopra,radha.chopra6@mail.example,5470083325,YH-3277
+21145,Call: Pick up TV-1694,Pending,Phone,Tirthavali,2026-12-09 12:13,Manju Kothari,manju.kothari3@mail.example,5618185271,TV-1694
+21146,Call: Payment TV-1784,Waiting on Third Party,Phone,Tirthavali,2026-12-09 12:16,Manju Maheshwari,manju.maheshwari5@mail.example,5578694641,TV-1784
+21148,"Pick up, booking YH-3278",Open,Email,Yatranika,2026-12-09 14:04,Gopal Rathi,gopal.rathi6@mail.example,5572655964,YH-3278
+21150,Call: Complaint YH-2949,Open,Phone,Yatranika,2026-12-09 15:30,Santosh Lodha,santosh.lodha5@mail.example,5739616826,YH-2949
+21151,"Room, booking YH-3364",Open,Email,Yatranika,2026-12-09 15:44,Harish Agarwal,harish.agarwal6@mail.example,5973042223,YH-3364
+21152,"Bill, booking YH-3174",Open,Email,Yatranika,2026-12-09 16:09,Yogesh Bhandari,yogesh.bhandari11@mail.example,5743581849,YH-3174
+21154,"Food, booking YH-3344",Open,Email,Yatranika,2026-12-09 17:14,Deepak Maheshwari,deepak.maheshwari6@mail.example,5444405156,YH-3344
+21155,"Pick up, booking YH-3289",Pending,Email,Yatranika,2026-12-09 17:32,Pushpa Kothari,pushpa.kothari8@mail.example,5727373853,YH-3289
+21158,"Refund, booking TV-1678",Open,Portal,Tirthavali,2026-12-09 18:58,Naresh Agarwal,naresh.agarwal3@mail.example,5534821987,TV-1678
+21159,Call: Pick up YH-3289,Open,Phone,Yatranika,2026-12-09 19:32,Pushpa Kothari,pushpa.kothari8@mail.example,5727373853,YH-3289
+21161,Call: Date change YH-3224,Open,Phone,Yatranika,2026-12-09 21:49,Mohan Kothari,mohan.kothari6@mail.example,5735598014,YH-3224
+21163,"Lost bag, booking YH-3239",Pending,Email,Yatranika,2026-12-10 03:57,Rekha Dave,rekha.dave5@mail.example,5059027354,YH-3239
+21164,Grow your travel business 10x,Open,Email,Tirthavali,2026-12-10 08:00,Grow your travel business 10x,news12@promo.example,,
+21165,"Room, booking YH-3368",Waiting on Third Party,Email,Yatranika,2026-12-10 08:56,Naresh Maheshwari,naresh.maheshwari6@mail.example,5841187913,YH-3368
+21166,Call: Complaint YH-3204,Open,Phone,Yatranika,2026-12-10 09:18,Lata Dave,lata.dave9@mail.example,5982804145,YH-3204
+21167,Call: Payment TV-1723,Waiting on Third Party,Phone,Tirthavali,2026-12-10 09:52,Deepak Mundhra,deepak.mundhra3@mail.example,5948360346,TV-1723
+21168,"Complaint, booking YH-3015",Open,Email,Yatranika,2026-12-10 10:37,Nirmala Bohra,nirmala.bohra4@mail.example,5816549143,YH-3015
+21169,Call: Food YH-3600,Waiting on Third Party,Phone,Yatranika,2026-12-10 10:54,Ashok Lodha,ashok.lodha5@mail.example,5713529169,YH-3600
+21170,Call: Payment YH-3486,Pending,Phone,Yatranika,2026-12-10 11:06,Maya Ojha,maya.ojha3@mail.example,5250396439,YH-3486
+21171,"Papers, booking YH-3277",Pending,Email,Yatranika,2026-12-10 11:10,Radha Chopra,radha.chopra6@mail.example,5470083325,YH-3277
+21172,Call: Seat YH-3602,Waiting on Third Party,Phone,Yatranika,2026-12-10 12:39,Lata Maheshwari,lata.maheshwari6@mail.example,5671018711,YH-3602
+21173,Call: Seat YH-3323,Open,Phone,Yatranika,2026-12-10 13:01,Nirmala Chopra,nirmala.chopra2@mail.example,5077296946,YH-3323
+21174,"Hotel room, booking YH-3243",Waiting on Third Party,Email,Yatranika,2026-12-10 14:53,Tarun Joshi,tarun.joshi11@mail.example,5575375494,YH-3243
+21175,"Seat, booking YH-3289",Open,Email,Yatranika,2026-12-10 15:09,Pushpa Kothari,pushpa.kothari8@mail.example,5727373853,YH-3289
+21176,Call: Hotel room YH-3243,Open,Phone,Yatranika,2026-12-10 15:27,Tarun Joshi,tarun.joshi11@mail.example,5575375494,YH-3243
+21177,Call: Pick up TV-1846,Pending,Phone,Tirthavali,2026-12-10 15:34,Asha Ojha,asha.ojha8@mail.example,5168568923,TV-1846
+21178,Call: Room YH-3368,Open,Phone,Yatranika,2026-12-10 15:35,Naresh Maheshwari,naresh.maheshwari6@mail.example,5841187913,YH-3368
+21179,Call: Papers YH-3277,Open,Phone,Yatranika,2026-12-10 16:11,Radha Chopra,radha.chopra6@mail.example,5470083325,YH-3277
+21180,Call: Food TV-1799,Open,Phone,Tirthavali,2026-12-10 16:12,Deepak Dave,deepak.dave3@mail.example,5631981049,TV-1799
+21181,Call: Bus late YH-3216,Open,Phone,Yatranika,2026-12-10 16:16,Prem Kothari,prem.kothari3@mail.example,5629434024,YH-3216
+21182,Call: Room TV-1824,Open,Phone,Tirthavali,2026-12-10 16:43,Prem Rathi,prem.rathi4@mail.example,5364369074,TV-1824
+21183,Call: Room TV-1787,Open,Phone,Tirthavali,2026-12-10 17:36,Gopal Rathi,gopal.rathi8@mail.example,5783914403,TV-1787

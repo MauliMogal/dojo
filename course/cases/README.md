@@ -1,6 +1,6 @@
 # The clients
 
-50 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+51 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -87,4 +87,5 @@
 | [IMP-39 Lautan Biru Seafood Trading, Penang](IMP-39-lautan-biru) | ERPNext | Multi-currency, batches, cold-chain stock | Stretch | 12 |
 | [IMP-49 Setuvahan Consulting Engineers, Pune](IMP-49-setuvahan-engineers) | HR | Payroll that changes hands in month seven: two months beside the old vendor, two tax regimes with rent, three states, raises from October, a full and final settlement, to the rupee | Stretch | 12 |
 | [IMP-50 Urdhvagati Elevators, Ahmedabad](IMP-50-urdhvagati-elevators) | CRM | A CRM that nobody opens: find out why, take away what is in the way, find the deals that are true, move the Monday meeting into it. The owner decides if he renews | Core | 8 |
+| [IMP-51 Yatranika Holidays, Jaipur](IMP-51-yatranika-holidays) | Helpdesk | Leaving another helpdesk while the desk runs day and night: what moves and what stays, conversations, two brands, three shifts, the switch at five in the morning, and a morning of fog | Stretch | 10 |
 | [GR-K Black Belt grading (final)](GR-K-black-belt-final) | ERPNext | Unseen mixed case, solo, timed, client only | Grading | 10 |

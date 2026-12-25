@@ -1,0 +1,478 @@
+Ticket ID,Written on,From,Name,Text
+17198,2026-08-01 09:38,customer,Santosh Lodha,"Our flight is cancelled, what now?"
+17198,2026-08-01 10:28,agent,Desk 2,We are calling the tour manager
+17198,2026-08-03 06:30,agent,Desk 2,This is done from our side. Do you need anything else?
+17436,2026-08-08 22:34,customer,Harish Khandelwal,I need a bill with GST
+17436,2026-08-09 00:34,agent,Desk 6,We have asked accounts
+17436,2026-08-11 05:30,agent,Desk 6,This is done from our side. Do you need anything else?
+17566,2026-08-13 20:19,customer,Asha Maheshwari,The group has gone without us
+17566,2026-08-13 21:34,agent,Desk 5,We are calling the tour manager
+17566,2026-08-15 11:20,agent,Desk 5,This is done from our side. Do you need anything else?
+17887,2026-08-24 14:03,customer,Deepak Surana,I need a bill with GST
+17887,2026-08-24 15:43,agent,Desk 5,We have asked accounts
+17887,2026-09-27 14:11,agent,Desk 5,This is done from our side. Do you need anything else?
+18042,2026-08-29 20:20,customer,Usha Purohit,The group has gone without us
+18042,2026-08-29 22:55,agent,Desk 6,We are calling the tour manager
+18042,2026-09-02 17:35,agent,Desk 6,This is done from our side. Do you need anything else?
+18108,2026-09-01 14:49,customer,Usha Lodha,One bag did not come
+18108,2026-09-01 15:58,agent,Desk 5,We are calling the tour manager
+18108,2026-09-01 16:49,agent,Desk 5,This is done from our side. Do you need anything else?
+18133,2026-09-02 08:47,customer,Suresh Purohit,One bag did not come
+18133,2026-09-02 13:59,agent,Desk 2,We are calling the tour manager
+18133,2026-09-04 17:15,agent,Desk 2,This is done from our side. Do you need anything else?
+18142,2026-09-02 13:33,customer,Kamla Mathur,The hotel was not what you promised
+18142,2026-09-02 15:47,agent,Desk 4,We have asked accounts
+18142,2026-09-04 22:59,agent,Desk 5,This is done from our side. Do you need anything else?
+18475,2026-09-13 03:41,customer,Asha Ojha,The room has no hot water
+18475,2026-09-13 13:37,agent,Desk 2,We are calling the tour manager
+18475,2026-09-13 15:50,agent,Desk 3,This is done from our side. Do you need anything else?
+18494,2026-09-13 16:42,customer,Yogesh Ojha,I need a bill with GST
+18494,2026-09-13 22:47,agent,Desk 6,We have asked accounts
+18494,2026-09-26 20:55,agent,Desk 6,This is done from our side. Do you need anything else?
+18576,2026-09-16 10:19,customer,Yogesh Gehlot,The hotel was not what you promised
+18576,2026-09-16 11:23,agent,Desk 3,We have asked accounts
+18576,2026-09-30 23:21,agent,Desk 3,This is done from our side. Do you need anything else?
+18787,2026-09-23 10:25,customer,Sharda Khandelwal,The hotel was not what you promised
+18787,2026-09-23 12:00,agent,Desk 3,We have asked accounts
+18787,2026-10-02 08:53,agent,Desk 2,This is done from our side. Do you need anything else?
+18857,2026-09-25 17:34,customer,Maya Sharma,One bag did not come
+18857,2026-09-25 20:05,agent,Desk 4,We are calling the tour manager
+18857,2026-09-26 15:38,agent,Desk 5,This is done from our side. Do you need anything else?
+19202,2026-10-06 10:06,customer,Asha Bohra,"Where does the bus start, and when?"
+19202,2026-10-06 11:03,agent,Desk 3,Please send us the booking number and a photo of the paper
+19335,2026-10-10 14:38,customer,Suresh Kothari,Can we go one week later?
+19335,2026-10-10 17:40,agent,Desk 4,Please send us the booking number and a photo of the paper
+19484,2026-10-15 13:18,customer,Jagdish Vyas,I need a bill with GST
+19484,2026-10-15 15:18,agent,Desk 4,We have asked accounts
+19501,2026-10-16 10:42,customer,Geeta Ojha,I forgot my shawl in the bus
+19501,2026-10-16 19:26,agent,Desk 4,We have asked accounts
+19604,2026-10-19 07:07,customer,Suresh Agarwal,"My mother has fever, where is a doctor?"
+19604,2026-10-19 08:12,agent,Desk 2,We are calling the tour manager
+19604,2026-10-19 12:31,agent,Desk 3,This is done from our side. Do you need anything else?
+19644,2026-10-20 08:02,customer,Gopal Agarwal,I need a bill with GST
+19644,2026-10-20 09:31,agent,Desk 2,We have asked accounts
+19644,2026-10-21 22:29,agent,Desk 3,This is done from our side. Do you need anything else?
+19717,2026-10-22 16:57,customer,Seema Khandelwal,I forgot my shawl in the bus
+19717,2026-10-22 18:25,agent,Desk 5,We have asked accounts
+19760,2026-10-23 19:56,customer,Tarun Joshi,I need a bill with GST
+19760,2026-10-23 23:24,agent,Desk 6,We have asked accounts
+19760,2026-10-23 23:54,customer,Tarun Joshi,Any news?
+19760,2026-10-24 00:54,agent,Desk 6,Please send us the booking number and a photo of the paper
+19850,2026-10-26 20:05,customer,Usha Pareek,"Our flight is cancelled, what now?"
+19850,2026-10-27 14:44,agent,Desk 4,We are calling the tour manager
+19850,2026-11-01 11:51,agent,Desk 5,This is done from our side. Do you need anything else?
+19908,2026-10-29 15:35,customer,Kamla Lodha,The hotel was not what you promised
+19908,2026-10-29 17:39,agent,Desk 4,We have asked accounts
+19913,2026-10-29 16:53,customer,Kamla Lodha,I forgot my shawl in the bus
+19913,2026-10-29 23:21,agent,Desk 6,Please send us the booking number and a photo of the paper
+19997,2026-11-01 17:52,customer,Vimal Mundhra,When do I get my money back?
+19997,2026-11-01 19:34,agent,Desk 5,We have asked accounts
+19997,2026-11-08 06:08,agent,Desk 4,This is done from our side. Do you need anything else?
+20042,2026-11-03 11:33,customer,Mohan Bhandari,Which papers do we need for the flight?
+20042,2026-11-03 13:29,agent,Desk 3,We have noted it and ask our partner
+20042,2026-11-05 08:57,customer,Mohan Bhandari,"Thank you, all good now"
+20049,2026-11-03 17:03,customer,Seema Rathi,My father needs a room on the ground floor
+20049,2026-11-03 19:40,agent,Desk 4,We have noted it and ask our partner
+20049,2026-11-08 14:15,customer,Seema Rathi,"Got it, thank you"
+20061,2026-11-04 02:00,customer,Automatic reply,Automatic reply: Your booking
+20062,2026-11-04 04:00,customer,Grow your travel business 10x,Grow your travel business 10x
+20069,2026-11-04 09:52,customer,Nirmala Lodha,One bag did not come
+20069,2026-11-04 12:55,agent,Desk 3,We are calling the tour manager
+20069,2026-11-04 22:20,customer,Nirmala Lodha,"Thank you, all good now"
+20082,2026-11-04 17:02,customer,Seema Vyas,I need a bill with GST
+20082,2026-11-04 18:39,agent,Desk 4,We have asked accounts
+20082,2026-11-06 08:22,customer,Seema Vyas,"Thank you, all good now"
+20093,2026-11-05 04:00,customer,Invoice 88213 attached,Invoice 88213 attached
+20153,2026-11-07 00:00,customer,Automatic reply,Automatic reply: Your booking
+20154,2026-11-07 06:46,customer,Yogesh Rathi,One bag did not come
+20154,2026-11-07 08:36,agent,Desk 3,We are calling the tour manager
+20154,2026-11-07 18:13,customer,Yogesh Rathi,"Got it, thank you"
+20178,2026-11-07 20:00,customer,Out of office,Out of office
+20197,2026-11-08 11:54,customer,Rekha Lodha,Which papers do we need for the flight?
+20197,2026-11-08 14:00,agent,Desk 4,We have noted it and ask our partner
+20197,2026-11-17 12:22,customer,Rekha Lodha,"Thank you, all good now"
+20199,2026-11-08 13:00,customer,Automatic reply,Automatic reply: Your booking
+20218,2026-11-09 07:34,customer,Suman Solanki,The room has no hot water
+20218,2026-11-09 10:13,agent,Desk 3,We are calling the tour manager
+20218,2026-11-09 18:41,customer,Suman Solanki,"Done, thanks a lot"
+20230,2026-11-09 14:45,customer,Sharda Dave,Can we go one week later?
+20230,2026-11-09 16:54,agent,Desk 5,We have noted it and ask our partner
+20230,2026-11-10 04:16,customer,Sharda Dave,"Got it, thank you"
+20231,2026-11-09 15:08,customer,Harish Sharma,I forgot my shawl in the bus
+20231,2026-11-09 18:49,agent,Desk 4,We have asked accounts
+20231,2026-11-10 11:48,customer,Harish Sharma,Any news?
+20246,2026-11-09 21:00,customer,Automatic reply,Automatic reply: Your booking
+20274,2026-11-11 01:00,customer,Out of office,Out of office
+20287,2026-11-11 19:47,customer,Maya Toshniwal,It was a lovely trip
+20287,2026-11-11 22:34,agent,Desk 6,We have asked accounts
+20287,2026-11-11 22:39,customer,Maya Toshniwal,"Got it, thank you"
+20333,2026-11-13 09:00,customer,Nirmala Mundhra,I forgot my shawl in the bus
+20333,2026-11-13 18:09,agent,Desk 5,We have asked accounts
+20342,2026-11-13 15:28,customer,Girish Rathi,I need a bill with GST
+20342,2026-11-13 22:00,agent,Desk 6,We have asked accounts
+20342,2026-11-14 00:07,customer,Girish Rathi,Any news?
+20348,2026-11-13 16:51,customer,Leela Bohra,Can we go one week later?
+20348,2026-11-13 22:51,agent,Desk 6,Please send us the booking number and a photo of the paper
+20364,2026-11-14 06:00,customer,Newsletter,Newsletter: hotel tech today
+20367,2026-11-14 09:00,customer,Newsletter,Newsletter: hotel tech today
+20378,2026-11-14 13:00,customer,Automatic reply,Automatic reply: Your booking
+20425,2026-11-16 08:00,customer,Automatic reply,Automatic reply: Your booking
+20436,2026-11-16 13:54,customer,Bina Vyas,I need a bill with GST
+20436,2026-11-16 17:19,agent,Desk 4,We have asked accounts
+20436,2026-12-04 21:13,customer,Bina Vyas,"Got it, thank you"
+20438,2026-11-16 15:00,customer,Newsletter,Newsletter: hotel tech today
+20454,2026-11-16 21:00,customer,Newsletter,Newsletter: hotel tech today
+20455,2026-11-16 21:19,customer,Vimal Joshi,I forgot my shawl in the bus
+20455,2026-11-17 00:55,agent,Desk 6,Please send us the booking number and a photo of the paper
+20464,2026-11-17 10:00,customer,Newsletter,Newsletter: hotel tech today
+20467,2026-11-17 11:54,customer,Seema Mathur,"Two seats together, please"
+20467,2026-11-17 14:43,agent,Desk 4,We have noted it and ask our partner
+20467,2026-11-17 21:10,customer,Seema Mathur,"Done, thanks a lot"
+20473,2026-11-17 13:19,customer,Girish Bhandari,I need a bill with GST
+20473,2026-11-17 15:51,agent,Desk 5,Please send us the booking number and a photo of the paper
+20484,2026-11-17 19:54,customer,Harish Lodha,I forgot my shawl in the bus
+20484,2026-11-17 22:51,agent,Desk 6,We have asked accounts
+20484,2026-11-18 17:38,customer,Harish Lodha,Any news?
+20492,2026-11-18 06:00,customer,Invoice 88213 attached,Invoice 88213 attached
+20524,2026-11-19 07:28,customer,Ashok Solanki,"My mother has fever, where is a doctor?"
+20524,2026-11-19 09:10,agent,Desk 3,We are calling the tour manager
+20524,2026-11-20 12:38,customer,Ashok Solanki,"Got it, thank you"
+20542,2026-11-19 21:40,customer,Bharat Rathi,I forgot my shawl in the bus
+20542,2026-11-20 00:27,agent,Desk 6,We have asked accounts
+20542,2026-11-29 08:45,customer,Bharat Rathi,"Done, thanks a lot"
+20555,2026-11-20 13:05,customer,Gopal Agarwal,I need a bill with GST
+20555,2026-11-20 16:41,agent,Desk 4,We have asked accounts
+20558,2026-11-20 14:53,customer,Nirmala Solanki,I need a bill with GST
+20558,2026-11-20 18:34,agent,Desk 5,We have asked accounts
+20605,2026-11-21 23:51,customer,Hemant Panwar,"I have paid the second part, please confirm"
+20605,2026-11-22 01:14,agent,Desk 6,We have noted it and ask our partner
+20605,2026-11-22 19:05,customer,Hemant Panwar,"Thank you, all good now"
+20607,2026-11-22 04:00,customer,You have won,You have won
+20617,2026-11-22 11:50,customer,Prem Kothari,I forgot my shawl in the bus
+20617,2026-11-22 13:32,agent,Desk 3,Please send us the booking number and a photo of the paper
+20637,2026-11-22 20:21,customer,Anil Sharma,My father needs a room on the ground floor
+20637,2026-11-22 22:17,agent,Desk 6,We have noted it and ask our partner
+20637,2026-11-26 20:07,customer,Anil Sharma,"Done, thanks a lot"
+20662,2026-11-23 17:01,customer,Asha Ojha,"Two seats together, please"
+20662,2026-11-24 01:50,agent,Desk 6,We have noted it and ask our partner
+20662,2026-11-24 21:00,customer,Asha Ojha,"Done, thanks a lot"
+20670,2026-11-24 06:00,customer,Grow your travel business 10x,Grow your travel business 10x
+20684,2026-11-24 11:50,customer,Ganesh Purohit,The hotel was not what you promised
+20684,2026-11-24 15:53,agent,Desk 4,We have asked accounts
+20684,2026-11-24 16:23,customer,Ganesh Purohit,Any news?
+20684,2026-11-24 17:23,agent,Desk 4,Please send us the booking number and a photo of the paper
+20690,2026-11-24 14:00,customer,Automatic reply,Automatic reply: Your booking
+20706,2026-11-24 22:00,customer,Out of office,Out of office
+20710,2026-11-25 06:00,customer,Out of office,Out of office
+20719,2026-11-25 12:00,customer,You have won,You have won
+20722,2026-11-25 13:20,customer,Jagdish Mundhra,I forgot my shawl in the bus
+20722,2026-11-25 16:48,agent,Desk 5,Please send us the booking number and a photo of the paper
+20724,2026-11-25 13:39,customer,Mohan Maheshwari,Which papers do we need for the flight?
+20724,2026-11-25 23:31,agent,Desk 6,Please send us the booking number and a photo of the paper
+20728,2026-11-25 15:32,customer,Lata Bhandari,When do I get my money back?
+20728,2026-11-25 16:41,agent,Desk 5,We have asked accounts
+20737,2026-11-25 20:57,customer,Mohan Lodha,When do I get my money back?
+20737,2026-11-26 00:47,agent,Desk 6,We have asked accounts
+20737,2026-11-26 01:17,customer,Mohan Lodha,Any news?
+20737,2026-11-26 02:17,agent,Desk 6,Please send us the booking number and a photo of the paper
+20741,2026-11-26 00:43,customer,Pushpa Vyas,One bag did not come
+20741,2026-11-26 09:03,agent,Desk 3,We are calling the tour manager
+20741,2026-11-27 20:52,customer,Pushpa Vyas,"Done, thanks a lot"
+20742,2026-11-26 02:00,customer,Out of office,Out of office
+20747,2026-11-26 08:27,customer,Pushpa Pareek,One bag did not come
+20747,2026-11-26 09:10,agent,Desk 3,We are calling the tour manager
+20747,2026-11-27 06:17,customer,Pushpa Pareek,"Thank you, all good now"
+20750,2026-11-26 09:20,customer,Sharda Bhandari,I forgot my shawl in the bus
+20750,2026-11-26 12:21,agent,Desk 3,We have asked accounts
+20750,2026-11-26 12:51,customer,Sharda Bhandari,Any news?
+20750,2026-11-26 13:51,agent,Desk 3,Please send us the booking number and a photo of the paper
+20754,2026-11-26 12:32,customer,Deepak Maheshwari,"I have paid the second part, please confirm"
+20754,2026-11-26 19:20,agent,Desk 4,We have noted it and ask our partner
+20754,2026-12-10 17:30,customer,Deepak Maheshwari,"Thank you, all good now"
+20756,2026-11-26 13:19,customer,Tarun Lodha,When do I get my money back?
+20756,2026-11-26 15:15,agent,Desk 5,We have asked accounts
+20756,2026-11-26 15:45,customer,Tarun Lodha,Any news?
+20756,2026-11-26 16:45,agent,Desk 4,Please send us the booking number and a photo of the paper
+20759,2026-11-26 14:42,customer,Lata Surana,I forgot my shawl in the bus
+20759,2026-11-26 22:17,agent,Desk 6,We have asked accounts
+20759,2026-11-27 09:53,customer,Lata Surana,Any news?
+20763,2026-11-26 18:45,customer,Maya Bohra,We eat no onion and no garlic
+20763,2026-11-26 20:08,agent,Desk 5,We have noted it and ask our partner
+20764,2026-11-26 19:00,customer,Newsletter,Newsletter: hotel tech today
+20774,2026-11-27 00:18,customer,Lata Surana,He called: i forgot my shawl in the bus
+20775,2026-11-27 02:00,customer,Out of office,Out of office
+20776,2026-11-27 05:00,customer,Automatic reply,Automatic reply: Your booking
+20780,2026-11-27 07:00,customer,Newsletter,Newsletter: hotel tech today
+20781,2026-11-27 07:01,customer,Suresh Maheshwari,We eat no onion and no garlic
+20781,2026-11-27 10:21,agent,Desk 3,We have noted it and ask our partner
+20781,2026-11-27 13:28,customer,Suresh Maheshwari,"Done, thanks a lot"
+20786,2026-11-27 09:34,customer,Jagdish Chopra,I forgot my shawl in the bus
+20786,2026-11-27 13:55,agent,Desk 3,We have asked accounts
+20786,2026-11-27 14:25,customer,Jagdish Chopra,Any news?
+20786,2026-11-27 15:25,agent,Desk 3,Please send us the booking number and a photo of the paper
+20798,2026-11-27 14:18,customer,Ashok Surana,Can we go one week later?
+20798,2026-11-27 15:51,agent,Desk 5,We have noted it and ask our partner
+20798,2026-11-28 01:24,customer,Ashok Surana,Any news?
+20804,2026-11-27 16:10,customer,Lata Surana,I forgot my shawl in the bus
+20804,2026-11-27 17:56,agent,Desk 5,Please send us the booking number and a photo of the paper
+20809,2026-11-27 17:34,customer,Hemant Khandelwal,"I have paid the second part, please confirm"
+20809,2026-11-27 22:47,agent,Desk 6,We have noted it and ask our partner
+20831,2026-11-28 11:12,customer,Pushpa Pareek,When do I get my money back?
+20831,2026-11-28 15:45,agent,Desk 5,We have asked accounts
+20831,2026-12-10 17:30,customer,Pushpa Pareek,"Done, thanks a lot"
+20832,2026-11-28 12:00,customer,Automatic reply,Automatic reply: Your booking
+20834,2026-11-28 12:20,customer,Jagdish Chopra,He called: i forgot my shawl in the bus
+20835,2026-11-28 13:55,customer,Ashok Solanki,I forgot my shawl in the bus
+20835,2026-11-28 18:37,agent,Desk 4,Please send us the booking number and a photo of the paper
+20837,2026-11-28 14:32,customer,Tarun Kothari,I forgot my shawl in the bus
+20837,2026-11-28 15:46,agent,Desk 4,We have asked accounts
+20850,2026-11-28 20:52,customer,Sharda Lodha,I need a bill with GST
+20850,2026-11-28 22:31,agent,Desk 6,We have asked accounts
+20852,2026-11-28 22:05,customer,Lata Surana,He called: i forgot my shawl in the bus
+20856,2026-11-29 02:58,customer,Ashok Solanki,He called: i forgot my shawl in the bus
+20857,2026-11-29 06:00,customer,Out of office,Out of office
+20866,2026-11-29 11:53,customer,Lata Maheshwari,Which papers do we need for the flight?
+20866,2026-11-29 15:31,agent,Desk 5,We have noted it and ask our partner
+20866,2026-11-30 05:41,customer,Lata Maheshwari,"Thank you, all good now"
+20871,2026-11-29 14:00,customer,You have won,You have won
+20873,2026-11-29 15:01,customer,Bina Maheshwari,When do I get my money back?
+20873,2026-11-29 17:38,agent,Desk 4,We have asked accounts
+20881,2026-11-29 21:00,customer,You have won,You have won
+20890,2026-11-30 00:37,customer,Rekha Bohra,Which papers do we need for the flight?
+20890,2026-11-30 03:41,agent,Desk 6,We have noted it and ask our partner
+20890,2026-11-30 11:00,customer,Rekha Bohra,Any news?
+20896,2026-11-30 09:17,customer,Vimal Purohit,We eat no onion and no garlic
+20896,2026-11-30 22:31,agent,Desk 6,We have noted it and ask our partner
+20896,2026-12-01 06:53,customer,Vimal Purohit,Any news?
+20900,2026-11-30 12:10,customer,Girish Mathur,The hotel was not what you promised
+20900,2026-11-30 13:27,agent,Desk 2,We have asked accounts
+20903,2026-11-30 13:23,customer,Bina Tak,When do I get my money back?
+20903,2026-11-30 15:13,agent,Desk 5,We have asked accounts
+20908,2026-11-30 17:38,customer,Suman Chopra,We eat no onion and no garlic
+20908,2026-11-30 23:42,agent,Desk 6,We have noted it and ask our partner
+20910,2026-11-30 18:48,customer,Naresh Bhandari,I forgot my shawl in the bus
+20910,2026-11-30 19:30,agent,Desk 4,We have asked accounts
+20912,2026-11-30 19:00,customer,Automatic reply,Automatic reply: Your booking
+20913,2026-11-30 19:31,customer,Sharda Kothari,Which papers do we need for the flight?
+20913,2026-11-30 21:10,agent,Desk 5,We have noted it and ask our partner
+20913,2026-12-01 02:14,customer,Sharda Kothari,Any news?
+20916,2026-11-30 19:45,customer,Naresh Kothari,"I have paid the second part, please confirm"
+20916,2026-11-30 23:45,agent,Desk 6,We have noted it and ask our partner
+20916,2026-12-01 10:06,customer,Naresh Kothari,"Done, thanks a lot"
+20919,2026-12-01 00:00,customer,You have won,You have won
+20927,2026-12-01 11:22,customer,Kusum Pareek,Can we go one week later?
+20927,2026-12-01 11:56,agent,Desk 3,We have noted it and ask our partner
+20928,2026-12-01 12:23,customer,Manju Lodha,Can we go one week later?
+20928,2026-12-01 15:43,agent,Desk 4,We have noted it and ask our partner
+20938,2026-12-01 18:35,customer,Santosh Maheshwari,The hotel was not what you promised
+20938,2026-12-01 21:30,agent,Desk 5,We have asked accounts
+20938,2026-12-01 22:00,customer,Santosh Maheshwari,Any news?
+20938,2026-12-01 23:00,agent,Desk 5,Please send us the booking number and a photo of the paper
+20959,2026-12-02 14:35,customer,Bharat Toshniwal,When do I get my money back?
+20959,2026-12-02 16:04,agent,Desk 4,We have asked accounts
+20959,2026-12-03 11:44,customer,Bharat Toshniwal,Any news?
+20962,2026-12-02 17:55,customer,Suman Tak,"Where does the bus start, and when?"
+20962,2026-12-02 22:15,agent,Desk 6,We have noted it and ask our partner
+20962,2026-12-02 22:45,customer,Suman Tak,Any news?
+20962,2026-12-02 23:45,agent,Desk 6,Please send us the booking number and a photo of the paper
+20964,2026-12-02 18:21,customer,Manju Khandelwal,Can we go one week later?
+20964,2026-12-03 05:29,agent,Desk 6,We have noted it and ask our partner
+20964,2026-12-03 21:49,customer,Manju Khandelwal,"Done, thanks a lot"
+20971,2026-12-02 21:18,customer,Tarun Agarwal,The hotel was not what you promised
+20971,2026-12-03 07:39,agent,Desk 3,We have asked accounts
+20974,2026-12-03 00:00,customer,Out of office,Out of office
+20975,2026-12-03 00:51,customer,Girish Gehlot,Which papers do we need for the flight?
+20975,2026-12-03 04:41,agent,Desk 6,We have noted it and ask our partner
+20975,2026-12-03 05:11,customer,Girish Gehlot,Any news?
+20975,2026-12-03 06:11,agent,Desk 6,Please send us the booking number and a photo of the paper
+20990,2026-12-03 15:53,customer,Suman Tak,"He called: where does the bus start, and when?"
+20991,2026-12-03 16:35,customer,Vimal Gehlot,We eat no onion and no garlic
+20991,2026-12-03 18:47,agent,Desk 4,We have noted it and ask our partner
+20991,2026-12-04 11:49,customer,Vimal Gehlot,Any news?
+21001,2026-12-03 21:04,customer,Ashok Chopra,The hotel was not what you promised
+21001,2026-12-04 03:09,agent,Desk 6,We have asked accounts
+21001,2026-12-04 18:52,customer,Ashok Chopra,Any news?
+21010,2026-12-04 10:58,customer,Mohan Tak,I forgot my shawl in the bus
+21010,2026-12-04 12:05,agent,Desk 3,We have asked accounts
+21010,2026-12-04 12:35,customer,Mohan Tak,Any news?
+21010,2026-12-04 13:35,agent,Desk 2,Please send us the booking number and a photo of the paper
+21013,2026-12-04 11:38,customer,Suman Khandelwal,When do I get my money back?
+21013,2026-12-04 12:38,agent,Desk 2,We have asked accounts
+21013,2026-12-05 05:31,customer,Suman Khandelwal,Any news?
+21015,2026-12-04 11:55,customer,Nirmala Sharma,I forgot my shawl in the bus
+21015,2026-12-04 14:49,agent,Desk 4,Please send us the booking number and a photo of the paper
+21016,2026-12-04 12:52,customer,Geeta Bohra,"I have paid the second part, please confirm"
+21016,2026-12-04 16:45,agent,Desk 5,We have noted it and ask our partner
+21016,2026-12-04 17:15,customer,Geeta Bohra,Any news?
+21016,2026-12-04 18:15,agent,Desk 4,Please send us the booking number and a photo of the paper
+21019,2026-12-04 13:39,customer,Mohan Bohra,I forgot my shawl in the bus
+21019,2026-12-04 18:30,agent,Desk 4,We have asked accounts
+21019,2026-12-04 21:29,customer,Mohan Bohra,Any news?
+21021,2026-12-04 14:45,customer,Naresh Tak,When do I get my money back?
+21021,2026-12-04 17:27,agent,Desk 5,We have asked accounts
+21021,2026-12-05 12:39,customer,Naresh Tak,Any news?
+21024,2026-12-04 17:02,customer,Sharda Rathi,The hotel was not what you promised
+21024,2026-12-04 18:12,agent,Desk 5,We have asked accounts
+21024,2026-12-04 18:42,customer,Sharda Rathi,Any news?
+21024,2026-12-04 19:42,agent,Desk 4,Please send us the booking number and a photo of the paper
+21026,2026-12-04 17:45,customer,Naresh Tak,He called: when do i get my money back?
+21035,2026-12-05 09:09,customer,Asha Rathi,When do I get my money back?
+21035,2026-12-05 11:01,agent,Desk 3,We have asked accounts
+21035,2026-12-05 11:31,customer,Asha Rathi,Any news?
+21035,2026-12-05 12:31,agent,Desk 2,Please send us the booking number and a photo of the paper
+21036,2026-12-05 09:49,customer,Kusum Panwar,When do I get my money back?
+21036,2026-12-05 10:57,agent,Desk 3,We have asked accounts
+21036,2026-12-06 06:55,customer,Kusum Panwar,Any news?
+21046,2026-12-05 13:44,customer,Geeta Solanki,The hotel was not what you promised
+21046,2026-12-05 17:51,agent,Desk 5,We have asked accounts
+21049,2026-12-05 15:19,customer,Deepak Maheshwari,My father needs a room on the ground floor
+21049,2026-12-05 17:08,agent,Desk 5,We have noted it and ask our partner
+21052,2026-12-05 17:29,customer,Girish Mathur,"Two seats together, please"
+21052,2026-12-05 18:52,agent,Desk 4,We have noted it and ask our partner
+21052,2026-12-06 05:07,customer,Girish Mathur,Any news?
+21054,2026-12-05 19:24,customer,Hemant Mathur,"Where does the bus start, and when?"
+21054,2026-12-05 21:29,agent,Desk 4,We have noted it and ask our partner
+21054,2026-12-05 21:59,customer,Hemant Mathur,Any news?
+21054,2026-12-05 22:59,agent,Desk 4,Please send us the booking number and a photo of the paper
+21056,2026-12-05 20:55,customer,Bina Chopra,"I have paid the second part, please confirm"
+21056,2026-12-05 22:36,agent,Desk 6,We have noted it and ask our partner
+21057,2026-12-05 21:15,customer,Bina Sharma,I forgot my shawl in the bus
+21057,2026-12-05 23:00,agent,Desk 6,We have asked accounts
+21058,2026-12-05 21:59,customer,Suresh Pareek,My father needs a room on the ground floor
+21058,2026-12-06 00:17,agent,Desk 6,We have noted it and ask our partner
+21061,2026-12-05 23:00,customer,Deepak Maheshwari,He called: my father needs a room on the ground floor
+21065,2026-12-06 08:17,customer,Kamla Agarwal,The room has no hot water
+21065,2026-12-06 16:16,agent,Desk 4,We are calling the tour manager
+21065,2026-12-07 04:33,customer,Kamla Agarwal,Any news?
+21066,2026-12-06 08:22,customer,Radha Joshi,When do I get my money back?
+21066,2026-12-06 10:00,agent,Desk 2,We have asked accounts
+21067,2026-12-06 09:09,customer,Harish Lodha,"I have paid the second part, please confirm"
+21067,2026-12-06 10:45,agent,Desk 2,We have noted it and ask our partner
+21068,2026-12-06 09:14,customer,Ganesh Tak,We eat no onion and no garlic
+21068,2026-12-06 11:56,agent,Desk 3,We have noted it and ask our partner
+21068,2026-12-06 17:34,customer,Ganesh Tak,"Done, thanks a lot"
+21071,2026-12-06 13:26,customer,Girish Bohra,When do I get my money back?
+21071,2026-12-06 18:51,agent,Desk 5,We have asked accounts
+21072,2026-12-06 13:31,customer,Pushpa Toshniwal,I forgot my shawl in the bus
+21072,2026-12-06 16:16,agent,Desk 4,We have asked accounts
+21072,2026-12-06 16:46,customer,Pushpa Toshniwal,Any news?
+21072,2026-12-06 17:46,agent,Desk 5,Please send us the booking number and a photo of the paper
+21074,2026-12-06 14:41,customer,Rekha Pareek,"Two seats together, please"
+21074,2026-12-06 17:12,agent,Desk 4,We have noted it and ask our partner
+21096,2026-12-07 11:10,customer,Jagdish Ojha,When do I get my money back?
+21096,2026-12-07 14:30,agent,Desk 4,Please send us the booking number and a photo of the paper
+21103,2026-12-07 15:39,customer,Bina Chopra,The hotel was not what you promised
+21103,2026-12-07 18:31,agent,Desk 4,Please send us the booking number and a photo of the paper
+21107,2026-12-07 18:37,customer,Radha Mathur,The hotel was not what you promised
+21107,2026-12-07 22:07,agent,Desk 6,Please send us the booking number and a photo of the paper
+21110,2026-12-07 20:18,customer,Maya Bohra,"Two seats together, please"
+21110,2026-12-07 21:46,agent,Desk 4,Please send us the booking number and a photo of the paper
+21113,2026-12-07 21:34,customer,Rekha Khandelwal,I forgot my shawl in the bus
+21113,2026-12-08 05:27,agent,Desk 6,Please send us the booking number and a photo of the paper
+21115,2026-12-08 06:09,customer,Tarun Toshniwal,The group has gone without us
+21115,2026-12-08 10:44,agent,Desk 2,We are calling the tour manager
+21115,2026-12-08 14:05,customer,Tarun Toshniwal,"Done, thanks a lot"
+21117,2026-12-08 09:06,customer,Kamla Joshi,"Two seats together, please"
+21117,2026-12-08 09:56,agent,Desk 3,We have noted it and ask our partner
+21117,2026-12-09 03:28,customer,Kamla Joshi,Any news?
+21118,2026-12-08 09:24,customer,Santosh Agarwal,I forgot my shawl in the bus
+21118,2026-12-08 12:34,agent,Desk 3,We have asked accounts
+21121,2026-12-08 11:52,customer,Radha Toshniwal,Which papers do we need for the flight?
+21121,2026-12-08 13:25,agent,Desk 2,We have noted it and ask our partner
+21121,2026-12-08 22:05,customer,Radha Toshniwal,Any news?
+21125,2026-12-08 14:24,customer,Ashok Solanki,We eat no onion and no garlic
+21125,2026-12-08 17:12,agent,Desk 4,Please send us the booking number and a photo of the paper
+21127,2026-12-08 15:39,customer,Santosh Lodha,The hotel was not what you promised
+21127,2026-12-08 19:44,agent,Desk 4,We have asked accounts
+21127,2026-12-08 21:27,customer,Santosh Lodha,Any news?
+21129,2026-12-08 16:25,customer,Suman Kothari,I need a bill with GST
+21129,2026-12-08 19:49,agent,Desk 5,We have asked accounts
+21130,2026-12-08 17:53,customer,Kamla Mundhra,My father needs a room on the ground floor
+21130,2026-12-08 20:00,agent,Desk 5,We have noted it and ask our partner
+21131,2026-12-08 18:22,customer,Jagdish Agarwal,I need a bill with GST
+21131,2026-12-08 22:59,agent,Desk 6,We have asked accounts
+21131,2026-12-08 23:29,customer,Jagdish Agarwal,Any news?
+21131,2026-12-09 00:29,agent,Desk 6,Please send us the booking number and a photo of the paper
+21132,2026-12-08 21:24,customer,Radha Toshniwal,He called: which papers do we need for the flight?
+21135,2026-12-08 22:42,customer,Manju Khandelwal,"I have paid the second part, please confirm"
+21135,2026-12-09 00:57,agent,Desk 6,We have noted it and ask our partner
+21135,2026-12-09 11:35,customer,Manju Khandelwal,Any news?
+21136,2026-12-09 01:00,customer,Newsletter,Newsletter: hotel tech today
+21137,2026-12-09 02:06,customer,Kamla Joshi,"He called: two seats together, please"
+21138,2026-12-09 07:01,customer,Deepak Pareek,We eat no onion and no garlic
+21138,2026-12-09 10:04,agent,Desk 3,We have noted it and ask our partner
+21138,2026-12-09 10:34,customer,Deepak Pareek,Any news?
+21138,2026-12-09 11:34,agent,Desk 2,Please send us the booking number and a photo of the paper
+21139,2026-12-09 08:00,customer,Out of office,Out of office
+21140,2026-12-09 08:44,customer,Naresh Rathi,Can we go one week later?
+21140,2026-12-09 12:51,agent,Desk 2,Please send us the booking number and a photo of the paper
+21143,2026-12-09 10:14,customer,Gopal Toshniwal,"Two seats together, please"
+21143,2026-12-09 13:11,agent,Desk 2,We have noted it and ask our partner
+21143,2026-12-09 23:02,customer,Gopal Toshniwal,Any news?
+21144,2026-12-09 10:37,customer,Radha Chopra,"I have paid the second part, please confirm"
+21144,2026-12-09 17:58,agent,Desk 4,We have noted it and ask our partner
+21144,2026-12-10 02:45,customer,Radha Chopra,Any news?
+21145,2026-12-09 12:13,customer,Manju Kothari,"Where does the bus start, and when?"
+21145,2026-12-09 14:45,agent,Desk 5,Please send us the booking number and a photo of the paper
+21146,2026-12-09 12:16,customer,Manju Maheshwari,"I have paid the second part, please confirm"
+21146,2026-12-09 21:12,agent,Desk 4,We have noted it and ask our partner
+21146,2026-12-10 09:29,customer,Manju Maheshwari,Any news?
+21148,2026-12-09 14:04,customer,Gopal Rathi,"Where does the bus start, and when?"
+21148,2026-12-09 20:38,agent,Desk 4,We have noted it and ask our partner
+21150,2026-12-09 15:30,customer,Santosh Lodha,He called: the hotel was not what you promised
+21151,2026-12-09 15:44,customer,Harish Agarwal,My father needs a room on the ground floor
+21151,2026-12-09 19:08,agent,Desk 5,We have noted it and ask our partner
+21152,2026-12-09 16:09,customer,Yogesh Bhandari,I need a bill with GST
+21152,2026-12-09 21:53,agent,Desk 5,We have asked accounts
+21152,2026-12-10 04:08,customer,Yogesh Bhandari,Any news?
+21154,2026-12-09 17:14,customer,Deepak Maheshwari,We eat no onion and no garlic
+21154,2026-12-09 19:13,agent,Desk 4,We have noted it and ask our partner
+21155,2026-12-09 17:32,customer,Pushpa Kothari,"Where does the bus start, and when?"
+21155,2026-12-09 19:57,agent,Desk 5,We have noted it and ask our partner
+21155,2026-12-09 20:27,customer,Pushpa Kothari,Any news?
+21155,2026-12-09 21:27,agent,Desk 5,Please send us the booking number and a photo of the paper
+21158,2026-12-09 18:58,customer,Naresh Agarwal,When do I get my money back?
+21158,2026-12-09 22:40,agent,Desk 6,We have asked accounts
+21159,2026-12-09 19:32,customer,Pushpa Kothari,"He called: where does the bus start, and when?"
+21161,2026-12-09 21:49,customer,Mohan Kothari,Can we go one week later?
+21161,2026-12-09 22:22,agent,Desk 6,We have noted it and ask our partner
+21163,2026-12-10 03:57,customer,Rekha Dave,One bag did not come
+21163,2026-12-10 10:17,agent,Desk 2,We are calling the tour manager
+21163,2026-12-10 10:47,customer,Rekha Dave,Any news?
+21163,2026-12-10 11:47,agent,Desk 2,Please send us the booking number and a photo of the paper
+21164,2026-12-10 08:00,customer,Grow your travel business 10x,Grow your travel business 10x
+21165,2026-12-10 08:56,customer,Naresh Maheshwari,My father needs a room on the ground floor
+21165,2026-12-10 12:08,agent,Desk 2,We have noted it and ask our partner
+21166,2026-12-10 09:18,customer,Lata Dave,The hotel was not what you promised
+21166,2026-12-10 15:34,agent,Desk 5,We have asked accounts
+21166,2026-12-10 17:16,customer,Lata Dave,Any news?
+21167,2026-12-10 09:52,customer,Deepak Mundhra,"I have paid the second part, please confirm"
+21167,2026-12-10 12:07,agent,Desk 3,We have noted it and ask our partner
+21168,2026-12-10 10:37,customer,Nirmala Bohra,The hotel was not what you promised
+21168,2026-12-10 11:20,agent,Desk 3,We have asked accounts
+21168,2026-12-10 13:48,customer,Nirmala Bohra,Any news?
+21169,2026-12-10 10:54,customer,Ashok Lodha,We eat no onion and no garlic
+21169,2026-12-10 15:34,agent,Desk 4,We have noted it and ask our partner
+21170,2026-12-10 11:06,customer,Maya Ojha,"I have paid the second part, please confirm"
+21170,2026-12-10 12:53,agent,Desk 2,We have noted it and ask our partner
+21170,2026-12-10 13:23,customer,Maya Ojha,Any news?
+21170,2026-12-10 14:23,agent,Desk 3,Please send us the booking number and a photo of the paper
+21171,2026-12-10 11:10,customer,Radha Chopra,Which papers do we need for the flight?
+21171,2026-12-10 15:18,agent,Desk 4,Please send us the booking number and a photo of the paper
+21172,2026-12-10 12:39,customer,Lata Maheshwari,"Two seats together, please"
+21172,2026-12-10 15:11,agent,Desk 5,We have noted it and ask our partner
+21173,2026-12-10 13:01,customer,Nirmala Chopra,"Two seats together, please"
+21173,2026-12-10 15:24,agent,Desk 5,We have noted it and ask our partner
+21174,2026-12-10 14:53,customer,Tarun Joshi,The room has no hot water
+21174,2026-12-10 16:26,agent,Desk 4,We are calling the tour manager
+21175,2026-12-10 15:09,customer,Pushpa Kothari,"Two seats together, please"
+21176,2026-12-10 15:27,customer,Tarun Joshi,He called: the room has no hot water
+21177,2026-12-10 15:34,customer,Asha Ojha,"Where does the bus start, and when?"
+21177,2026-12-10 16:32,agent,Desk 5,Please send us the booking number and a photo of the paper
+21178,2026-12-10 15:35,customer,Naresh Maheshwari,He called: my father needs a room on the ground floor
+21179,2026-12-10 16:11,customer,Radha Chopra,He called: which papers do we need for the flight?
+21180,2026-12-10 16:12,customer,Deepak Dave,We eat no onion and no garlic
+21181,2026-12-10 16:16,customer,Prem Kothari,The bus is not here
+21181,2026-12-10 18:00,agent,Desk 4,We are calling the tour manager
+21182,2026-12-10 16:43,customer,Prem Rathi,My father needs a room on the ground floor
+21183,2026-12-10 17:36,customer,Gopal Rathi,My father needs a room on the ground floor

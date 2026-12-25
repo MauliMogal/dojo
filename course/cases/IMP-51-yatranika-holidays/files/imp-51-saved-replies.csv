@@ -1,0 +1,121 @@
+Title,Text
+Seats noted,"Namaste {{ticket.requester.first_name}},
+
+We have noted your seat wish for booking {{ticket.booking}}. The final plan comes two days before the start.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Jain food,"Namaste {{ticket.requester.first_name}},
+
+We have noted Jain food for booking {{ticket.booking}}. Please tell the tour manager once more on the first day.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Ground floor room,"Namaste {{ticket.requester.first_name}},
+
+We ask the hotel for a room on the ground floor. We write to you when it is confirmed.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Pick up point,"Namaste {{ticket.requester.first_name}},
+
+The bus starts from our office in Jaipur. Please be there 30 minutes before.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Papers for the flight,"Namaste {{ticket.requester.first_name}},
+
+Please carry an Aadhaar card for everybody, also for children.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Second payment received,"Namaste {{ticket.requester.first_name}},
+
+Thank you, your second payment has reached us.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Date change,"Namaste {{ticket.requester.first_name}},
+
+We can move your booking once without a fee if you write 30 days before the start.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Cancel free of charge,"Namaste {{ticket.requester.first_name}},
+
+You can cancel free of charge until 7 days before the start.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Hotel partner asked,"Namaste {{ticket.requester.first_name}},
+
+We have asked the hotel. As soon as they answer, we write to you.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Airline asked,"Namaste {{ticket.requester.first_name}},
+
+We have asked the airline. This can take two days.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Tour manager informed,"Namaste {{ticket.requester.first_name}},
+
+We have called your tour manager. He comes to you now.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Doctor,"Namaste {{ticket.requester.first_name}},
+
+Please tell us the hotel and the room. We send a doctor. In an emergency dial 112 first.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Lost bag,"Namaste {{ticket.requester.first_name}},
+
+Please send us the tag number of the bag and a photo.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Refund started,"Namaste {{ticket.requester.first_name}},
+
+Your refund is with our accounts team. It takes up to 14 days.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Refund paid,"Namaste {{ticket.requester.first_name}},
+
+Your refund has left our bank today.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+GST bill,"Namaste {{ticket.requester.first_name}},
+
+Your bill is attached. Please check the name and the GST number.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Complaint,"Namaste {{ticket.requester.first_name}},
+
+We are sorry. We ask the hotel and the tour manager and call you within two days.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Forgotten thing,"Namaste {{ticket.requester.first_name}},
+
+We ask the driver and the hotel. Please describe the thing and send a photo if you have one.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Happy to hear,"Namaste {{ticket.requester.first_name}},
+
+Thank you! We tell the tour manager.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
+Office Jodhpur,"Namaste {{ticket.requester.first_name}},
+
+You can also visit our office in Jodhpur, opposite the clock tower.
+
+{{agent.first_name}}
+Ticket {{ticket.id}}"
