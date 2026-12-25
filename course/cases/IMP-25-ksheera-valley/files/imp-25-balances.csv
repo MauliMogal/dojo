@@ -1,0 +1,33 @@
+Balances on 30 Nov 2026 (Hetvi)
+
+Account,Amount,Side
+Charotarika Sahakari Bank,1284600,Dr
+Cash,18640,Dr
+Plant and Chillers,9860000,Dr
+Deposits,420000,Dr
+Crates with Agents,86400,Dr
+Input Tax CGST,24180,Dr
+Input Tax SGST,24180,Dr
+Output Tax CGST,9360,Cr
+Output Tax SGST,9360,Cr
+Dairy Board Loan,5400000,Cr
+Member Share Capital,4200000,Cr
+Reserves,1339786,Cr
+Sales,26840000,Cr
+Cost of Goods Sold,21960000,Dr
+Power and Fuel,1286000,Dr
+Plant Wages,968000,Dr
+Van Hire,742000,Dr
+Milk Spoiled,96400,Dr
+Salaries,1184000,Dr
+Office Expenses,214000,Dr
+"We owe: Milk Centre Valasan, Milk 21 to 30 Nov V",286420,Cr
+"We owe: Milk Centre Sarsa, Milk 21 to 30 Nov S",241380,Cr
+"We owe: Milk Centre Vadod, Milk 21 to 30 Nov D",198760,Cr
+"We owe: Petlika Packfilms, PF/644",82600,Cr
+"Owes us: Route 1 Anand City, R1 30 Nov of 30 Nov 2026",38420,Dr
+"Owes us: Route 2 Vidyanagar, R2 30 Nov of 30 Nov 2026",29160,Dr
+"Owes us: Route 3 Karamsad, R3 30 Nov of 30 Nov 2026",21870,Dr
+"Owes us: Hotel Charotarika, KV/B/88 of 15 Nov 2026",46200,Dr
+"Owes us: Mithaivala Sweets, KV/B/71 of 31 Oct 2026",134400,Dr
+Stock,169216,Dr

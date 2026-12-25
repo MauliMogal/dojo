@@ -1,0 +1,11 @@
+"Stock on 30 November 2026, night"
+
+Item,Batch,Quantity,Unit,Rate,Value
+Toned Milk Pouch 500 ml,TM3011,620,Nos,23.5,14570
+Curd Cup 400 g,CD3011,340,Nos,24.4,8296
+Ghee Jar 1 L,GH3011,96,Nos,520,49920
+Cream,,148,Kg,230,34040
+Milk Film,,210,Kg,195,40950
+Curd Cup empty,,5200,Nos,2.4,12480
+Ghee Jar empty,,640,Nos,14,8960
+Total,,,,,169216
