@@ -48,7 +48,7 @@ Basket answers:
 - **Partner, or later:** the connection to the tax office, temperature sensors.
 
 ## 4. Data file answers
-- **Stock:** eight lines, six products and lots. TP-2610: 700 + 420 = **1,120 kg**. Total 85,725, as in the trial balance.
+- **Stock:** seven lines, five lots and the boxes. TP-2610: 700 + 420 = **1,120 kg**. Total 85,725, as in the trial balance.
 - **Dates** are day-month-year with two digits.
 - **Names:** Merrylion twice. The kedai has no tax number: a small shop.
 - **Dues:** Singapore SGD 24,570, Hong Kong USD 18,400. Vietnam gets USD 12,600.
