@@ -28,7 +28,7 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
 | 5 | Mon 1 Mar to Wed 31 Mar | Black | About 83 h | Black Belt grading passed |
 
-Core work: about 270 hours. Everything including stretch cases: about 525 hours. Core is a little more than half of the whole course.
+Core work: about 270 hours. Everything including stretch cases: about 535 hours. Core is a little more than half of the whole course.
 
 **Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. White and Yellow also have clients for Frappe CRM and Helpdesk. Green, Brown and Black get theirs next. The column App says which one.
 
@@ -45,7 +45,7 @@ Core work: about 270 hours. Everything including stretch cases: about 525 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 46 cases and 5 gradings
+## The catalogue: 47 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -105,6 +105,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-27 | Shilpanjali Infra Builders, Nashik | Projects, cost centres, material requests, RA bills, retention | Site stock sheets | Stretch (built) | 14 | ERPNext |
 | IMP-28 | Kashida Handicraft Exports, Moradabad | USD and EUR, LUT exports, packing list, exchange gain or loss | Tally plus buyer POs | Stretch (built) | 12 | ERPNext |
 | IMP-46 | Dhatuvega Pressings, Faridabad | Shifts that rotate, punches from the gate, overtime at twice the rate, a daily wage on 26 days, payroll for 142 workers | Punch file from the machine, overtime register, wage sheet | Core (built) | 12 | HR |
+| IMP-47 | Kalpavidya Animation Academy, Hyderabad | A CRM for six counsellors: 6,444 rows become 3,480 families, one phone number only once, leads in turn, who is away, who leaves, a file every morning, what a student costs | Three portal files, six sheets, fee register | Stretch (built) | 8 | CRM |
 | GR-B | Brown Belt grading | Unseen manufacturing case, solo | | Grading (built) | 4 | ERPNext |
 
 ### Black Belt: Real World. Phase 5

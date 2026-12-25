@@ -1,6 +1,6 @@
 # The clients
 
-46 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+47 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -66,6 +66,7 @@
 | [IMP-27 Shilpanjali Infra Builders, Nashik](IMP-27-shilpanjali-infra) | ERPNext | Projects, cost centres, material requests, RA bills, retention | Stretch | 14 |
 | [IMP-28 Kashida Handicraft Exports, Moradabad](IMP-28-kashida-exports) | ERPNext | USD and EUR, LUT exports, packing list, exchange gain or loss | Stretch | 12 |
 | [IMP-46 Dhatuvega Pressings, Faridabad](IMP-46-dhatuvega-pressings) | HR | Shifts that rotate, punches from the gate, overtime at twice the rate, a daily wage on 26 days, payroll for 142 workers | Core | 12 |
+| [IMP-47 Kalpavidya Animation Academy, Hyderabad](IMP-47-kalpavidya-academy) | CRM | A CRM for six counsellors: 6,444 rows become 3,480 families, one phone number only once, leads in turn, who is away, who leaves, a file every morning, what a student costs | Stretch | 8 |
 | [GR-B Brown Belt grading](GR-B-brown-belt-grading) | ERPNext | Unseen manufacturing case, solo | Grading | 4 |
 
 ## Black Belt: Real World

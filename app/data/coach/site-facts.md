@@ -255,6 +255,11 @@ Tried on CRM 16.1 (November 2026, the time of 16.60) and on 16.10 (December). Sa
 - A Sales User may export and delete by default. Role Permissions Manager takes it away.
 - **A promise on answers (SLA):** a new site has none. The clock starts when the record is made on the site, and for an old record at its next save. Keep imported ones out with a condition on a tick of your own.
 - The team's logins stand among the contacts. Deleted, they come back when the login is saved.
+- **A phone number only once:** Customize Form, CRM Lead, Mobile No., tick Unique. Then every second one is refused, in the form, the import and the web form: "Mobile No. ... already exists". Only if all numbers are written in one way (+91 and ten digits).
+- **Who is away gets no new leads:** the person sets himself to Unavailable (click on your own picture). A rule takes Active people first, then Away, and only then the rest. **A login that is switched off still gets leads from a rule**: take the person out of the rule.
+- **Handing over a leaver's leads, in this order:** 1. out of the rule, 2. filter Lead Owner, tick all, Clear Assignment (this empties the owner too), 3. Lead Owner in bulk, 4. the same for deals, 5. tree and login. The other way round takes the leads away from the new owner.
+- The Sales Hierarchy needs its switch in Settings. The head of sales stays outside the tree, or he no longer sees records without an owner.
+- **The promise for a first call** stops with Communication Status "Replied". A new status or a call written by hand doesn't stop it. A lead at night shows the next morning.
 - WhatsApp: since December 2026 with Frappe's own app WhatsApp, before that with a community app. Both need a business account at Meta.
 - **CRM beside ERPNext on one site.** Two switches: in the CRM (Settings, ERPNext) and in ERPNext (CRM Settings, "Enable Frappe CRM Data Synchronization"). Only the first one on, and a deal can't be Won: "Frappe CRM data synchronization is not enabled on ERPNext...".
   - The switch gives the role Sales User the right to create and delete **items** in ERPNext. Take the ticks off and leave the line with Read: a deleted line comes back at the next save.
