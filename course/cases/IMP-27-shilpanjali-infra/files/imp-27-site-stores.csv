@@ -1,0 +1,20 @@
+"Store sheets of the three sites, 30 November 2026 (written by the storekeepers)"
+
+Place,What,How much,Counted in,Rate in the books
+Main Yard,Cement 50 kg Bag,260,bags,312
+Main Yard,TMT Steel 12 mm,3400,kg,54
+Site School,Cement 50 kg Bag,85,bags,312
+Site School,TMT Steel 12 mm,202,rods of 12 m,54
+Site School,River Sand,600,cubic feet,7200
+Site School,Aggregate 20 mm,5,brass,3900
+Site School,Fly Ash Brick,9200,pieces,6.5
+Site Godown,Cement 50 kg Bag,5.5,tonnes,312
+Site Godown,TMT Steel 12 mm,4300,kg,54
+Site Godown,River Sand,4,brass,7200
+Site Godown,Aggregate 20 mm,7,brass,3900
+Site Road,Cement 50 kg Bag,60,bags,312
+Site Road,Aggregate 20 mm,31,brass,3900
+Site Road,River Sand,9,brass,7200
+
+One 12 m rod of 12 mm: 10.66 kg (from the steel maker's table)
+1 brass = 100 cubic feet
