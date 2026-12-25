@@ -258,6 +258,317 @@ class Books:
         return {'tb': tb, 'total': self.L.tb_total(asof), 'ar': self.L.party('Debtors', asof), 'ap': self.L.party('Creditors', asof),
                 'debtors': tb.get('Debtors', D(0)), 'creditors': -tb.get('Creditors', D(0)), 'stock': self.S.value()}
 
+# ------------------------------------------------------------------ a whole client story, document by document
+STATES = {'Jammu and Kashmir': '01', 'Himachal Pradesh': '02', 'Punjab': '03', 'Chandigarh': '04', 'Uttarakhand': '05', 'Haryana': '06', 'Delhi': '07', 'Rajasthan': '08',
+          'Uttar Pradesh': '09', 'Bihar': '10', 'Assam': '18', 'West Bengal': '19', 'Jharkhand': '20', 'Odisha': '21', 'Chhattisgarh': '22', 'Madhya Pradesh': '23', 'Gujarat': '24',
+          'Dadra and Nagar Haveli and Daman and Diu': '26', 'Maharashtra': '27', 'Karnataka': '29', 'Goa': '30', 'Kerala': '32', 'Tamil Nadu': '33', 'Puducherry': '34', 'Telangana': '36', 'Andhra Pradesh': '37'}
+
+
+def item(name, hsn=None, gst=18, uom='Nos', stock=True, price=None, **kw):
+    """One item. gst: a rate, or a function of the price per unit. kw: group, expense, income, uoms, batch, dims."""
+    return dict(name=name, hsn=hsn, gst=gst, uom=uom, stock=stock, price=price, **kw)
+
+
+def party(kind, state, city, pin, pan=None, **kw):
+    """kind 'C' customer or 'S' supplier. cat='Overseas' has no GST. A supplier without PAN is unregistered: no tax on the bill."""
+    return dict(kind=kind, state=state, city=city, pin=pin, gstin=gstin(STATES[state], pan) if pan else None, pan=pan, **kw)
+
+
+class Firm:
+    """A client's books, posted the way ERPNext does: perpetual inventory, FIFO per warehouse (or per batch), GST by place, rounding to the rupee.
+
+    Every document is also kept in `ops`, so that a test site can enter the same story and compare.
+    A line is (item, qty, rate) or (item, qty, rate, {'wh', 'batch', 'cc', 'project', 'acct'}).
+    """
+
+    def __init__(self, name, abbr, state, city, pin, address, items, parties, accounts=None, pan=None, wh='Stores', whs=(), income='Sales', tax=None, rounding=True):
+        self.name, self.abbr, self.state, self.city, self.pin, self.address = name, abbr, state, city, pin, address
+        self.gstin = gstin(STATES[state], pan) if pan else None
+        self.items, self.parties, self.accounts = items, parties, accounts or {}
+        self.wh, self.whs, self.income, self.tax, self.rounding = wh, list(whs), income, tax, rounding
+        self.L, self.q, self.ops, self.doc, self.dims, self.stock_day = Ledger(), defaultdict(list), [], {}, [], None
+
+    # -------- helpers
+    def _op(self, op, **kw):
+        self.ops.append(dict(op=op, **kw))
+
+    def _post(self, d, name, lines):
+        """lines: (account, amount, party or None, dims or None)"""
+        self.L.post(d, name, [l[:3] for l in lines])
+        self.dims += [(d, name, l[0], money(l[1]), l[3]) for l in lines if len(l) > 3 and l[3]]
+
+    def inter(self, p):
+        return self.parties[p]['state'] != self.state
+
+    def _tax(self, p, lines, buying, tax=True):
+        by, net = {}, D(0)
+        for l in lines:
+            a, g = money(D(l[1]) * D(l[2])), self.items[l[0]]['gst']
+            r = g(D(l[2])) if callable(g) else g
+            net += a
+            by[r] = by.get(r, D(0)) + a
+        q = self.parties[p]
+        if self.tax:
+            return net, self.tax(by, q, buying)
+        if not tax or not self.gstin or q.get('cat') in ('Overseas', 'SEZ') or (buying and not q['gstin']):
+            return net, {}
+        out = {}
+        for r, a in by.items():
+            for k, v in gst_split(a, r or 0, self.inter(p)).items():
+                k = ('Input Tax ' if buying else 'Output Tax ') + k
+                out[k] = out.get(k, D(0)) + v
+        return net, {k: v for k, v in out.items() if v}
+
+    def _round(self, name, total):
+        whole = total.quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
+        assert abs(total - whole) != D('0.5'), f'{name}: ends on 50 paise, change the numbers'
+        assert self.rounding or whole == total, f'{name}: {total} is not whole'
+        return whole, whole - total
+
+    def _add(self, it, wh, qty, rate, batch=None):
+        self.q[it, wh, batch].append([D(qty), D(rate)])
+        return D(qty) * D(rate)
+
+    def _take(self, it, wh, qty, batch=None, rate=None):
+        q, need, v = self.q[it, wh, batch], D(qty), D(0)
+        assert sum(l[0] for l in q) >= need, f'not enough {it} {batch or ""} in {wh}: {sum(l[0] for l in q)} of {need}'
+        if rate is not None:  # a return to the supplier leaves at its own rate
+            for l in [l for l in q if l[1] == D(rate)]:
+                t = min(need, l[0])
+                l[0] -= t
+                need -= t
+                v += t * l[1]
+            assert not need, f'{it}: not enough left at {rate}'
+        out = []
+        while need:
+            while not q[0][0]:
+                q.pop(0)
+            t = min(need, q[0][0])
+            q[0][0] -= t
+            need -= t
+            v += t * q[0][1]
+            out.append((t, q[0][1]))
+        self.q[it, wh, batch] = [l for l in q if l[0]]
+        self.last = out
+        return v
+
+    @staticmethod
+    def _o(l):
+        return l[3] if len(l) > 3 else {}
+
+    @staticmethod
+    def _dim(o):
+        return {k: o[k] for k in ('cc', 'project') if k in o} or None
+
+    # -------- opening
+    def open_bills(self, kind, rows):
+        """kind 'C' or 'S'. rows: (date, bill number, party, amount[, credit days])"""
+        for r in rows:
+            sign = 1 if kind == 'C' else -1
+            self._post(r[0], f'Opening {r[1]}', [('Debtors' if kind == 'C' else 'Creditors', sign * D(r[3]), r[2]), ('Temporary Opening', -sign * D(r[3]))])
+            self.doc[r[1]] = dict(party=r[2], total=D(r[3]))
+        self._op('open_bills', kind=kind, rows=rows)
+
+    def open_stock(self, d, lines):
+        """lines: (item, qty, rate[, {'wh', 'batch'}])"""
+        v = sum(self._add(l[0], self._o(l).get('wh', self.wh), l[1], l[2], self._o(l).get('batch')) for l in lines)
+        self._post(d, 'Opening stock', [('Stock In Hand', v), ('Temporary Opening', -v)])
+        self._op('open_stock', d=d, lines=lines)
+        return money(v)
+
+    def open_rest(self, d, lines, plug=None):
+        """The opening journal. `plug` is the account that takes the difference. Returns its amount (credit is minus)."""
+        left = self.L.balance('Temporary Opening', d)
+        lines = [tuple(l) for l in lines]
+        rest = sum(money(l[1]) for l in lines)
+        if plug:
+            v = left - rest
+            lines.append((plug, v))
+        else:
+            v = None
+        self._post(d, 'Opening journal', lines + [('Temporary Opening', -sum(money(l[1]) for l in lines))])
+        self._op('open_rest', d=d, lines=lines + [('Temporary Opening', -sum(money(l[1]) for l in lines))])
+        assert not self.L.balance('Temporary Opening', d), self.L.balance('Temporary Opening', d)
+        return v
+
+    # -------- buying and selling
+    def sell(self, d, name, cust, lines, ret=None, stock=True, tax=True, incl=False, pay=None, **kw):
+        """ret: name of the bill that comes back. incl: prices have the GST inside. pay: account, when paid on the spot (POS)."""
+        sign, orig = (-1, self.doc[ret]) if ret else (1, None)
+        given = lines
+        if incl:
+            lines = [(l[0], l[1], money(D(l[1]) * D(l[2]) * 100 / (100 + self._gst(l))) / D(l[1]), *l[3:]) for l in lines]
+        net, taxes = self._tax(cust, lines, False, tax)
+        total, rnd = self._round(name, net + sum(taxes.values()))
+        post, cost, avg = [('Debtors', sign * total, cust)], D(0), {}
+        for l in lines:
+            o, it = self._o(l), self.items[l[0]]
+            post.append((o.get('acct') or it.get('income') or self.income, -sign * money(D(l[1]) * D(l[2])), None, self._dim(o)))
+            if it['stock'] and stock:
+                wh = o.get('wh', self.wh)
+                if ret:
+                    c = D(l[1]) * orig['avg'][l[0], o.get('batch')]
+                    self._add(l[0], wh, l[1], orig['avg'][l[0], o.get('batch')], o.get('batch'))
+                else:
+                    c = self._take(l[0], wh, l[1], o.get('batch'))
+                    avg[l[0], o.get('batch')] = c / D(l[1])
+                cost += c
+                post += [('Cost of Goods Sold', sign * money(c), None, self._dim(o)), ('Stock In Hand', -sign * money(c))]
+        post += [(k, -sign * v) for k, v in taxes.items()] + ([('Round Off', -sign * rnd)] if rnd else [])
+        self._post(d, name, post)
+        self.doc[name] = dict(party=cust, net=net, tax=taxes, gst=sum(taxes.values()), total=total, cost=money(cost), avg=avg, date=d, round=rnd)
+        self._op('sell', d=d, name=name, party=cust, lines=given, ret=ret, stock=stock, tax=tax, incl=incl, pay=pay, total=total, kw=kw)
+        if pay:
+            self._post(d, name + ' paid', [(pay, sign * total), ('Debtors', -sign * total, cust)])
+        return self.doc[name]
+
+    def _gst(self, l):
+        g = self.items[l[0]]['gst']
+        return D(g(D(l[2])) if callable(g) else g)
+
+    def buy(self, d, name, supp, lines, ret=None, tds=None, tax=True, stock=True, **kw):
+        """tds: (account, amount) kept back from the supplier. name is the supplier's bill number."""
+        sign, orig = (-1, self.doc[ret]) if ret else (1, None)
+        net, taxes = self._tax(supp, lines, True, tax)
+        total, rnd = self._round(name, net + sum(taxes.values()))
+        t = D(tds[1]) if tds else D(0)
+        post = [('Creditors', -sign * (total - t), supp)] + ([(tds[0], -sign * t)] if tds else [])
+        for l in lines:
+            o, it, a = self._o(l), self.items[l[0]], money(D(l[1]) * D(l[2]))
+            if it['stock'] and stock:
+                wh = o.get('wh', self.wh)
+                if ret:
+                    assert money(self._take(l[0], wh, l[1], o.get('batch'), l[2])) == a
+                else:
+                    self._add(l[0], wh, l[1], l[2], o.get('batch'))
+                post.append(('Stock In Hand', sign * a))
+            else:
+                post.append((o.get('acct') or it['expense'], sign * a, None, self._dim(o)))
+        post += [(k, sign * v) for k, v in taxes.items()] + ([('Round Off', sign * rnd)] if rnd else [])
+        self._post(d, name, post)
+        self.doc[name] = dict(party=supp, net=net, tax=taxes, gst=sum(taxes.values()), total=total, pay=total - t, tds=t, date=d, round=rnd)
+        self._op('buy', d=d, name=name, party=supp, lines=lines, ret=ret, tds=tds, tax=tax, stock=stock, total=total, kw=kw)
+        return self.doc[name]
+
+    # -------- money
+    def receive(self, d, cust, amount, account, refs=None, ded=()):
+        """refs: [(bill, amount)]. ded: [(account, amount)] that the customer kept back."""
+        full = D(amount) + sum(D(x[1]) for x in ded)
+        self._post(d, f'Receipt {cust}', [(account, amount)] + [(x[0], x[1]) for x in ded] + [('Debtors', -full, cust)])
+        self._op('receive', d=d, party=cust, amount=D(amount), account=account, refs=refs, ded=ded)
+
+    def pay(self, d, supp, amount, account, refs=None):
+        self._post(d, f'Payment {supp}', [('Creditors', amount, supp), (account, -D(amount))])
+        self._op('pay', d=d, party=supp, amount=D(amount), account=account, refs=refs)
+
+    def journal(self, d, name, lines, **kw):
+        """lines: (account, amount[, party[, {'cc', 'project'}]])"""
+        self._post(d, name, lines)
+        self._op('journal', d=d, name=name, lines=lines, kw=kw)
+
+    # -------- stock
+    def move(self, d, lines, src, dst):
+        """lines: (item, qty[, batch])"""
+        for l in lines:
+            b = l[2] if len(l) > 2 else None
+            self._take(l[0], src, l[1], b)
+            for a, r in self.last:
+                self.q[l[0], dst, b].append([a, r])
+        self._op('move', d=d, lines=lines, src=src, dst=dst)
+
+    def issue(self, d, lines, account, wh=None, name='Material Issue', dim=None):
+        """Goods used up or lost. lines: (item, qty[, batch])"""
+        v = D(0)
+        for l in lines:
+            v += self._take(l[0], wh or self.wh, l[1], l[2] if len(l) > 2 else None)
+        self._post(d, name, [(account, money(v), None, dim), ('Stock In Hand', -money(v))])
+        self._op('issue', d=d, lines=lines, account=account, wh=wh or self.wh, dim=dim)
+        return money(v)
+
+    def found(self, d, it, qty, rate, account='Stock Adjustment', wh=None, batch=None):
+        """More on the shelf than in the books."""
+        v = self._add(it, wh or self.wh, qty, rate, batch)
+        self._post(d, 'Stock found', [('Stock In Hand', v), (account, -v)])
+        self._op('found', d=d, item=it, qty=qty, rate=rate, account=account, wh=wh or self.wh, batch=batch)
+        return money(v)
+
+    def make(self, d, name, fg, qty, rm, wh=None, src=None, extra=(), scrap=(), batch=None):
+        """One production entry. rm: (item, qty[, batch]). extra: (account, amount) added to the cost. scrap: (item, qty, rate[, wh])."""
+        wh, src = wh or self.wh, src or self.wh
+        c = sum((self._take(r[0], src, r[1], r[2] if len(r) > 2 else None) for r in rm), D(0))
+        x = sum((D(e[1]) for e in extra), D(0))
+        s = sum((self._add(r[0], r[3] if len(r) > 3 else wh, r[1], r[2]) for r in scrap), D(0))
+        v = c + x - s
+        self._add(fg, wh, qty, v / D(qty), batch)
+        if x:
+            self._post(d, name, [('Stock In Hand', x)] + [(e[0], -D(e[1])) for e in extra])
+        self._op('make', d=d, name=name, fg=fg, qty=qty, rm=rm, wh=wh, src=src, extra=extra, scrap=scrap, batch=batch)
+        return dict(cost=money(v), rate=v / D(qty), rm=money(c), extra=x, scrap=money(s))
+
+    def custom(self, kind, d, lines=(), **kw):
+        """Anything else: the ledger lines here, the way to enter it in the site test."""
+        if lines:
+            self._post(d, kind, lines)
+        self._op('custom', kind=kind, d=d, lines=lines, kw=kw)
+
+    # -------- answers
+    def qty(self, it, wh=None, batch=None):
+        return sum((l[0] for (i, w, b), q in self.q.items() if i == it and wh in (None, w) and batch in (None, b) for l in q), D(0))
+
+    def value(self, wh=None, it=None):
+        return money(sum((l[0] * l[1] for (i, w, b), q in self.q.items() if wh in (None, w) and it in (None, i) for l in q), D(0)))
+
+    def by(self, dim, start, end, accounts=None):
+        """Profit and loss lines by cost centre or project: {value: {account: amount}} (income is minus)."""
+        out = defaultdict(lambda: defaultdict(Decimal))
+        for d, _, a, v, o in self.dims:
+            if o.get(dim) and start <= d <= end and (accounts is None or a in accounts):
+                out[o[dim]][a] += v
+        return {k: dict(v) for k, v in out.items()}
+
+    def snap(self, d, label):
+        tb = self.L.tb(d)
+        assert abs(tb.get('Stock In Hand', D(0)) - self.value()) < D('0.06'), (tb.get('Stock In Hand'), self.value())
+        s = {'tb': tb, 'total': self.L.tb_total(d), 'ar': self.L.party('Debtors', d), 'ap': self.L.party('Creditors', d), 'debtors': tb.get('Debtors', D(0)),
+             'creditors': -tb.get('Creditors', D(0)), 'stock': tb.get('Stock In Hand', D(0)), 'qty': {k: sum(l[0] for l in q) for k, q in self.q.items() if q}}
+        self._op('snap', d=d, label=label, snap=s)
+        return s
+
+
+def nums(prefix, snap, skip=()):
+    """Every number of a snapshot, for check_notes."""
+    n = {f'{prefix} total': snap['total']}
+    n.update({f'{prefix} {a}': abs(v) for a, v in snap['tb'].items() if a not in skip})
+    n.update({f'{prefix} party {a}': abs(v) for a, v in {**snap['ar'], **snap['ap']}.items()})
+    return n
+
+
+def sheet(path, tabs):
+    """An Excel file from {tab name: rows}. A row that starts with '#' is bold (the '#' is dropped)."""
+    import openpyxl
+    from openpyxl.styles import Font
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+    for name, rows in tabs.items():
+        ws = wb.create_sheet(name)
+        for i, r in enumerate(rows, 1):
+            bold = bool(r) and isinstance(r[0], str) and r[0].startswith('#')
+            for j, v in enumerate(r, 1):
+                if j == 1 and bold:
+                    v = v[1:]
+                v = (int(v) if v == int(v) else float(v)) if isinstance(v, Decimal) else v
+                c = ws.cell(i, j, v)
+                if bold:
+                    c.font = Font(bold=True)
+        autosize(ws, 1)
+    wb.save(path)
+
+
+def plain(rows):
+    """The same rows for a text copy: no '#', numbers without trailing zeros."""
+    f = lambda v, j: v[1:] if j == 0 and isinstance(v, str) and v.startswith('#') else (int(v) if isinstance(v, Decimal) and v == int(v) else v)
+    return [[f(v, j) for j, v in enumerate(r)] for r in rows]
+
 # ------------------------------------------------------------------ files
 def md_tb(tb, order=None):
     """A trial balance as markdown rows: | Account | Dr | Cr |."""

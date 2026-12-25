@@ -63,9 +63,9 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core (built) | 10 |
 | IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core (built) | 10 |
 | IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core (built) | 10 |
-| IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch | 8 |
-| IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch | 8 |
-| IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch | 8 |
+| IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch (built) | 8 |
+| IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch (built) | 8 |
+| IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch (built) | 8 |
 | GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 |
 
 ### Green Belt: Compliance and Operations. Phase 3

@@ -1,0 +1,33 @@
+"Fee card 2026-27 (one term, three terms a year)"
+
+Fee,Class V,Class VIII,Class X
+Tuition Fee,9000,10500,12500
+Activity Fee,1200,1200,1200
+Computer Fee,800,800,
+Lab Fee,,,1500
+
+"Bus, one term"
+"Zone 1, up to 3 km",2400
+"Zone 2, up to 8 km",3300
+"Zone 3, above 8 km",4200
+
+Second child: 10% off tuition
+Children of staff: 50% off tuition
+"Late fee: Rs 500 for a term, once it is more than 60 days late"
+"Due dates: 10 June, 10 October, 10 December"
+
+Balances on 30 Nov 2026 (Mr Gaikwad)
+
+Account,Amount,Side
+Bank of Maharashtra,1184600,Dr
+Cash,21350,Dr
+Furniture and Computers,640000,Dr
+School Buses,1850000,Dr
+Caution Money,60000,Cr
+Salaries Payable,312000,Cr
+School Fees,1287300,Cr
+Bus Fees,141600,Cr
+Late Fees,7400,Cr
+Teacher Salaries,756000,Dr
+Bus Running Cost,148500,Dr
+School Running Cost,186200,Dr
