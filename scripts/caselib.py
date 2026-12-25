@@ -532,11 +532,19 @@ class Firm:
                 out[o[dim]][a] += v
         return {k: dict(v) for k, v in out.items()}
 
+    def _side(self, a, d):
+        """Balance by party, over all accounts of that side (Debtors, Debtors USD ...)."""
+        t = {}
+        for x in [k for k in self.L.tb(d) if k == a or k.startswith(a + ' ')]:
+            for p, v in self.L.party(x, d).items():
+                t[p] = t.get(p, D(0)) + v
+        return {p: v for p, v in t.items() if v}
+
     def snap(self, d, label):
         tb = self.L.tb(d)
         assert abs(tb.get('Stock In Hand', D(0)) - self.value()) < D('0.06'), (tb.get('Stock In Hand'), self.value())
-        s = {'tb': tb, 'total': self.L.tb_total(d), 'ar': self.L.party('Debtors', d), 'ap': self.L.party('Creditors', d), 'debtors': tb.get('Debtors', D(0)),
-             'creditors': -tb.get('Creditors', D(0)), 'stock': tb.get('Stock In Hand', D(0)), 'qty': {k: sum(l[0] for l in q) for k, q in self.q.items() if q}}
+        s = {'tb': tb, 'total': self.L.tb_total(d), 'ar': self._side('Debtors', d), 'ap': self._side('Creditors', d), 'debtors': sum(self._side('Debtors', d).values(), D(0)),
+             'creditors': -sum(self._side('Creditors', d).values(), D(0)), 'stock': tb.get('Stock In Hand', D(0)), 'qty': {k: sum(l[0] for l in q) for k, q in self.q.items() if q}}
         self._op('snap', d=d, label=label, snap=s)
         return s
 
@@ -748,6 +756,91 @@ def jw_receive(F, d, name, lines, rate, acct, at, wh='Finished Goods', rej='Reje
             F._add(fg, rej, bad, 0)
     F.custom('jw receive', d, name=name, back=lines, rate=rate, acct=acct, at=at, wh=wh, rej=rej, scrapwh=scrapwh, rates={k: v['rate'] for k, v in out.items()})
     return out
+
+
+# ------------------------------------------------------------------ foreign currency
+# A party with cur='USD' has its own account ("Debtors USD"), so the site keeps dollars and rupees side by side.
+FXG = 'Exchange Gain/Loss'
+
+
+def fx_acct(F, who):
+    q = F.parties[who]
+    return ('Debtors ' if q['kind'] == 'C' else 'Creditors ') + q['cur']
+
+
+def fx_open(F, kind, rows):
+    """rows: (date, bill, party, amount in the foreign currency, rate[, credit days])"""
+    s = 1 if kind == 'C' else -1
+    for r in rows:
+        v = money(D(r[3]) * D(r[4]))
+        F._post(r[0], f'Opening {r[1]}', [(fx_acct(F, r[2]), s * v, r[2]), ('Temporary Opening', -s * v)])
+        F.doc[r[1]] = dict(party=r[2], fc=D(r[3]), rate=D(r[4]), left=D(r[3]), total=v)
+    F._op('custom', kind='fx open', d=rows[0][0], lines=(), kw=dict(side=kind, rows=rows))
+
+
+def fx_bill(F, d, name, who, lines, rate, adv=(), ret=None, site=None):
+    """A bill in the party's currency, no tax. lines: (item, qty, price in that currency[, {'wh', 'batch', 'acct'}]). adv: [(receipt name, amount)] used up by this bill."""
+    rate, sell, acc = D(rate), F.parties[who]['kind'] == 'C', fx_acct(F, who)
+    sg = (1 if sell else -1) * (-1 if ret else 1)
+    fc = sum(money(D(l[1]) * D(l[2])) for l in lines)
+    base, post, cost, avg = money(fc * rate), [], D(0), {}
+    for l in lines:
+        o, it, v = F._o(l), F.items[l[0]], money(money(D(l[1]) * D(l[2])) * rate)
+        wh, b = o.get('wh', F.wh), o.get('batch')
+        if sell:
+            post.append((o.get('acct') or it.get('income') or F.income, -sg * v, None, F._dim(o)))
+            if it['stock']:
+                if ret:
+                    c = D(l[1]) * F.doc[ret]['avg'][l[0], b]
+                    F._add(l[0], wh, l[1], F.doc[ret]['avg'][l[0], b], b)
+                else:
+                    c = F._take(l[0], wh, l[1], b)
+                    avg[l[0], b] = c / D(l[1])
+                cost += c
+                post += [('Cost of Goods Sold', sg * money(c), None, F._dim(o)), ('Stock In Hand', -sg * money(c))]
+        elif it['stock']:
+            assert not ret
+            F._add(l[0], wh, l[1], v / D(l[1]), b)
+            post.append(('Stock In Hand', v))
+        else:
+            post.append((o.get('acct') or it['expense'], -sg * v, None, F._dim(o)))
+    diff = base - sum(money(money(D(l[1]) * D(l[2])) * rate) for l in lines)
+    assert not diff, f'{name}: {diff} rounding between lines and total, change the numbers'
+    F._post(d, name, [(acc, sg * base, who)] + post)
+    used, gain = D(0), D(0)
+    for rn, a in adv:
+        x = F.doc[rn]
+        x['left'] -= D(a)
+        assert x['left'] >= 0
+        used += D(a)
+        gain += money(D(a) * x['rate']) - money(D(a) * rate)  # paid at another rate than billed
+    if gain:
+        gain = gain if sell else -gain
+        F._post(d, name + ' rate difference', [(acc, gain, who), (FXG, -gain)])
+    if ret:
+        F.doc[ret]['left'] -= fc
+    F.doc[name] = dict(party=who, fc=fc, rate=rate, left=fc - used if not ret else D(0), total=base, cost=money(cost), avg=avg, date=d, gain=gain)
+    F._op('custom', kind='fx bill', d=d, lines=(), kw=dict(name=name, party=who, lines=lines, rate=rate, adv=adv, ret=ret, total=base, site=site or {}))
+    return F.doc[name]
+
+
+def fx_pay(F, d, name, who, refs, rate, account, charges=()):
+    """Money in (customer) or out (supplier). refs: [(bill, amount in the foreign currency)] or one amount (an advance). charges: [(account, amount)] in the firm's money, kept by the bank."""
+    rate, sell, acc = D(rate), F.parties[who]['kind'] == 'C', fx_acct(F, who)
+    ad = not isinstance(refs, list)
+    fc = D(refs) if ad else sum(D(a) for _, a in refs)
+    base, ch, sg = money(fc * rate), sum((D(c[1]) for c in charges), D(0)), 1 if sell else -1
+    old = base if ad else sum(money(D(a) * F.doc[b]['rate']) for b, a in refs)
+    gain = (base - old) * sg
+    F._post(d, name, [(account, base - ch if sell else -base - ch), (acc, -sg * old, who)] + [(c[0], D(c[1])) for c in charges] + ([(FXG, -gain)] if gain else []))
+    if ad:
+        F.doc[name] = dict(party=who, fc=fc, rate=rate, left=fc, total=base)
+    else:
+        for b, a in refs:
+            F.doc[b]['left'] -= D(a)
+            assert F.doc[b]['left'] >= 0, b
+    F._op('custom', kind='fx pay', d=d, lines=(), kw=dict(name=name, party=who, refs=refs, rate=rate, account=account, charges=charges, fc=fc, base=base, ch=ch))
+    return dict(fc=fc, base=base, bank=base - ch if sell else base + ch, gain=gain)
 
 
 def party_sheet(P, title='Parties', skip=()):
