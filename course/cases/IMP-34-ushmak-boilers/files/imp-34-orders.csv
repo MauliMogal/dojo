@@ -1,0 +1,13 @@
+"Orders in the workshop, by Engineer Kavin"
+
+Boiler,Customer,Value without GST,Stage,Promised
+B-203,Palakkadika Laundry Services,2850000,Running since 4 November. Commissioning paper not signed,15 Sep 2026
+B-205,Davangerika Rice Mills,3600000,In the bay. Control panel missing,5 Dec 2026
+B-207,Kongunadika Spinners Ltd,4800000,Order signed 27 November,31 Mar 2027
+
+"Money, the same in each order"
+When,Percent of the value
+with the order,30
+material in the workshop,40
+"before dispatch, with all GST",20
+after commissioning,10

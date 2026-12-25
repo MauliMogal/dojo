@@ -100,7 +100,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-31 | Vistarak Packaging, Daman | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | SAP B1 exports | Core (built) | 18 |
 | IMP-32 | Sahil Crest General Trading, Dubai | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | QuickBooks exports (layout guessed) | Core (built) | 12 |
 | IMP-33 | Suvarnabhoomi Foods, 6 plants | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Requirement workshops (role-play) | Core (built) | 10 |
-| IMP-34 | Ushmak Boilers, Coimbatore | Engineer-to-order, milestone billing, a feature sales promised that needs code | Excel project plan | Stretch | 15 |
+| IMP-34 | Ushmak Boilers, Coimbatore | Engineer-to-order, milestone billing, a feature sales promised that needs code | Excel project plan | Stretch (built) | 15 |
 | IMP-35 | Mlima Fresh Exporters, Nairobi | Horticulture exports, QuickBooks, Kenya e-invoicing needs a partner app (verify) | QuickBooks exports | Stretch | 12 |
 | IMP-36 | Ridgeway Sensorworks, Colorado | QuickBooks Online plus inventory sheet, US sales tax out of scope | QuickBooks plus Excel | Stretch | 12 |
 | IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch | 10 |

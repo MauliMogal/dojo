@@ -1,0 +1,17 @@
+Stock on 30 November 2026
+
+Item,Place,Quantity,Unit,Rate,Value
+Boiler Plate,Stores,2600,Kg,61,158600
+Boiler Tube,Stores,210,Meter,385,80850
+Feed Pump,Stores,1,Nos,46500,46500
+Control Panel,Stores,1,Nos,128000,128000
+Refractory Brick,Stores,640,Nos,38,24320
+Insulation Wool,Stores,22,Roll,1450,31900
+Steel Scrap,Scrap Yard,1900,Kg,31,58900
+Boiler Plate,in boiler B-205,8200,Kg,61,500200
+Boiler Tube,in boiler B-205,940,Meter,385,361900
+Burner Set,in boiler B-205,1,Nos,210000,210000
+Feed Pump,in boiler B-205,2,Nos,46500,93000
+Refractory Brick,in boiler B-205,1800,Nos,38,68400
+Insulation Wool,in boiler B-205,34,Roll,1450,49300
+Total,,,,,1811870
