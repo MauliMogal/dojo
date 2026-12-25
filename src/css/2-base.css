@@ -45,7 +45,7 @@ main:focus{outline:0}
 .sync{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;line-height:1.35;color:var(--ink-gray-6)}
 .sync::before{content:"";flex:none;width:6px;height:6px;margin:0 5px;border-radius:50%;background:var(--amber-dot)}
 .sync.ok::before{background:var(--green-dot)}
-.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 20px;background:var(--surface-base);border-bottom:1px solid var(--outline-gray-1)}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px max(20px,calc((100% - 1120px)/2 + 20px));background:var(--surface-base);border-bottom:1px solid var(--outline-gray-1)}
 .crumbs{display:flex;align-items:center;gap:6px;min-width:0;margin-right:auto;font-size:16px;font-weight:500;line-height:1.35}
 .crumbs h1{font-size:inherit;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumbs a,.crumbs span{flex:none;color:var(--ink-gray-5)}
@@ -62,6 +62,7 @@ main:focus{outline:0}
   .page{padding:16px 16px 40px}
   .top{padding:6px 8px 6px 16px;min-height:52px}
   .btn.back{margin-left:-10px;font-size:15px}
+  .inpath a,.inpath span{display:none}
   .inpath h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .mnav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:var(--surface-base);border-top:1px solid var(--outline-gray-2)}
   .mnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;line-height:1.2;color:var(--ink-gray-6)}

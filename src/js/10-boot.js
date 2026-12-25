@@ -5,7 +5,7 @@ const raw={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(
 function setWho(id){BASE=id?'data/users/'+id:'dojo';LS=id?'u.'+id.slice(-12)+'.':''}
 async function whoAmI(){let u=null;try{u=await claude.use('user')}catch(e){}
   if(!u)return true;USER=u;
-  try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);return true}catch(e){return!raw.get('dojo-who')}}
+  try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);if(u.can&&await u.can('data.write')===false)VIEWONLY=true;return true}catch(e){return!raw.get('dojo-who')}}
 function loadLocal(){
   S=blank();K=blankCourse();LIVE={};PROF={name:'',photo:null};
   const old=k=>LS?null:store.get(k);

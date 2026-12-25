@@ -109,7 +109,7 @@ main:focus{outline:0}
 .sync{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12px;line-height:1.35;color:var(--ink-gray-6)}
 .sync::before{content:"";flex:none;width:6px;height:6px;margin:0 5px;border-radius:50%;background:var(--amber-dot)}
 .sync.ok::before{background:var(--green-dot)}
-.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 20px;background:var(--surface-base);border-bottom:1px solid var(--outline-gray-1)}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px max(20px,calc((100% - 1120px)/2 + 20px));background:var(--surface-base);border-bottom:1px solid var(--outline-gray-1)}
 .crumbs{display:flex;align-items:center;gap:6px;min-width:0;margin-right:auto;font-size:16px;font-weight:500;line-height:1.35}
 .crumbs h1{font-size:inherit;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumbs a,.crumbs span{flex:none;color:var(--ink-gray-5)}
@@ -126,6 +126,7 @@ main:focus{outline:0}
   .page{padding:16px 16px 40px}
   .top{padding:6px 8px 6px 16px;min-height:52px}
   .btn.back{margin-left:-10px;font-size:15px}
+  .inpath a,.inpath span{display:none}
   .inpath h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .mnav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:var(--surface-base);border-top:1px solid var(--outline-gray-2)}
   .mnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;line-height:1.2;color:var(--ink-gray-6)}
@@ -227,7 +228,7 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 
 .empty{display:grid;justify-items:start;gap:6px;padding:12px 0 20px;color:var(--ink-gray-6);max-width:60ch}
 .empty b{color:var(--ink-gray-8);font-weight:500}
-.sech+.empty,.sech2+.empty{padding-top:0}
+.sech+.empty,.sech2+.empty{padding:0}
 .note{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-gray-1);font-size:13px;line-height:1.5;color:var(--ink-gray-7)}
 .note .ic{margin-top:2px}
 .note.amber{background:var(--amber-bg);color:var(--amber-ink)}
@@ -288,7 +289,7 @@ dialog[open]{animation:pop .18s var(--ease)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
 .two.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
 .rail{display:grid;gap:28px;padding-left:28px;border-left:1px solid var(--outline-gray-1)}
-.rail section{display:grid;gap:10px;justify-items:start}
+.rail section{display:grid;gap:10px;justify-items:start;align-content:start}
 .rail section>*{max-width:100%}
 .rail section>.nums,.rail section>.fld,.rail section>.areas,.rail section>.files,.rail section>.btn.wide{width:100%}
 .rail .sech{margin:0}
@@ -457,6 +458,8 @@ a.plate:focus-visible{outline-offset:3px}
 .ramp i{width:12px;height:12px;border-radius:3px}
 .plain>li{padding:8px 0;border-top:1px solid var(--outline-gray-1)}
 .plain>li:first-child{border-top:0;padding-top:0}
+.notes p+*,.notes ul+*{margin-top:4px}
+.notes ul{display:grid;gap:4px;padding-left:18px;list-style:disc}
 
 /* library */
 .libtabs{display:none;margin-bottom:12px}
@@ -530,7 +533,7 @@ claude-share[hidden]+.noshare{display:block}
   .libtabs button{flex:1;justify-content:center}
   .group>summary{top:52px}
 }
-@media(max-width:720px){
+@media(max-width:640px){
   .hm{display:none!important}
   .hd{display:flex!important}
   .macts{gap:8px;margin:12px 0}
@@ -578,7 +581,7 @@ claude-share[hidden]+.noshare{display:block}
   .stackt td:not(:first-child){color:var(--ink-gray-7)}
   .cells i{aspect-ratio:1}
   .cells,.months,.band{gap:3px}
-  .cal{grid-template-columns:minmax(0,1fr)}.cal>*{grid-column:1}.cal .wd{display:none}
+  .cal{grid-template-columns:minmax(0,1fr);max-width:430px}.cal>*{grid-column:1}.cal .wd{display:none}
 }
 /* ---------- the session with Sensei ---------- */
 .insess{overflow:hidden}
@@ -982,7 +985,7 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
       if(s.exists)o.rev=Math.max(o.rev||0,(s.data().rev||0)+1);
       await db.doc(path()).set(o);keep(o)}while(again);
       setSync('Saved',true)}
-    catch(e){setSync('Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
+    catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
     run=false}
   return{
     push(){if(!db){setSync('Saved in this browser only',false);return}if(!isLive){early=true;setSync('Your change waits until the save file loads',false);return}setSync('Saving',true);clearTimeout(t);t=setTimeout(write,400)},
@@ -1171,7 +1174,7 @@ async function ask(text,opt={}){
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
       if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses)setDraft(text)}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=e&&e.code=='rate_limited'?'Claude is busy right now. Wait a minute, then try again.':e&&e.code=='not_granted'?'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.':'That did not go through. Your answer is still here.';reply.err=true}}
+    else{reply.content=e&&e.code=='rate_limited'?'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.':e&&e.code=='not_granted'?'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.':'That did not go through. Your answer is still here.';reply.err=true}}
   ses.stop=null;delete RUN[ses.sid];saveLive(ses);
   if(SES===ses)paintSess();
   return okay;
@@ -1286,10 +1289,17 @@ DO.reload=()=>location.reload();
 DO.go=d=>{closeDlg();go(d.to)};
 
 // ---------- messages, with an undo ----------
+// An open dialog covers the page, so its messages go inside it
+function toastBox(){const d=[...document.querySelectorAll('dialog[open]')].pop();if(!d)return $('#toasts');let b=d.querySelector('.toasts');if(!b){b=document.createElement('div');b.className='toasts';b.setAttribute('role','status');d.append(b)}return b}
 function toast(text,act,fn,ms){const el=document.createElement('div');el.className='toast';el.innerHTML=`<span>${esc(text)}</span>`;
   if(act){const b=document.createElement('button');b.type='button';b.textContent=act;b.onclick=()=>{el.remove();fn()};el.append(b)}
-  const box=$('#toasts');while(box.children.length>1)box.firstChild.remove();box.append(el);
+  const box=toastBox();while(box.children.length>1)box.firstChild.remove();box.append(el);
   let t;const start=()=>{t=setTimeout(()=>el.remove(),ms||(act?7000:3500))};el.onpointerenter=()=>clearTimeout(t);el.onpointerleave=start;start()}
+
+// Copy at once, inside the click: a link that opens at the same moment must not get in the way
+async function copyText(t){const a=document.createElement('textarea'),back=document.activeElement;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0';($('#dlg').open?$('#dlg'):document.body).append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(back&&back.focus)back.focus({preventScroll:true});
+  if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}return ok}
 
 // ---------- dialogs and menus ----------
 let dlgBack=null;
@@ -1334,12 +1344,13 @@ const PAGES={today:vToday,clients:vClients,client:vClient,belts:vBelts,progress:
 const GH='https://github.com/MauliMogal/dojo';
 const cHref=c=>'#client-'+slug(c.id);
 
+const learnUrl=()=>/^https:\/\//.test(PROF.learn||'')?PROF.learn:'';
 // The black button: it copies the line Sensei understands, and opens your Learn project when we know its link
 function senseiBtn(c,cls=''){const s=cstat(c),t=isGrading(c)?'Start the grading':s=='new'?'Start with Sensei':'Continue with Sensei';
-  return PROF.learn?`<a class="btn solid ${cls}" href="${esc(PROF.learn)}" target="_blank" rel="noopener" data-do="line" data-id="${esc(c.id)}">${t}</a>`:`<button class="btn solid ${cls}" data-do="line" data-id="${esc(c.id)}">${t}</button>`}
-const senseiHint=c=>PROF.learn?`This copies “${esc(chatLine(c))}” and opens your Learn project. Paste it in a new chat.`:`This copies “${esc(chatLine(c))}” Paste it in a new chat in your Learn project. <button class="link" data-do="learnlink">Add your project’s link</button> and this button opens it too.`;
+  return learnUrl()?`<a class="btn solid ${cls}" href="${esc(learnUrl())}" target="_blank" rel="noopener" data-do="line" data-id="${esc(c.id)}">${t}</a>`:`<button class="btn solid ${cls}" data-do="line" data-id="${esc(c.id)}">${t}</button>`}
+const senseiHint=c=>learnUrl()?`This copies “${esc(chatLine(c))}” and opens your Learn project. Paste it in a new chat.`:`This copies “${esc(chatLine(c))}” Paste it in a new chat in your Learn project. <button class="link" data-do="learnlink">Add your project’s link</button> and this button opens it too.`;
 DO.line=async d=>{const c=CC(d.id),l=chatLine(c);
-  let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(e){}
+  const ok=await copyText(l);
   if(!isGrading(c)&&cstat(c)!='done'){const r=K.cases[c.id];if(!r||r.status!='active'||K.current!=c.id){kcw(c.id).status='active';K.current=c.id;saveCourse()}}
   if(ok)toast('Copied. Paste it in your Learn project.');
   else dialog(dlgHead('Copy this line')+`<div class="db"><p class="mut">Your browser did not let the app copy it. Copy it by hand, then paste it in a new chat in your Learn project.</p><input class="in" id="lineTxt" readonly value="${esc(l)}" aria-label="The line for Sensei"></div>`,'#lineTxt')};
@@ -1364,7 +1375,7 @@ function vToday(){
   const ses=Object.values(LIVE).filter(answered).sort((x,y)=>y.updated-x.updated);
   const prac=(id,on,t,sub,meta,act)=>`<li class="row prac" data-k="pr-${id}"><span class="tick ${on?'on':''}">${icon('check')}</span><span class="t"><b>${tx(t)}</b><small>${tx(sub)}</small></span><span class="s mut tn hm">${esc(meta)}</span>${act}</li>`;
   return{title:'Today',sub:dayLong(today()),acts:`<button class="btn" data-do="hours">Log hours</button>`,html:`
-  ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}
+  ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}${VIEWONLY?`<p class="note amber" style="margin-bottom:16px">${icon('info')}<span>You can look around, but the app can’t save your work yet. Ask the person who shared it for Contributor access, then reload.</span></p>`:''}
   ${setupLeft()?`<p class="note hd2" style="margin-bottom:16px"><span style="flex:1"><b>Finish setting up.</b> ${setupDone()} of 3 steps done.</span><button class="btn sm" data-do="setup">Continue</button></p>`:''}
   <div class="two"><div class="stack">
     <section class="now" aria-labelledby="nowH">${plate(c,true)}
@@ -1373,7 +1384,7 @@ function vToday(){
         ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones</span></div>`:''}
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
         ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
-        <div class="acts">${senseiBtn(c,'lg')}<a class="btn lg" href="${cHref(c)}">Open client</a></div>
+        <div class="acts">${senseiBtn(c,'lg')}${s=='new'?`<a class="btn lg" href="${cHref(c)}-pack">Read the client pack</a>`:`<a class="btn lg" href="${cHref(c)}">Open client</a>`}</div>
         <p class="s mut hint">${senseiHint(c)}</p></div></section>
     ${ses.length?`<section><h2 class="sech">Pick up where you stopped</h2><ul class="rows">${ses.map(x=>{const a=(x.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;return `<li class="row ses" data-k="ls-${esc(x.sid)}"><span class="t"><b>${esc(x.title||'Session')}</b><small>${plural(a,'answer')}, ${esc(ago(x.updated||Date.now()))}</small></span><button class="btn ghost sm" data-do="endlive" data-id="${esc(x.sid)}">End</button><button class="btn sm" data-do="resume" data-id="${esc(x.sid)}">Resume</button></li>`}).join('')}</ul></section>`:''}
     <section><h2 class="sech">Today’s practice</h2><ul class="rows">
@@ -1511,7 +1522,7 @@ function vProgress(){const am=areaMarks(),n=live().length,tot=hrs(K.hours),st=da
   <div class="two even"><section><h2 class="sech">Where you lose marks</h2>${am.n?`<p class="mut" style="margin-bottom:12px">Weakest: <b>${esc(w.a.toLowerCase())}</b>, ${w.v}% of the marks. Train it with ${esc(TRAIN[w.i])}.</p><ul class="areas">${rows.map(x=>`<li><span>${x.a}</span><span class="mut tn">${x.v}%</span><span class="bar"><i style="width:${x.v}%"></i></span></li>`).join('')}</ul><p class="s mut" style="margin-top:12px">From ${plural(am.n,'scored client')}.</p>`:`<div class="empty"><b>This fills with your first score.</b>Sensei scores every client in six areas, from discovery to handover. Here you see which one costs you the most.</div>`}</section>
   <section><h2 class="sech">Daily practice</h2>${K.kata.length||K.randori.length?`<dl class="nums"><div><dt>Katas done</dt><dd>${K.kata.length}</dd></div>${ka!=null?`<div><dt>Average of the last ${Math.min(10,K.kata.length)}</dt><dd>${ka} of 10</dd></div>`:''}<div><dt>Randoris done</dt><dd>${K.randori.length}</dd></div>${ra!=null?`<div><dt>Average of the last ${Math.min(10,K.randori.length)}</dt><dd>${ra} of 10</dd></div>`:''}</dl>`:`<div class="empty"><b>No kata or randori yet.</b>Both are on Today. Together they take 25 minutes.</div>`}</section></div>
   <div class="two even"><section><h2 class="sech">Mistakes to revisit</h2>${S.mistakes.length?`<ul class="plain">${S.mistakes.slice(-8).reverse().map(m=>`<li>${tx(m)}</li>`).join('')}</ul>`:`<div class="empty">Sensei notes a mistake here when it is worth a second look.</div>`}</section>
-  <section><h2 class="sech">Session notes</h2>${(S.log||[]).length?`<ul class="plain">${(S.log||[]).slice(-6).reverse().map(l=>`<li><b>${day(l.d)}</b><p class="mut" style="white-space:pre-line">${tx(String(l.t||'').replace(/`/g,''))}</p></li>`).join('')}</ul>`:`<div class="empty">Press “Wrap up” at the end of a session. Its three lines land here.</div>`}</section></div>`}}
+  <section><h2 class="sech">Session notes</h2>${(S.log||[]).length?`<ul class="plain">${(S.log||[]).slice(-6).reverse().map(l=>`<li><b>${day(l.d)}</b><div class="mut notes">${md(curl(String(l.t||'').replace(/`/g,'')))}</div></li>`).join('')}</ul>`:`<div class="empty">Press “Wrap up” at the end of a session. Its three lines land here.</div>`}</section></div>`}}
 // the plan's hours up to yesterday, spread evenly over each belt's days
 function planLine(tot){const t=plusDays(today(),-1);let h=0;for(const p of plan().phases){const n=daysBetween(p.from,p.to)+1,d=Math.max(0,Math.min(n,daysBetween(p.from,t)+1));h+=p.hours*d/n}h=Math.round(h);const left=daysBetween(today(),plan().end);
   return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
@@ -1538,7 +1549,7 @@ function vStations(){const P=levelProgress(),T=P.T,g=Math.min(S.game,5),e=Math.m
     return `<details class="group" data-g="s-${tr}" data-k="s-${tr}" ${open?'open':''}><summary>${icon('chevron-right','chev')}<b class="tt">${esc(tname(tr))}</b><span class="mut hm">${tr}</span><span class="r tn">${tg.length?(met==tg.length?`<span class="stat green">All ${tg.length} on target</span>`:met+' of '+tg.length+' on target'):l.length}</span></summary>
       <div class="rows">${l.map(n=>`<button class="row srow" data-do="node" data-id="${esc(n.id)}" data-k="n-${esc(n.id)}"><span class="id">${esc(n.id)}</span><span class="t"><b>${esc(n.boss?'Boss fight: '+bossName(n):n.title)}</b><small>${tx(n.mission)}</small></span><span class="s mut hm">${has.due(n)?'<span class="stat amber">Review due</span>':tierOf(n)=='Core'?'Core':tierOf(n)}</span>${lvBits(n,T)}</button>`).join('')}</div></details>`}).join('');
   const dn=due().length;
-  return{title:'Stations',acts:dn?`<button class="btn" data-do="review">Review ${dn} due</button>`:'',html:`${libTabs()}
+  return{title:'Stations',acts:dn?`<button class="btn" data-do="review">Do ${plural(dn,'review')}</button>`:'',html:`${libTabs()}
     <section class="level"><div><h2>L${g} ${LVL[g].n}</h2><p class="mut">${LVL[g].s}.${S.game>4?' You passed every exam. Coach a colleague next.':''}</p></div>
       <div class="lvp"><span class="bar"><i style="width:${P.total?P.met/P.total*100:0}%"></i></span><p class="s mut">${S.game>4?'':all?'Every station is on target.':P.met+' of '+P.total+' stations on target. The exam opens when all are.'} ${num(S.xp)} XP, ${rank()}.</p></div>
       ${S.game<=4?`<button class="btn ${all?'solid':''}" data-do="exam" ${all?'':'disabled'}>Take the L${e} exam</button>`:''}</section>
@@ -1621,7 +1632,7 @@ DO.plan=()=>{const a=$('#pFrom').value,b=$('#pTo').value;if(!a||!b)return;if(day
 DO.noplan=()=>{const old=PROF.plan;PROF.plan=null;saveProfile();toast('Back to the course dates.','Undo',()=>{PROF.plan=old;saveProfile()})};
 DO.shared=(d,el)=>{PROF.shared=el.checked;saveProfile();toast('Saved.')};
 DO.showme=(d,el)=>{PROF.hide=!el.checked;saveProfile();toast(el.checked?'Your plate is on the wall.':'Your plate is off the wall.')};
-DO.backup=async()=>{const t=exportProgress();try{await navigator.clipboard.writeText(t);toast('Backup copied. Paste it in a note.')}catch(e){dialog(dlgHead('Your backup')+`<div class="db"><p class="mut">Copy this text and keep it in a note.</p><textarea class="in" id="expTxt" rows="12" readonly>${esc(t)}</textarea></div>`,'#expTxt')}};
+DO.backup=async()=>{const t=exportProgress();if(await copyText(t))toast('Backup copied. Paste it in a note.');else{dialog(dlgHead('Your backup')+`<div class="db"><p class="mut">Copy this text and keep it in a note.</p><textarea class="in" id="expTxt" rows="12" readonly>${esc(t)}</textarea></div>`,'#expTxt')}};
 DO.wipe=()=>dialog(dlgHead('Clear Library progress?')+`<div class="db"><p>${plural(Object.keys(S.nodes).length,'station')}, ${plural(Object.keys(S.cases).length,'ticket')} and ${num(S.xp)} XP go back to zero. Your clients, belts and hours stay.</p></div><div class="df"><button class="btn" data-do="close">Keep it</button><button class="btn solid" data-do="wipeyes">Clear it</button></div>`);
 DO.wipeyes=()=>{closeDlg();const old=copy(S);const r=S.rev;S=blank();S.rev=r;save();toast('Library progress cleared.','Undo',()=>{const rev=S.rev;S=old;S.rev=rev;adoptCustom();save()},12000)};
 DO.import=()=>{const n=importProgress($('#impTxt').value);if(n){save();toast(plural(n,'station')+' imported.')}else toast('No stations found. Paste the whole progress.md.')};
@@ -1668,7 +1679,7 @@ function vTeam(){if(!teamOn())return vToday();
       <section style="margin-top:28px"><h2 class="sech">Who is where</h2><div class="rows">${l.map(x=>`<div class="row mrow" data-k="tm-${esc(x.id)}"><span class="av">${esc(x.n[0].toUpperCase())}</span><span class="t"><b>${esc(x.n)}${x.id==ME&&x.n!='You'?' <span class="mut">(you)</span>':''}</b><small>${x.now?esc(CC(x.now.c).name)+', '+(+x.now.d||0)+' of '+(+x.now.n||0)+' milestones':'Between clients'}</small></span><span class="s hm">${x.belt?beltMark(x.belt):''}</span><span class="s mut tn">${plural(x.live,'client')} live</span><span class="s mut tn hm" data-tip="Days with practice in the last seven">${x.week} of 7 days</span></div>`).join('')}</div></section>`}}
 
 // ---------- first run, setup, help ----------
-let BOOT='wait',LOCAL=false,INST='';
+let BOOT='wait',LOCAL=false,VIEWONLY=false,INST='';
 const isNew=()=>!PROF.name&&!PROF.skip&&!Object.keys(K.cases).length&&!K.hours.length&&!Object.keys(S.nodes).length&&!Object.keys(LIVE).length;
 function vWelcome(){const c=CR.cases[0];
   return{title:'Welcome',html:`<div class="hello">
@@ -1693,7 +1704,7 @@ DO.setup=()=>{const st=steps(),li=(i,body)=>`<li class="${st[i][1]?'ok':''}"><sp
     <div class="df"><button class="btn solid" data-do="setupgo">${st.every(x=>x[1])?'Done':'Open my first client'}</button></div>`)};
 DO.setupgo=()=>{closeDlg();go(steps().every(x=>x[1])?'today':'client-'+slug(heroCase().id))};
 DO.skillok=()=>{PROF.su={...(PROF.su||{}),skill:!(PROF.su||{}).skill};saveProfile();DO.setup()};
-DO.copyprompt=async()=>{const t=PROMPT();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your project’s instructions.')}catch(e){dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
+DO.copyprompt=async()=>{const t=PROMPT();if(await copyText(t))toast('Copied. Paste it in your project’s instructions.');else{dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
 DO.help=()=>dialog(dlgHead('How it works')+`<div class="db" tabindex="0"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site. The client’s story, the site checks and the score come from Sensei, in your Learn project in Claude. This app shows what to do next and keeps the record.</p>
   <dl class="gloss">${[['Client','A made-up company with a real mess: old files, odd requests, a deadline. Core clients count for the belt. Stretch clients are extra.'],['Milestone','A step of the go-live, with a clear “done when”. After some of them Sensei checks your site, read only.'],['Belt','White, Yellow, Green, Brown, Black. You earn one when every core client is scored, the average is 75 or more, and you pass the grading.'],['Grading','One unseen client, alone, with no hints.'],['Kata','Ten minutes a day. Quick questions, or one support ticket.'],['Randori','Fifteen minutes a day. A client talks, you answer, with nothing prepared.'],['Station','One topic in the Library, such as price lists. It has levels: introduced, practised, proven, mastered.'],['Ticket','A question a customer asks support. You find the cause and write the reply.']].map(([a,b])=>`<div><dt>${a}</dt><dd class="mut">${b}</dd></div>`).join('')}</dl></div>
   <div class="df"><button class="btn l" data-do="setup">Set up my project</button><button class="btn solid" data-do="close">Got it</button></div>`);
@@ -1879,7 +1890,7 @@ const raw={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(
 function setWho(id){BASE=id?'data/users/'+id:'dojo';LS=id?'u.'+id.slice(-12)+'.':''}
 async function whoAmI(){let u=null;try{u=await claude.use('user')}catch(e){}
   if(!u)return true;USER=u;
-  try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);return true}catch(e){return!raw.get('dojo-who')}}
+  try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);if(u.can&&await u.can('data.write')===false)VIEWONLY=true;return true}catch(e){return!raw.get('dojo-who')}}
 function loadLocal(){
   S=blank();K=blankCourse();LIVE={};PROF={name:'',photo:null};
   const old=k=>LS?null:store.get(k);

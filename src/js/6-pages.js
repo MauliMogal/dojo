@@ -3,12 +3,13 @@ const PAGES={today:vToday,clients:vClients,client:vClient,belts:vBelts,progress:
 const GH='https://github.com/MauliMogal/dojo';
 const cHref=c=>'#client-'+slug(c.id);
 
+const learnUrl=()=>/^https:\/\//.test(PROF.learn||'')?PROF.learn:'';
 // The black button: it copies the line Sensei understands, and opens your Learn project when we know its link
 function senseiBtn(c,cls=''){const s=cstat(c),t=isGrading(c)?'Start the grading':s=='new'?'Start with Sensei':'Continue with Sensei';
-  return PROF.learn?`<a class="btn solid ${cls}" href="${esc(PROF.learn)}" target="_blank" rel="noopener" data-do="line" data-id="${esc(c.id)}">${t}</a>`:`<button class="btn solid ${cls}" data-do="line" data-id="${esc(c.id)}">${t}</button>`}
-const senseiHint=c=>PROF.learn?`This copies “${esc(chatLine(c))}” and opens your Learn project. Paste it in a new chat.`:`This copies “${esc(chatLine(c))}” Paste it in a new chat in your Learn project. <button class="link" data-do="learnlink">Add your project’s link</button> and this button opens it too.`;
+  return learnUrl()?`<a class="btn solid ${cls}" href="${esc(learnUrl())}" target="_blank" rel="noopener" data-do="line" data-id="${esc(c.id)}">${t}</a>`:`<button class="btn solid ${cls}" data-do="line" data-id="${esc(c.id)}">${t}</button>`}
+const senseiHint=c=>learnUrl()?`This copies “${esc(chatLine(c))}” and opens your Learn project. Paste it in a new chat.`:`This copies “${esc(chatLine(c))}” Paste it in a new chat in your Learn project. <button class="link" data-do="learnlink">Add your project’s link</button> and this button opens it too.`;
 DO.line=async d=>{const c=CC(d.id),l=chatLine(c);
-  let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(e){}
+  const ok=await copyText(l);
   if(!isGrading(c)&&cstat(c)!='done'){const r=K.cases[c.id];if(!r||r.status!='active'||K.current!=c.id){kcw(c.id).status='active';K.current=c.id;saveCourse()}}
   if(ok)toast('Copied. Paste it in your Learn project.');
   else dialog(dlgHead('Copy this line')+`<div class="db"><p class="mut">Your browser did not let the app copy it. Copy it by hand, then paste it in a new chat in your Learn project.</p><input class="in" id="lineTxt" readonly value="${esc(l)}" aria-label="The line for Sensei"></div>`,'#lineTxt')};
@@ -33,7 +34,7 @@ function vToday(){
   const ses=Object.values(LIVE).filter(answered).sort((x,y)=>y.updated-x.updated);
   const prac=(id,on,t,sub,meta,act)=>`<li class="row prac" data-k="pr-${id}"><span class="tick ${on?'on':''}">${icon('check')}</span><span class="t"><b>${tx(t)}</b><small>${tx(sub)}</small></span><span class="s mut tn hm">${esc(meta)}</span>${act}</li>`;
   return{title:'Today',sub:dayLong(today()),acts:`<button class="btn" data-do="hours">Log hours</button>`,html:`
-  ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}
+  ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}${VIEWONLY?`<p class="note amber" style="margin-bottom:16px">${icon('info')}<span>You can look around, but the app can’t save your work yet. Ask the person who shared it for Contributor access, then reload.</span></p>`:''}
   ${setupLeft()?`<p class="note hd2" style="margin-bottom:16px"><span style="flex:1"><b>Finish setting up.</b> ${setupDone()} of 3 steps done.</span><button class="btn sm" data-do="setup">Continue</button></p>`:''}
   <div class="two"><div class="stack">
     <section class="now" aria-labelledby="nowH">${plate(c,true)}
@@ -42,7 +43,7 @@ function vToday(){
         ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones</span></div>`:''}
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
         ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
-        <div class="acts">${senseiBtn(c,'lg')}<a class="btn lg" href="${cHref(c)}">Open client</a></div>
+        <div class="acts">${senseiBtn(c,'lg')}${s=='new'?`<a class="btn lg" href="${cHref(c)}-pack">Read the client pack</a>`:`<a class="btn lg" href="${cHref(c)}">Open client</a>`}</div>
         <p class="s mut hint">${senseiHint(c)}</p></div></section>
     ${ses.length?`<section><h2 class="sech">Pick up where you stopped</h2><ul class="rows">${ses.map(x=>{const a=(x.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;return `<li class="row ses" data-k="ls-${esc(x.sid)}"><span class="t"><b>${esc(x.title||'Session')}</b><small>${plural(a,'answer')}, ${esc(ago(x.updated||Date.now()))}</small></span><button class="btn ghost sm" data-do="endlive" data-id="${esc(x.sid)}">End</button><button class="btn sm" data-do="resume" data-id="${esc(x.sid)}">Resume</button></li>`}).join('')}</ul></section>`:''}
     <section><h2 class="sech">Today’s practice</h2><ul class="rows">

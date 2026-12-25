@@ -103,7 +103,7 @@ async function ask(text,opt={}){
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
       if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses)setDraft(text)}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=e&&e.code=='rate_limited'?'Claude is busy right now. Wait a minute, then try again.':e&&e.code=='not_granted'?'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.':'That did not go through. Your answer is still here.';reply.err=true}}
+    else{reply.content=e&&e.code=='rate_limited'?'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.':e&&e.code=='not_granted'?'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.':'That did not go through. Your answer is still here.';reply.err=true}}
   ses.stop=null;delete RUN[ses.sid];saveLive(ses);
   if(SES===ses)paintSess();
   return okay;

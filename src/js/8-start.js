@@ -1,5 +1,5 @@
 // ---------- first run, setup, help ----------
-let BOOT='wait',LOCAL=false,INST='';
+let BOOT='wait',LOCAL=false,VIEWONLY=false,INST='';
 const isNew=()=>!PROF.name&&!PROF.skip&&!Object.keys(K.cases).length&&!K.hours.length&&!Object.keys(S.nodes).length&&!Object.keys(LIVE).length;
 function vWelcome(){const c=CR.cases[0];
   return{title:'Welcome',html:`<div class="hello">
@@ -24,7 +24,7 @@ DO.setup=()=>{const st=steps(),li=(i,body)=>`<li class="${st[i][1]?'ok':''}"><sp
     <div class="df"><button class="btn solid" data-do="setupgo">${st.every(x=>x[1])?'Done':'Open my first client'}</button></div>`)};
 DO.setupgo=()=>{closeDlg();go(steps().every(x=>x[1])?'today':'client-'+slug(heroCase().id))};
 DO.skillok=()=>{PROF.su={...(PROF.su||{}),skill:!(PROF.su||{}).skill};saveProfile();DO.setup()};
-DO.copyprompt=async()=>{const t=PROMPT();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your project’s instructions.')}catch(e){dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
+DO.copyprompt=async()=>{const t=PROMPT();if(await copyText(t))toast('Copied. Paste it in your project’s instructions.');else{dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
 DO.help=()=>dialog(dlgHead('How it works')+`<div class="db" tabindex="0"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site. The client’s story, the site checks and the score come from Sensei, in your Learn project in Claude. This app shows what to do next and keeps the record.</p>
   <dl class="gloss">${[['Client','A made-up company with a real mess: old files, odd requests, a deadline. Core clients count for the belt. Stretch clients are extra.'],['Milestone','A step of the go-live, with a clear “done when”. After some of them Sensei checks your site, read only.'],['Belt','White, Yellow, Green, Brown, Black. You earn one when every core client is scored, the average is 75 or more, and you pass the grading.'],['Grading','One unseen client, alone, with no hints.'],['Kata','Ten minutes a day. Quick questions, or one support ticket.'],['Randori','Fifteen minutes a day. A client talks, you answer, with nothing prepared.'],['Station','One topic in the Library, such as price lists. It has levels: introduced, practised, proven, mastered.'],['Ticket','A question a customer asks support. You find the cause and write the reply.']].map(([a,b])=>`<div><dt>${a}</dt><dd class="mut">${b}</dd></div>`).join('')}</dl></div>
   <div class="df"><button class="btn l" data-do="setup">Set up my project</button><button class="btn solid" data-do="close">Got it</button></div>`);

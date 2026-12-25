@@ -92,7 +92,7 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 
 .empty{display:grid;justify-items:start;gap:6px;padding:12px 0 20px;color:var(--ink-gray-6);max-width:60ch}
 .empty b{color:var(--ink-gray-8);font-weight:500}
-.sech+.empty,.sech2+.empty{padding-top:0}
+.sech+.empty,.sech2+.empty{padding:0}
 .note{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-gray-1);font-size:13px;line-height:1.5;color:var(--ink-gray-7)}
 .note .ic{margin-top:2px}
 .note.amber{background:var(--amber-bg);color:var(--amber-ink)}

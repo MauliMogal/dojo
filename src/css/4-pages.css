@@ -8,7 +8,7 @@
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
 .two.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
 .rail{display:grid;gap:28px;padding-left:28px;border-left:1px solid var(--outline-gray-1)}
-.rail section{display:grid;gap:10px;justify-items:start}
+.rail section{display:grid;gap:10px;justify-items:start;align-content:start}
 .rail section>*{max-width:100%}
 .rail section>.nums,.rail section>.fld,.rail section>.areas,.rail section>.files,.rail section>.btn.wide{width:100%}
 .rail .sech{margin:0}
@@ -177,6 +177,8 @@ a.plate:focus-visible{outline-offset:3px}
 .ramp i{width:12px;height:12px;border-radius:3px}
 .plain>li{padding:8px 0;border-top:1px solid var(--outline-gray-1)}
 .plain>li:first-child{border-top:0;padding-top:0}
+.notes p+*,.notes ul+*{margin-top:4px}
+.notes ul{display:grid;gap:4px;padding-left:18px;list-style:disc}
 
 /* library */
 .libtabs{display:none;margin-bottom:12px}
@@ -250,7 +252,7 @@ claude-share[hidden]+.noshare{display:block}
   .libtabs button{flex:1;justify-content:center}
   .group>summary{top:52px}
 }
-@media(max-width:720px){
+@media(max-width:640px){
   .hm{display:none!important}
   .hd{display:flex!important}
   .macts{gap:8px;margin:12px 0}
@@ -298,5 +300,5 @@ claude-share[hidden]+.noshare{display:block}
   .stackt td:not(:first-child){color:var(--ink-gray-7)}
   .cells i{aspect-ratio:1}
   .cells,.months,.band{gap:3px}
-  .cal{grid-template-columns:minmax(0,1fr)}.cal>*{grid-column:1}.cal .wd{display:none}
+  .cal{grid-template-columns:minmax(0,1fr);max-width:430px}.cal>*{grid-column:1}.cal .wd{display:none}
 }

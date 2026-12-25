@@ -77,10 +77,17 @@ DO.reload=()=>location.reload();
 DO.go=d=>{closeDlg();go(d.to)};
 
 // ---------- messages, with an undo ----------
+// An open dialog covers the page, so its messages go inside it
+function toastBox(){const d=[...document.querySelectorAll('dialog[open]')].pop();if(!d)return $('#toasts');let b=d.querySelector('.toasts');if(!b){b=document.createElement('div');b.className='toasts';b.setAttribute('role','status');d.append(b)}return b}
 function toast(text,act,fn,ms){const el=document.createElement('div');el.className='toast';el.innerHTML=`<span>${esc(text)}</span>`;
   if(act){const b=document.createElement('button');b.type='button';b.textContent=act;b.onclick=()=>{el.remove();fn()};el.append(b)}
-  const box=$('#toasts');while(box.children.length>1)box.firstChild.remove();box.append(el);
+  const box=toastBox();while(box.children.length>1)box.firstChild.remove();box.append(el);
   let t;const start=()=>{t=setTimeout(()=>el.remove(),ms||(act?7000:3500))};el.onpointerenter=()=>clearTimeout(t);el.onpointerleave=start;start()}
+
+// Copy at once, inside the click: a link that opens at the same moment must not get in the way
+async function copyText(t){const a=document.createElement('textarea'),back=document.activeElement;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0';($('#dlg').open?$('#dlg'):document.body).append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(back&&back.focus)back.focus({preventScroll:true});
+  if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(e){}return ok}
 
 // ---------- dialogs and menus ----------
 let dlgBack=null;

@@ -32,7 +32,7 @@ sample.limits=async()=>({images:1});
 const assets={upload:async b=>({id:'blob1'}),delete:async()=>{}};
 let dcb={};const dict={onPartial:f=>dcb.p=f,onFinal:f=>dcb.f=f,onState:f=>dcb.s=f,start:async()=>{dcb.s({state:'starting'});dcb.s({state:'listening'});dcb.f({text:'hello from the mic'})},stop:async()=>{dcb.s({state:'idle',reason:'stopped'})}};
 const desktop={app:{dock:{setIcon:async()=>{}}},install:{state:async()=>'available',request:async()=>{window.__inst=1}}};
-const user={isOwner:async()=>!opt.guest,canEdit:async()=>!opt.guest,id:async()=>opt.guest||'owner1',me:async()=>({id:opt.guest||'owner1',name:''}),profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{id:i,name:(opt.names||{})[i]||''}]))};
+const user={isOwner:async()=>!opt.guest,canEdit:async()=>!opt.guest,can:async()=>!opt.viewer,id:async()=>opt.guest||'owner1',me:async()=>({id:opt.guest||'owner1',name:''}),profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{id:i,name:(opt.names||{})[i]||''}]))};
 let hs=null;
 window.claude={hot:opt.hot?{snapshot:f=>{hs=f;window.__snap=()=>JSON.stringify(f())},ready:f=>f(JSON.parse(sessionStorage.getItem('__hot')||'{}'))}:undefined,use:async n=>({user:opt.nouser?null:user,db:opt.nodb?null:db,sample:opt.nosample?null:sample,assets,dictation:opt.nodict?null:dict,desktop})[n]??null};
 })();

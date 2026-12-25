@@ -51,7 +51,7 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
       if(s.exists)o.rev=Math.max(o.rev||0,(s.data().rev||0)+1);
       await db.doc(path()).set(o);keep(o)}while(again);
       setSync('Saved',true)}
-    catch(e){setSync('Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
+    catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
     run=false}
   return{
     push(){if(!db){setSync('Saved in this browser only',false);return}if(!isLive){early=true;setSync('Your change waits until the save file loads',false);return}setSync('Saving',true);clearTimeout(t);t=setTimeout(write,400)},
