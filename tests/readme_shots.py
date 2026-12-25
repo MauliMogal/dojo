@@ -3,7 +3,7 @@ from harness import *; from PIL import Image
 IMG=ROOT/'docs'/'img'; IMG.mkdir(exist_ok=True)
 def save(im,name): im.convert('RGB').save(IMG/name.replace('.png','.webp'),quality=88,method=6)
 def store():
-    s=mid(); s.d['dojo/profile'].update(name='Asha',learn='https://claude.ai/project/x',su={'skill':True}); s.d.pop('dojo/live/items/a1')
+    s=mid(); s.d['dojo/profile'].update(name='Asha'); s.d.pop('dojo/live/items/a1')
     s.d['dojo/live/items/a1']={'sid':'a1','mode':'lesson','id':'ACC-05','ids':None,'started':1,'updated':1799128800000,'title':'Payment Entry vs Journal Entry','tag':'Station ACC-05','msgs':[{'role':'user','content':'Start','hidden':True},{'role':'assistant','content':'Welcome back.'},{'role':'user','content':'ok'}]}
     for i,(k,v) in enumerate({'IMP-01':91,'IMP-02':78,'IMP-03':84,'IMP-04':88,'IMP-05':76,'IMP-06':82}.items()):
         a=[[14,14,23,18,13,9],[11,12,20,14,13,8],[13,12,21,16,13,9],[13,14,22,17,13,9],[11,11,19,15,12,8],[12,12,21,16,13,8]][i]; s.d['dojo/course']['cases'][k]['score'].update(total=v,areas=a)

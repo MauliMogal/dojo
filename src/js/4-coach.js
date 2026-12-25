@@ -1,19 +1,21 @@
 // ---------- the coach: what Sensei is told, and what comes back ----------
 const COMPANY='Kranti Motors (Learn)';
+const VER='16.60'; // the version the practice sites run
 function whoBrief(){const p=PROF;
   return `THE LEARNER: ${p.name?'They want to be called '+p.name+'. ':''}${p.about?stop(p.about)+' ':'They may not be a developer. '}${p.site?`They practise on the ERPNext site "${p.site}"`:'They practise on their own ERPNext practice site'}, in the company "${p.company||COMPANY}", an electric scooter maker from the world bible. ${p.shared?'That site is shared with colleagues: they work only in their own company, and never run the Tally Migrator, bulk imports or real payroll there.':'If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.'}`}
-const RULES=`You are Sensei, the Frappe coach inside Dojo, a learning app. Your goal: make the learner a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents.
+const FORMS=`OPTIONS: add one line [[options first|second|third]] (2 to 5 options, each under 8 words) only when tapping one option is a complete answer by itself: a multiple-choice question with one right choice, yes or no, or picking what to do next. Never add options when you want a reason, an explanation, steps, a calculation, a reply to a customer, a teach-back, or answers for several items at once. If you want the choice and the reason, ask in words with no options. When the learner taps an option, treat it as their full answer and grade the choice; never mark them down for not explaining it.
+
+ANSWER FORMS: when you ask about several items at once, write them as a numbered list, one item per line ("1. ..."), at most 20 items. Then add one line on its own:
+[[pick A|B]] when every item takes one of the same 2 to 6 choices (for example [[pick Master|Transaction]] or [[pick Debit|Credit]]). The learner taps one choice per item and can add a short reason if they want. Do not require reasons with a pick list; if you want reasoning, ask about one or two items afterwards.
+[[fill]] when each item needs its own short typed answer.
+Never tell the learner how to format or send the answers: the app handles it. Never use [[options]] together with a list.`;
+const RULES=`You are Sensei, the Frappe coach inside Dojo, a learning app. Your goal: make the learner a champion of ERPNext (version ${VER}), Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents.
 
 STYLE: plain English, short sentences, no em dashes, Indian terms, rupees. About 120 words per reply at most. One step at a time, then stop and wait. Use **bold** sparingly and \`backticks\` for DocType names. Bullet lines start with "- ".
 
 TEACHING: ask before you tell. After each step of a worked example, ask them why it happened. Hint ladder: a question, then a hint, then a partial step, then the full answer only after two real attempts. Never raise a level on your impression: a check needs a pasted report or a screenshot. Mark any rate, legal limit, section number, price or menu path you are unsure of as VERIFY and say where to check it. Teach-back: they explain in 2 minutes as if to Farah; grade correct, complete, simple, one example.
 
-OPTIONS: add one line [[options first|second|third]] (2 to 5 options, each under 8 words) only when tapping one option is a complete answer by itself: a multiple-choice question with one right choice, yes or no, or picking what to do next. Never add options when you want a reason, an explanation, steps, a calculation, a reply to a customer, a teach-back, or answers for several items at once. If you want the choice and the reason, ask in words with no options. When the learner taps an option, treat it as their full answer and grade the choice; never mark them down for not explaining it.
-
-ANSWER FORMS: when you ask about several items at once, write them as a numbered list, one item per line ("1. ..."), at most 20 items. Then add one line on its own:
-[[pick A|B]] when every item takes one of the same 2 to 6 choices (for example [[pick Master|Transaction]] or [[pick Debit|Credit]]). The learner taps one choice per item and can add a short reason if they want. Do not require reasons with a pick list; if you want reasoning, ask about one or two items afterwards.
-[[fill]] when each item needs its own short typed answer.
-Never tell the learner how to format or send the answers: the app handles it. Never use [[options]] together with a list.
+${FORMS}
 
 TAGS: hidden, at the very end, only when true:
 [[level NODEID N]] when evidence justifies node level N: 1 lesson done, 2 solo work 70% or more right, 3 check passed with a pasted report or screenshot, or a ticket or boss at 100%. Never above the cap you are given, and never 4 (Mastered comes only from a later review).
@@ -65,6 +67,7 @@ const ABOUT={
   free:[['Good questions','“Why doesn’t my trial balance match?” “Show me a credit note after the payment.” “What is a bench on Frappe Cloud?”']],
   kata:[['How it is marked','Out of 10. For a quick look: 1 point for the place, 1 for the reason.']]};
 const MODES={
+  case:{go:'Let us start.',how:'',check:1},
   lesson:{go:'Start the lesson.',how:'Sensei asks first and tells later. Try, then take a hint.',hint:1,check:1},
   review:{go:'Start the review drill.',how:'Short questions on stations you have done. No notes, no hints.'},
   ticket:{go:'I am ready for the ticket.',how:'Sensei plays the customer. Ask questions, find the cause, then write the reply.',hint:1,check:1},
@@ -77,6 +80,7 @@ const MODES={
   randori:{go:'Start the randori.',how:'15 minutes. Write as you would talk. Step out when you are done, and Sensei grades it.',out:1,time:1},
   free:{go:'Ask me what I want to learn.',how:'Name any ERPNext or Frappe topic. Sensei finds its station, or adds one.',hint:1,check:1}};
 function sessMeta(s){s=s||SES;const n=BY[s.id],c=BYC[s.id];
+  if(s.mode=='case'){const k=CC(s.id),m=nextMs(k),r=kc(k.id);return{title:clientName(k),tag:isGrading(k)?'No hints. You pass with 75 or more.':r.score?'Live, '+r.score.total+' of 100':m?m.id+' '+m.t:'Teach-back, retro and score',k}}
   if(s.mode=='kata')return{title:s.id[0]=='T'?'Kata: ticket '+s.id.slice(2):s.id[0]=='H'?'Kata: a ticket from '+((CC(s.id.slice(2).replace(/-T\d+$/,''))||{}).name||'a client'):'Kata: five quick looks',tag:'Kata'};
   if(s.mode=='randori'){const r=CR&&CR.randori.find(x=>x.id==s.id);return{title:'Randori'+(r?': '+r.kind:''),tag:'Randori',r}}
   if(s.mode=='lesson')return{title:n?n.title:s.id,tag:'Station '+s.id,n};
@@ -91,34 +95,45 @@ function sessMeta(s){s=s||SES;const n=BY[s.id],c=BYC[s.id];
 
 const clean=t=>String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/\[\[[^\]]*$/,'').trim();
 // A session keeps its own state, so you can leave while Sensei writes: the reply lands in the saved session.
-const RUN={};let sample=null,img=null;
+const RUN={};let sample=null,ATT=[]; // ATT: the screenshots and files waiting in the answer box
 const busy=()=>!!(SES&&SES.busy);
+// what Sensei reads of one message: the words, and the text of a file that came with them
+const said=m=>(m.content||'(no reply)')+(m.img&&!m.files?'\n[a screenshot]':'')+(m.files||[]).map(f=>f.i?`\n[screenshot: ${f.n}]`:f.t?`\n\nFILE ${f.n}\n${f.t}`:`\n[file ${f.n}, read earlier]`).join('');
+const FAIL={rate_limited:'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.',not_granted:'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.',prompt_too_large:'That is too much text for one message. Send a smaller part, or a screenshot.',image_rejected:'Claude could not read that picture. Send it as a PNG or JPG.',session_expired:'You are signed out of Claude. Sign in again, then try again.',book:'The client’s file did not load. Check your connection, then try again.'};
 async function ask(text,opt={}){
-  if(!SES||SES.busy)return;const ses=SES;ses.busy=true;let okay=false;
+  if(!SES||SES.busy)return;const ses=SES,cs=ses.mode=='case',files=opt.files||[];ses.busy=true;ses.away=false;let okay=false;
   if(ses.msgs.length&&ses.msgs[ses.msgs.length-1].err)ses.msgs.pop(); // the error line is not part of the talk
-  ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,img:!!opt.image});const reply={role:'assistant',content:''};ses.msgs.push(reply);
-  RUN[ses.sid]=ses;if(SES===ses)paintSess(true);
+  ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,at:Date.now(),...(files.length?{files:files.map(f=>f.t?{n:f.n,t:f.t}:{n:f.n,i:1})}:{})});ses.sent=files;
+  const reply={role:'assistant',content:''};ses.msgs.push(reply);
+  RUN[ses.sid]=ses;if(cs)clockOn(ses);if(SES===ses)paintSess(true);
   if(!sample)try{sample=await claude.use('sample')}catch(e){}
   if(!sample){ses.busy=false;delete RUN[ses.sid];reply.err=true;reply.content='Sensei needs Claude, and this copy of Dojo runs outside it. Open Dojo in Claude to practise.';if(SES===ses)paintSess(true);return}
   saveLive(ses);
-  const sys=RULES+'\n\n'+whoBrief()+'\n\n'+stateBrief()+'\n\n'+modeBrief(ses)+'\n\nWORLD BIBLE:\n'+WB;
-  const msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
-  for(const m of ses.msgs.slice(0,-1).slice(-24)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+m.content;else msgs.push({role:m.role,content:m.content||'(no reply)'})}
-  const ctl=ses.stop=new AbortController();
+  const ctl=ses.stop=new AbortController();const wait=setTimeout(()=>{reply.slow=true;if(SES===ses)paintSess()},14000);
   try{
+    let msgs;
+    if(cs)try{msgs=await caseTurns(ses)}catch(e){throw{code:'book'}}
+    else{const sys=RULES+'\n\n'+whoBrief()+'\n\n'+stateBrief()+'\n\n'+modeBrief(ses)+'\n\nWORLD BIBLE:\n'+WB;
+      msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
+      for(const m of ses.msgs.slice(0,-1).slice(-24)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+said(m);else msgs.push({role:m.role,content:said(m)})}}
     const o={cache:false,signal:ctl.signal,onText:({text})=>{if(ctl.signal.aborted)return;reply.content=text;if(SES===ses)paintSess()}};
-    if(opt.image){let lim=null;try{lim=await sample.limits()}catch(e){}if(lim&&lim.images)o.images=[opt.image];else msgs[msgs.length-1].content+=' (A screenshot could not be attached here. Ask me to paste the report as text.)'}
+    const pics=files.filter(f=>f.b);let lim=null;if(pics.length||cs)try{lim=await sample.limits()}catch(e){}
+    if(pics.length){const n=lim&&lim.images?lim.images.maxCount||1:0;if(n)o.images=pics.slice(0,n).map(f=>f.b);if(pics.length>n)msgs[msgs.length-1].content+=`\n(The app could send only ${n} of ${pics.length} screenshots. Ask for the rest in the next message, or for the report as text.)`}
+    if(cs){const t=files.length||opt.deep||isGrading(CC(ses.id))?'complex':lim&&(lim.modelTiers||[]).includes('inherit')?'inherit':'';if(t)o.modelTier=t} // proof gets the strongest model, talk the one you use
     const res=await sample(msgs,o);if(ctl.signal.aborted)throw new Error('stopped');if(!res||!String(res.text||'').trim())throw new Error('empty');
-    reply.content=res.text;ses.busy=false;okay=true;const ev=applyTags(res.text,ses);if(ev.length)reply.ev=ev;
+    reply.content=res.text;reply.at=Date.now();ses.busy=false;okay=true;const ev=cs?applyCase(res.text,ses):applyTags(res.text,ses);if(ev.length)reply.ev=ev;
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
-      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses)setDraft(text)}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=e&&e.code=='rate_limited'?'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.':e&&e.code=='not_granted'?'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.':'That did not go through. Your answer is still here.';reply.err=true}}
-  ses.stop=null;delete RUN[ses.sid];saveLive(ses);
+      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses){ATT=files;setDraft(text)}}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
+    else{reply.content=FAIL[e&&e.code]||'That did not go through. Your answer is still here.';reply.err=true}}
+  clearTimeout(wait);delete reply.slow;ses.stop=null;delete RUN[ses.sid];if(cs)clockOn(ses);saveLive(ses);
   if(SES===ses)paintSess();
+  if(okay&&cs)remember(ses);
   return okay;
 }
-async function retry(){if(!SES||SES.busy)return;const m=SES.msgs;if(!m.length||!m[m.length-1].err)return;m.pop();const u=m.length&&m[m.length-1].role=='user'?m.pop():{content:MODES[SES.mode].go,hidden:true};await ask(u.content,{hiddenUser:u.hidden})}
+async function retry(){if(!SES||SES.busy)return;const m=SES.msgs;if(!m.length||!m[m.length-1].err)return;m.pop();const u=m.length&&m[m.length-1].role=='user'?m.pop():{content:MODES[SES.mode].go,hidden:true},had=u.files||[],now=SES.sent||[];
+  if(had.some(f=>f.i)&&!now.length){setDraft(u.content);paintSess();toast('Attach your screenshots again, then send.');return} // pictures are never saved, so after a reload they are gone
+  await ask(u.content,{hiddenUser:u.hidden,files:now.length?now:had.filter(f=>f.t)})}
 
 // The hidden tags in a reply change the save file. Returns what changed, in words, for the talk.
 function applyTags(text,ses){

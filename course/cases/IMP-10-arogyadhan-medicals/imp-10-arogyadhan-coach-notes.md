@@ -7,7 +7,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
 1. **Yellow Belt: coach, don't show.** Before M3 ask one question: "What is the smallest thing they sell?" The answer (one tablet) decides the stock unit, and everything after it.
-2. Three things on this site are not where he expects: batches are switched off on a new site, batch numbers must be unique across all items, and an expired batch can't be saved without a manufacturing date. Let him hit each one. Help after 10 minutes.
+2. Three things on this site are not what he expects: batches are switched off on a new site, batch numbers must be unique across all items, and a batch without a manufacturing date gets today's real date, even an expired one. Let him meet each one. Help after 10 minutes.
 3. Trust his screen over these notes. Section 10 lists what was read in the source code and what was not.
 4. Save progress to `dojo-progress-imp-10.md` at the end of each sitting.
 
@@ -119,7 +119,7 @@ Basket answers:
 
 **M4 Bill and dry run.** The bill shows batch, expiry, licence number. He sells 4 tablets of a test item, and sees which batch the site picks.
 
-**M5 Opening, night of Sun 6 Dec.** Stock Reconciliation (Opening Stock) with batch and cost per tablet: shop **15,339.80**, Expiry Box 427. **The wall he hits:** the two expired batches can't be saved. If the manufacturing date is empty, the site fills in today's real date, and an expiry date before that is refused. (After 31 December 2026 the same happens with SH2409.) Good fix: give every batch a manufacturing date, for example one year before expiry, and note that it is an estimate. Better: read it from the strip. Keeping the expired stock out, on a written claim list, is also fine if he tells Amol and the CA. The numbers below have it in the Expiry Box.
+**M5 Opening, night of Sun 6 Dec.** Stock Reconciliation (Opening Stock) with batch and cost per tablet: shop **15,339.80**, Expiry Box 427. **The trap:** if the manufacturing date is empty, the site fills in today's real date. On 16.60 it saves the two expired batches without a word: "made" today, expired months ago. Ask to see a batch: does he notice? (Newer sites refuse them: "Expiry Date must be after Manufacturing Date". After 31 December 2026 the same goes for SH2409.) Good fix: give every batch a manufacturing date, for example one year before expiry, and note that it is an estimate. Better: read it from the strip. Keeping the expired stock out, on a written claim list, is also fine if he tells Amol and the CA. The numbers below have it in the Expiry Box.
 Then 4 supplier bills and 3 customer bills as opening invoices, and one Opening Journal Entry for the rest, with CN/44 as a debit line for Sanjivanika. **Capital is the balancing figure: 4,29,236.80.**
 
 | Account | Dr | Cr |
@@ -269,7 +269,7 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 - "Pick Serial / Batch Based On" has FIFO, LIFO and Expiry. FIFO is the default.
 - A batch's number is its document name, so it must be unique on the whole site.
 - A sale or a purchase receipt dated after a batch's expiry is refused. A Stock Reconciliation, a Material Issue, a transfer and a return to the supplier are allowed.
-- A batch without a manufacturing date gets today's real date, and the expiry must not be before it.
+- A batch without a manufacturing date gets today's real date. 16.60 saves it even when the expiry is before that. Newer sites refuse it.
 - With batches, each batch keeps its own cost.
 - HSN codes above are in the list that India Compliance installs.
 

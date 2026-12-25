@@ -1,42 +1,45 @@
 // ---------- the session with Sensei ----------
 const KEYS=()=>matchMedia('(hover:hover)').matches;
 function sessId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function openSession(mode,id){closeDlg();closePal();
+function openSession(mode,id){closeDlg();closePal();if(mode=='case')return openRoom(id);
   const same=Object.values(LIVE).filter(r=>r.mode==mode&&(['lesson','ticket','boss','kata','randori'].includes(mode)?r.id==id:true)).sort((a,b)=>b.updated-a.updated)[0];
   if(same){resumeSession(same.sid);return}
   if(mode=='shift'||mode=='exam'){const n=mode=='exam'?SHIFTN[Math.min(S.game,4)]:id;const ids=[];for(let i=0;i<n;i++){const c=drawCase(null,ids);if(!c)break;ids.push(c.id)}SES={mode,ids,msgs:[]}}
   else SES={mode,id,msgs:[]};
   SES.sid=sessId();SES.started=Date.now();showSession();
   ask(MODES[mode].go,{hiddenUser:true})}
-function resumeSession(sid){const r=LIVE[sid];if(!r)return;
+function resumeSession(sid){const r=LIVE[sid];if(!r)return;if(r.mode=='case')return openRoom(r.id);
   if(RUN[sid])SES=RUN[sid];
   else{SES={sid:r.sid,mode:r.mode,id:r.id,ids:r.ids,started:r.started,msgs:copy(r.msgs||[])};
     if(['lesson','boss'].includes(SES.mode)&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||!MODES[SES.mode]){SES=null;endLive(sid);toast('That topic is no longer in the Library, so the session is closed.');if(location.hash=='#session')location.replace('#'+lastPage);return}
-    const last=SES.msgs[SES.msgs.length-1];if(last&&last.role=='assistant'&&!last.content){last.content='This reply was cut off. Your answer is still here.';last.err=true}}
+    cutOff(SES)}
   showSession()}
-function showSession(){img=null;FORM=null;$('#toasts').innerHTML='';store.set('dojo-open',SES.sid);const m=sessMeta(),o=MODES[SES.mode];
-  $('#sess').innerHTML=`<header class="stop"><button class="btn ghost icon" data-do="leave" aria-label="Back to the Dojo">${icon('arrow-left')}</button><div class="st"><h1>${esc(m.title)}</h1><p class="s mut">${esc(m.tag)}</p></div>${o.time?'<span class="s mut tn" id="clock" role="timer" aria-label="Time in this session"></span>':''}<button class="btn ghost icon" data-do="info" aria-label="About this session" aria-expanded="false" id="infoB">${icon('info')}</button><button class="btn" data-do="wrap" id="wrapB">Wrap up</button></header>
+function showSession(){ATT=[];FORM=null;$('#toasts').innerHTML='';store.set('dojo-open',SES.sid);const m=sessMeta(),o=MODES[SES.mode],c=m.k,g=c&&isGrading(c),hint=c?!g&&['White','Yellow','Green'].includes(c.belt):o.hint;
+  $('#sess').className='sess'+(c?' room':'');$('#sess').setAttribute('aria-label',c?clientName(c):'Session with Sensei');
+  $('#sess').innerHTML=`<header class="stop"><button class="btn ghost icon" data-do="leave" aria-label="Back to the Dojo">${icon('arrow-left')}</button><div class="st"><h1>${esc(m.title)}</h1><p class="s mut" id="stTag">${esc(m.tag)}</p></div>${o.time||g?'<span class="s mut tn" id="clock" role="timer" aria-label="Time in this session"></span>':''}${c?`<a class="btn hm" id="siteB" target="_blank" rel="noopener" hidden>${icon('external-link')}Open site</a><button class="btn" data-do="info" aria-expanded="false" id="infoB">Client</button>`:`<button class="btn ghost icon" data-do="info" aria-label="About this session" aria-expanded="false" id="infoB">${icon('info')}</button><button class="btn" data-do="wrap" id="wrapB">Wrap up</button>`}</header>
   <div class="sbody"><div class="chat"><div class="feed" id="feed" tabindex="-1"></div>
     <div class="comp">
-      <div class="ed" id="ed"><textarea id="inp" rows="1" placeholder="Write your answer" aria-label="Your answer"></textarea><p class="shot s" id="imgName" hidden></p><p class="s mut mnote" id="micNote" role="status" hidden></p>
-        <div class="tools"><button class="btn ghost icon sm" data-do="shot" aria-label="Attach a screenshot" data-tip="Attach a screenshot">${icon('paperclip')}</button><button class="btn ghost icon sm" data-do="mic" id="mic" aria-label="Voice typing" data-tip="Voice typing">${icon('mic')}</button>
-          <span class="helps">${o.hint?`<button class="btn ghost sm" data-do="hint">Hint</button>`:''}${o.out?`<button class="btn ghost sm" data-do="stepout" data-tip="Ends the role-play. Sensei grades it.">Step out</button>`:'<button class="btn ghost sm" data-do="idk">I don’t know</button>'}${o.check?'<button class="btn ghost sm" data-do="check" data-tip="Send a screenshot of your site. Sensei checks it.">Check my work</button>':''}</span>
+      <div class="ed" id="ed"><textarea id="inp" rows="1" placeholder="${c?'Write to the client or to Sensei':'Write your answer'}" aria-label="${c?'Your message':'Your answer'}"></textarea><ul class="atts" id="atts" hidden></ul><p class="s mut mnote" id="micNote" role="status" hidden></p>
+        <div class="tools"><button class="btn ghost icon sm" data-do="shot" aria-label="Attach screenshots or files" data-tip="Attach screenshots, Excel or CSV files">${icon('paperclip')}</button><button class="btn ghost icon sm" data-do="mic" id="mic" aria-label="Voice typing" data-tip="Voice typing">${icon('mic')}</button>
+          <span class="helps">${c?`${hint?'<button class="btn ghost sm" data-do="hint">Hint</button>':''}<button class="btn ghost sm" data-do="stepdone">Done</button>${g?'':'<button class="btn ghost sm" data-do="check">Check my site</button>'}`:`${hint?`<button class="btn ghost sm" data-do="hint">Hint</button>`:''}${o.out?`<button class="btn ghost sm" data-do="stepout" data-tip="Ends the role-play. Sensei grades it.">Step out</button>`:'<button class="btn ghost sm" data-do="idk">I don’t know</button>'}${o.check?'<button class="btn ghost sm" data-do="check" data-tip="Send a screenshot of your site. Sensei checks it.">Check my work</button>':''}`}</span>
           <span class="sp"></span><button class="btn solid icon" id="send" data-do="send" aria-label="Send">${icon('arrow-up')}</button></div></div>
       <div id="after" hidden></div></div></div>
-    <aside class="sinfo" id="sinfo" aria-label="About this session"></aside></div>`;
+    <aside class="sinfo" id="sinfo" aria-label="${c?'The client: steps, pack, messages and notes':'About this session'}"></aside></div>`;
   $('#sess').hidden=false;$('#app').inert=true;document.documentElement.classList.add('insess');
   if(location.hash!='#session'){SCROLL[lastPage]=scrollY;PUSHED=true;location.hash='session'}
   const dr=store.get('dojo-draft');if(dr&&dr.sid==SES.sid&&dr.t)setDraft(dr.t);
-  paintSess(true);if(KEYS())$('#inp').focus();tick()}
+  paint();paintSess(true);if(KEYS())$('#inp').focus();tick()}
 function leaveSession(){const s=SES;if(!s)return;
-  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);if(answered(s))toast('Saved. Pick it up from Today.')}
+  if(s.mode=='case'){clockOn(s);s.last=0;SES=null;if(s.msgs.length&&(!s.busy||s.msgs.length>2))saveLive(s,true);else if(!s.busy)delete LIVE[s.sid];if((s.work||0)>=9e5){clockOut(s);if(!s.busy)saveLive(s,true)}}
+  else if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);if(answered(s))toast('Saved. Pick it up from Today.')}
   else if(!s.done&&!s.busy)delete LIVE[s.sid];
+  for(const a of ATT)if(a.u)URL.revokeObjectURL(a.u);ATT=[];
   if(dict&&micOn)dict.stop().catch(()=>{});SES=null;store.del('dojo-open');$('#sess').hidden=true;$('#sess').innerHTML='';$('#app').inert=false;document.documentElement.classList.remove('insess')}
 DO.leave=()=>go(lastPage=='session'?'today':lastPage);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SES&&!e.defaultPrevented&&!$('#dlg').open&&!$('#pal').open){if($('#sess').classList.contains('info')){DO.info();return}DO.leave()}});
 function tick(){clearInterval(tick.t);if(!$('#clock'))return;const t0=Date.now()-(SES.spent||0);const f=()=>{const e=$('#clock');if(!e||!SES){clearInterval(tick.t);return}SES.spent=Date.now()-t0;const s=Math.floor(SES.spent/1000);e.textContent=pad(Math.floor(s/60))+':'+pad(s%60)};f();tick.t=setInterval(f,1000)}
 const setDraft=t=>{const i=$('#inp');if(i){i.value=t;fit(i);sendLook()}};
-const sendLook=()=>{const b=$('#send'),i=$('#inp');if(b&&i&&SES)b.classList.toggle('idle',!SES.busy&&!img&&!i.value.trim())};
+const sendLook=()=>{const b=$('#send'),i=$('#inp');if(b&&i&&SES)b.classList.toggle('idle',!SES.busy&&!ATT.length&&!i.value.trim())};
 const fit=i=>{i.style.height='auto';i.style.height=Math.min(i.scrollHeight,180)+'px'};
 DO.info=()=>{const on=$('#sess').classList.toggle('info');$('#infoB').setAttribute('aria-expanded',on)};
 DO.wrap=wrapUp;
@@ -46,13 +49,16 @@ DO.stepout=()=>ask('out');
 DO.retry=()=>retry();
 DO.opt=d=>{ask(d.v);if(KEYS())$('#inp').focus()};
 DO.shot=()=>{$('#file').dataset.auto='';$('#file').click()};
-DO.check=()=>{if(img)DO.send();else{$('#file').dataset.auto='1';$('#file').click()}};
-DO.noshot=()=>{img=null;paintSess()};
-DO.send=()=>{if(!SES)return;if(SES.busy){if(SES.stop)SES.stop.abort();return}const v=$('#inp').value.trim();if(!v&&!img){$('#inp').focus();return}const f=img;img=null;setDraft('');store.del('dojo-draft');if(dictReset)dictReset();ask(v||'Here is my screenshot.',f?{image:f}:{})};
-$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!SES)return;img=f;if($('#file').dataset.auto){$('#file').dataset.auto='';if(!$('#inp').value)setDraft('Check my work.');DO.send()}else paintSess()};
+DO.check=()=>{if(SES&&SES.mode=='case'){if(ATT.length){if(!$('#inp').value.trim())setDraft('Check my site.');DO.send()}else ask('Check my site.')}else if(ATT.length)DO.send();else{$('#file').dataset.auto='1';$('#file').click()}};
+DO.stepdone=()=>{if(ATT.length||$('#inp').value.trim())DO.send();else ask('Done.')};
+DO.noatt=d=>{const [a]=ATT.splice(+d.i,1);if(a&&a.u)URL.revokeObjectURL(a.u);paintSess();$('#inp').focus()};
+DO.send=()=>{if(!SES)return;if(SES.busy){if(SES.stop)SES.stop.abort();return}const v=$('#inp').value.trim();if(!v&&!ATT.length){$('#inp').focus();return}const f=ATT;ATT=[];for(const a of f)if(a.u)URL.revokeObjectURL(a.u);setDraft('');store.del('dojo-draft');if(dictReset)dictReset();
+  if(SES.mode=='case'){const x=v.match(SITE_RE);if(x&&!kc(SES.id).site){kcw(SES.id).site=x[1].toLowerCase();saveCourse()}} // the site address, said once in the talk, is enough
+  ask(v||(f.length>1?'Here are my files.':f[0].b?'Here is my screenshot.':'Here is my file.'),{files:f})};
+$('#file').onchange=async e=>{const l=[...e.target.files];e.target.value='';if(!l.length||!SES)return;const auto=$('#file').dataset.auto;$('#file').dataset.auto='';await takeFiles(l);if(auto&&ATT.length&&SES&&!SES.busy){if(!$('#inp').value)setDraft('Check my work.');DO.send()}};
 $('#sess').addEventListener('keydown',e=>{if(e.target.id=='inp'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!SES.busy)DO.send()}});
 $('#sess').addEventListener('input',e=>{if(e.target.id=='inp'){fit(e.target);sendLook();store.set('dojo-draft',{sid:SES.sid,t:e.target.value})}});
-$('#sess').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].find(x=>/^image\//.test(x.type));if(f&&SES){e.preventDefault();img=f;paintSess()}});
+$('#sess').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]];if(f.length&&SES&&!(e.clipboardData.getData('text/plain')||'').trim()){e.preventDefault();takeFiles(f)}});
 
 // plain text from Sensei: bold, code, lists and small tables
 function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');const L=esc(t).split('\n');let out='',i=0;
@@ -63,25 +69,42 @@ function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`(
     if(l.trim())out+=/^#{1,4} /.test(l)?'<p><b>'+il(l.replace(/^#+ /,''))+'</b></p>':'<p>'+il(l)+'</p>';i++}
   return out}
 
-function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode];
-  let h=`<p class="how s mut">${esc(m.how)}</p>`;
+const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[{n:'Screenshot',i:1}]).map(f=>`<li>${icon(f.i?'image':/\.(xlsx|csv|tsv)$/i.test(f.n)?'file-spreadsheet':'file-text')}<span>${esc(f.n)}</span></li>`).join('')}</ul>`:'';
+const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
+const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
+const inits=n=>{const w=n.replace(/^(CA|Dr\.?|Col\.?|Mr\.?|Mrs\.?|Ms\.?)\s+/,'').split(' ');return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
+function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
+  if(x.role=='user')return `<div class="msg me" data-k="${k}">${meAv()}<div class="mb"><b class="who">You</b><div class="txt">${esc(x.content)}</div>${fileChips(x)}</div></div>`;
+  const form=x===last&&F0&&F0.kind!='offer',noList=t=>form?t.split('\n').filter(l=>!/^\s*\d{1,2}[.)]\s+\S/.test(l)).join('\n'):t; // the form shows the list
+  const sen=(b,j='')=>`<div class="msg ${x.err?'err':''}" data-k="${k}${j}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${b}</div>`;
+  if(x.err)return sen(`<p class="note amber">${icon('triangle-alert')}<span>${esc(clean(x.content))}</span></p>`)+'</div></div>';
+  const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
+  if(s.mode!='case'){const t=noList(clean(x.content));return sen(t?md(t):think)+evList(x)+'</div></div>'}
+  const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(md(noList(p.t)),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
+  const older=c&&(s.oldAt??s.arch??0)>0;
+  let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;
   const F0=last&&last.role=='assistant'&&last.content&&!last.err&&!s.busy&&!s.done?formSpec(last,s.msgs.length-1):null;
-  s.msgs.forEach((x,i)=>{if(x.hidden)return;
-    if(x.role=='user')h+=`<div class="msg me" data-k="m${i}">${meAv()}<div class="mb"><b class="who">You</b><div class="txt">${esc(x.content)}${x.img?`<p class="s mut">${icon('image')} Screenshot attached</p>`:''}</div></div></div>`;
-    else{let t=clean(x.content);if(x===last&&F0&&F0.kind!='offer')t=t.split('\n').filter(l=>!/^\s*\d{1,2}[.)]\s+\S/.test(l)).join('\n'); // the form shows the list
-      h+=`<div class="msg ${x.err?'err':''}" data-k="m${i}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${x.err?`<p class="note amber">${icon('triangle-alert')}<span>${esc(t)}</span></p>`:t?md(t):`<p class="think">Thinking<i></i><i></i><i></i></p>`}</div>${x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e)}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:''}</div></div>`}});
+  let dayWas='';const dayLine=x=>{if(!c||!x.at)return'';const d=today(new Date(x.at));if(d==dayWas)return'';dayWas=d;return `<p class="dayl s mut" data-k="d${d}">${d==today()?'Today':day(d,{weekday:'long',day:'numeric',month:'long'})}</p>`};
+  (s.old||[]).forEach((x,i)=>{if(!x.hidden)h+=dayLine(x)+msgHtml(x,'o'+i,last,null,s)});
+  s.msgs.forEach((x,i)=>{if(!x.hidden)h+=dayLine(x)+msgHtml(x,i,last,F0,s)});
   let o=last&&last.role=='assistant'&&!s.done?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
   if(o){const q=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(q))o=null}
   if(F0&&F0.kind!='offer')o=null;
-  const os=last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join(''):'';
-  morph(f,h+(F0?formHtml(F0):'')+(os?`<div class="opts" id="opts">${os}</div>`:'')); // the choices stand right under the question
-  const b=$('#send');sendLook();b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',s.busy);
-  document.querySelectorAll('#sess [data-do=hint],#sess [data-do=idk],#sess [data-do=stepout],#sess [data-do=check],#wrapB').forEach(x=>{x.disabled=!!s.busy});
-  const n=$('#imgName');n.hidden=!img;if(img)n.innerHTML=`${icon('image')}<span>${esc(img.name||'Screenshot')}</span><button class="link" data-do="noshot">Remove</button>`;
-  $('#ed').hidden=!!s.done;$('#after').hidden=!s.done;$('#wrapB').hidden=!!s.done||!s.msgs.some(x=>x.role=='user'&&!x.hidden);
+  const gap=c&&last&&last.role=='assistant'&&!last.err&&!s.busy&&s.away;
+  const os=last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:[...(gap?['Where were we?']:[]),...(o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5):[])].map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+  morph(f,h+(F0?formHtml(F0):'')+(os?`<div class="opts" id="opts">${os}</div>`:'')+(c&&!s.busy?liveCard(c):'')); // the choices stand right under the question
+  const b=$('#send');sendLook();b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',!!s.busy);
+  document.querySelectorAll('#sess .helps button,#wrapB').forEach(x=>{x.disabled=!!s.busy});
+  const n=$('#atts');n.hidden=!ATT.length;morph(n,ATT.map((a,i)=>`<li>${a.u?`<img src="${a.u}" alt="">`:icon(/\.(xlsx|csv|tsv)$/i.test(a.n)?'file-spreadsheet':'file-text')}<span>${esc(a.n)}</span><button class="btn ghost icon sm" data-do="noatt" data-i="${i}" aria-label="Remove ${esc(a.n)}">${icon('x')}</button></li>`).join(''));
+  const tg=$('#stTag');if(tg)tg.textContent=sessMeta().tag;
+  const sb=$('#siteB');if(sb){const u=kc(s.id).site;sb.hidden=!u;if(u)sb.href='https://'+u}
+  $('#ed').hidden=!!s.done;$('#after').hidden=!s.done;{const w=$('#wrapB');if(w)w.hidden=!!s.done||!s.msgs.some(x=>x.role=='user'&&!x.hidden)}
   if(s.done){const ev=s.msgs.flatMap(x=>x.ev||[]);$('#after').innerHTML=`<div class="fin"><div><b>Saved to your notes.</b><p class="s mut">${ev.length?esc(ev.slice(-4).join('. '))+'.':'You find the three lines again under Progress.'}</p></div><button class="btn solid" data-do="leave">Close the session</button></div>`}
   if(near)f.scrollTop=f.scrollHeight;paintInfo()}
 function paintInfo(){const m=sessMeta(),n=m.n,c=m.c,r=m.r;let h='';
+  if(m.k){morph($('#sinfo'),roomPanel(m.k));return}
   if(n){const T=levelProgress().T;h=`<h2>${esc(n.boss?bossName(n):n.title)}</h2><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[lvl(n.id)]}</span></div><dl class="kv2"><div><dt>Do this</dt><dd>${esc(stop(n.mission))}</dd></div><div><dt>You pass when</dt><dd>${esc(stop(n.check))}</dd></div></dl>`}
   else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.ticket}</dd></div></dl>`;
   else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.randori}</dd></div></dl>`;
@@ -92,12 +115,12 @@ function paintInfo(){const m=sessMeta(),n=m.n,c=m.c,r=m.r;let h='';
 // ---------- answer forms: one tap or one box for each item in a list ----------
 let FORM=null;
 function listItems(text){const out=[];for(const l of clean(text).split('\n')){const m=l.match(/^\s*(\d{1,2})[.)]\s+(.+?)\s*$/);if(m)out.push({n:m[1],label:m[2].replace(/\*\*/g,'').replace(/`/g,'')})}return out.length>=2?out:[]}
-function formSpec(m,i){const items=listItems(m.content);if(!items.length)return null;
+function formSpec(m,i){const cs=SES.mode=='case',items=listItems(cs?parts(m.content,SES).filter(p=>!p.who).map(p=>p.t).join('\n'):m.content);if(!items.length)return null;
   const pk=(m.content.match(/\[\[pick ([^\]]+)\]\]/)||[])[1];const key=SES.sid+':'+i+':'+m.content.length;
   if(FORM&&FORM.key==key)return FORM;
   if(pk){const ch=pk.split('|').map(x=>x.trim()).filter(Boolean).slice(0,6);if(ch.length>=2)return FORM={key,kind:'pick',items,choices:ch,picks:[],notes:[],open:[],miss:[]}}
   if(/\[\[fill\]\]/.test(m.content))return FORM={key,kind:'fill',items,fills:[]};
-  return{key,kind:'offer',items}}
+  return cs?null:{key,kind:'offer',items}}
 function formHtml(F){if(F.kind=='offer')return `<div class="aopen" data-k="form"><button class="btn sm" data-do="aopen">Answer item by item</button></div>`;
   let rows='';F.items.forEach((it,i)=>{
     if(F.kind=='pick')rows+=`<li class="arow ${F.miss[i]?'miss':''}" tabindex="0" data-row="${i}" data-k="a${i}"><span class="lab"><span class="mut tn">${esc(it.n)}</span> ${esc(it.label)}</span><span class="achips">${F.choices.map(c=>`<button type="button" class="chip" aria-pressed="${F.picks[i]==c}" data-do="pick" data-i="${i}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}${F.open[i]?'':`<button type="button" class="btn ghost sm" data-do="anote" data-i="${i}">Add a reason</button>`}</span>${F.open[i]?`<textarea class="in anote" id="an${i}" rows="1" data-in="note" data-i="${i}" placeholder="Reason, if you like" aria-label="Reason for ${esc(it.label)}">${esc(F.notes[i]||'')}</textarea>`:''}</li>`;

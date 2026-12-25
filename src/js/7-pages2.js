@@ -112,43 +112,24 @@ DO.ticket=d=>{const c=BYC[d.id];if(!c)return;closePal();const r=S.cases[c.id],n=
 DO.taketicket=d=>{closeDlg();openSession('ticket',d.id)};
 
 // ---------- Settings ----------
-const PROMPT=()=>`You are Sensei, my Frappe coach in the Dojo, my implementation-first course.
-
-My name: ${PROF.name||'<your name>'}
-My Dojo app: ${APPURL||'<link to your Dojo app>'}${BASE!='dojo'?`
-My save path: ${BASE}`:''}
-Course repo: ${GH} (the plan is course/PLAN.md)
-Library practice site: ${PROF.site||'<your practice site, or none yet>'}, company "${PROF.company||COMPANY}". Shared site: ${PROF.shared?'yes. Work only in my own company.':'no'}
-Dojo practice sites: one fresh Frappe Cloud site per client case. I'll give you each URL.
-
-How to work with me:
-- For a Dojo case, follow that case's coach notes. Never show me what is in them.
-- One step at a time. Wait for my answer before the next step.
-- Plain English. Short sentences.
-- Mark any tax rate, legal limit, price or menu path you're not sure of as VERIFY.
-- Trust my screen over your memory.
-- Check my sites read only. Never change anything on a site. Never ask for passwords or API keys.`;
-let APPURL='';
+let APPURL=''; // the address of this app, for the invite
 function vPrefs(){const f=(id,k,lab,ph,hint='',type='text')=>`<div class="fld"><label for="${id}">${lab}</label><input class="in" id="${id}" type="${type}" data-on="prof" data-key="${k}" value="${esc(PROF[k]||'')}" placeholder="${esc(ph)}" autocomplete="off">${hint?`<small>${hint}</small>`:''}</div>`;
   return{title:'Settings',html:`<div class="prefs">
   <section><h2>You</h2><div class="mepic">${meAv('lg')}<div class="acts"><button class="btn" data-do="photo">${PROF.photo?'Change photo':'Add a photo'}</button>${PROF.photo?'<button class="btn ghost" data-do="nophoto">Remove</button>':''}</div></div>
     ${f('pName','name','Your first name','What Sensei calls you')}${f('pAbout','about','About you','I work on onboarding. I am not a developer.','One line. Sensei picks examples and words that fit you.')}</section>
-  <section><h2>Your Learn project</h2><p class="mut">Client work happens in a Claude project. There Sensei can look at your practice site, and it remembers each client between chats. With the link here, the black button opens the project for you.</p>
-    ${f('pLearn','learn','Project link','https://claude.ai/project/…','Open the project in Claude and copy its address.','url')}
-    <div class="acts"><button class="btn" data-do="setup">Set up the project</button></div></section>
   <section><h2>Your plan</h2><p class="mut">${plan().phases.map(x=>x.belt+' until '+day(x.to)).join(', ')}. Change the dates and the belts share the new days by their hours.</p>
     <div class="g2"><div class="fld"><label for="pFrom">Start</label><input class="in" id="pFrom" type="date" data-on="plan" value="${plan().start}"></div><div class="fld"><label for="pTo">Finish</label><input class="in" id="pTo" type="date" data-on="plan" value="${plan().end}"></div></div>
     ${plan().own?'<div class="acts"><button class="btn ghost" data-do="noplan">Use the course dates</button></div>':''}</section>
   <section><h2>Library practice site</h2><p class="mut">The ERPNext site for stations and tickets. Client cases get a fresh site each.</p>
     ${f('pSite','site','Site','yoursite.frappe.cloud')}${f('pCo','company','Your company on it',COMPANY)}
     <label class="swl"><input class="switch" type="checkbox" role="switch" id="pShared" data-on="shared" ${PROF.shared?'checked':''}><span>Other people use this site too<small class="mut">Sensei then keeps you inside your own company.</small></span></label></section>
-  <section><h2>Saving</h2><p class="mut">${SYNC.ok?'Your progress is saved in this app. Sensei reads and writes the same file from your Learn chats, so both always match.':esc(SYNC.t)+'.'}</p><div class="acts"><button class="btn" data-do="backup">Copy a backup</button></div>
+  <section><h2>Saving</h2><p class="mut">${SYNC.ok?'Your progress and your chats are saved in this app, on every device you open it on.':esc(SYNC.t)+'.'}</p><div class="acts"><button class="btn" data-do="backup">Copy a backup</button></div>
     <details class="more"><summary>${icon('chevron-right','chev')}Restore a backup</summary><div class="fld"><label for="impTxt">Paste the whole text. An old progress.md works too. Nothing you have gets lost: levels, scores and hours only add up.</label><textarea class="in" id="impTxt" rows="5"></textarea></div><div class="acts"><button class="btn" data-do="import">Restore</button></div></details></section>
   ${ME?`<section><h2>Team</h2><label class="swl"><input class="switch" type="checkbox" role="switch" id="pHide" data-on="showme" ${PROF.hide?'':'checked'}><span>Show my name plate to people who can open this app<small class="mut">They see your name, belt, current client and clients live. Never your scores, notes or messages.</small></span></label></section>`:''}
   <section id="instBox" ${INST?'':'hidden'}><h2>Install</h2><p class="mut">${INST=='installed'?'Dojo is installed on this computer.':'Keep Dojo in your dock, in its own window.'}</p><div class="acts"><button class="btn" data-do="install">${INST=='installed'?'Open the app':'Install Dojo'}</button></div></section>
   <section><h2>Start over</h2><p class="mut">Clears stations, tickets and XP. Clients, belts and hours stay.</p><div class="acts"><button class="btn red" data-do="wipe">Clear Library progress</button></div></section>
   <p class="s mut">Dojo is open source. <a class="link" href="${GH}" target="_blank" rel="noopener">See the course on GitHub</a></p></div>`}}
-DO.prof=(d,el)=>{const v=el.value.trim().slice(0,300),k=d.key;let x=v;if(k=='learn'&&v&&!/^https:\/\//.test(v)){toast('Paste the full address. It starts with https.');return}if(k=='site')x=v.replace(/^https?:\/\//,'').replace(/[\/?#].*$/,'');if(k=='name')x=v.slice(0,40);el.value=x;if((PROF[k]||'')==x)return;PROF[k]=x;saveProfile();toast('Saved.')};
+DO.prof=(d,el)=>{const v=el.value.trim().slice(0,300),k=d.key;let x=v;if(k=='site')x=v.replace(/^https?:\/\//,'').replace(/[\/?#].*$/,'');if(k=='name')x=v.slice(0,40);el.value=x;if((PROF[k]||'')==x)return;PROF[k]=x;saveProfile();toast('Saved.')};
 DO.plan=()=>{const a=$('#pFrom').value,b=$('#pTo').value;if(!a||!b)return;if(daysBetween(a,b)<27){toast('Give yourself at least four weeks.');return}const old=PROF.plan||null;if(a==plan().start&&b==plan().end)return;PROF.plan={from:a,to:b};saveProfile();toast('New dates saved.','Undo',()=>{PROF.plan=old;saveProfile()})};
 DO.noplan=()=>{const old=PROF.plan;PROF.plan=null;saveProfile();toast('Back to the course dates.','Undo',()=>{PROF.plan=old;saveProfile()})};
 DO.shared=(d,el)=>{PROF.shared=el.checked;saveProfile();toast('Saved.')};

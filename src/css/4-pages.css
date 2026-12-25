@@ -39,8 +39,6 @@
 .mail .av .ic{width:15px;height:15px}
 .mail .av.amber{background:var(--amber-bg);color:var(--amber-ink)}
 .nowb .mail+.acts{margin-top:16px}
-.away{margin:-8px 0}
-.hint{margin-top:10px;max-width:72ch;text-wrap:balance}
 .prac{grid-template-columns:20px minmax(0,1fr) auto auto}
 .ses{grid-template-columns:minmax(0,1fr) auto auto}
 .two2{grid-template-columns:minmax(0,1fr) auto}
@@ -168,6 +166,7 @@ a.plate:focus-visible{outline-offset:3px}
 .inbox li:first-child{border-top:0;padding-top:4px}
 .inbox .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .inbox li.done{color:var(--ink-gray-6)}
+.inbox p:not(.h){white-space:pre-line}
 .files{margin:-2px -8px;width:calc(100% + 16px)!important;max-width:none!important}
 .files a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.35}
 .files span{min-width:0;overflow-wrap:anywhere}
@@ -221,10 +220,6 @@ a.plate:focus-visible{outline-offset:3px}
 .chipb .ic{width:13px;height:13px;stroke-width:2.4}
 @media(hover:hover){.chipb:hover{background:var(--surface-gray-4)}}
 
-.gs{display:grid;gap:2px;margin-bottom:10px;padding:12px;border-radius:12px;background:var(--surface-raised);box-shadow:var(--shadow-sm)}
-.gs b{font-size:14px;font-weight:500}
-.gs small{font-size:13px}
-.gs .acts{margin-top:8px}
 .hd2,.noshare{display:none}
 claude-share[hidden]+.noshare{display:block}
 
@@ -254,10 +249,6 @@ claude-share[hidden]+.noshare{display:block}
 .row1{margin:4px 0 8px;height:140px}
 .mini-wall{--belt:var(--belt-yellow);margin:4px 0 8px}
 .mini-wall .plates{margin-top:-7px;padding:0 10px}
-.setup{display:grid;gap:18px}
-.setup li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
-.setup .tick{margin-top:1px}
-.setup .acts{margin-top:8px}
 .loop{display:grid;gap:12px}
 .loop li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
 .loop p{padding-top:3px}
@@ -326,7 +317,7 @@ claude-share[hidden]+.noshare{display:block}
   .plate.big{float:left;width:44px;height:152px;margin:2px 14px 12px 0;padding:20px 0 10px}
   .plate.big .nm{font-size:15px}
   .nowb h1,.nowb h2{font-size:20px}
-  .nowb .mail,.nowb .acts,.nowb .hint{clear:left}
+  .nowb .mail,.nowb .acts{clear:left}
   .nowb .acts{padding-top:4px}
   .nowb .acts .btn{flex:1}
   .hang{grid-template-columns:minmax(0,1fr);gap:0;padding:0 4px}

@@ -12,7 +12,6 @@ if __name__=='__main__':
         nav(p,'tickets'); p.locator('[data-do="ticket"]').nth(1).click(); shot(p,'ticket'); p.keyboard.press('Escape')
         nav(p,'today'); p.evaluate("document.querySelector('[data-do=\"help\"]').click()"); shot(p,'help'); p.keyboard.press('Escape')
         p.evaluate("document.querySelector('[data-do=\"appmenu\"]').click()") if not phone else p.locator('.mtop[data-do="appmenu"]').click(); shot(p,'menu')
-        p.locator('#menu >> text=Set up my project').click(); shot(p,'setup'); p.keyboard.press('Escape')
         p.keyboard.press('Control+k'); shot(p,'search0'); p.locator('#palQ').fill('tds'); shot(p,'search1'); p.keyboard.press('Escape')
         client(p,'IMP-08'); p.locator('#top [data-do="cmenu"]').click(); shot(p,'cmenu'); p.keyboard.press('Escape')
         p.locator('[data-do="ms"][data-id="M4"]').click(); shot(p,'undo')

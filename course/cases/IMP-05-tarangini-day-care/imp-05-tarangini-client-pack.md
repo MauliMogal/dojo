@@ -8,7 +8,7 @@ You read this file. Don't open `imp-05-tarangini-coach-notes.md`: it holds the h
 ## How this case works
 - **Your site:** a fresh Frappe Cloud site for this client with **Frappe HR** (it needs ERPNext, so both are installed).
 - **Your coach:** Sensei plays the client (Ranjanben, Darshan, Hemal and some staff) and coaches you.
-- **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Story dates:** 16 November to 9 December 2026. Use the story dates on leave, attendance and payroll.
 - **Time:** about 7 hours, in 3 sittings.
 

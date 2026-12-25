@@ -8,7 +8,7 @@ You read this file. Don't open `imp-03-mitravan-coach-notes.md`: it holds the hi
 ## How this case works
 - **Your site:** a fresh Frappe Cloud site for this client with **Frappe CRM** only.
 - **Your coach:** Sensei plays the client (Ishita, Farhan, Tanvi, Neel) and coaches you.
-- **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Story dates:** 30 November to 18 December 2026. CRM stamps the real date on new records. That is fine. Put the story date in notes when it matters.
 - **Email:** don't connect a real mailbox to this practice site. Build the templates, and explain how you would connect the mailbox.
 - **Time:** about 5 hours, in 2 or 3 sittings.

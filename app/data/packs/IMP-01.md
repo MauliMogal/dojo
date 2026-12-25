@@ -7,8 +7,8 @@ You read this file. Don't open `imp-01-pramukh-coach-notes.md`: it holds the hid
 
 ## How this case works
 - **Your site:** create a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). Note the site URL. You do all the work on the site yourself.
-- **Your coach:** Sensei (Claude) plays the client (Bhavesh, Riya, CA Nilesh) and coaches you. At White Belt, Sensei shows you how first, then lets you do it. You earn less help as you go.
-- **Checks:** at each checkpoint Sensei looks at your site, read only, and tells you what is right and what is wrong. It never changes your site. You sign in yourself. Never paste a password or API key into the chat.
+- **Your coach:** Sensei plays the client (Bhavesh, Riya, CA Nilesh) and coaches you. At White Belt, Sensei shows you how first, then lets you do it. You earn less help as you go.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Then it tells you what is right and what to fix. Never send a password or an API key.
 - **One step at a time:** finish a milestone, pass its check, then move on.
 - **Story dates:** December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
   - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".

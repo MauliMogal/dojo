@@ -3,36 +3,9 @@ const PAGES={today:vToday,clients:vClients,client:vClient,belts:vBelts,progress:
 const GH='https://github.com/MauliMogal/dojo';
 const cHref=c=>'#client-'+slug(c.id);
 
-const learnUrl=()=>/^https:\/\//.test(PROF.learn||'')?PROF.learn:'';
-// Where the black button goes: your Learn project, or a new chat with the line already in the box
-const chatUrl=l=>learnUrl()||'https://claude.ai/new?q='+encodeURIComponent([l,'',PROF.name&&'My name: '+PROF.name,APPURL&&'My Dojo app: '+APPURL,BASE!='dojo'&&'My save path: '+BASE,'Course repo: '+GH].filter(x=>x||x==='').join('\n'));
-const checkLine=(c,m)=>'Check my site'+((kc(c.id).checks||{})[m]?' again':'')+': '+c.id+' '+c.name+', '+m+'.';
-const lineBtn=(c,t,cls='solid',m='')=>`<a class="btn ${cls}" href="${esc(chatUrl(m?checkLine(c,m):chatLine(c)))}" target="_blank" rel="noopener" data-do="line" data-id="${esc(c.id)}" ${m?`data-m="${m}"`:''} ${lineUsed()>2?`data-tip="${esc(lineTip(m?checkLine(c,m):chatLine(c)))}"`:''}>${t}</a>`;
-const senseiBtn=(c,cls='')=>lineBtn(c,isGrading(c)?'Start the grading':cstat(c)=='new'?'Start with Sensei':'Continue with Sensei','solid '+cls);
-// the sentence under the button teaches it. After three times it moves into the button's tip.
-const lineUsed=()=>(PROF.su||{}).line||0;
-const lineTip=l=>learnUrl()?`Copies “${l}” and opens your Learn project.`:`Opens a new chat with “${l}” in it.`;
-const said=l=>'“'+esc(l).replace(/(IMP|GR)-\w+/,'<span class="nb">$&</span>')+'”';
-const senseiHint=c=>lineUsed()>2?'':`<p class="s mut hint">${learnUrl()?`Copies ${said(chatLine(c))} and opens your Learn project. Paste it in a new chat.`:`Opens a new Claude chat with ${said(chatLine(c))} Press Enter there. <button class="link" data-do="setup">Set up a Learn project</button> and Sensei remembers each client between chats.`}</p>`;
-DO.line=async d=>{const c=CC(d.id),l=d.m?checkLine(c,d.m):chatLine(c);
-  const ok=await copyText(l);
-  if(!isGrading(c)&&cstat(c)!='done'){const r=K.cases[c.id];if(!r||r.status!='active'||K.current!=c.id){kcw(c.id).status='active';K.current=c.id;saveCourse()}}
-  leaveFor(c.id);if(lineUsed()<3){PROF.su={...(PROF.su||{}),line:lineUsed()+1};saveProfile()}
-  if(!learnUrl())toast('A new chat opens. The line is copied too.');
-  else if(ok)toast('Copied. Paste it in your Learn project.');
-  else dialog(dlgHead('Copy this line')+`<div class="db"><p class="mut">Your browser did not let the app copy it. Copy it by hand, then paste it in a new chat in your Learn project.</p><input class="in" id="lineTxt" readonly value="${esc(l)}" aria-label="The line for Sensei"></div>`,'#lineTxt')};
-
-// The black button also starts a quiet clock. Back on Today, one tap logs the time.
-const hoursFor=id=>hrs(K.hours.filter(x=>x.c==id));
-function leaveFor(id){const o=store.get('dojo-out');if(o&&o.id==id&&Date.now()-o.at<18e6)return;store.set('dojo-out',{id,at:Date.now(),h:hoursFor(id)})}
-function away(){const o=store.get('dojo-out');if(!o||!CC(o.id))return null;const min=(Date.now()-o.at)/6e4;
-  if(min>840||hoursFor(o.id)>o.h){store.del('dojo-out');return null} // too long ago, or already logged (in the chat, or by hand)
-  return min<15?null:{c:CC(o.id),min,h:min>300?0:Math.max(1,Math.round(min/15))/4}}
-const span=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return (h?h+' h ':'')+(r||!h?r+' min':'')};
-function awayRow(){const a=away();if(!a)return'';
-  return `<div class="mail away" data-k="away">${icon('clock')}<span class="t wrap">You left for ${esc(isGrading(a.c)?'the '+clientName(a.c):a.c.name.split(' ')[0])} ${span(a.min).trim()} ago.</span>${a.h?`<button class="btn sm" data-do="back" data-id="${esc(a.c.id)}" data-h="${a.h}">Log ${a.h} h</button>`:`<button class="btn sm" data-do="hourform" data-id="${esc(a.c.id)}">Log hours</button>`}<button class="btn sm ghost icon" data-do="noback" aria-label="Don’t log this time" data-tip="Don’t log this time">${icon('x')}</button></div>`}
-DO.back=d=>{store.del('dojo-out');logHours(+d.h,today(),d.id)};
-DO.noback=()=>{const o=store.get('dojo-out');store.del('dojo-out');paint();toast('Not logged.','Undo',()=>{store.set('dojo-out',o);paint()})};
+// The black button opens the client's room, where the whole job happens
+const senseiBtn=(c,cls='')=>`<button class="btn ${cstat(c)=='done'?'':'solid'} ${cls}" data-do="room" data-id="${esc(c.id)}">${isGrading(c)?beltInfo(c.belt).rec.grading?'Open the grading':LIVE[caseSid(c.id)]?'Continue the grading':'Start the grading':cstat(c)=='new'&&!LIVE[caseSid(c.id)]?'Start with Sensei':cstat(c)=='done'?'Open the chat':'Continue with Sensei'}</button>`;
+const checkBtn=(c,t,m)=>`<button class="btn sm" data-do="room" data-id="${esc(c.id)}" data-m="${m}">${t}</button>`;
 
 // A wooden name plate: carved from the bottom up as milestones get done. how: 'big' on a client, 'show' in a dialog, else a link on the wall
 function plate(c,how,late=0){const big=how=='big';const s=cstat(c),n=(c.ms||[]).length,d=msDone(c),sc=caseScore(c.id),x=isGrading(c)?beltInfo(c.belt).rec.score:null;
@@ -50,11 +23,10 @@ function vToday(){
   const next=isGrading(c)?['One unseen client, alone',`No hints. Plan about ${plural(c.hours,'hour')}. You pass with 75 or more.`]:s=='done'?['Do it once more','This client had a critical failure. The belt needs a clean score.']:s=='new'?['Read the client pack, then start the kickoff call',`About ${plural(c.hours,'hour')} in all. You learn ${low1(c.teaches)}.`]:n?[n.t,'Done when: '+low1(stop(n.done))]:['Retrospective and score','Every milestone is done. Ask Sensei to score the client.'];
   const left=daysBetween(today(),b.p.to),bh=beltHours(b),todo=Math.max(0,b.p.hours-bh),pace=left>1&&todo>0&&todo/(left+1)<=8?Math.round(todo/(left+1)*10)/10:0,end=daysBetween(today(),plan().end);
   const fix=Object.entries(r.checks||{}).filter(x=>x[1].fix).map(([m,x])=>({m,...x})).sort((x,y)=>(x.d||'')<(y.d||'')?1:-1)[0];
-  const ses=Object.values(LIVE).filter(answered).sort((x,y)=>y.updated-x.updated);
+  const ses=Object.values(LIVE).filter(x=>x.mode!='case'&&answered(x)).sort((x,y)=>y.updated-x.updated);
   const prac=(id,on,t,sub,meta,act)=>`<li class="row prac" data-k="pr-${id}"><span class="tick ${on?'on':''}">${icon('check')}</span><span class="t"><b>${tx(t)}</b><small>${tx(sub)}</small></span><span class="s mut tn hm">${esc(meta)}</span>${act}</li>`;
   return{title:'Today',sub:dayLong(today()),acts:`<button class="btn" data-do="hours" aria-haspopup="menu">Log hours</button>`,html:`
   ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}${VIEWONLY?`<p class="note amber" style="margin-bottom:16px">${icon('info')}<span>You can look around, but the app can’t save your work yet. Ask the person who shared it for Contributor access, then reload.</span></p>`:''}
-  ${setupLeft()?`<p class="note hd2" style="margin-bottom:16px"><span style="flex:1"><b>Finish setting up.</b> ${setupDone()} of 3 steps done.</span><button class="btn sm" data-do="setup">Continue</button></p>`:''}
   <div class="two"><div class="stack">
     <section class="now" aria-labelledby="nowH">${plate(c,'big')}
       <div class="nowb"><p class="mut">${esc(c.belt)} Belt${isGrading(c)?'':c.type=='Stretch'?', stretch client':', core client'}</p>
@@ -63,8 +35,7 @@ function vToday(){
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
         ${fix?`<a class="mail" href="${cHref(c)}"><span class="av amber">${icon('triangle-alert')}</span><span class="t"><b>${esc(fix.fix)} to fix after ${esc(fix.m)}.</b> ${tx(fix.note||'')}</span></a>`:''}
         ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
-        <div class="acts">${senseiBtn(c,'lg')}${s=='new'?`<a class="btn lg" href="${cHref(c)}-pack">Read the client pack</a>`:`<a class="btn lg" href="${cHref(c)}">Open client</a>`}</div>${senseiHint(c)}</div></section>
-    ${awayRow()}
+        <div class="acts">${senseiBtn(c,'lg')}${s=='new'?`<a class="btn lg" href="${cHref(c)}-pack">Read the client pack</a>`:`<a class="btn lg" href="${cHref(c)}">Open client</a>`}</div></div></section>
     ${ses.length?`<section><h2 class="sech">Pick up where you stopped</h2><ul class="rows">${ses.map(x=>{const a=(x.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;return `<li class="row ses" data-k="ls-${esc(x.sid)}"><span class="t"><b>${esc(x.title||'Session')}</b><small>${plural(a,'answer')}, ${esc(ago(x.updated||Date.now()))}</small></span><button class="btn ghost sm" data-do="endlive" data-id="${esc(x.sid)}">End</button><button class="btn sm" data-do="resume" data-id="${esc(x.sid)}">Resume</button></li>`}).join('')}</ul></section>`:''}
     <section><h2 class="sech">Today’s practice</h2><ul class="rows">
       ${prac('kata',kd,'Kata: '+low1(ka.t),ka.s,kd?kd.s+' of 10':'10 min',`<button class="btn sm" data-do="kata" data-id="${esc(ka.id)}">${kd?'Again':'Start'}</button>`)}
@@ -99,7 +70,7 @@ DO.hourform=d=>{const c=d.id||heroCase().id,last=K.hours.slice(-5).reverse();
     <div class="fld"><label for="hC">For</label><select class="in" id="hC"><option value="">Kata, randori and the Library</option>${CR.cases.map(x=>`<option value="${x.id}" ${x.id==c?'selected':''}>${esc(x.id)} ${esc(clientName(x))}</option>`).join('')}</select></div>
     ${last.length?`<div><h3>Last entries</h3><ul class="mini">${last.map(x=>`<li><span>${day(x.d)}</span><span class="mut">${x.c&&CC(x.c)?esc(clientName(CC(x.c))):'Practice'}</span><span class="tn">${num(x.h)} h</span></li>`).join('')}</ul></div>`:''}
     <div class="acts end"><button class="btn solid" type="submit">Log hours</button></div></form>`,'#hH');
-  $('#hF').onsubmit=e=>{e.preventDefault();const h=Math.round((+$('#hH').value||0)*100)/100;if(h<=0||h>16){$('#hH').setCustomValidity('Enter between 0.25 and 16 hours.');$('#hH').reportValidity();$('#hH').oninput=()=>$('#hH').setCustomValidity('');return}closeDlg();store.del('dojo-out');logHours(h,$('#hD').value||today(),$('#hC').value)}};
+  $('#hF').onsubmit=e=>{e.preventDefault();const h=Math.round((+$('#hH').value||0)*100)/100;if(h<=0||h>16){$('#hH').setCustomValidity('Enter between 0.25 and 16 hours.');$('#hH').reportValidity();$('#hH').oninput=()=>$('#hH').setCustomValidity('');return}closeDlg();logHours(h,$('#hD').value||today(),$('#hC').value)}};
 
 // ---------- Clients ----------
 const F={clients:'all',cq:'',stations:'level',sq:'',tickets:'',tq:'',track:''};const OPEN={};
@@ -136,31 +107,32 @@ function vClient(id,tab){const c=CC(id);if(!c)return vClients();
   const heads=tab=='pack'&&PACKS[c.id]?[...PACKS[c.id].matchAll(/^## (.+)$/gm)].map(m=>m[1]):[];
   return{title,back,here:c.id,acts:menu,html:`<div class="two"><div class="stack">
     ${head(isGrading(c)?'One unseen client, alone. No hints.':(c.about?esc(c.about)+'. ':'')+'You learn '+tx(low1(c.teaches))+'.',
-      s!='done'?`<div class="acts">${senseiBtn(c,'lg')}</div>${senseiHint(c)}`:'')}
+      s!='done'||LIVE[caseSid(c.id)]?`<div class="acts">${senseiBtn(c,'lg')}</div>`:'')}
     <section><nav class="tabs" aria-label="${esc(title)}">${tabs.map(([t,l,n])=>`<a href="#${base}${t?'-'+t:''}" ${(tab||'')==t?'aria-current="page"':''}>${l}${n!==''?`<span class="${t=='messages'?'badge amber':'s mut tn hm'}">${n}</span>`:''}</a>`).join('')}</nav>${body}</section>
   </div>
   <aside class="rail ${tab=='pack'?'stick':''}" aria-label="About this client">
     ${tab=='pack'?`<section class="wide"><h2 class="sech">Your notes</h2>${noteBox(c)}</section>`:''}
     ${heads.length?`<section class="wide toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}" ${i==SECT?'aria-current="true"':''}>${tx(t)}</button></li>`).join('')}</ul></section>`:''}
     ${sc&&tab!='pack'?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
-    ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2><ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}</section>`:''}
+    ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2>${filesHtml(c)}</section>`:''}
     ${tab=='pack'?'':`<section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}" aria-haspopup="menu">Log hours</button></section>
-    ${!isGrading(c)&&!(c.checks||[]).length?'':`<section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="site-${c.id}">Practice site address</label><input class="in" id="site-${c.id}" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:s!='done'?`<a class="btn sm" href="https://frappecloud.com" target="_blank" rel="noopener">${icon('external-link')}Create one on Frappe Cloud</a>`:''}</section>`}`}
+    ${siteBox(c,r,s)}`}
   </aside></div>`}}
+const filesHtml=c=>`<ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}`;
+const siteBox=(c,r,s)=>!isGrading(c)&&!(c.checks||[]).length?'':`<section class="siteb"><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="site-${c.id}">Practice site address</label><input class="in" id="site-${c.id}" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client, on version ${VER}. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:s!='done'?`<a class="btn sm" href="https://frappecloud.com" target="_blank" rel="noopener">${icon('external-link')}Create one on Frappe Cloud</a>`:''}</section>`;
 // Notes: beside the client pack on a wide screen, on their own tab everywhere
 const noteBox=c=>`<textarea class="in jot" id="jot-${c.id}" data-in="jot" data-c="${c.id}" aria-label="Your notes on ${esc(clientName(c))}" placeholder="What will you ask on the first call? Which numbers don’t you trust?">${esc(noteOf(c.id))}</textarea>`;
-const cNotes=c=>`<div class="jots">${noteBox(c)}<div class="acts"><button class="btn sm" data-do="baskets" data-c="${c.id}">Add the three baskets</button><button class="btn sm" data-do="jotcopy" data-c="${c.id}">Copy for Sensei</button><span class="s mut">Colleagues never see your notes.</span></div></div>`;
+const cNotes=c=>`<div class="jots">${noteBox(c)}<div class="acts"><button class="btn sm" data-do="baskets" data-c="${c.id}">Add the three baskets</button><button class="btn sm" data-do="notesend" data-c="${c.id}">Send to Sensei</button><span class="s mut">Sensei can read your notes. Colleagues can’t.</span></div></div>`;
 DO.jot=(d,el)=>setNote(d.c,el.value);
 const BASKETS='As is\n- \n\nMinor tweak\n- \n\nNeeds code, goes to a partner\n- ';
 DO.baskets=d=>{const el=$('.jot'),was=el.value.trimEnd(),at=was?was.length+2:0;el.value=(was?was+'\n\n':'')+BASKETS;setNote(d.c,el.value);el.focus();el.setSelectionRange(at+8,at+8)};
-DO.jotcopy=async d=>{const c=CC(d.c),t=noteOf(c.id).trim();if(!t){toast('Write something first.');$('.jot').focus();return}toast(await copyText('My notes on '+c.id+' '+clientName(c)+':\n\n'+t)?'Copied. Paste it in your chat with Sensei.':'Your browser did not let the app copy it. Select the text and copy it by hand.')};
-function cSteps(c,r,s){const n=nextMs(c),chk=m=>(r.checks||{})[m]||!(c.checks||[]).includes(m)?'':(r.ms||{})[m]?s=='done'?'':lineBtn(c,'Check my site','sm',m):`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`;
+function cSteps(c,r,s){const n=nextMs(c),chk=m=>(r.checks||{})[m]||!(c.checks||[]).includes(m)?'':(r.ms||{})[m]?s=='done'?'':checkBtn(c,'Check my site',m):`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`;
   return `${s=='new'?'<p class="s mut" style="margin-bottom:16px">Sensei ticks a milestone when your work proves it. You can tick one yourself too.</p>':''}<ol class="ms">${(c.ms||[]).map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
-    return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y?y.fix?`<p class="s fix"><b>${esc(y.fix)} to fix.</b> ${tx(y.note||'')}</p>`:`<p class="s pass">${icon('check')}${y.pass?plural(+y.pass,'site check passes','site checks pass'):'The site check passes'}${y.note?'. '+tx(y.note):''}</p>`:''}${y&&y.fix&&s!='done'?lineBtn(c,'Check again','sm',m.id):''}</div>${chk(m.id)}</li>`}).join('')}</ol>`}
+    return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y?y.fix?`<p class="s fix"><b>${esc(y.fix)} to fix.</b> ${tx(y.note||'')}</p>`:`<p class="s pass">${icon('check')}${y.pass?plural(+y.pass,'site check passes','site checks pass'):'The site check passes'}${y.note?'. '+tx(y.note):''}</p>`:''}${y&&y.fix&&s!='done'?checkBtn(c,'Check again',m.id):''}</div>${chk(m.id)}</li>`}).join('')}</ol>`}
 function cMail(c,r){const inb=r.inbox||[];
   return inb.length?`<ul class="inbox">${inb.map((y,i)=>[y,i]).sort(([a,i],[b,j])=>!!a.done-!!b.done||(b.d||'').localeCompare(a.d||'')||j-i).map(([y,i])=>`<li class="${y.done?'done':''}" data-k="in-${i}"><span class="av">${esc((y.from||'C')[0])}</span><div><p class="h"><b>${esc(y.from||'Client')}</b>${y.kind=='curveball'?'<span class="badge red">Curveball</span>':y.kind=='ticket'?'<span class="badge blue">Ticket</span>':''}<span class="s mut">${y.d?day(y.d):''}</span></p><p>${tx(y.t)}</p></div><button class="btn sm ${y.done?'ghost':''}" data-do="inb" data-c="${c.id}" data-i="${i}">${y.done?'Reopen':'Mark handled'}</button></li>`).join('')}</ul>`
-    :`<div class="empty"><b>No messages yet.</b>When the story moves in your chat, the client’s messages, surprises and tickets land here.</div>`}
+    :`<div class="empty"><b>No messages yet.</b>When the client writes to you in the chat, the message lands here until it is handled.</div>`}
 function cPack(c){const t=PACKS[c.id];if(!t){loadPack(c.id);return SKEL}if(t=='...')return SKEL;
   if(t=='!')return `<div class="empty"><b>The client pack did not load.</b><div class="acts"><button class="btn" data-do="repack" data-id="${c.id}">Try again</button><a class="btn ghost" href="${esc(c.pack)}" target="_blank" rel="noopener">Read it on GitHub</a></div></div>`;
   const first=cstat(c)=='new'||!isGrading(c)&&cstat(c)!='done'&&!(kc(c.id).ms||{}).M0;
@@ -184,7 +156,7 @@ DO.site=(d,el)=>{const v=el.value.trim().replace(/^https?:\/\//,'').replace(/[\/
 DO.cmenu=(d,b)=>{const c=CC(d.id),s=cstat(c),r=kc(c.id),m=[];
   if(!isGrading(c)&&s!='done'){if(K.current!=c.id||s!='active')m.push({icon:'flag',t:s=='paused'?'Pick it up again':'Make it my client on Today',do(){const p=K.current,q=copy(K.cases[c.id]||null);kcw(c.id).status='active';K.current=c.id;saveCourse();toast(c.name+' is on Today now.','Undo',()=>{K.current=p;if(q)K.cases[c.id]=q;else delete K.cases[c.id];saveCourse()})}});
     if(s=='active')m.push({icon:'pause',t:'Pause this client',do(){kcw(c.id).status='paused';saveCourse();toast('Paused. Your milestones stay.','Undo',()=>{kcw(c.id).status='active';saveCourse()})}})}
-  m.push({icon:'clock',t:'Log hours',do(){DO.hourform({id:c.id})}});if(s!='done')m.push({icon:'copy',t:'Copy the line for Sensei',do(){DO.line({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:'#client-'+slug(c.id)+'-pack'});openMenu(b,m)};
+  m.push({icon:'clock',t:'Log hours',do(){DO.hourform({id:c.id})}});if(LIVE[caseSid(c.id)])m.push({icon:'message-circle',t:'Start a new chat',do(){DO.newtalk({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:'#client-'+slug(c.id)+'-pack'});openMenu(b,m)};
 
 // what a belt still needs, as a checklist
 function needs(x){const it=(ok,t)=>`<li class="${ok?'ok':''}"><span class="tick ${ok?'on':''}">${icon('check')}</span>${t}</li>`,prev=x.i>0&&!beltInfo(CR.belts[x.i-1].id).earned?CR.belts[x.i-1].id:null;

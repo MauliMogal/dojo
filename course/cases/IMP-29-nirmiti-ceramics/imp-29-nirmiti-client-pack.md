@@ -8,7 +8,7 @@ You read this file. Don't open `imp-29-nirmiti-coach-notes.md`: it holds the hid
 ## How this case works
 - **Your site:** **not empty this time.** You start with a backup of the client's own messy site. See "Your site" below. You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Bharatbhai, Komal, Paras, Jignesh). Black Belt: Sensei is only the client, until the end. In hypercare, one surprise a day.
-- **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Story dates:** November and December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
   - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
   - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.

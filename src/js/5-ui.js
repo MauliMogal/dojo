@@ -54,7 +54,7 @@ function paintNav(){
   morph($('#side'),`<button class="brand" data-do="appmenu" aria-haspopup="menu">${LOGO}<span><b>Dojo</b><small>${esc(PROF.name||'Your practice')}</small></span>${icon('chevron-down')}</button>
     <button class="navi" data-do="search">${icon('search')}Search<kbd>${MAC?'⌘':'Ctrl '}K</kbd></button>
     ${NAV.filter(x=>!x||x[0]!='team'||teamOn()).map(x=>x?link(x):'<div class="lab">Library</div>').join('')}
-    <div class="foot">${setupCard()}<button class="navi" data-do="help">${icon('circle-help')}How it works</button><a class="navi" href="#preferences" ${R.page=='preferences'?'aria-current="page"':''}>${icon('settings-2')}Settings</a><div class="sync ${SYNC.ok?'ok':''}" id="sync">${esc(SYNC.t)}</div></div>`);
+    <div class="foot"><button class="navi" data-do="help">${icon('circle-help')}How it works</button><a class="navi" href="#preferences" ${R.page=='preferences'?'aria-current="page"':''}>${icon('settings-2')}Settings</a><div class="sync ${SYNC.ok?'ok':''}" id="sync">${esc(SYNC.t)}</div></div>`);
   const lib=['stations','tickets'].includes(R.page);
   morph($('#mnav'),[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['stations','Library','book-open'],['progress','Progress','chart-no-axes-column']].map(([p,t,i])=>`<a href="#${p}" ${p=='stations'?lib?'aria-current="page"':'':navAt()==p?'aria-current="page"':''}>${icon(i)}${t}</a>`).join(''))}
 function paintSync(){const e=$('#sync');if(e){e.textContent=SYNC.t;e.classList.toggle('ok',SYNC.ok)}const m=$('#mSync');if(m){m.hidden=SYNC.ok;m.title=SYNC.t;m.setAttribute('aria-label','Save state: '+SYNC.t)}}
@@ -67,6 +67,7 @@ function paint(){if(painting){repaint=true;return}painting=true;try{do{repaint=f
 function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
+  if(SES){morph($('#page'),'');if(SES.mode=='case'&&!$('#sess').hidden)paintSess();return} // the session covers the page. It comes back when you leave
   const nv=NAV.find(x=>x&&x[0]==navAt());
   // a new device waits for the save file: never show an empty wall that isn't yours
   const v=BOOT!='ready'&&R.page!='preferences'?{title:nv?nv[1]:'Dojo',html:BOOT=='slow'?SLOW:SKEL}:(PAGES[R.page]||PAGES.today)(R.id,R.tab);

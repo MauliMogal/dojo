@@ -1,0 +1,204 @@
+# Site facts: what a fresh 16.60 site really does
+
+**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and the stories of the clients were entered there again, with the same numbers. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62. Frappe CRM 1.92 and Helpdesk 1.32 have version numbers of their own. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About.
+
+**What newer sites have, and 16.60 has not.** Everything else that this course names is the same.
+| On 16.60 | On newer sites (16.61 and later) |
+|---|---|
+| GST India: one long side menu (Purchase Reconciliation Tool, GST Settings, Bill of Entry, GSTR-1, "GSTR 3B Report", "GST Invoice Management System"), then Reports | Groups: Returns, Input Tax Credit, Reports. "IMS" and "GSTR-3B" are the short names |
+| Document Naming Rule is not in the menu. Search for it | In the menu: Data, Naming |
+| Manufacturing Settings has no tick for operations. "With Operations" on the BOM is enough | "Enable Operations & Job Cards" in Manufacturing Settings. It is off |
+| A bill has no tick "Out of Scope of GST" | It has one (India Compliance 16.13) |
+| An expired batch without a manufacturing date is saved, with today as that date | It is refused |
+
+The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
+
+**How to use this file.** The learner is stuck, or a check shows a strange number: look here before you guess. Follow the help rule of the belt: first ask them to read the message aloud, then ask what it could mean, then point to the place. Don't recite this list.
+
+## Story dates (every case)
+The story is in the past, and the site fills in the real today. This causes most of the strange numbers.
+| What you see | Why | What to do |
+|---|---|---|
+| Rate is 0 on a bill, an order or a quotation. The site lets you submit it | Item Price "Valid From" is the real today: by hand, by import with the column empty, and with "Standard Selling Rate" on a new item | Set Valid From to 1 Apr 2026 on all prices. Fix the bills already made |
+| "Validity period of this quotation has ended." | Valid Till is before the real today | A later Valid Till |
+| An old batch shows a manufacturing date of today, after its expiry | An empty manufacturing date becomes the real today. 16.60 saves it without a word. Newer sites refuse: "Expiry Date must be after Manufacturing Date" | Type a manufacturing date on every batch, best from the pack |
+| Days in the dues report look too high | The filter "Age as on" is on Today | Set it to Report Date |
+| Stock value or cost of goods sold is a little off after entries in the wrong order | The site corrects later entries in a job that runs every hour (list: Repost Item Valuation) | Wait, reload, compare again |
+| The POS screen refuses: "outdated", or "must be on the same day" | POS bills only on the real date, in a till session of the same day | Story bills as Sales Invoice with "Include Payment (POS)" and the story date |
+| Requests from the reorder job show today | They carry the real date | Fine |
+
+## The setup wizard (4 screens, seen on 16.60)
+1. **Language, Country, Time Zone, Currency.** India fills the other three.
+2. **Your account:** name, email, password. On Frappe Cloud this screen may be missing.
+3. **A little about you:** kind of work (needed), for whom, team size, what you use today, and four boxes: Accounting, Stock, Manufacturing, Project Management. These are only questions. Nothing is switched off.
+4. **Your company:** name, abbreviation (filled in, check it), Company GSTIN (may stay empty), Default GST Rate, Chart of Accounts, Financial Year Begins On (01-04-2026), "Enable Audit Trail". Then "Complete Setup", about half a minute.
+- **Abbreviation:** it ends every account and warehouse name. Decide it before the click.
+- **Audit trail:** once on, it can never go off, and a submitted trial bill can never be deleted. Leave it off on a practice site. A real Indian company under the Companies Act must have one (VERIFY with the CA). A shop owned by one person need not.
+- **No GSTIN typed:** the company gets the GST category "Unregistered" by itself. That is right.
+
+## India chart or Standard chart
+The wizard offers "India - Chart of Accounts". "Standard" and "Standard with Numbers" are in the list too. Both work. All White and Yellow cases gave the same totals with both, except IMP-12, which was tried with Standard only. The Green, Brown and Black notes were tried with Standard. Only the names differ:
+| The notes say | On the India chart |
+|---|---|
+| Round Off | Rounded Off |
+| Equity (group) | Capital Account. It counts as a **liability** there. That is right |
+| Capital Stock, owner's capital | Shareholders Funds, or an own account under Capital Account |
+| Retained Earnings | Reserves and Surplus |
+| Accumulated Depreciation | Accumulated Depreciations |
+| Bank Charges, Employee Advances, Prepaid Expenses, Interest Expense, Interest Income, Customer Advances, Accrued Expenses, Software, CWIP Account | Not there. Make it by hand, under the group that fits. Employee Advances needs the type Receivable |
+A check is about the amount and the kind of account. A different name is never a Fix.
+
+## Where things are (menu map, 16.60)
+The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe HR if it is there. ERPNext opens with a narrow bar of icons on the left: Setup, Accounts, Selling, Buying, Stock, Manufacturing, Projects, Assets, Quality. Each has its own side menu.
+**The fastest way anywhere: Ctrl+K (Cmd+K on a Mac), then type the name.** It also finds what is in no menu: Opening Invoice Creation Tool, Payment Reconciliation, Item Price, Address, Auto Email Report.
+| Menu | What is in it |
+|---|---|
+| Setup | Company, Users. Organization: Branch, Department, Holiday List. Access: Role, Role Permissions, User Permissions. Printing: Letter Head, Print Format. Email: Email Account, Email Template. Data: Data Import. Last: System Settings, Global Defaults |
+| Accounts | Chart of Accounts, Sales Invoice, Purchase Invoice, Payment Entry, Journal Entry. Reports: General Ledger, Trial Balance, Profit and Loss, Balance Sheet, Accounts Receivable, Accounts Payable. Banking. Taxes: the tax templates, Tax Withholding Category. Budgeting. Setup: Fiscal Year, Mode of Payment, Payment Terms Template, Accounts Settings |
+| Selling | Customer, Quotation, Sales Order, Delivery Note, Sales Invoice. Items: Item, Price List, Pricing Rule. POS. Setup: Customer Group, Territory, Selling Settings |
+| Buying | Supplier, Material Request, Request for Quotation, Purchase Order, Purchase Receipt, Purchase Invoice. Setup: Supplier Group, Buying Settings |
+| Stock | Item, Warehouse, Stock Entry, Stock Reconciliation. Reports: Stock Ledger, Stock Balance. Tools: Landed Cost Voucher, Quality Inspection. Serial & Batch. Setup: Item Group, Item Attribute, Unit of Measure, Stock Settings |
+| Manufacturing | BOM, Production Plan, Work Order, Job Card. Subcontracting. Setup: Workstation, Operation, Manufacturing Settings |
+| Projects | Project, Task, Timesheet. Setup: Activity Type, Project Template |
+| Data (Framework, or Setup, Data) | Data Import, Data Export. Naming: Document Naming Settings |
+| GST India (India Compliance) | GSTR-1, GSTR 3B Report, GST Invoice Management System (IMS), Purchase Reconciliation Tool, Bill of Entry, GST Settings. Reports: GST Sales Register, GST Balance and more |
+| Income Tax India (search for it) | Reports: TDS Computation Summary-India, Tax Withholding Details-India. Masters: Tax Withholding Category |
+| Frappe HR | Own areas: HR Setup, Leaves, Shift & Attendance, Payroll, Expenses, Recruitment, Tenure, Performance, Tax & Benefits |
+- **Export a report:** the three dots at the top right, Export (Excel or CSV). **Export a list:** tick the rows (the box at the top takes all), then Actions, Export.
+- **Numbers:** Document Naming Settings has three tabs. The counter is in "Update Series Counter": pick the Prefix, then "Update Series Number".
+- **On a submitted bill:** the button Create holds Payment, Return / Credit Note, Delivery Note, Payment Request.
+- **A past date on a bill:** tick "Edit Posting Date and Time" first.
+- **A bill with a price that was wrong:** after the price is fixed, pick the item in the line again. The old rate stays otherwise.
+
+## Who may do what (ready-made roles, tried by signing in as each one)
+| Role | Can | Can't |
+|---|---|---|
+| Sales User | Make customers, quotations, orders, delivery notes. Rates fill in by themselves | Open or make a **Sales Invoice**, see dues, profit, bank, stock balance, the price list |
+| Accounts User | Bills, payments, journals, dues, **and Profit and Loss, Trial Balance, all ledgers** | Make a customer or a quotation, change prices |
+| Auditor | Trial Balance, Profit and Loss, ledgers, purchase bills, journals. Reads only | Open a **sales bill** or the dues report |
+| Stock User | Receipts, stock entries, delivery notes, Stock Balance. **Sees buying rates and stock value** | Bills, dues, profit, Stock Reconciliation (that is Stock Manager) |
+| Purchase User | Requests, purchase orders, receipts. Reads purchase bills | Pay |
+| Sales Master Manager | Change prices | Sell |
+| System Manager | Users, imports, settings | Business papers. Add the other roles |
+- Roles add up. An owner who sells and looks at money needs several.
+- **"The counter boy must bill, but not see the profit."** No ready role does that. Make an own role, for example Counter Billing. In Role Permissions give it read, write, create, submit and print on Sales Invoice and Payment Entry. Give the user Sales User plus this role. Tried: he bills and takes the money, and Profit and Loss and the dues report stay closed.
+- **"Staff must not change a rate."** Customize Form for Sales Invoice Item: Perm Level 1 on Rate, Price List Rate, Discount (%) and Discount Amount. Accounts Manager has level 1 already, so the boss can still change it. Tried: the counter user sees the rate and can't type in it. It locks the screen, not a data import. On the POS screen it is a tick in the POS Profile: "Allow User to Edit Rate" off.
+- **"A salesman sees only his own dealers."** User Permission: Allow = Customer, one row for each dealer, for all document types. Tried: the list shows only them. He can't make a new customer then. Someone in the office does it and adds the row.
+- **A CA who only checks:** Accounts User is the simple answer. Auditor alone can't open sales bills.
+- One change in Role Permissions counts for the whole site. Write it in the handover note.
+
+## Not there on a new site
+- Item tax templates for GST: 5, 12, 18, 28 percent, Nil-Rated, Exempted, Non-GST. No 40 percent.
+- Fiscal year: only the year chosen in the wizard. Opening bills from before it need the older year first.
+- Units: no Pack, Coil, Strip, Tablet, Capsule, Length, Pcs. There are Nos, Box, Set, Pair, Kg, Meter, Square Foot, Hour.
+- Modes of payment: Cash, Cheque, Credit Card, Wire Transfer, Bank Draft. No UPI. Each needs an account for the company.
+- Warehouses: Stores, Work In Progress, Finished Goods, Goods In Transit.
+- Item attributes Size and Colour exist already, with their own values.
+- HSN list: often only the 8-digit code (flour 11010000). Not found with 6 digits? Type 4 digits and pick.
+- Batches: off, until Stock Settings has "Activate Serial / Batch No for Item".
+- Overseas bills: off, until GST Settings allows overseas transactions.
+
+## Messages and what they mean
+| Message | Meaning |
+|---|---|
+| "HSN/SAC Code is required", "should be 6 or 8 digits long" | Needed on every item you sell, also before GST registration |
+| "The check digit validation has failed" | A digit in the GSTIN is wrong. Ask the client, never guess |
+| "First 2 digits of GSTIN should match with State Number" | State in the address and GSTIN don't fit. One of them is wrong |
+| "Postal Code ... is not associated with ..." | Pincode and state don't fit |
+| "Transaction Name must be 16 characters or fewer" | The bill number is too long. `.FY.` gives 2026-2027, `.TFY.` gives 26-27 |
+| "Cannot delete or cancel because ... is linked with GL Entry" | A submitted document stays, even when cancelled. Use a TEST- series for trials |
+| A bill with a number you used in a trial is refused. Error Log: "Duplicate entry" | The cancelled trial bill still holds the number. Use TEST- numbers in trials. Before go-live only: Accounts Settings, "Delete Accounting and Stock Ledger entries on deletion of transaction", delete the trial bills, switch it off again |
+| "... units of Item ... needed in Warehouse ..." | Not enough stock there. Move it first. Never switch on negative stock |
+| "quantity must be positive number" | No minus lines on a normal bill. Make a return |
+| "You had ... errors while creating opening invoices" | The reason stands in the Error Log. Rows that worked are already in |
+| "Account type should be set Payable for payroll payable account" | Give the account Payroll Payable the type Payable |
+| "Employee advance account ... should be of type Receivable" | The ready account has the wrong type. Make one with type Receivable |
+| "Unable to send email. Please setup default outgoing email account." (Helpdesk) | Settings, General: "Skip email workflow" on a practice site |
+
+## Behaviour worth knowing
+- **Credit and debit notes** don't close the old bill by themselves. "Update Outstanding for Self" is ticked: untick it before submit, or join them in Payment Reconciliation.
+- **Data Import:** one unknown word in a link column (unit, group, state) stops the whole file until it is mapped or fixed. One date style per file. A customer with a name that exists is refused in an import; typed by hand it becomes "Name - 1".
+- **Numbers:** a draft takes a number. Deleting the newest draft gives it back.
+- **Opening entries:** profit and loss accounts are refused, stock accounts are refused in a journal, stock comes in by Stock Reconciliation.
+- **Payment in another currency:** the difference between the dollars' worth and the money received goes to Exchange Gain/Loss by itself. A bank charge is moved from there with a journal.
+- **POS screen:** it shows every item, raw materials too, with a price of 0. Choose the selling groups in the POS Profile, table Item Groups. A sale: tap the item, Checkout, payment mode, Complete Order, Yes.
+- **Helpdesk, where things are:** Tickets, Knowledge Base, Customers and Contacts on the left. Settings is behind the name at the top left: Email Accounts, Agents, Invite Agents, Teams, SLA Policies, Business Holidays, Assignment Rules, Saved Replies. On a ticket, Reply and Comment stand side by side: one goes to the customer, the other stays inside.
+- **Helpdesk targets** count working time. "1 day" is 24 working hours.
+- **CRM, selling to people, not firms:** the Deals list shows Organization and Annual Revenue. Without an organization every row has no name and Rs 0.00. Give each home or person an Organization with that name (type it on the lead before converting), and swap Annual Revenue for Deal Value under Columns.
+- **CRM, first look:** an admin first gets a guided setup (email, leads, team): "Skip setup" needs a second click. The Getting Started panel covers Filter and Columns until you close it. Settings is behind the name at the top left: Users, Invite User, Accounts and Templates (email), Assignment Rules, SLA Policies, Forms, Lead Syncing.
+- **CRM:** keep one deal stage with the type Open, or "Convert to Deal" stops. A Sales User may export and delete leads and deals by default. The deal page has no field for the value until you add it.
+- **Addresses in the browser** start with `/desk/` in v16. Old `/app/` addresses still work.
+
+## By topic (Green, Brown, Black)
+
+**Tax papers (India)**
+- "Download JSON" for an e-way bill works without API access. The e-invoice button needs it. In the sandbox, test GSTINs replace the real ones.
+- A bill with only exempt goods gets no e-invoice: "Do Not Generate".
+- There is no "GST 40%" template on a new site.
+- Reverse charge on sales needs "Enable Reverse Charge in Sales" in GST Settings. On purchases: "Is Reverse Charge" on the bill.
+- "Is Ineligible for Input Tax Credit" on an item puts the GST into its cost.
+- A journal with a GST account asks for the Company GSTIN when there are two.
+
+**Two GSTINs, several companies**
+- Branch in another state: one address per GSTIN, an internal customer and an internal supplier. The transfer is a sales invoice to ourselves and a purchase invoice from it. The company needs the "Unrealized Profit / Loss Account".
+- The site picks the company address by itself, and may pick the wrong one. Look at Company GSTIN on each bill.
+- Group: add accounts in the parent company, the child refuses. An item needs a tax row for each company. The Consolidated Financial Statement adds up, it takes out nothing.
+- An inter-company bill needs a price list that is ticked for buying **and** selling.
+
+**Batches, serials, quality**
+- A new batch name can't be one that exists, even for another item.
+- An expired batch is refused on submit in a sale and in a Material Receipt. Material Issue and Material Transfer work. Expired goods from a customer: credit note with Update Stock, "Allow Zero Valuation Rate" on the line. That note can't be cancelled later.
+- "Pick Serial / Batch Based On" = Expiry takes the batch that ends first, even if it ends next week.
+- "Quality Inspection is required for Item ...": the item has "Inspection Required before Delivery". A failed value sets the inspection to Rejected, and the bill stops too. The goods are gone already and the bill must exist? Stock Settings, "Allow to make Quality Inspection after Purchase / Delivery", for this bill only. ("Action if Quality Inspection is not submitted" = Warn doesn't help when there is no inspection at all.)
+- A serial that is sold: "You cannot outward following Serial No as either they are Delivered, Inactive or located in a different warehouse". "Serial No Ledger" shows the life of one number.
+- A second item with the same barcode is refused.
+
+**Making things**
+- Operations: tick "With Operations" on the BOM. Newer sites also need "Enable Operations & Job Cards" in Manufacturing Settings.
+- "Finished Goods based Operating Cost" on a BOM is per **one** piece. The cost of a second product typed by hand is for the whole BOM quantity.
+- Default warehouses for work in progress and finished goods, and the "Default Operating Cost Account", are in the Company now.
+- Second products: Type (By-Product, Co-Product, Scrap) and Valuation Type (Manual, to type the value).
+- Without a BOM or a value: "Valuation Rate for the Item ... is required". Set Valuation Type to Manual.
+- Job work: rejected pieces come in with value 0, the good ones carry the cost. Scrap is counted for good pieces only. The report "GST Job Work Stock Movement" needs the Original Document References filled.
+- "Is Customer Provided Item" needs "Allow Purchase" off.
+
+**Schemes, limits, dues**
+- Pricing Rule 10 + 1: with "Is Recursive", 35 pieces give 3.5 free. Tick "Round Free Qty". The free line comes in the browser, when the item is typed.
+- A credit limit below what the customer owes today, open orders too, is refused. Above it: "Credit limit has been crossed for customer ...", with the name of the person who can open it. **Where it stops:** normally at the order. A bill made from an order that is in passes without a check. Tick "Bypass credit limit check at sales order" on the row of the limit, and the order goes in and the bill is stopped.
+- One person who sells and buys: Accounts Settings, "Enable Common Party Accounting", plus a Party Link. A bill is then set against his other account by itself.
+- **The first income account typed by hand on a bill becomes the item's own default,** if the item had none. An export bill can turn the next domestic bill into Export Sales. Set the income account on the item first.
+- Payment terms with 95% and 5% give two due dates on one bill: money kept back stays visible by customer. Percentages count the total **with** tax.
+- A bill made from an order can't go above it: "over limit". 
+- A project's "Total Billed Amount" stays old until the night: Selling Settings, "How often should sales data be updated in Company/Project?" is on Daily. Set it to Each Transaction. The Profit and Loss report with the project filter is right at once.
+- A credit note against a bill can't have a rate above the bill's rate. A price cut is quantity x small rate, not 1 x a big number.
+
+**Foreign money**
+- Give each foreign customer a receivable account in his currency before the first bill.
+- Rates come from an outside service for the real today. On story dates type the rate.
+- Book the payment in full at the day's rate. Bank charges: an own small journal. Typed as "received less", they become an exchange loss.
+- Use "Get Advances Received" on the bill. The gain is then booked on the bill's day.
+- Revaluation needs the "Unrealized Exchange Gain/Loss Account". It is empty on a new site.
+- Landed Cost Voucher works on a purchase invoice with Update Stock. It changes the cost on the day of the bill.
+
+**Outside India (ERPNext without India Compliance)**
+| Country | What the wizard makes | Watch |
+|---|---|---|
+| United Arab Emirates | VAT 5%, Zero, Exempted, Excise. Fields VAT Emirate, Company TRN, Arabic name. Report UAE VAT 201 | The company address needs its Emirate, and "UAE VAT Settings" the account. Zero-rated counts only customers abroad. Box 9 needs a field on each purchase bill |
+| Kenya | one VAT 16% | No eTIMS in the product |
+| United States | sales tax 4%, 6%, 6.25%. **6% is the default** | Take the default off |
+| Malaysia | GST 5%, 6%, 10%. **6% is the default** | Out of date since 2018. Take it off |
+- AED, KES and MYR bills are rounded to the whole unit, until Global Defaults has "Disable Rounded Total". USD bills are not.
+
+**People and pay**
+- Once an income tax component exists, each employee needs an Income Tax Slab in the assignment. The slab needs the Tax Relief Limit **and** the Marginal Relief Limit.
+- Users by Data Import with the column "Role Profile (Role Profiles)": 183 users in seconds.
+
+**Big files and languages**
+- A Stock Reconciliation above 100 rows, and more than 10 students in one go, run in the background. Wait for the job.
+- Languages in version 16: Hindi for about 84% of ERPNext. No Marathi, Gujarati, Telugu, Kannada or Punjabi. The Tamil file is empty.
+
+**Tally Migrator app, version 1.0.0** (tried in IMP-12 on ERPNext 16.64. A new version is being built, so look at the app first)
+- It stops at the opening stock: it looks for the default warehouse in Stock Settings, and that field moved to the Company. The opening stock also lands on the real today.
+- Opening bills lose their age, the profit and loss stays in Temporary Opening, and Tally's GST ledgers stand beside those of India Compliance.
+
+When the learner's site does something that is not here: write it down in the progress doc, with the message word for word.

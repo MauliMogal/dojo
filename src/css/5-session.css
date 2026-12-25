@@ -88,3 +88,59 @@
   .helps .btn{background:var(--surface-gray-2)}
   .arow{padding:12px 4px}
 }
+/* ---------- the client room: the talk, and the client beside it ---------- */
+.room .sbody{grid-template-columns:minmax(0,1fr) minmax(320px,min(34vw,460px))}
+.room .sinfo{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.room .sinfo h3{margin:0 0 8px}
+.rtabs{display:flex;gap:2px;padding:8px 12px;position:relative;border-bottom:1px solid var(--outline-gray-1);overflow-x:auto;scrollbar-width:none;flex:none}
+.rtabs>button:not(.rx){display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink-gray-6);font-size:14px;font-weight:500;white-space:nowrap}
+.rtabs>button[aria-pressed=true]{background:var(--surface-gray-3);color:var(--ink-gray-9)}
+.rx{display:none;margin-left:auto}
+.rbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;display:grid;gap:16px;align-content:start}
+.rbody .jot{min-height:320px}
+.rbody .siteb{border-top:1px solid var(--outline-gray-1);padding-top:16px}
+.rbody .chk{display:none}
+.rbody .ms li:not(.now,.on) .t>.mut{display:none}
+.rbody .ms li:not(.now,.on){padding-bottom:14px}
+.rbody .inbox li{grid-template-columns:28px minmax(0,1fr)}
+.rbody .inbox li>.btn{grid-column:2;justify-self:start}
+.doc.small{font-size:14px;line-height:1.6}
+.doc.small h2{font-size:15px}
+.doc.small .stackt thead{display:none}
+.doc.small .stackt tr{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--outline-gray-1)}
+.doc.small .stackt td{display:block;padding:0;border:0;max-width:none}
+.doc.small .stackt td:first-child{font-weight:600}
+.msg .who small{font-weight:420;font-size:12px;color:var(--ink-gray-6);margin-left:4px}
+.them .txt{width:fit-content;max-width:100%;padding:10px 14px;border-radius:4px 14px 14px 14px;background:var(--surface-gray-2)}
+.av.t0{background:var(--blue-bg);color:var(--blue-ink)}.av.t1{background:var(--amber-bg);color:var(--amber-ink)}.av.t2{background:var(--green-bg);color:var(--green-ink)}.av.t3{background:var(--red-bg);color:var(--red-ink)}
+.them .av{font-size:11px;letter-spacing:0}
+.older{text-align:center;margin-bottom:16px}
+.dayl{text-align:center;margin-bottom:20px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchips li{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 10px;border:1px solid var(--outline-gray-2);border-radius:8px;font-size:13px;color:var(--ink-gray-7)}
+.fchips span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atts{display:flex;flex-wrap:wrap;gap:8px;padding:4px 12px}
+.atts li{display:flex;align-items:center;gap:6px;max-width:220px;padding:4px 4px 4px 8px;border-radius:8px;background:var(--surface-gray-2);font-size:13px}
+.atts img{width:32px;height:32px;border-radius:5px;object-fit:cover;margin-left:-4px}
+.atts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop .ed{border-color:var(--focus);box-shadow:0 0 0 3px var(--blue-bg)}
+.livec{display:flex;gap:20px;align-items:center;margin-top:8px;margin-bottom:24px;padding:20px;border-radius:14px;background:var(--surface-gray-1)}
+.livec h2{font-size:18px}
+.livec .acts{margin-top:12px}
+@media(max-width:1000px){
+  .room .sbody{grid-template-columns:minmax(0,1fr)}
+  .room .sinfo{display:none}
+  .room.info .sinfo{display:flex;width:min(440px,100%);background:var(--surface-base)}
+  .rx{display:inline-flex}
+}
+@media(max-width:640px){
+  .rtabs{padding:8px;gap:0}
+  .rtabs>button:not(.rx){padding:0 8px}
+  .rx{position:sticky;right:0;background:var(--surface-base)}
+  .room .msg:not(.me){grid-template-columns:28px minmax(0,1fr);gap:2px 10px}
+  .room .msg:not(.me) .av{display:inline-grid}
+  .room .msg:not(.me) .mb{display:contents}
+  .room .msg:not(.me) .who{line-height:28px;color:var(--ink-gray-9)}
+  .room .msg:not(.me) .mb>:not(.who){grid-column:1/-1}
+  .livec{gap:14px;padding:16px}
+}

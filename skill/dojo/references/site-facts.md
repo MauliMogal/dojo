@@ -1,6 +1,15 @@
-# Site facts: what a fresh v16 site really does
+# Site facts: what a fresh 16.60 site really does
 
-Tried on a private test site on 25 Dec 2026: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. All cases that have a site, from White to Black, and all five gradings were entered there from start to end. The learner's screen still wins.
+**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and the stories of the clients were entered there again, with the same numbers. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62. Frappe CRM 1.92 and Helpdesk 1.32 have version numbers of their own. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About.
+
+**What newer sites have, and 16.60 has not.** Everything else that this course names is the same.
+| On 16.60 | On newer sites (16.61 and later) |
+|---|---|
+| GST India: one long side menu (Purchase Reconciliation Tool, GST Settings, Bill of Entry, GSTR-1, "GSTR 3B Report", "GST Invoice Management System"), then Reports | Groups: Returns, Input Tax Credit, Reports. "IMS" and "GSTR-3B" are the short names |
+| Document Naming Rule is not in the menu. Search for it | In the menu: Data, Naming |
+| Manufacturing Settings has no tick for operations. "With Operations" on the BOM is enough | "Enable Operations & Job Cards" in Manufacturing Settings. It is off |
+| A bill has no tick "Out of Scope of GST" | It has one (India Compliance 16.13) |
+| An expired batch without a manufacturing date is saved, with today as that date | It is refused |
 
 The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
 
@@ -12,13 +21,13 @@ The story is in the past, and the site fills in the real today. This causes most
 |---|---|---|
 | Rate is 0 on a bill, an order or a quotation. The site lets you submit it | Item Price "Valid From" is the real today: by hand, by import with the column empty, and with "Standard Selling Rate" on a new item | Set Valid From to 1 Apr 2026 on all prices. Fix the bills already made |
 | "Validity period of this quotation has ended." | Valid Till is before the real today | A later Valid Till |
-| "Expiry Date must be after Manufacturing Date" on an old batch | An empty manufacturing date becomes today | Type a manufacturing date |
+| An old batch shows a manufacturing date of today, after its expiry | An empty manufacturing date becomes the real today. 16.60 saves it without a word. Newer sites refuse: "Expiry Date must be after Manufacturing Date" | Type a manufacturing date on every batch, best from the pack |
 | Days in the dues report look too high | The filter "Age as on" is on Today | Set it to Report Date |
 | Stock value or cost of goods sold is a little off after entries in the wrong order | The site corrects later entries in a job that runs every hour (list: Repost Item Valuation) | Wait, reload, compare again |
 | The POS screen refuses: "outdated", or "must be on the same day" | POS bills only on the real date, in a till session of the same day | Story bills as Sales Invoice with "Include Payment (POS)" and the story date |
 | Requests from the reorder job show today | They carry the real date | Fine |
 
-## The setup wizard (4 screens, seen on 16.64)
+## The setup wizard (4 screens, seen on 16.60)
 1. **Language, Country, Time Zone, Currency.** India fills the other three.
 2. **Your account:** name, email, password. On Frappe Cloud this screen may be missing.
 3. **A little about you:** kind of work (needed), for whom, team size, what you use today, and four boxes: Accounting, Stock, Manufacturing, Project Management. These are only questions. Nothing is switched off.
@@ -39,7 +48,7 @@ The wizard offers "India - Chart of Accounts". "Standard" and "Standard with Num
 | Bank Charges, Employee Advances, Prepaid Expenses, Interest Expense, Interest Income, Customer Advances, Accrued Expenses, Software, CWIP Account | Not there. Make it by hand, under the group that fits. Employee Advances needs the type Receivable |
 A check is about the amount and the kind of account. A different name is never a Fix.
 
-## Where things are (menu map, 16.64)
+## Where things are (menu map, 16.60)
 The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe HR if it is there. ERPNext opens with a narrow bar of icons on the left: Setup, Accounts, Selling, Buying, Stock, Manufacturing, Projects, Assets, Quality. Each has its own side menu.
 **The fastest way anywhere: Ctrl+K (Cmd+K on a Mac), then type the name.** It also finds what is in no menu: Opening Invoice Creation Tool, Payment Reconciliation, Item Price, Address, Auto Email Report.
 | Menu | What is in it |
@@ -51,10 +60,11 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 | Stock | Item, Warehouse, Stock Entry, Stock Reconciliation. Reports: Stock Ledger, Stock Balance. Tools: Landed Cost Voucher, Quality Inspection. Serial & Batch. Setup: Item Group, Item Attribute, Unit of Measure, Stock Settings |
 | Manufacturing | BOM, Production Plan, Work Order, Job Card. Subcontracting. Setup: Workstation, Operation, Manufacturing Settings |
 | Projects | Project, Task, Timesheet. Setup: Activity Type, Project Template |
-| Data (Framework) | Data Import, Data Export. Naming: Document Naming Settings, Document Naming Rule |
-| GST India (India Compliance) | GSTR-1, GSTR-3B, IMS, Purchase Reconciliation, Bill of Entry, GST reports, GST Settings |
-| Income Tax India | Tax Withholding Details, TDS Computation Summary, Lower Deduction Certificate |
+| Data (Framework, or Setup, Data) | Data Import, Data Export. Naming: Document Naming Settings |
+| GST India (India Compliance) | GSTR-1, GSTR 3B Report, GST Invoice Management System (IMS), Purchase Reconciliation Tool, Bill of Entry, GST Settings. Reports: GST Sales Register, GST Balance and more |
+| Income Tax India (search for it) | Reports: TDS Computation Summary-India, Tax Withholding Details-India. Masters: Tax Withholding Category |
 | Frappe HR | Own areas: HR Setup, Leaves, Shift & Attendance, Payroll, Expenses, Recruitment, Tenure, Performance, Tax & Benefits |
+- **Export a report:** the three dots at the top right, Export (Excel or CSV). **Export a list:** tick the rows (the box at the top takes all), then Actions, Export.
 - **Numbers:** Document Naming Settings has three tabs. The counter is in "Update Series Counter": pick the Prefix, then "Update Series Number".
 - **On a submitted bill:** the button Create holds Payment, Return / Credit Note, Delivery Note, Payment Request.
 - **A past date on a bill:** tick "Edit Posting Date and Time" first.
@@ -144,7 +154,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - A second item with the same barcode is refused.
 
 **Making things**
-- "Enable Operations & Job Cards" is off in Manufacturing Settings.
+- Operations: tick "With Operations" on the BOM. Newer sites also need "Enable Operations & Job Cards" in Manufacturing Settings.
 - "Finished Goods based Operating Cost" on a BOM is per **one** piece. The cost of a second product typed by hand is for the whole BOM quantity.
 - Default warehouses for work in progress and finished goods, and the "Default Operating Cost Account", are in the Company now.
 - Second products: Type (By-Product, Co-Product, Scrap) and Valuation Type (Manual, to type the value).
@@ -187,7 +197,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - A Stock Reconciliation above 100 rows, and more than 10 students in one go, run in the background. Wait for the job.
 - Languages in version 16: Hindi for about 84% of ERPNext. No Marathi, Gujarati, Telugu, Kannada or Punjabi. The Tamil file is empty.
 
-**Tally Migrator app, version 1.0.0** (tried in IMP-12 on ERPNext 16.64)
+**Tally Migrator app, version 1.0.0** (tried in IMP-12 on ERPNext 16.64. A new version is being built, so look at the app first)
 - It stops at the opening stock: it looks for the default warehouse in Stock Settings, and that field moved to the Company. The opening stock also lands on the real today.
 - Opening bills lose their age, the profit and loss stays in Temporary Opening, and Tally's GST ledgers stand beside those of India Compliance.
 

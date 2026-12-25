@@ -21,8 +21,6 @@ const statHtml=c=>{const s=cstat(c);const [t,k]=s=='new'&&isGrading(c)?['Open','
 const msDone=c=>Object.keys(kc(c.id).ms||{}).filter(m=>(c.ms||[]).some(x=>x.id==m)).length;
 const nextMs=c=>(c.ms||[]).find(m=>!(kc(c.id).ms||{})[m.id]);
 const openMail=id=>(kc(id).inbox||[]).filter(x=>!x.done).length;
-// the line Sensei understands in a Learn chat
-function chatLine(c){if(isGrading(c))return'Start the '+c.belt+' Belt grading ('+c.id+').';const s=cstat(c),n=nextMs(c);return s=='new'?'Start '+c.id+' '+c.name+'.':'Continue '+c.id+' '+c.name+(n?' from '+n.id+'.':', retro and score.')}
 function beltInfo(id){const i=CR.belts.findIndex(b=>b.id==id);const all=CR.cases.filter(c=>c.belt==id);const core=all.filter(c=>c.type=='Core'),st=all.filter(c=>c.type=='Stretch'),g=all.find(isGrading);
   const sc=core.map(c=>caseScore(c.id)).filter(x=>x!=null);const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
   const crit=core.filter(c=>(kc(c.id).score||{}).critical).map(c=>c.id);const earned=(K.belts[id]||{}).grading=='passed';

@@ -19,7 +19,6 @@ with sync_playwright() as pw:
     def opened(p):
         yield 'hours menu',lambda:do(p,'hours')
         yield 'hours',lambda:hform(p)
-        yield 'setup',lambda:p.evaluate("document.querySelector('[data-do=setup]').click()")
         yield 'station',lambda:p.evaluate("document.querySelector('[data-do=node]').click()")
         yield 'help',lambda:p.evaluate("document.querySelector('[data-do=help]').click()")
         yield 'search',lambda:p.keyboard.press('Control+k')
@@ -42,15 +41,25 @@ with sync_playwright() as pw:
         p.evaluate("window.__replies=['Sort these.\\n1. Customer master with a long name\\n2. Sales Invoice\\n3. Item\\n\\n| Account | Debit | Credit |\\n|---|---|---|\\n| Temporary Opening | 1,20,000 | 0 |\\n[[pick Master|Transaction|Neither of the two]]']"); do(p,'randori'); p.wait_for_function("()=>document.querySelector('#send').getAttribute('aria-label')=='Send'"); p.wait_for_timeout(150); r=p.evaluate(WIDE); ck(f'{w} {s} session: fits',not r,r)
         if w<500: t=p.evaluate(TAP); ck(f'{w} session: tap size',not t,t)
         if w in (390,1280): axe(p,f'{w} {s} session')
+        # the client room, with voices, a table, files, choices, and each part of its panel
+        do(p,'leave'); p.wait_for_timeout(120); p.evaluate("window.__replies=['[[from Vasudha Rathi|WhatsApp|message]]\\nThe bride wants the maroon jacket in M. The sheet said 2.\\n1. One is with the tailor\\n2. One I can not find\\n\\n[[from CA Dinesh Khandal|email]]\\nPlease confirm the rate.\\n\\n[[from Sensei]]\\nTwo things at once.\\n\\n| Jacket | Sheet | Shelf |\\n|---|---|---|\\n| Maroon, size M, with mirror work | 2 | 0 |\\n\\nWhat first?\\n[[options Count the shelf again|Answer the bride today|Ask Payal]]\\n[[ms M4]]']"); do(p,'room'); p.wait_for_function("()=>document.querySelector('#send').getAttribute('aria-label')=='Send'"); p.set_input_files('#file',[{'name':'a very long name of a stock balance export from the site 2027-01-06.csv','mimeType':'text/csv','buffer':b'a,b'}]); p.wait_for_timeout(200)
+        r=p.evaluate(WIDE); ck(f'{w} {s} room: fits',not r,r); t=p.evaluate(SMALL); ck(f'{w} {s} room: text size',not t,t) if t else None
+        if w<500: t=p.evaluate(TAP); ck(f'{w} room: tap size',not t,t)
+        if w in (390,1280): axe(p,f'{w} {s} room')
+        if w<=1000: do(p,'info'); p.wait_for_timeout(80)
+        for tab in ('pack','mail','notes','steps'):
+            do(p,'rt',v=tab); p.wait_for_timeout(250 if tab=='pack' else 60); r=p.evaluate(WIDE); ck(f'{w} {s} room, {tab}: fits',not r,r)
+            if w<500: t=p.evaluate(TAP); ck(f'{w} room, {tab}: tap size',not t,t)
+            if w in (390,1280): axe(p,f'{w} {s} room, {tab}')
         p.context.close()
-    # the longest names, a full team, the time-away row, the belt day, the first page: at a phone and a laptop
+    # the longest names, a full team, the belt day, the first page: at a phone and a laptop
     LONG='Venkatanarasimharajuvaripeta Subramaniam'
     for w,h,s in ((320,640,'light'),(390,844,'dark'),(1280,800,'light')):
         st=mid(); st.d['dojo/profile']['name']=LONG; nm={'owner1':LONG}
         for i in range(24): nm[f'p{i}']=['Asha Kulkarni','Bartholomew-Alexander Featherstonehaugh','Li','Ritvik'][i%4]; st.d[f'team/p{i}']={'belt':['White','White','White','Yellow',''][i%5],'live':i,'now':{'c':'IMP-30','d':3,'n':10} if i%2 else None,'week':i%8,'day':'2027-01-05'}
-        p=page(b,st,errs,w,h,s,date='2027-01-06T09:30:00',names=nm,wait=2300,ls={'dojo-out':{'id':'IMP-08','at':1799200000000,'h':4.5}})
+        p=page(b,st,errs,w,h,s,date='2027-01-06T09:30:00',names=nm,wait=2300)
         if src: p.evaluate(src)
-        p.evaluate("()=>{localStorage.setItem('dojo-out',JSON.stringify({id:'IMP-08',at:Date.now()-6e6,h:4.5}));document.dispatchEvent(new Event('visibilitychange'))}"); p.wait_for_timeout(60); ck(f'{w} time away shows',p.locator('.away').count()==1); r=p.evaluate(WIDE); ck(f'{w} long names, Today: fits',not r,r); axe(p,f'{w} {s} time away') if w>320 else None
+        r=p.evaluate(WIDE); ck(f'{w} long names, Today: fits',not r,r)
         for v in ('team','preferences','belts'):
             nav(p,v); p.wait_for_timeout(150)
             if v=='preferences': p.locator('.more summary').click()

@@ -8,7 +8,7 @@ You read this file. Don't open `imp-14-vidyankur-coach-notes.md`: it holds the h
 ## How this case works
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance + Frappe's Education app). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Principal Vaishali Deshmukh, Gaikwad sir, the trustee, and parents). Yellow Belt: Sensei does not show first. You try, he asks questions.
-- **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Story dates:** November and December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
   - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.

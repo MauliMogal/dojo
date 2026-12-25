@@ -8,7 +8,7 @@ You read this file. Don't open `imp-04-zaltrix-coach-notes.md`: it holds the hid
 ## How this case works
 - **Your site:** a fresh Frappe Cloud site for this client with **Frappe Helpdesk** only.
 - **Your coach:** Sensei plays the client (Raghav, Lavanya, Arif, Joel) and the angry customers of the client.
-- **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
+- **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Email:** don't connect a real mailbox to this practice site. Create tickets by hand in the name of the customer's contact. Explain in words how you would connect the mailbox for a real client.
 - **Story dates:** 2 to 18 December 2026. Helpdesk stamps the real time on new tickets. That is fine.
 - **No real mail:** all addresses here are made up, so your practice site must not send mail. In Helpdesk, open Settings, General, and switch on "Skip email workflow". Without it, a reply or a merge stops with "Please setup default outgoing email account".

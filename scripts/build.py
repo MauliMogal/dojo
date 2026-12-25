@@ -8,6 +8,8 @@ It does six things:
    Claude project always use the same content.
 2. Builds app/data/course.json from course/: the plan, every built case's
    milestones and files, the hypercare tickets, the kata and randori banks.
+   Copies the client packs, the coach notes and the site facts for the app's
+   client chat (app/data/packs, app/data/coach).
    Packs each client's files into dist/files/<ID>.zip.
 3. Joins src/ (app.html, css/, js/, icons/) into app/index.html. Edit src/,
    never app/index.html.
@@ -104,6 +106,10 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
             (APP / "data" / "packs").mkdir(exist_ok=True)
             (APP / "data" / "packs" / f"{cid}.md").write_text(ptext, encoding="utf-8")
             data[f"data/packs/{cid}.md"] = ptext
+            # what Sensei reads in the app's client chat. The screens never show it.
+            (APP / "data" / "coach").mkdir(exist_ok=True)
+            (APP / "data" / "coach" / f"{cid}.md").write_text(ntext, encoding="utf-8")
+            data[f"data/coach/{cid}.md"] = ntext
             c["pack"] = REPO + pack.relative_to(ROOT).as_posix().replace(" ", "%20")
             c["ms"] = [{"id": a, "t": b, "done": d} for a, b, d in (r[:3] for r in rows(ptext, r"M\d"))]
             ck = re.search(r"Checkpoints: the coach checks your site after (.+?)\.", ptext)
@@ -117,6 +123,9 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
             for t in re.finditer(r"^- \*\*(T\d) \(([^)]*)\)\.? ([^*]*?):\*\* (.+?)(?=^- \*\*|^\*\*|^## |\Z)", ntext, re.M | re.S):
                 course["hypercare"].append({"id": f"{cid}-{t.group(1)}", "case": cid, "who": t.group(3), "text": " ".join(t.group(4).split())})
         course["cases"].append(c)
+facts = check_text(SKILL / "references" / "site-facts.md")
+(APP / "data" / "coach" / "site-facts.md").write_text(facts, encoding="utf-8")
+data["data/coach/site-facts.md"] = facts
 kata = check_text(COURSE / "kata.md")
 course["quick"] = [{"id": a, "q": b, "a": c_, "w": d} for a, b, c_, d in (r[:4] for r in rows(kata, r"Q\d+"))]
 rand = check_text(COURSE / "randori.md")

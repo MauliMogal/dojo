@@ -74,7 +74,7 @@ The profit till November is higher by the same sum: 16,19,347.60 instead of 15,2
 **M1 Site.** Kinetik Fabricators, KNF, Maharashtra, S Block 118, Bhosari MIDC, Pimpri Chinchwad 411026, GSTIN 27AAKFK5519M1ZT. Warehouses: Raw Material, Scrap Yard, Rejected. Work In Progress and Finished Goods come with the site. Company: Default Operating Cost Account = "Shop Floor Cost Taken In" (what production takes in as cost of work; wages and power stay where they are).
 
 **M3 Items and BOMs.** Seven materials with scrap, five products, one of them the frame. Good way on version 16: no operations. On the BOM tick "Finished Goods based Operating Cost" and give the cost of work **for one piece**. Scrap goes into the BOM's secondary items, type Scrap, with a manual cost: **the cost is for the whole BOM quantity**, not for one kilo (100 brackets: 30 kg, cost 960).
-If he wants operations: "Enable Operations & Job Cards" in Manufacturing Settings is off on a new site, and each order then needs its job card closed.
+If he wants operations: "With Operations" on the BOM is enough on 16.60. (Newer sites also need "Enable Operations & Job Cards" in Manufacturing Settings, which is off.) Each order then needs its job card closed.
 **Curveball 1 (during M3), Suhas.** See section 6.
 
 **Checkpoint after M3:** cost by BOM as in section 4. The trolley has the frame as sub-assembly, no tube.
