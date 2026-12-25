@@ -346,4 +346,4 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 - What the site says to dirty data: a wrong state gives "First 2 digits of GSTIN should match with State Number"; swapped digits give "The check digit validation has failed"; 14 characters give "must have 15 characters"; "Maha." gives "Please select a valid State from available options". A missing pincode is accepted.
 - E-way bill: inside Maharashtra the limit is Rs 1,00,000, between states Rs 50,000 (several tax sites, 25 Dec 2026).
 
-VERIFY: menu names, GST rates and HSN codes, how long old books must be kept, the credit note rules for an older bill, whether the Tally Migrator is offered on his site.
+VERIFY: GST rates and HSN codes, how long old books must be kept, the credit note rules for an older bill, whether the Tally Migrator is offered on his site.

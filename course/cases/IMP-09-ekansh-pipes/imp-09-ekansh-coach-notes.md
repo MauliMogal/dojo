@@ -99,7 +99,7 @@ GSTINs: company 03BWMPK3329J1ZG. Satlujdhara Sanitary House 03ACMFS5520B1ZJ; Him
 
 **M1 Site and account map.** Ekansh Pipes and Fittings, abbreviation EPF, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Address: 212 Gill Road, Ludhiana 141003, Punjab. He asks for the GSTIN and the address: Manoj sends both (03BWMPK3329J1ZG). Kuldeep Kaur's loan: the "Unsecured Loans" account, or a new account next to it under Loans (Liabilities). Profit till date in Retained Earnings.
 
-**M2 Users and prices.** Two selling price lists: Contractor and Dealer (or Standard Selling and Dealer). Two customer groups, each with its price list. Billing staff can't change a rate.
+**M2 Users and prices.** Two selling price lists: Contractor and Dealer (or Standard Selling and Dealer). Two customer groups, each with its price list. Billing staff can't change a rate (Perm Level 1 on the rate fields, see the role table in `site-facts.md`).
 
 **M3 Masters.** Create the unit "Length" first: a new site doesn't have it. Item code = Busy's alias. Old second code BV-20 as a barcode or in the description, so that a search finds it.
 **Curveball 1 (during M3), Manoj.** See section 6.

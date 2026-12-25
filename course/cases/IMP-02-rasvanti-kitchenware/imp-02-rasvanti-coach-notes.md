@@ -39,7 +39,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 
 Basket answers:
 - **As Is:** purchase orders, receipts, two warehouses, transfers, box and piece units, item prices per unit, reorder levels, GST for in-state and out-of-state, credit terms, advances, stock balance and receivable reports, barcode field on items.
-- **Minor Tweak:** hide buying rates from Balram (roles and permission levels; check on the site what a Stock User can still see), a daily email with stock value and dues, barcode labels print format.
+- **Minor Tweak:** hide buying rates from Balram (a Stock User sees the rate on a receipt and the value in Stock Balance. Hiding it takes permission levels on the rate fields, so test it with his login), a daily email with stock value and dues, barcode labels print format.
 - **Code, or check the Marketplace first:** pushing entries into the CA's Tally. Never promise it. Better answer: give Vaidehi her own login (no per-user fee) and the GST reports.
 - **Later phase:** barcode scanners. The field is standard. The hardware and labels are a small project of their own.
 
@@ -101,7 +101,7 @@ GST rates: utensils and kitchenware went from 12% to 5% on 22 Sep 2025 (CGST rat
 
 **M1 Site and wizard.** Rasvanti Kitchenware Traders, abbreviation RKT, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027, GSTIN entered. Company address: Sanwer Road, Indore 452015, Madhya Pradesh.
 
-**M2 Users, roles, warehouses.** Users: Devendra, Meghna, Balram (Stock User only), two shop users (Sales User and what they need to bill), Vaidehi (accounts, read or user). Warehouses: Godown and Shop. The wizard already makes Stores, Work In Progress, Finished Goods and Goods In Transit. Fine to rename Stores to Godown, or add new ones and disable the rest. One clean answer: only the places they use are visible.
+**M2 Users, roles, warehouses.** Users: Devendra, Meghna, Balram (Stock User only), two shop users (Sales User plus an own role that may bill and take payments: Sales User alone can't open a Sales Invoice, and Accounts User would show them the profit. See the role table in `site-facts.md`), Vaidehi (accounts, read or user). Warehouses: Godown and Shop. The wizard already makes Stores, Work In Progress, Finished Goods and Goods In Transit. Fine to rename Stores to Godown, or add new ones and disable the rest. One clean answer: only the places they use are visible.
 
 **M3 Masters.** Show one item fully: stock unit Nos, Box with conversion factor, HSN, item tax template GST 5%, two item prices (per Nos and per Box), reorder row. Then he does seven.
 **Curveball 1 (during M3), Devendra:** "Listen, make two items for everything. Kadhai Box and Kadhai Piece. My boys will not make mistakes then." Good answer: one item, two units. With two items, the stock of a kadhai sits in two places and never adds up when someone opens a box. Offer to show him.
@@ -256,5 +256,4 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 - An order or a bill with a rate of 0 can be submitted. The site does not warn.
 - The request for jar sets asks for 100 Nos and carries the real date.
 
-VERIFY: exact menu paths, what a Stock User can see of prices.
 The numbers assume one buying price per item, so FIFO and Moving Average give the same result.

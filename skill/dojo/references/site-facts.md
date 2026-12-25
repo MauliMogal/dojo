@@ -60,6 +60,23 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - **A past date on a bill:** tick "Edit Posting Date and Time" first.
 - **A bill with a price that was wrong:** after the price is fixed, pick the item in the line again. The old rate stays otherwise.
 
+## Who may do what (ready-made roles, tried by signing in as each one)
+| Role | Can | Can't |
+|---|---|---|
+| Sales User | Make customers, quotations, orders, delivery notes. Rates fill in by themselves | Open or make a **Sales Invoice**, see dues, profit, bank, stock balance, the price list |
+| Accounts User | Bills, payments, journals, dues, **and Profit and Loss, Trial Balance, all ledgers** | Make a customer or a quotation, change prices |
+| Auditor | Trial Balance, Profit and Loss, ledgers, purchase bills, journals. Reads only | Open a **sales bill** or the dues report |
+| Stock User | Receipts, stock entries, delivery notes, Stock Balance. **Sees buying rates and stock value** | Bills, dues, profit, Stock Reconciliation (that is Stock Manager) |
+| Purchase User | Requests, purchase orders, receipts. Reads purchase bills | Pay |
+| Sales Master Manager | Change prices | Sell |
+| System Manager | Users, imports, settings | Business papers. Add the other roles |
+- Roles add up. An owner who sells and looks at money needs several.
+- **"The counter boy must bill, but not see the profit."** No ready role does that. Make an own role, for example Counter Billing. In Role Permissions give it read, write, create, submit and print on Sales Invoice and Payment Entry. Give the user Sales User plus this role. Tried: he bills and takes the money, and Profit and Loss and the dues report stay closed.
+- **"Staff must not change a rate."** Customize Form for Sales Invoice Item: Perm Level 1 on Rate, Price List Rate, Discount (%) and Discount Amount. Accounts Manager has level 1 already, so the boss can still change it. Tried: the counter user sees the rate and can't type in it. It locks the screen, not a data import. On the POS screen it is a tick in the POS Profile: "Allow User to Edit Rate" off.
+- **"A salesman sees only his own dealers."** User Permission: Allow = Customer, one row for each dealer, for all document types. Tried: the list shows only them. He can't make a new customer then. Someone in the office does it and adds the row.
+- **A CA who only checks:** Accounts User is the simple answer. Auditor alone can't open sales bills.
+- One change in Role Permissions counts for the whole site. Write it in the handover note.
+
 ## Not there on a new site
 - Item tax templates for GST: 5, 12, 18, 28 percent, Nil-Rated, Exempted, Non-GST. No 40 percent.
 - Fiscal year: only the year chosen in the wizard. Opening bills from before it need the older year first.

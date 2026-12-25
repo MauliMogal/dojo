@@ -206,4 +206,4 @@ Checked on 25 Dec 2026, in the public source code and on a private test site (Fr
 - ESI limit: still Rs 21,000 a month. Since 21 November 2026 it stands under the Code on Social Security (S.O. 6339(E)), and it is tested on "wages" as the Code defines them, not on full pay. So more than the 23 people in H9 may come in. One more reason to ask Hemal in writing.
 - "Wages" for PF: basic pay counts, House Rent Allowance does not. If the left-out parts are more than half of the pay, the extra is added back. Here they are at most 40%, so nothing is added back.
 
-VERIFY with Hemal: whether "Other Allowance" counts as wages for PF and ESI (it is not on the Code's list of left-out parts), professional tax for a part month. On the site: exact menu paths.
+VERIFY with Hemal: whether "Other Allowance" counts as wages for PF and ESI (it is not on the Code's list of left-out parts), professional tax for a part month.

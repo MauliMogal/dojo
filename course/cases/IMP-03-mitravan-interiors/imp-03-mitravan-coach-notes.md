@@ -176,4 +176,4 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 - A second lead with the same phone number is saved without a warning. So he must clean before the import.
 - A Junk or Unqualified lead without a reason is refused: "Please specify a reason for losing the lead."
 
-VERIFY: what Meta charges for WhatsApp today, exact menu paths.
+VERIFY: what Meta charges for WhatsApp today.
