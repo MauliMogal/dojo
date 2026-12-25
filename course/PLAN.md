@@ -45,7 +45,7 @@ Core work: about 270 hours. Everything including stretch cases: about 510 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 44 cases and 5 gradings
+## The catalogue: 45 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -88,6 +88,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch (built) | 12 | ERPNext |
 | IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 | ERPNext |
 | IMP-43 | Sagarvela Resort, Alibag | Hiring for an opening: 62 people in five weeks, openings, a careers page, interviews, offers, onboarding tasks, from applicant to employee | Applicants from three sources, hiring plan | Stretch (built) | 8 | HR |
+| IMP-44 | Toyavarta Water Systems, Vadodara | Frappe CRM beside a running ERPNext: items as products, a won deal becomes a customer, a quotation with the right tax, a form for the website, areas, rights in two apps | Lists from their ERPNext, quotation log, enquiries | Stretch (built) | 8 | CRM |
 | GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 | ERPNext |
 
 ### Brown Belt: Manufacturing and Complex. Phase 4

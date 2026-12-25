@@ -1,0 +1,37 @@
+Item Code,Item Name,Item Group,Default Unit of Measure,HSN,"Selling price from 1 April, without GST"
+RO-250,RO plant 250 LPH,Machines,Nos,84212190,78000
+RO-500,RO plant 500 LPH,Machines,Nos,84212190,145000
+RO-1000,RO plant 1000 LPH,Machines,Nos,84212190,245000
+RO-2000,RO plant 2000 LPH,Machines,Nos,84212190,410000
+SF-S,Softener small,Machines,Nos,84212190,38000
+SF-M,Softener medium,Machines,Nos,84212190,62000
+SF-L,Softener large,Machines,Nos,84212190,118000
+FL-SAND,Sand filter,Machines,Nos,84212190,34000
+FL-CARB,Carbon filter,Machines,Nos,84212190,36500
+UV-40,UV unit 40 LPM,Machines,Nos,84212190,28000
+CS-MEMB,"Membrane 4040, spare",Spares,Nos,84212190,16500
+CS-CART,Cartridge 20 inch,Spares,Nos,84212190,180
+CS-ANTI,Antiscalant 5 kg,Spares,Nos,84212190,1450
+CS-SALT,Softener salt 25 kg,Spares,Nos,84212190,420
+CS-RESIN,Resin 25 litre,Spares,Nos,84212190,4200
+CS-UVL,UV lamp 40 W,Spares,Nos,84212190,1650
+CS-PUMP,Dosing pump,Spares,Nos,84212190,6800
+CS-HOUS,Filter housing,Spares,Nos,84212190,1200
+SV-INST,Installation,Services,Nos,995461,12000
+SV-AMC,Yearly care contract,Services,Nos,998719,18000
+RM-SKID,SS skid frame,Raw Material,Nos,84219900,
+RM-PUMP1,Pump 1 HP,Raw Material,Nos,84219900,
+RM-PUMP2,Pump 2 HP,Raw Material,Nos,84219900,
+RM-VESS,FRP vessel 1054,Raw Material,Nos,84219900,
+RM-VESL,FRP vessel 1665,Raw Material,Nos,84219900,
+RM-MPV,Multiport valve,Raw Material,Nos,84219900,
+RM-PIPE,PVC pipe 1 inch,Raw Material,Nos,84219900,
+RM-ELB,PVC elbow 1 inch,Raw Material,Nos,84219900,
+RM-PANL,Control panel,Raw Material,Nos,84219900,
+RM-SAND,Silica sand 50 kg,Raw Material,Nos,84219900,
+RM-CARB,Activated carbon 25 kg,Raw Material,Nos,84219900,
+RM-ROTA,Rotameter,Raw Material,Nos,84219900,
+RM-GAUG,Pressure gauge,Raw Material,Nos,84219900,
+RM-CABL,Cable 3 core,Raw Material,Nos,84219900,
+RM-BOLT,SS bolt set,Raw Material,Nos,84219900,
+RM-MHOU,Membrane housing,Raw Material,Nos,84219900,
