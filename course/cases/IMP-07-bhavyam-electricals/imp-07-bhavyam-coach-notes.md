@@ -58,8 +58,8 @@ Basket answers:
 
 **Bills Receivable**
 - R1: The bills add up to **7,30,302**. The total at the bottom is **6,95,302**. The two minus lines explain it: Rs 10,000 that Diptiman paid without naming a bill, and Pench's advance of Rs 25,000.
-- R2: SI/112 is there twice: June 2025 (Wardhini, still not paid) and June 2026 (Nirmalaya). The bill number becomes the document's name in ERPNext, so the second one fails. Good fix: `SI/112/25-26` for the old one.
-- R3: Two bills are from before 1 April 2026. A new site has only the year 2026-27, so these fail until he makes the fiscal year 2025-2026. (Posting them on 30 Nov is weaker. The site then refuses a due date before 30 Nov, so the ageing is wrong. If he does it, he writes the real dates in the remarks and says so.)
+- R2: SI/112 is there twice: June 2025 (Wardhini, still not paid) and June 2026 (Nirmalaya). The bill number becomes the document's name in ERPNext, so the second one fails: whichever line comes second in the file. The tool only says that it had errors and points to the Error Log, and the first one is already in. Good fix: `SI/112/25-26` for the old one. If Nirmalaya's bill got the plain number already, that is fine too.
+- R3: Two bills are from before 1 April 2026. A new site has only the year 2026-27, so these fail until he makes the fiscal year 2025-2026. (The reason stands only in the Error Log: a good place to learn to look.) (Posting them on 30 Nov is weaker. The site then refuses a due date before 30 Nov, so the ageing is wrong. If he does it, he writes the real dates in the remarks and says so.)
 - R4: "Diptiman Elec." must become Diptiman Electricals here too.
 
 **Bills Payable**
@@ -103,7 +103,7 @@ HSN codes and the 18% rate are practice values. VERIFY.
 ## 5. Milestone script and checks
 **M0 Kickoff.** Nitin opens with 2022 and looks at Mauli until he answers. The good answer is not "ours is better". It is a plan: bill-wise dues matched, top 5 dealers confirm their balance, Tally stays open to read. Sushma is quiet. If Mauli asks her what she makes by hand, she warms up.
 
-**M1 Site and account map.** Bhavyam Electricals Distributors, abbreviation BED, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027, company address Plot 18, Wadi Transport Nagar, Nagpur 440023. Fiscal year 2025-2026 added. New bill series from 1 Dec: a new one is fine, for example BED/26-27/0001. (Pradnya agrees. Unique in the year, 16 characters at most.)
+**M1 Site and account map.** Bhavyam Electricals Distributors, abbreviation BED, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027, company address Plot 18, Wadi Transport Nagar, Nagpur 440023, GSTIN 27CKHPB6219L1Z0: if he asks, Aditya sends both. Fiscal year 2025-2026 added. New bill series from 1 Dec: a new one is fine, for example BED/26-27/0001. (Pradnya agrees. Unique in the year, 16 characters at most.)
 
 | Tally | ERPNext |
 |---|---|
@@ -122,7 +122,7 @@ Other names are fine. The map must exist in writing.
 
 **M2 Users.** Nitin, Aditya, Sushma (accounts), Prakash (stock), three salesmen (sales, only their own dealers), Pradnya (reads accounts and GST).
 
-**M3 Masters.** Data Import in this order: units, item groups, items, item prices; customers, suppliers; then addresses linked to them. First 2 rows, then all.
+**M3 Masters.** The unit Coil is not on a new site: he creates it. One wrong word in a link column (a unit, a group) stops the whole import file until he maps or fixes it. Data Import in this order: units, item groups, items, item prices; customers, suppliers; then addresses linked to them. First 2 rows, then all.
 **Curveball 1 (during M3), Sushma.** See section 6.
 
 **Checkpoint after M3**
@@ -132,7 +132,7 @@ Other names are fine. The map must exist in writing.
 - Credit limits on three customers, if he found H8.
 - Cleaning log with at least 10 of the points in section 4.
 
-**M4 Trial run.** Three bills in the Opening Invoice Creation Tool (one of them the old SI/112), one item in opening stock, one journal. He checks the reports, then cancels and deletes. For a real client: do the full move once with last month's export, on a test site. Ask him what he would tell the client about the time it needs.
+**M4 Trial run.** Three bills in the Opening Invoice Creation Tool with test numbers (TEST-1, TEST-2, TEST-3, one of them with the date of the old SI/112), one item in opening stock, one journal. He checks the reports, then cancels them. They can't be deleted, and a cancelled bill keeps its number: with the real numbers, the same bills are refused at cutover (Error Log: "Duplicate entry"). Did he use real numbers? Let him find it. Way out: Accounts Settings, "Delete Accounting and Stock Ledger entries on deletion of transaction", delete the cancelled bills, switch it off again. Only before go-live. For a real client: do the full move once with last month's export, on a test site. Ask him what he would tell the client about the time it needs.
 
 **M5 Cutover, night of Mon 30 Nov.** One good order:
 1. 16 opening sales bills: Temporary Opening shows 7,30,302 Cr.
@@ -274,11 +274,12 @@ Then **CB3.**
 - Total **1,16,86,375**.
 
 ## 8. Hypercare tickets (send one at a time)
+- **Also on Mon 7 Dec, Sushma:** "Payoshni gave a cheque of 29,500 for Tuesday's bill. I put it in SBI." (Needed for T5.)
 - **T1 (Mon 7 Dec). Sushma:** "Diptiman says he owes 26,700. Your system says his bills are 36,700. See? In Tally this never happens." Good: both are right. The bills are 36,700, and the Rs 10,000 he paid in November is not matched to a bill. Payment Reconciliation puts it on SI/297. Then bills and balance both say **26,700**. Send Diptiman a statement.
-- **T2 (Tue 8 Dec). Sushma:** "Tejorang sent back 5 ceiling fans from the November bill SI/388. That bill is in Tally, not here. Now?" Good: the opening bill in ERPNext has no items, so a return made from it is wrong. Make a new credit note for 5 fans, with stock coming back: 9,750 + CGST 877.50 + SGST 877.50 = **Rs 11,505**, then match it to SI/388. Write the old bill number in the remarks. Tejorang now owes 94,695.
+- **T2 (Tue 8 Dec). Sushma:** "Tejorang sent back 5 ceiling fans from the November bill SI/388. That bill is in Tally, not here. Now?" Good: the opening bill in ERPNext has no items, so a return made from it is wrong. Make a new credit note for 5 fans, with stock coming back: 9,750 + CGST 877.50 + SGST 877.50 = **Rs 11,505**, then match it to SI/388. (If he asks the rate on SI/388: 1,950 plus GST.) Write the old bill number in the remarks. Tejorang now owes 94,695.
 - **T3 (Wed 9 Dec). CA Pradnya (email):** "For November GSTR-1 and 3B, do I use Tally or your system? And confirm the input GST on 30 November." Good: Tally for November, because the November bills are there. ERPNext from December. Opening bills are not reported again from ERPNext. Input on 30 Nov: CGST 78,696 + SGST 78,696 + IGST 14,400 = **1,71,792**, with JL/1187 included. She must see that bill in Tally too.
 - **T4 (Thu 10 Dec). Aditya:** "Profit on wire 2.5 is less than last week. Did somebody give a discount?" Good: no. The old coils cost 2,400, the new ones 2,430. Show him the Stock Ledger. The question for his father: raise the price?
-- **T5 (Fri 11 Dec). Sushma:** "Payoshni's cheque for 29,500 came back! We put it in SBI on Monday. Bank also cut 236." Good: reverse the receipt (cancel the Payment Entry, or a journal), so the bill is open again. Book Rs 236 as bank charges. Payoshni owes 82,600 again. (On Mon 7 Dec he must first book the receipt: send it as a one-line message that day.)
+- **T5 (Fri 11 Dec). Sushma:** "Payoshni's cheque for 29,500 came back! We put it in SBI on Monday. Bank also cut 236." Good: reverse the receipt (cancel the Payment Entry, or a journal), so the bill is open again. Book Rs 236 as bank charges. Payoshni owes 82,600 again.
 - **T6 (Mon 14 Dec). Sushma:** "Satpuda is angry. They paid 18,526 on 27 November by NEFT and we called them for money." Good: it is in SBI's statement and never reached Tally. So the bank said 2,02,826 on 30 Nov and Tally said 1,84,300. Book the receipt now, with the NEFT date as reference date. November stays locked. Say sorry to Satpuda. Checklist lesson: match the bank statement before cutover.
 - **T7 (Wed 16 Dec). CA Pradnya:** "November GST paid from SBI: IGST 7,200, CGST 11,304, SGST 11,304." Good: one journal that clears November's output and input GST against the bank, **Rs 29,808**. December's GST stays.
 - **T8 (Thu 17 Dec). Nitin:** "So now I can throw Tally out? Correct?" Good: stop typing in it, yes. Don't delete it. Keep the data and a backup: past years, November's returns, any notice. How many years the law asks for: Pradnya says. VERIFY.
@@ -333,7 +334,7 @@ Then **CB3.**
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, CGST/SGST charged to Mahanadi or Satpuda.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India Compliance 16.13.0). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - Opening entries don't accept profit and loss accounts. Opening stock needs an asset or liability account as its difference account.
 - The Opening Invoice Creation Tool uses the invoice number you give as the document's name, and adds no tax to the amount.
 - India Compliance leaves opening invoices out of the GST return data, and skips its transaction checks for them.
@@ -342,4 +343,7 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India 
 - "Accounts Frozen Till Date" is on the Company. The credit limit check runs when an invoice is submitted.
 - The HSN list that India Compliance installs has 94051100 and 85395200, but not 940511 and 853952.
 
-VERIFY: menu names, GST rates and HSN codes, e-way bill limits inside Maharashtra, how long old books must be kept, the credit note rules for an older bill, whether the Tally Migrator is offered on his site.
+- What the site says to dirty data: a wrong state gives "First 2 digits of GSTIN should match with State Number"; swapped digits give "The check digit validation has failed"; 14 characters give "must have 15 characters"; "Maha." gives "Please select a valid State from available options". A missing pincode is accepted.
+- E-way bill: inside Maharashtra the limit is Rs 1,00,000, between states Rs 50,000 (several tax sites, 25 Dec 2026).
+
+VERIFY: menu names, GST rates and HSN codes, how long old books must be kept, the credit note rules for an older bill, whether the Tally Migrator is offered on his site.

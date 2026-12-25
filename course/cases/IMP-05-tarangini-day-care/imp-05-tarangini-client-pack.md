@@ -65,8 +65,8 @@ They are not clean. Keep a cleaning log.
 | M2 | Staff and calendars | Staff imported and clean, each centre on the right holiday list |
 | M3 | Leave | Leave types, rules, and today's balances |
 | M4 | Payroll setup and October trial | Trial matches October as paid, or every rupee is explained |
-| M5 | Go-live week 1 | Leave, joiner, leaver, advance and attendance in the system |
-| M6 | November payroll | 31 salary slips, checked, submitted |
+| M5 | Go-live week 1 | Every message from the client is in the system |
+| M6 | November payroll | One salary slip for everyone who must be paid, checked, submitted |
 | M7 | Training and sign-off | Darshan can run December alone |
 | M8 | Hypercare | Support requests handled |
 | M9 | Retrospective | Scored, checklist improved |

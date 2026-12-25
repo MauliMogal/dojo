@@ -11,6 +11,7 @@ You read this file. Don't open `imp-04-zaltrix-coach-notes.md`: it holds the hid
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
 - **Email:** don't connect a real mailbox to this practice site. Create tickets by hand in the name of the customer's contact. Explain in words how you would connect the mailbox for a real client.
 - **Story dates:** 2 to 18 December 2026. Helpdesk stamps the real time on new tickets. That is fine.
+- **No real mail:** all addresses here are made up, so your practice site must not send mail. In Helpdesk, open Settings, General, and switch on "Skip email workflow". Without it, a reply or a merge stops with "Please setup default outgoing email account".
 - **Time:** about 5 hours, in 2 or 3 sittings.
 
 ## What is new here
@@ -69,7 +70,7 @@ In their words:
 | M8 | Hypercare | Support requests handled |
 | M9 | Retrospective | Scored, checklist improved |
 
-Checkpoints: the coach checks your site after M3, M4, M6 and M8.
+Checkpoints: the coach checks your site after M3, M5, M6 and M8.
 
 ## The deadline exercise (M3)
 Agree the working hours, holidays and targets with Lavanya first. Then work out two deadlines, first reply and solution, for each:

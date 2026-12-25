@@ -1,6 +1,6 @@
 # IMP-08 Tantuvika Handloom Boutique: client pack
 
-Dojo, Yellow Belt (Clean Books), core case. Clothes: one design, many sizes and colours.
+Dojo, Yellow Belt (Small Migrations), core case. Clothes: one design, many sizes and colours.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts.
 
 You read this file. Don't open `imp-08-tantuvika-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -9,7 +9,12 @@ You read this file. Don't open `imp-08-tantuvika-coach-notes.md`: it holds the h
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Vasudha, Kailash, Payal, CA Dinesh) and coaches you. Yellow Belt: no showing first.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** December 2026. Use the story dates on every document. The POS screen uses today's date: see the note at the calendar.
+- **Story dates:** December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
+  - The POS screen: it always bills on the real date. See the note at the calendar.
 - **Time:** about 8 hours, in 3 or 4 sittings.
 
 ## What is new here
@@ -49,7 +54,7 @@ In their words:
 | Sat 12 Dec | Training and sign-off (M7) |
 | Mon 14 to Tue 22 Dec | Hypercare (M8) |
 
-**About dates:** try the POS screen in M4 with a test bill, open and close the till once, then cancel it. For the story days, make normal Sales Invoices with "Is POS" ticked and the story date, so that the books fall on the right day.
+**About dates:** try the POS screen in M4 with a test bill, open and close the till once, then cancel it. For the story days, make normal Sales Invoices with "Include Payment (POS)" and "Update Stock" ticked, and the story date, so that the books fall on the right day.
 
 ## What the client sent you
 Download these from the chat where Claude sent you this case. A text copy is in the project files.

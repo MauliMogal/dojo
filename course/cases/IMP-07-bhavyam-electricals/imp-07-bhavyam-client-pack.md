@@ -1,6 +1,6 @@
 # IMP-07 Bhavyam Electricals Distributors: client pack
 
-Dojo, Yellow Belt (Clean Books), core case. Your first Tally migration, in the middle of the year.
+Dojo, Yellow Belt (Small Migrations), core case. Your first Tally migration, in the middle of the year.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts.
 
 You read this file. Don't open `imp-07-bhavyam-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -9,7 +9,11 @@ You read this file. Don't open `imp-07-bhavyam-coach-notes.md`: it holds the hid
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Nitin, Aditya, Sushma, Prakash, CA Pradnya) and coaches you. Yellow Belt: Sensei no longer shows first. You try, he asks questions.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** November and December 2026. Use the story dates on every document, not today's date.
+- **Story dates:** November and December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
 - **Time:** about 10 hours, in 4 or 5 sittings.
 
 ## What is new here
@@ -74,7 +78,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 | M1 | Site, wizard and account map | Company set up, and every Tally ledger has a home in ERPNext |
 | M2 | Users and roles | Right logins, right limits |
 | M3 | Masters | Customers, suppliers, addresses and items imported and clean |
-| M4 | Trial run | Three opening bills, one stock item and one journal tried, checked and removed |
+| M4 | Trial run | Three opening bills, one stock item and one journal tried with test numbers, checked and cancelled |
 | M5 | Cutover | Books as on the night of 30 Nov match Tally, and every difference is explained |
 | M6 | Go-live week 1 | Every message from the client is in ERPNext, stock and books match |
 | M7 | Training and sign-off | Sushma and Prakash can do their part without you |

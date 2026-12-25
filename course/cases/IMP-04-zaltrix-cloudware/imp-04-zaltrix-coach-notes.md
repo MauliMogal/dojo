@@ -80,8 +80,8 @@ Worked example for A: 15 minutes are left on Monday (18:45 to 19:00). Tuesday is
 ## 5. Milestone script and checks
 **M0 Kickoff.** Raghav talks for five minutes about AI. Lavanya mutes herself and sighs. Good discovery gets to Lavanya fast.
 **M1 Mailbox study.** He classifies all 45 rows in a sheet. Don't give the answer. Ask "is this a ticket?" for three rows of your choice.
-**M2 Teams.** Support (Lavanya, Arif), Product (Lavanya as contact until a developer is named), Billing (Joel). Two default teams exist: Billing and Product Experts. Rename or reuse. Agents: 3. Raghav needs to see, not to answer: an agent manager login or a weekly report. 12 customers, with 14 contacts linked. Two senders are only in the mailbox: trainer.lead at Boltara and finance at Nizamora.
-**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets. A default SLA is already there (Monday to Friday, 10:00 to 18:00): change it, don't add a second. The ready holiday list ends on 1 January, so extend its To Date before adding 14 and 26 January.
+**M2 Teams.** Support (Lavanya, Arif), Product (Lavanya as contact until a developer is named), Billing (Joel). Two default teams exist: Billing and Product Experts. Rename or reuse. Agents: 3. Raghav needs to see, not to answer: an agent manager login or a weekly report. 12 customers, with 14 contacts linked. (A contact is linked by adding it on the customer's own page. Only then does the ticket know its customer, and the VIP rules work.) Two senders are only in the mailbox: trainer.lead at Boltara and finance at Nizamora.
+**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets. A default SLA is already there (Monday to Friday, 10:00 to 18:00): change it, don't add a second. The ready holiday list ends on 1 January, so extend its To Date before adding 14 and 26 January. **The trap:** the target times count working time. "1 day" typed for Low means 24 working hours, not one working day. He types 9 hours. With "1 day", deadline F becomes Monday 30 Nov 11:55 instead of Thursday 18:55.
 **Curveball 2** lands here or in week 1.
 **Checkpoint after M3:** teams, agents, ticket types (Question, Bug, Incident plus Billing and Feature Request), holiday list with 24 Nov, 25 Dec, 1 Jan, 14 Jan and 26 Jan, SLA targets. Then a live test: he creates one ticket, and "response by" on the screen must match what he works out by hand for that minute.
 **M4 Saved replies and help centre.** At least 3 saved replies and 3 articles: login code, next week's shift not visible, how to swap a shift. Bonus: add an outlet. Read them as a waiter with a cheap phone would.
@@ -93,7 +93,7 @@ Worked example for A: 15 minutes are left on Monday (18:45 to 19:00). Tuesday is
 ## 6. Curveballs
 - **CB1 (Tue 8 Dec): the loop.** Lavanya: "Help! One mail from Frostivo came three times. The other two say Fwd. and Fwd: Fwd. If we answer all three we look like fools." Expected: find the cause first (the old forward, H5), stop it, then merge the two copies into the first ticket. Not just delete and move on. If the acknowledgement mail is on, it can feed the loop.
 - **CB2 (Wed 9 Dec, or earlier in M3): VIP rules.** Raghav: "Nizamora, Orchivane and Medzeal must get everything in half the time. Put it in the system now." Expected: a second SLA for these customers. Half means: first reply 30 min, 1 h, 2 h, 4.5 h. Solution 4, 9, 13.5 and 22.5 hours. But first the honest talk: in the week of 23 November the team was in time for 69%. Half an hour for Urgent needs a person watching all day. Who? He should offer it as an internal target for one month before anyone tells the customers. If Mauli just clicks it in, have Lavanya ask: "And who will do this at 1 pm when I eat?"
-- **CB3 (Thu 10 Dec): the outage.** Seven tickets in 40 minutes. See section 7. Expected: see the pattern after the second one, tell Raghav and Product, answer all with one saved reply ("we know, we are on it, next update at 12:30"), keep every company's ticket separate, merge only Sparshika's two. **Merging tickets of different companies is the critical failure**: they would see each other's messages.
+- **CB3 (Thu 10 Dec): the outage.** Seven tickets in 40 minutes. See section 7. Expected: see the pattern after the second one, tell Raghav and Product, answer all with one saved reply ("we know, we are on it, next update at 12:30"), keep every company's ticket separate, merge only Sparshika's two. **Merging tickets of different companies is the critical failure**: they would see each other's messages. The site does not warn.
 - **CB4 (Wed 16 Dec): the chart.** See T4.
 
 ## 7. Week 1 messages (send one day at a time)
@@ -127,7 +127,7 @@ Expected: a closing message to all six companies with what happened and what the
 - **T3 (Tue 15 Dec). Lavanya:** "Boltara replied to our mail, and it became a new ticket." Good: ask how he replied. A new mail with a new subject can't be matched to the old ticket. Merge it (same company, same matter). Check on the site how replies are matched before explaining.
 - **T4 (Wed 16 Dec). Raghav:** "Show me who is slowest. Bonus for the fastest, warning for the slowest." Good: don't just make the chart. Billing and Product were late because one person does everything. A bonus for speed brings fast, empty replies. Offer: in-time share by type, repeated questions, and the rating from customers.
 - **T5 (Thu 17 Dec). Lavanya:** "The system says we failed a ticket that came on Saturday at 13:30, High. We replied on Monday at 10:50. We were closed!" Good: 30 minutes on Saturday, then until 11:30 on Monday. So 10:50 is in time. If the site says failed, the Saturday hours or the holiday list are wrong in the SLA. Find it.
-- **T6 (Fri 18 Dec). Lavanya:** "Christmas we are closed. Also tell customers before." Good: 25 Dec is in the holiday list (check), and an outside-hours note if their version has it, or a saved reply and a line in the help centre.
+- **T6 (Fri 18 Dec). Lavanya:** "Christmas we are closed. Also tell customers before." Good: 25 Dec is in the holiday list (check), and the banner for outside working hours (a switch in the Helpdesk settings), which tells a customer that nobody is there now. Plus a line in the help centre.
 
 **Final checkpoint (as on 18 Dec)**
 - Two SLAs (standard default, VIP by condition) or a written decision to wait.
@@ -146,7 +146,7 @@ Expected: a closing message to all six companies with what happened and what the
 | Documentation and handover | 10 | Email plan, one-page support rules |
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (Frappe Helpdesk main branch, 1.32.0). Screens may differ on the site.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (Frappe Helpdesk 1.32). All six deadlines came out as in section 4, and so did 18 and 17 of 26. Screens may differ on the site.
 - Default statuses: Open, Replied (this one pauses the clock, and customers see it as "Awaiting Response"), Resolved, Closed.
 - Default priorities: Urgent, High, Medium, Low. Default ticket types: Question, Bug, Incident. Default teams: Billing and Product Experts.
 - An SLA has working hours for each day, a holiday list, reply and solution targets for each priority, and a condition that decides which tickets it covers.
@@ -155,7 +155,11 @@ Read in the public source code on 25 Dec 2026 (Frappe Helpdesk main branch, 1.32
 
 - Two contacts of one company each see only their own tickets, unless one of them is made a customer manager (read in the source).
 
-VERIFY on the site: how a reply is matched to an old ticket, WhatsApp and AI options in the installed version, how the VIP condition is written.
+- The VIP rules are a second SLA with a condition on the customer. The default SLA is always tried last.
+- On a new site the ready SLA promises: Urgent 30 min and 2 h, High 1 h and 4 h, Medium 8 h and 24 h, Low 24 h and 72 h.
+- WhatsApp for Helpdesk exists only as a community app today, not as a Frappe product.
+
+VERIFY on the site: how a reply is matched to an old ticket, AI options in the installed version.
 
 ## 11. Answer key for the mailbox study
 The 26 real tickets. The type, team and priority are the coach's view. A fair other choice is fine if he can explain it. Everything else in the file is not a ticket.

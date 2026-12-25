@@ -41,7 +41,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** leads, deals, statuses, sources, assignment rules, tasks, notes, email templates, saved views, lost reasons, dashboard, use on the phone browser.
 - **Minor Tweak:** custom fields (Budget, Home Type, Start), a shared view per person, a "not called yet" view.
-- **Check before promising:** WhatsApp inside the CRM. It needs a separate WhatsApp app on the site and a WhatsApp Business account from Meta, with Meta's own charges and approval. Getting leads straight from the Meta form also needs setup with their Facebook page. Both are phase 2.
+- **Check before promising:** WhatsApp inside the CRM. It needs a separate app on the site ("Frappe WhatsApp", made by a community developer, free on the Frappe Cloud Marketplace) and a WhatsApp Business account from Meta, with Meta's own charges and approval. Getting leads straight from the Meta form also needs setup with their Facebook page. Both are phase 2.
 - **Code or out of scope:** an incentive calculator, a client portal with 3D views.
 
 ## 4. Data file answers
@@ -85,19 +85,19 @@ Basket answers:
 **M2 The pipeline.** Release **Curveball 1** here. The agreed answer:
 | Deal stage | Type | Chance | Meaning in one line |
 |---|---|---|---|
-| Site Visit | Open or Ongoing | 20% | We have seen the home, or a date is fixed |
+| Site Visit | **Open** | 20% | We have seen the home, or a date is fixed |
 | Design Proposal | Ongoing | 40% | They have seen our concept |
 | Quotation | Ongoing | 60% | They have our price in writing |
 | Negotiation | Ongoing | 80% | They want it and we are talking price or dates |
 | Won | Won | 100% | Token received |
 | Lost | Lost | 0% | They said no, or stopped replying |
 
-Accept other names if there are 4 or 5 open stages, each one is something the client did, and Won and Lost are kept. Lead statuses: the default list works (New, Contacted, Nurture, Qualified, Converted, Unqualified, Junk). He may remove Nurture.
+Accept other names if there are 4 or 5 open stages, each one is something the client did, and Won and Lost are kept. Lead statuses: the default list works (New, Contacted, Nurture, Qualified, Converted, Unqualified, Junk). He may remove Nurture. **One wall:** at least one stage must have the type Open. If he deletes Qualification and makes every new stage Ongoing, "Convert to Deal" stops with a server error ("list index out of range"). Fix: set Site Visit to Open.
 
-**M3 Fields and sources.** Custom fields on the lead (and carried to the deal if he can): Budget, Home Type, Start, Area. Not more than 4. Sources: Instagram is not in the default list, add it. Facebook, Reference, Website, Walk In and Exhibition are already there. Remove or ignore the rest. Lost reasons: the ready ones cover most (Pricing, Competition, Unresponsive Prospect, Poor Fit, Other). Add "Not an enquiry" and "Same home, other lead": a Junk or Unqualified lead needs a reason too.
+**M3 Fields and sources.** Custom fields on the lead (and carried to the deal if he can): Budget, Home Type, Start, Area. Not more than 4. Sources: Instagram is not in the default list, add it. Facebook, Reference, Website, Walk In and Exhibition are already there. Remove or ignore the rest. Lost reasons: the ready ones cover most (Pricing, Competition, Unresponsive Prospect, Poor Fit, Other). Add "Not an enquiry" and "Same home, other lead": a Junk or Unqualified lead needs a reason too. **The value of a deal:** the deal page on a new site shows no field for it. He adds "Deal Value" to the page layout. Or he switches on forecasting: then every deal needs an expected value and a closing date, which Farhan will hate.
 **Checkpoint after M3:** stages, fields, sources, 4 users with roles.
 
-**M4 Data.** Import 3 rows first, check, then the rest. Then deals. Two things to watch: (a) assignment rules act when a lead is saved, so make the two rules of M5 before the big import, or assign the 40 in bulk after it; (b) a Sales User sees only leads and deals he owns or is assigned, so Farhan must be the Deal Owner of his 12, or his list is empty on Monday.
+**M4 Data.** Import 3 rows first, check, then the rest. Then deals. Two things to watch: (a) assignment rules act when a lead is saved, so make the two rules of M5 before the big import, or assign the 40 in bulk after it; (b) a Sales User sees only leads and deals he owns or is assigned, so Farhan must be the Deal Owner of his 12, or his list is empty on Monday. Aaliya's deal comes from her lead, and her lead belongs to Tanvi: change the owner by hand.
 **M5 Assignment and templates.** Two assignment rules on CRM Lead: Budget is 25 lakh and above goes to Farhan; everything else goes to Tanvi. With the export this gives Farhan 9 and Tanvi 31. Three email templates: first reply, after the site visit, gentle follow up after 5 days of silence. Read them. They should sound like Ishita, not like a bank.
 **Checkpoint after M5 (go-live state)**
 - 40 leads: 39 New, 1 converted (Aaliya). **Converted** here means the converted box is ticked. The site shows such a lead as Qualified, and the Leads page hides it, so the page shows 39. Instagram 30, Facebook 10. No two leads with the same phone.
@@ -140,7 +140,7 @@ Ask for a "how we use the CRM" page: 5 rules, one page.
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 14 Dec). Neel:** "We did a Home Expo stall on the weekend. 12 names, file attached (`imp-03-expo-leads.csv`). Can you put them in?" Good: 12 rows, but Trisha Bose and Komal Ahuja are already leads, and Chitra Vaidya is there twice. **9** new leads, source Exhibition. Keep Chitra's note ("wants modular kitchen"). Add a note on Trisha and Komal that they came to the stall. Tahir Merchant is not a duplicate of Aaliya Merchant.
 - **T2 (Mon 14 Dec). Farhan:** "I am back. Why are my leads with Ishita?" Good: put the rule back, agree the cover rule in writing.
-- **T3 (Tue 15 Dec). Ishita:** "Farhan is back, but Tanvi can still open his clients and he is angry. After August I also don't want anyone to download my list." Good: two separate questions. Who may see: a Sales User sees what she owns or is assigned. Take back the cover assignments from Thursday, and show Farhan. Download: check who has the export permission for leads and deals and take it away from Sales Users. Say clearly that no software stops a phone camera.
+- **T3 (Tue 15 Dec). Ishita:** "Farhan is back, but Tanvi can still open his clients and he is angry. After August I also don't want anyone to download my list." Good: two separate questions. Who may see: a Sales User sees what she owns or is assigned. Take back the cover assignments from Thursday, and show Farhan. Download: by default a Sales User may export leads and deals, and also **delete** them. Take both away in the Role Permission Manager. Say clearly that no software stops a phone camera.
 - **T4 (Wed 16 Dec). Farhan:** "Every time I mark someone lost, it asks for a reason. Just remove this." Good: keep it. The reason is how Ishita learns why they lose. It takes two seconds. If "Other", it also asks for a note.
 - **T5 (Thu 17 Dec). Ishita:** "How many people came from Instagram, and how many became deals?" Answer from the site: **30** leads from the November export, 5 converted (Aaliya, Pranav, Yash, Vivek, Rohit), **17%**. Zoya came from Instagram too (H8), but before November and only as a deal in Farhan's sheet. A good answer says so.
 - **T6 (Fri 18 Dec). Tanvi:** "Client says our email went to spam." Good: is it one client or all? Which address did it go from? The studio should send from its own domain, and the domain's mail records (SPF, DKIM) must allow it. Say who changes that: whoever manages the domain.
@@ -161,7 +161,7 @@ Ask for a "how we use the CRM" page: 5 rules, one page.
 | Documentation and handover | 10 | "How we use the CRM" page, cleaning log, cover rule |
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (Frappe CRM main branch, 1.92.0; Frappe CRM also has a newer development version, so screens may differ).
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (Frappe CRM 1.92). The leads, the deals and the first week were entered there: every count and every total came out as written above. Screens may differ on the site.
 - Default deal stages: Qualification, Demo/Making, Proposal/Quotation, Negotiation, Ready to Close, Won, Lost. Each stage has a type and a chance (probability).
 - Lead Temperature (Cold, Warm, Hot) is a field on the lead.
 - A Lost deal needs a lost reason. "Other" also needs a note.
@@ -170,4 +170,10 @@ Read in the public source code on 25 Dec 2026 (Frappe CRM main branch, 1.92.0; F
 - A Sales User sees only leads and deals he owns or is assigned. A Sales Manager sees all.
 - Settings has pages for assignment rules, email templates, web forms, lead syncing and WhatsApp.
 
-VERIFY on the site: what a Sales User can export, whether custom fields copy from lead to deal, whether imported leads trigger assignment rules, what WhatsApp needs today and what Meta charges.
+- Assignment rules run on imported leads too: 9 to Farhan, 31 to Tanvi. The rule also fills the Lead Owner.
+- A custom field is copied from lead to deal if both have a field with the same name.
+- The dashboard currency can be set only once. INR on day one.
+- A second lead with the same phone number is saved without a warning. So he must clean before the import.
+- A Junk or Unqualified lead without a reason is refused: "Please specify a reason for losing the lead."
+
+VERIFY: what Meta charges for WhatsApp today, exact menu paths.

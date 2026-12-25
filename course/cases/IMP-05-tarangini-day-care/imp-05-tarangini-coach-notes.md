@@ -104,7 +104,12 @@ Components:
 | Provident Fund | Deduction | min(Basic, 25000) x 0.12 | **No** | Yes |
 | Professional Tax | Deduction | 200, only if gross pay is above 12,000 | **No** | Yes |
 
-**The second trap:** "Depends on payment days" is on by default. For professional tax it turns 200 into 186.67 for someone with 2 days without pay. For PF it cuts twice, because Basic is already cut.
+**The second trap:** "Depends on payment days" is on by default. For professional tax it turns 200 into 187 for someone with 2 days without pay. (PF comes out the same here either way: the site takes the full month's PF and cuts it once.)
+**Three walls on the way to submit.** Let him read the message first:
+- "Account type should be set Payable for payroll payable account": the ready account Payroll Payable has no account type. He sets it to Payable.
+- Each salary component needs an account for this company.
+- For the advance (Curveball 2): "Employee advance account ... should be of type Receivable". The ready account Employee Advances has the wrong type. He makes a new one, for example Staff Advances, under Loans and Advances (Assets), type Receivable.
+With more than 30 people the slips are made in the background: wait a minute, then reload.
 Run October for all 30, compare with the sheet, explain 2,242. Then delete the trial slips (keep them as drafts, never submit).
 **Curveball 1** comes as part of the comparison.
 **Checkpoint after M4:** trial totals as in section 4.
@@ -134,7 +139,7 @@ People who are not a normal full month:
 | Krupa Vaidya (joined 16 Nov) | 15 | 10,000 | 720 | 0 | 9,280 |
 | Kokila Shah (advance) | 30 | 13,500 | 972 | 200 | 9,828 |
 
-- PF both sides, for Hemal: 39,737 from staff and the same from the employer, **79,474**. How the employer's share splits between pension and PF is Hemal's file. VERIFY.
+- PF both sides, for Hemal: 39,737 from staff and the same from the employer, **79,474**. How the employer's share splits between pension and PF is Hemal's file.
 - A difference of Re 1 or 2 from rounding is fine if he can show where it comes from.
 - Leave left on 30 November: casual **154.5**, sick **153**. Without Jignesh, who has left: 149.5 and 147. A report on the site may show either.
 
@@ -155,7 +160,7 @@ People who are not a normal full month:
 Also Jignesh, our Bopal driver, left. Last day was Friday 20."
 Expected: Foram 3 days (Fri, Sat, Thu). Rina 3 days (Sat, Sun, Thu), because Bopal works on Sunday. The same dates give 2 days in Satellite: a good question to ask him. Bhavika 2 days, sick balance now 0. Kinjal has only 1 casual day left, so 1 casual and **2 without pay**. He should tell Kinjal before salary day, not after.
 
-**Tue 24 Nov. Darshan:** "Manisha Barot did not come today. No leave left." (1 day without pay.) Then **CB2**.
+**Tue 24 Nov. Darshan:** "Manisha Barot did not come today. Not sick, a family function. No casual leave left." (1 day without pay.) Then **CB2**.
 
 **Wed 25 Nov. Darshan:** "Mukesh took half day, casual. And please, start attendance for Satellite from today. The other centres later."
 
@@ -192,9 +197,13 @@ Expected: Foram 3 days (Fri, Sat, Thu). Rina 3 days (Sat, Sun, Thu), because Bop
 | Documentation and handover | 10 | Salary day checklist for Darshan, leave rules on one page |
 
 ## 10. What was checked, and what to verify
-Checked on 25 Dec 2026:
-- Frappe HR version-16 source: earnings are cut to payment days first, and formulas that use them see the cut amount. "Depends on Payment Days" is on by default for a new component. Leave types that come with the app count holidays inside a leave as leave. Holiday lists are given through Holiday List Assignment. A salary structure in v16 can also hold employer contributions.
-- Professional tax in Gujarat: nil up to Rs 12,000 a month, Rs 200 above, from 1 April 2022 (Gujarat commercial tax department rate sheet and the state notification).
-- PF limit Rs 25,000 a month from 17 September 2026: seen on several news and tax sites that cite the notification, S.O. 5109(E). The notification itself was not opened. VERIFY on the EPFO site.
+Checked on 25 Dec 2026, in the public source code and on a private test site (Frappe HR 16.62). October and all 31 November slips were made there: every total and every person in section 5 came out as written, to the rupee.
+- Earnings are cut to payment days first, and formulas that use them see the cut amount. "Depends on Payment Days" is on by default for a new component. Leave types that come with the app count holidays inside a leave as leave: with them, Foram's leave is refused ("Insufficient leave balance").
+- The site refuses the same holiday date twice, an allocation of 0, an employee without a birth date, and the status Left without a relieving date.
+- Holiday lists are given through Holiday List Assignment.
+- Professional tax in Gujarat: nil up to Rs 12,000 a month, Rs 200 above (Gujarat commercial tax department's rate sheet, and 2026-27 guides).
+- PF limit Rs 25,000 a month from 17 September 2026, notification S.O. 5109(E): confirmed by a law firm's note and many payroll sites. The PF for October is on the new limit for the whole month. September is split at the 17th.
+- ESI limit: still Rs 21,000 a month. Since 21 November 2026 it stands under the Code on Social Security (S.O. 6339(E)), and it is tested on "wages" as the Code defines them, not on full pay. So more than the 23 people in H9 may come in. One more reason to ask Hemal in writing.
+- "Wages" for PF: basic pay counts, House Rent Allowance does not. If the left-out parts are more than half of the pay, the extra is added back. Here they are at most 40%, so nothing is added back.
 
-VERIFY: what counts as PF wages under the new labour codes (this case uses Basic, at 60% of salary), ESI limit and rules, professional tax for a part month, exact v16 menu paths.
+VERIFY with Hemal: whether "Other Allowance" counts as wages for PF and ESI (it is not on the Code's list of left-out parts), professional tax for a part month. On the site: exact menu paths.

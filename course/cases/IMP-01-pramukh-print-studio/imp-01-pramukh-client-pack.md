@@ -10,7 +10,11 @@ You read this file. Don't open `imp-01-pramukh-coach-notes.md`: it holds the hid
 - **Your coach:** Sensei (Claude) plays the client (Bhavesh, Riya, CA Nilesh) and coaches you. At White Belt, Sensei shows you how first, then lets you do it. You earn less help as you go.
 - **Checks:** at each checkpoint Sensei looks at your site, read only, and tells you what is right and what is wrong. It never changes your site. You sign in yourself. Never paste a password or API key into the chat.
 - **One step at a time:** finish a milestone, pass its check, then move on.
-- **Story dates:** the story runs in December 2026. Use the story dates on every document, not today's date.
+- **Story dates:** December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Quotations: "Valid Till" must be after the real today, or the site will not turn the quotation into an order.
 - **Time:** about 6 hours, in 3 or 4 sittings.
 
 ## The handoff from sales

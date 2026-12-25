@@ -1,6 +1,6 @@
 # IMP-11 Saptak Digital Agency: client pack
 
-Dojo, Yellow Belt (Clean Books), core case. A service firm: no stock, but hours, dollars and monthly fees.
+Dojo, Yellow Belt (Small Migrations), core case. A service firm: no stock, but hours, dollars and monthly fees.
 Everything here is fictional practice data: the company, people, GSTINs and amounts. The exchange rates are made up. The Zoho file layout is a guess: a real export has more columns.
 
 You read this file. Don't open `imp-11-saptak-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -9,7 +9,10 @@ You read this file. Don't open `imp-11-saptak-coach-notes.md`: it holds the hidd
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Rucha, Neeraj, Devika, CA Sagar) and coaches you. Yellow Belt: no showing first.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** November and December 2026. Use the story dates on every document, not today's date.
+- **Story dates:** November and December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
 - **Time:** about 10 hours, in 4 sittings.
 
 ## What is new here
@@ -103,4 +106,4 @@ A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary 
 2. Time to first value: site created to first submitted document, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about leaving another cloud software, one about foreign currency, one about hours.
-5. Teach back: explain to a new hire why 3,000 dollars became Rs 2,69,600 in the bank, and where every rupee of the difference went.
+5. Teach back: explain to a new hire what happens when a dollar bill is paid at another rate, and where every rupee of the difference goes.

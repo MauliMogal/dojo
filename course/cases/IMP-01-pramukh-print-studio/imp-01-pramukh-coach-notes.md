@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): you are the coach for this case. Read the client pack `imp-01-pramukh-client-pack.md` first, then follow these notes. Until the dojo skill can run cases, follow these notes for this case. All data is fictional practice data. Every expected number below was computed in code (`imp-01-build.py`), not typed by hand.
+Sensei (Claude): you are the coach for this case. Read the client pack `imp-01-pramukh-client-pack.md` first, then follow these notes. These notes win over the skill for this case. All data is fictional practice data. Every expected number below was computed in code (`imp-01-build.py`), not typed by hand.
 
 ## 1. Coach rules
 1. **White Belt mode: show, then coach.** For each milestone: (a) say in 2 or 3 lines what it is and why the client needs it; (b) show where it lives in ERPNext and do one worked example in words (the first item, the first customer); (c) Mauli does the rest on his site; (d) check. From M6 on, fade: ask "where would you look?" before giving any path.
@@ -52,9 +52,9 @@ Basket answers for the requirements note:
 **Rate card** (13 rows, 12 real services):
 - R1 duplicate: "Visiting cards std" is "Visiting Card - Standard" (Riya even wrote "same as above??").
 - R2 prices as text: "Rs 650/-", "1,200", "₹45". Clean to numbers.
-- R3 units: "1000 pcs" and "box" mean the same. Expected UOMs, one per meaning: Box (both visiting cards), Pack (letterhead 500 sheets, brochure 100 nos), Square Foot (flex, vinyl), Hour (graphic design), Nos (wedding card, standee, lamination, logo design, banner design). Accept sensible equivalents if consistent.
+- R3 units: "1000 pcs" and "box" mean the same. Expected UOMs, one per meaning: Box (both visiting cards), Pack (letterhead 500 sheets, brochure 100 nos), Square Foot (flex, vinyl), Hour (graphic design), Nos (wedding card, standee, lamination, logo design, banner design). Accept sensible equivalents if consistent. Pack is not on a new site: he creates it. The other units are there.
 - R4 Banner Design has no rate. If Mauli asks Riya: Rs 800 per design. If he invents a rate, flag it.
-- R5 no SAC codes. Not needed until GST registration, but a good implementer notes it.
+- R5 no SAC codes. The site asks for one on every item you sell, even before GST registration ("HSN/SAC Code is required"). Good: he asks CA Nilesh. When asked: printing 998912, design 998391.
 - R6 Flex Banner is a sale item even though it is outsourced. The vendor bill is a separate purchase.
 - All 12 are services: no stock ("Maintain Stock" off).
 
@@ -108,7 +108,8 @@ Teaching point: the fiscal year starts 1 April even though they go live in Decem
 **M3 Masters.** Items, item prices (Standard Selling), customers with addresses and contacts, supplier, payment terms templates (7, 15, 30 days) set on customers, modes of payment: Cash to the Cash account; UPI and Bank Transfer/NEFT to the HDFC account.
 **Checkpoint after M3:**
 - 12 service items, none maintaining stock, each with the rate and UOM above.
-- 12 item prices in Standard Selling.
+- 12 item prices in Standard Selling, "Valid From" before 7 Dec 2026. (The site puts today's real date there. Then every story bill comes up with rate 0.)
+- An SAC code on all 12 items: 998912 on the 9 printing items, 998391 on the 3 design items.
 - 8 customers, no duplicates. 3 Registered Regular with the GSTINs above, including the corrected Annavi GSTIN. Utsavika's address in Karnataka.
 - Payment terms on Vistorra, Annavi, Utsavika (30), Hotel Nivantara (15), Gyanjyot (7).
 - Supplier Shivankur Flex Printers with GSTIN.
@@ -119,7 +120,7 @@ Teaching point: the fiscal year starts 1 April even though they go live in Decem
 - Sales Invoice naming series so that the first real invoice is number 457 (for example PPS-.#### with the counter at 456, giving PPS-0457). Separate series for quotations.
 - Letter head with the logo and address, set as default. Amount in words on the print.
 - Dry run: one test quotation, order, invoice and payment with a test customer.
-- **The trap:** in Frappe a document takes its number when it is first saved, even as a draft. If he tests after setting the counter, the test eats 457. If that happens, Bhavesh notices a gap later ("Where is bill 457?"). Good fix: delete the test documents and set the counter back to 456 before go-live (or do the dry run before setting the counter). Mark this as a lesson in the retro.
+- **The trap:** in Frappe a document takes its number when it is first saved, even as a draft. If he tests after setting the counter, the test eats 457. If that happens, Bhavesh notices a gap later ("Where is bill 457?"). What the site really does: delete the newest draft and its number comes back. But a submitted test invoice can only be cancelled. It can't be deleted ("Cannot delete or cancel because Sales Invoice ... is linked with GL Entry"), unless Accounts Settings allows deleting the ledger entries too, and that is not possible with the audit trail on. Good fix: give the dry run its own series, for example TEST-.####, and keep PPS- for real bills. Or do the dry run before setting the counter. Mark this as a lesson in the retro.
 
 **M5 Opening balances** as on 6 Dec 2026 (night before go-live): HDFC Rs 1,85,000; cash in drawer Rs 12,000 (Riya gives these when asked). Usual way: an opening Journal Entry dated 6 Dec 2026 (or 7 Dec), Is Opening = Yes, debit bank and cash, credit the owner's capital (an equity account). Using Temporary Opening first and then clearing it to capital is also fine.
 **Checkpoint after M5** (Trial Balance as on 6 Dec 2026): HDFC 1,85,000 Dr; Cash 12,000 Dr; equity 1,97,000 Cr; Temporary Opening 0.
@@ -139,8 +140,8 @@ Riya must explain three flows back in her own words. Then Bhavesh asks for a one
 ## 6. Curveballs
 - **CB1 (Wed 9 Dec): old dues.** Bhavesh, voice note: "Riya says the old udhaari is only in the notebook. No, no. Gyanjyot still owes Rs 6,000 from bill 448, 12 Nov. Hotel Nivantara owes Rs 2,750 from bill 456, 5 Dec. Put them in, otherwise we will forget."
   Expected: Opening Invoice Creation Tool (or opening Sales Invoices) for both, keeping the original bill numbers, dates and due dates (Gyanjyot 7 days: due 19 Nov 2026; Nivantara 15 days: due 20 Dec 2026). Then clear Temporary Opening to the owner's equity with a Journal Entry so Temporary Opening is 0. Equity becomes 2,05,750. He should check the bill photo against the amount (it matches: Rs 2,750).
-- **CB2 (Mon 21 Dec): GST registration.** CA Nilesh, email: "GST registration approved. GSTIN 27KRVPP6182Q1Z6, effective 21 Dec 2026. From today every invoice must carry GST. For this case: printing jobs SAC 998912, design jobs SAC 998391, 18% on both. Bills before 21 Dec stay as they are." (Practice values chosen for this case. VERIFY real SAC codes and rates before using them with a real client.)
-  Expected: GSTIN on the company and its address, GST category Registered Regular, SAC codes on all 12 items, an 18% item tax template on items (or the equivalent setup), and the in-state and out-of-state tax templates working. Old invoices not touched.
+- **CB2 (Mon 21 Dec): GST registration.** CA Nilesh, email: "GST registration approved. GSTIN 27KRVPP6182Q1Z6, effective 21 Dec 2026. From today every invoice must carry GST. For this case: printing jobs SAC 998912, design jobs SAC 998391, 18% on both. Bills before 21 Dec stay as they are." (18% is the usual rate for commercial printing when the printer brings his own paper, checked on several tax sites on 25 Dec 2026. Printing on the customer's paper is job work, with another rate. For a real client the CA decides the code.)
+  Expected: GSTIN on the company and its address, GST category Registered Regular, SAC codes still right on all 12 items (they are there since M3), an 18% item tax template on items (or the equivalent setup), and the in-state and out-of-state tax templates working. Old invoices not touched.
 - **CB3 (M2): one shared login.** See M2.
 - **CB4 (M0 or M7): WhatsApp.** See H12 and the basket answers.
 
@@ -211,8 +212,8 @@ Teaching point on item 3: the shop is not GST-registered, so it cannot claim the
 - **CB2 (Mon 21 Dec)** GST registration, then:
 - **F1 (Tue 22 Dec). Riya:** "Vistorra: 2 boxes standard visiting cards, delivered. Invoice please." Expected: Rs 1,300 + CGST 117 + SGST 117 = **Rs 1,534**, place of supply 27-Maharashtra.
 - **F2 (Wed 23 Dec). Riya:** "Utsavika (Bengaluru): 100 sq ft vinyl stickers, couriered today. Invoice please." Expected: Rs 4,500 + IGST 810 = **Rs 5,310**, place of supply 29-Karnataka.
-- **T4 (Thu 24 Dec). Riya:** "Vistorra says they got only 4 boxes, not 5, in the 10 Dec order. Their accounts team already has our invoice. What now?" Good: a credit note (return against the 10 Dec invoice) for 1 box, Rs 1,200, dated 24 Dec, no GST because the original had none. Cancel and amend is wrong here because the invoice was already sent.
-- **T5 (Thu 24 Dec). Riya:** "Vistorra paid Rs 6,860 today by NEFT for the 10 Dec invoice. They deducted 2% TDS, Rs 140." Good: Payment Entry of 6,860 with a deduction of 140 to a TDS Receivable asset account; the 10 Dec invoice becomes fully paid. (TDS section and rate are practice values; VERIFY real rules before advising a client.)
+- **T4 (Thu 24 Dec). Riya:** "Vistorra says they got only 4 boxes, not 5, in the 10 Dec order. Their accounts team already has our invoice. What now?" Good: a credit note (return against the 10 Dec invoice) for 1 box, Rs 1,200, dated 24 Dec, no GST because the original had none. Cancel and amend is wrong here because the invoice was already sent. **The wall:** the credit note has "Update Outstanding for Self" ticked, so the 10 Dec invoice stays open at 8,200. He unticks it before submit, or joins the two in Payment Reconciliation. Then 7,000 is left. The credit note also takes the next number of the series. That is fine.
+- **T5 (Thu 24 Dec). Riya:** "Vistorra paid Rs 6,860 today by NEFT for the 10 Dec invoice. They deducted 2% TDS, Rs 140." Good: Payment Entry of 6,860 with a deduction of 140 to a TDS Receivable asset account; the 10 Dec invoice becomes fully paid. One point extra if he asks why they cut at all: on a printing contract with a proprietor the rate is 1%, and only from Rs 30,000 a bill or Rs 1 lakh a year. Riya should ask Ankita. The money that came is still 6,860, so the entry stays the same.
 
 **Final checkpoint** (as on 24 Dec 2026):
 - Company GSTIN 27KRVPP6182Q1Z6 and GST category Registered Regular; SAC 998912 on the 9 printing items and 998391 on the 3 design items; GST 18% set up for items.
@@ -237,12 +238,13 @@ Teaching point on item 3: the shop is not GST-registered, so it cannot claim the
 
 Critical failures cap the score at 60: Trial Balance not balanced, Temporary Opening not zero, GST on pre-registration invoices, or a GST invoice with the wrong tax type.
 
-## 10. Things to verify (don't present as fact)
-- How India Compliance behaves while the company has no GSTIN (unregistered phase). Read in the version-16 source (16.13.0) on 25 Dec 2026, not tried on a site:
-  - Set the company's GST Category to **Unregistered**. Then GST checks are skipped on its invoices. If the category is anything else and there is no GSTIN, invoices stop with "Company GSTIN is mandatory".
-  - Every item you sell needs an HSN/SAC code of at least 6 digits, **even now**, before registration. This check is on by default in GST Settings. So SAC codes are needed in M3, not only at Curveball 2. Give him the two codes from CB2 if he asks CA Nilesh. Switching the check off is the weaker answer.
-  - If the site blocks something else, treat it as a real problem to solve, and say what you found.
-- SAC codes 998912 and 998391 and the 18% rate are practice values for this case.
-- GST registration effective-date rules and "revised invoices" for the gap between application and approval are left out of this case on purpose.
-- TDS section and 2% rate in T5 are practice values.
-- Exact v16 menu paths.
+## 10. What was checked, and what to verify
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+- While the company has no GSTIN, its GST category must be **Unregistered**. Then the GST checks are skipped on its invoices. With any other category and no GSTIN, invoices stop with "Company GSTIN is mandatory".
+- An HSN/SAC code of at least 6 digits is needed on every item you sell, also before registration. The check is on by default in GST Settings. Switching it off is the weaker answer.
+- Annavi's typed GSTIN is refused: "Invalid GSTIN! The check digit validation has failed."
+- A quotation is valid for one month by default. After that date the site refuses the order: "Validity period of this quotation has ended." So if he does this case after 6 Jan 2027, he sets a later "Valid Till".
+- Sales are booked to the account "Sales" unless he sets another income account. Both are fine.
+- GST registration rules for the gap between application and approval are left out on purpose.
+
+VERIFY: exact menu paths.

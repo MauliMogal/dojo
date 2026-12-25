@@ -49,15 +49,15 @@ Baskets: As Is: buying, stock, billing with GST and nil items, dues by age, cred
 **What is wrong in the Excel**
 - One school twice (H1).
 - Ushakothi's GSTIN 21AAMFU7290J1ZW: two digits swapped (H4).
-- Dandakvan: the state says Odisha, but Jagdalpur is in Chhattisgarh, and so is the GSTIN (22). IGST.
+- Dandakvan: the state says Odisha, but Jagdalpur is in Chhattisgarh, and so is the GSTIN (22). IGST. (The site refuses it twice: for the GSTIN, and for the pincode.)
 - States typed as Odisha, ODISHA, Orissa, W.B.
 - Pens at minus 200 (H3). Right: 800. The stock is 2,04,870, not 1,99,870: 5,000 more.
-- Stapler has no HSN: 84729010. The pencil code 960910 is not in the site's list: 96091000. (Practice values. VERIFY.)
+- Stapler has no HSN: 84729010. The pencil code 960910 is not in the site's list: 96091000. (Practice values.)
 - Nalabana's bill is from March 2026: the site needs the fiscal year 2025-2026 (or another clean way, said openly).
 - The Dues sheet says 1,07,400. Tally says 1,02,400. The Rs 5,000 on account explains it (H2).
 - Tally's trial balance has the stock of 1 April and all purchases, and not today's stock. So cost of goods sold = 2,10,000 + 15,20,000 - 2,04,870 = **15,25,130**, and the profit till 30 November is 18,60,000 - 15,25,130 - 1,44,000 - 72,000 - 18,600 = **1,00,270**. With the Excel stock as it was, it would be 95,270: the 5,000 of pens is the difference.
 
-**GST (practice values, VERIFY):** exercise books and pencils nil, geometry box 5%, pens, paper and staplers 18%.
+**GST:** exercise books and pencils nil, geometry box 5%, writing paper 18% (since 22 Sep 2025, checked on 25 Dec 2026). Pens and staplers 18%: practice values.
 
 **GSTINs:** Patrankit Stationers 21CGZPM5148B1ZB; Ushakothi Book House 21AAMFU2790J1ZW; Dandakvan Traders 22BPQPD6317M1ZP; Hooghlika Paper Mart LLP 19AAGFH4685T1ZA; Kalinganti Stationery Supplies 21DNRPK1926S1ZC. Both schools are unregistered.
 

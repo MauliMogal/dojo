@@ -1,6 +1,6 @@
 # IMP-10 Arogyadhan Medicals: client pack
 
-Dojo, Yellow Belt (Clean Books), core case. A pharmacy: batches, expiry dates and loose tablets.
+Dojo, Yellow Belt (Small Migrations), core case. A pharmacy: batches, expiry dates and loose tablets.
 Everything here is fictional practice data: the company, people, medicine brands, batches, GSTINs and amounts. No brand here is a real medicine. Nothing here is medical advice.
 
 You read this file. Don't open `imp-10-arogyadhan-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -9,7 +9,12 @@ You read this file. Don't open `imp-10-arogyadhan-coach-notes.md`: it holds the 
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Rohini, Amol, Suraj, CA Nikhil) and coaches you. Yellow Belt: no showing first.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** December 2026. Use the story dates on every document, not today's date.
+- **Story dates:** December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
+  - The POS screen: it always bills on the real date. See the note at the calendar.
 - **Time:** about 10 hours, in 4 sittings.
 
 ## What is new here
@@ -51,7 +56,7 @@ In their words:
 | Sat 12 Dec | Training and sign-off (M7) |
 | Mon 14 to Wed 23 Dec | Hypercare (M8) |
 
-**About dates:** try the POS screen in M4 with a test bill, then cancel it. For the story days, make Sales Invoices with "Is POS" ticked and the story date.
+**About dates:** try the POS screen in M4 with a test bill, then cancel it. For the story days, make Sales Invoices with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For customers on account, tick only "Update Stock".
 
 ## What the client sent you
 Download these from the chat where Claude sent you this case. Text copies are in the project files.

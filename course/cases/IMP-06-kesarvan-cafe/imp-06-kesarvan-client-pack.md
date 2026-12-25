@@ -9,7 +9,12 @@ You read this file. Don't open `imp-06-kesarvan-coach-notes.md`: it holds the hi
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance).
 - **Your coach:** Sensei plays the client (Anitha, Joseph, Fathima, CA Suresh) and coaches you. This is a stretch case: expect fewer hints than in IMP-02.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** 30 November to 16 December 2026. POS works with today's date on the screen. Section "Dates in POS" below tells you what to do.
+- **Story dates:** 30 November to 16 December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
+  - The POS screen: it always bills on the real date. See "Dates in POS" below.
 - **Time:** about 7 hours, in 3 sittings.
 
 ## What is new here
@@ -49,7 +54,7 @@ In their words:
 | Wed 9 to Wed 16 Dec | Hypercare (M8) |
 
 ## Dates in POS
-The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Is POS" (Include Payment) and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why.
+The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why.
 
 ## What the client sent you
 1. `Menu card photo.jpg` (text copy `imp-06-menu.csv`)

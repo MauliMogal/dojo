@@ -30,7 +30,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H6 | "SHAMOLIN-650 TAB" and "SHAMOLIN 650 TAB" are one medicine | The two names |
 | H7 | MRP is with GST. They never sell above MRP. Regulars get no discount | Price, MRP |
 | H8 | Distributors give free strips: 10 + 1 on some items | Buying, schemes |
-| H9 | The bill must show batch, expiry, the shop's drug licence number, and the doctor's name for some medicines | What must be on the bill |
+| H9 | The bill must show batch, expiry, the shop's drug licence number, and the doctor's name for some medicines. Their own number, if asked: MH-NZ-104417, 104418 (made up) | What must be on the bill |
 | H10 | Aushadhika changed the shop and has a new licence. Amol has the paper: MH-NZ-131077, 131078, GSTIN 27CKTPA2958G1ZU | The empty fields for Aushadhika |
 | H11 | Kavyanjali Nursing Home and old Mr Kulkarni buy on account. Mr Kulkarni pays once a month | Credit customers |
 | H12 | Insuvaan must stay in the fridge. If the light goes for 6 hours, she throws it away | Storage, special items |
@@ -104,11 +104,11 @@ Basket answers:
 ## 5. Milestone script and checks
 **M0 Kickoff.** Rohini serves two customers during the call. Mauli hears her say to one: "Uncle, this one is good only till New Year, I'll give you the other strip." If he picks that up, give him H3 for free.
 
-**M1 Site.** Arogyadhan Medicals, abbreviation AGM, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Address: 7 Gangapur Road, Nashik 422005, Maharashtra. In Stock Settings: "Activate Serial / Batch No for Item". Without it the batch fields don't show.
+**M1 Site.** Arogyadhan Medicals, abbreviation AGM, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Address: 7 Gangapur Road, Nashik 422005, Maharashtra. GSTIN 27BNCPW6604L1ZI. If he asks, the client sends both. In Stock Settings: "Activate Serial / Batch No for Item". Without it the batch fields don't show.
 
 **M2 People, places, rules.** Warehouses: Shop and Expiry Box. In Stock Settings: pick batches based on **Expiry**. Suraj may bill, not change prices, not see cost. Amol: purchases and payments.
 
-**M3 Masters.** Item: stock unit Tablet (or Nos), Strip with factor 15 or 10, "Has Batch No" and "Has Expiry Date". Prices: MRP with GST inside. So the tax on the till's template is marked as included in the price. One price per tablet is enough; a price per strip is also fine if the two agree.
+**M3 Masters.** Tablet, Capsule and Strip are not on a new site: he creates the units he needs. Item: stock unit Tablet (or Nos), Strip with factor 15 or 10, "Has Batch No" and "Has Expiry Date". Prices: MRP with GST inside. So the tax on the till's template is marked as included in the price. One price per tablet is enough; a price per strip is also fine if the two agree.
 **Curveball 1 (during M3), Suraj.** See section 6.
 
 **Checkpoint after M3**
@@ -191,7 +191,7 @@ Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batc
 
 - Week 1: with GST **3,491**, net **3,300**. UPI 1,433, Cash 714, on account 1,344. Output GST CGST 95.50 + SGST 95.50 (the cream: 18 + 18).
 - Which batch: Monday's Shamolin from SH2409 (30 tablets), Friday's from PB2311 (60). Madhumet from MM552, because it expires before MM601.
-- Stock **16,648.80**: Shop 16,221.80, Expiry Box 427. Units: Kasavex Syrup 100 ml KX9 19; Amoxivara 500 Capsule PB2311 100; Udarex 40 Tablet UD097 40; Pravahi ORS Sachet OR12 65; Shamolin 650 Tablet SH2409 65; Shamolin 650 Tablet PB2311 540; Tapmitra Thermometer 6; Madhumet 500 SR Tablet MM552 570; Telmivaan 40 Tablet TV31 312; Twachaya Face Cream 50 g TC2 9; Dantkosh Toothpaste 100 g DK4 16; Madhumet 500 SR Tablet MM601 440; Telmivaan 40 Tablet TV28 30; Cetrinaya 10 Tablet CT78 240; Udarex 40 Tablet UD118 196; Insuvaan R 10 ml Vial IN6 10; Shamolin 650 Tablet PB2410 1500.
+- Stock **16,648.80**: Shop 16,221.80, Expiry Box 427. Units: Udarex 40 Tablet UD118 196; Insuvaan R 10 ml Vial IN6 10; Dantkosh Toothpaste 100 g DK4 16; Shamolin 650 Tablet PB2311 540; Udarex 40 Tablet UD097 40; Cetrinaya 10 Tablet CT78 240; Tapmitra Thermometer 6; Kasavex Syrup 100 ml KX9 19; Telmivaan 40 Tablet TV31 312; Telmivaan 40 Tablet TV28 30; Twachaya Face Cream 50 g TC2 9; Pravahi ORS Sachet OR12 65; Amoxivara 500 Capsule PB2311 100; Madhumet 500 SR Tablet MM552 570; Shamolin 650 Tablet SH2409 65; Shamolin 650 Tablet PB2410 1500; Madhumet 500 SR Tablet MM601 440.
 - Cost of goods sold 2,318. Gross profit **982**.
 - Kavyanjali owes 4,494. Sanjivanika is owed 15,960.
 
@@ -217,9 +217,9 @@ Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batc
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 14 Dec). Suraj:** "Thursday's man brought back one strip Cetrinaya. Not opened. He wants money." Good: Rohini decides if a strip may go back on the shelf. She says yes this time. A return against Thursday's bill: 10 tablets, **Rs 21** in cash, batch CT78 back in stock.
-- **T2 (Tue 15 Dec). Rohini:** send **CB4**, then: "I called Kavyanjali. All 5 strips are unopened and coming back today. What do we do in the system?" Good: Kavyanjali returns all 5 strips: credit note **Rs 420**. Then all 15 strips go back to Sanjivanika with a debit note: 840 + 42 = **Rs 882**. Amoxivara stock is zero. Shamolin PB2311 is untouched: 540 tablets. (If he disabled the batch, he must enable it again for the return to the supplier: a disabled batch can't be picked or moved.)
+- **T2 (Tue 15 Dec). Rohini:** send **CB4**, then: "I called Kavyanjali. All 5 strips are unopened and coming back today. What do we do in the system?" Good: Kavyanjali returns all 5 strips: credit note **Rs 420**. Then all 15 strips go back to Sanjivanika with a debit note: 840 + 42 = **Rs 882**. Amoxivara stock is zero. Shamolin PB2311 is untouched: 540 tablets. (If he disabled the batch, the batch field may not offer it any more. Then he enables it for the two returns, and disables it again.)
 - **T3 (Wed 16 Dec). Rohini:** "What will expire in the next 60 days?" Good: Shamolin SH2409, 65 tablets, 31 Dec 2026, cost Rs 91. Ask Sanjivanika now: they take it back up to 3 months after expiry, so there is time. Set up the weekly email with 90 days.
-- **T4 (Thu 17 Dec). Amol:** "Expired box: I am giving Udarex back to Sanjivanika today. Telmivaan nobody takes. What do I write?" Good: a return to Sanjivanika for 4 strips: 280 + 14 = **Rs 294**. Telmivaan: a Material Issue to an expense "Expired Stock", **Rs 147**. The box is empty. Ask the CA if the GST credit on it must go back. VERIFY.
+- **T4 (Thu 17 Dec). Amol:** "Expired box: I am giving Udarex back to Sanjivanika today. Telmivaan nobody takes. What do I write?" Good: a return to Sanjivanika for 4 strips: 280 + 14 = **Rs 294**. Telmivaan: a Material Issue to an expense "Expired Stock", **Rs 147**. The box is empty. Ask the CA about the GST credit on it. Today's law gives no credit on goods written off (section 17(5)(h) of the CGST Act). The GST Council of 8 October 2026 recommended an exception for expired goods. Whether that is law yet: Nikhil knows.
 - **T5 (Fri 18 Dec). CA Nikhil:** "Stock value tonight, at cost please. And how much of it is on my 70% rule?" Good: **15,675.80**. On the rule: Kasavex 19 bottles and Twachaya 9 tubes, together 2,856. If Amol finds the bills, they can be corrected.
 - **T6 (Mon 21 Dec). Suraj:** "Kulkarni sir is here. 1 strip Udarex, 1 strip Madhumet. He wants to pay everything. UPI." Good: today's bill 147 plus the old 1,260 = **Rs 1,407**. One payment against two bills.
 - **T7 (Tue 22 Dec). Suraj:** "Shamolin 5 strips! Screen says only 65! My shelf is full!" Good: the screen offers the batch that expires first, and it has 65 tablets left. 5 strips are 75. Take a second line or another batch. (On a normal Sales Invoice with the batch left empty, the site splits it by itself.) Nothing is wrong with the stock: 2,105 tablets in three batches. (No sale: the customer takes nothing today.)
@@ -264,7 +264,7 @@ Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batc
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an expired batch sold, the wrong PB2311 recalled, the cream billed at 5%.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India Compliance 16.13.0). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - Stock Settings has "Activate Serial / Batch No for Item", off by default. The batch fields on the item stay hidden until it is on.
 - "Pick Serial / Batch Based On" has FIFO, LIFO and Expiry. FIFO is the default.
 - A batch's number is its document name, so it must be unique on the whole site.
@@ -273,4 +273,6 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India 
 - With batches, each batch keeps its own cost.
 - HSN codes above are in the list that India Compliance installs.
 
-VERIFY: GST rates, what a chemist's bill must show, registers and how long to keep them, rules for taking back medicine, GST on expired goods, how the POS screen picks a second batch on his version.
+- Checked on 25 Dec 2026: medicines, toothpaste and thermometers at 5% since 22 Sep 2025 (GST Council papers and tax sites). Rule 65 of the Drugs Rules: every retail bill shows the shop's name, address and licence number, a serial number, the medicine and the quantity. For Schedule C, H and H1 also maker, batch, expiry, doctor and patient. Schedule H1 has its own register, kept for three years.
+
+VERIFY: rules for taking back medicine, GST on expired goods (see T4), how the POS screen picks a second batch on his version.

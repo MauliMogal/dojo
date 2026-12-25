@@ -58,15 +58,15 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 ### Yellow Belt: Small Migrations (masters and opening balances). Phase 2
 | ID | Client | What it teaches | Client's data | Type | Hours |
 |---|---|---|---|---|---|
-| IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core | 10 |
-| IMP-08 | Tantuvika Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core | 8 |
-| IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core | 10 |
-| IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core | 10 |
-| IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core | 10 |
+| IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core (built) | 10 |
+| IMP-08 | Tantuvika Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core (built) | 8 |
+| IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core (built) | 10 |
+| IMP-10 | Arogyadhan Medicals, Nashik | Batches and expiry, POS for a pharmacy, missing purchase rates | Marg batch stock and party list | Core (built) | 10 |
+| IMP-11 | Saptak Digital Agency, Pune | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Zoho customer, invoice and item CSVs (layout guessed) | Core (built) | 10 |
 | IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch | 8 |
 | IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch | 8 |
 | IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch | 8 |
-| GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading | 3 |
+| GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 |
 
 ### Green Belt: Compliance and Operations. Phase 3
 | ID | Client | What it teaches | Client's data | Type | Hours |
@@ -117,6 +117,7 @@ Every case follows IMP-01:
 - `client-pack.md` the learner reads; `coach-notes.md` the learner doesn't; data files; `build.py` that makes the files and computes every expected number.
 - Every number computed in code with assertions (trial balances balance, the client's own totals match). A second pass re-derives the totals from the files.
 - Real-looking files per `RESEARCH.md` section C, with 3 to 6 planted problems each and a "client's own total" to reconcile against. Busy, Zoho and QuickBooks layouts are guesses; say so.
+- Before a case counts as built, it is entered on an empty v16 test site from start to end. Every checkpoint must match. Surprises go into `skill/dojo/references/site-facts.md`.
 - GSTINs with valid check digits, except planted errors. Fictional PANs, phones and addresses.
 - Story dates are real weekdays in the past (ERPNext doesn't accept future-dated stock transactions; verify on the site).
 - Tax rates, codes and legal limits are practice values unless checked against a primary source: mark VERIFY.

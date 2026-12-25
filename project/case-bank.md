@@ -143,7 +143,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Hidden cause:** A price-difference credit note, without returning stock.
 **Ask first:** How many scooters? Are goods coming back?
 **Fix:** On the original invoice: Create > Return / Credit Note. Keep only the affected rows. Qty negative (for example -10), Rate = the difference per scooter (Rs 500). Keep Update Stock unticked. Untick Update Billed Amount in Sales Order. Submit. From v16 a return needs at least one negative qty, so qty 0 fails. To raise a price instead, use a debit note with Is Rate Adjustment Entry.
-**Prove it:** Make it on your own invoice. Check outstanding drops by qty x Rs 20 and stock does not change.
+**Prove it:** Make it on your own invoice. Check outstanding drops by qty x Rs 500 (plus GST) and stock does not change.
 **Escalate when:** Never.
 **Source:** KB "Sales returns and credit notes: price difference, wrong rate or warehouse" (3fqqeehd3a)
 
@@ -193,7 +193,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Source:** KB "Material Request Not Created at Re-Order Level" (0rd4rrumk2)
 
 ### C20 · SB-06 · Level 1 · ERPNext
-**Customer says:** "Packaging Works sells cups in boxes of 50. We count cups one by one."
+**Customer says:** "Our bolt supplier sells bolts in boxes of 50. We count bolts one by one."
 **Hidden cause:** How-to: UOM conversion.
 **Ask first:** What is the stock unit? How many in a box?
 **Fix:** Item > UOM table > add Box = 50 > Purchase UOM Box.
@@ -1011,7 +1011,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Hidden cause:** A missing item or warehouse, a wrong valuation rate, or stock posted to the wrong account.
 **Ask first:** Item-wise list from Tally? Same items and qty? Valuation rates entered?
 **Fix:** Compare item by item. Fix with a Stock Reconciliation. Check Temporary Opening is zero.
-**Prove it:** Load the world bible stock and match Rs 9,15,000.
+**Prove it:** Load the world bible stock and match Rs 31,40,000.
 **Escalate when:** Never.
 **Source:** Implementation plan task: "Opening Stock"
 

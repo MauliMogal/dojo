@@ -75,7 +75,7 @@ Prices are for one stock unit, before GST. A price per length is also fine: 6 or
 **Account Master and Outstanding**
 - A1: Kharar is there twice (H9): 28,320 + 5,900 = 34,220.
 - A2: Harmilap's GSTIN has a letter O in place of a zero: 03AAKFH2O50E1ZZ. Right: **03AAKFH2050E1ZZ**. It looks the same on paper. The site refuses it.
-- A3: Satlujdhara's GSTIN has spaces, Ambalika's is in small letters.
+- A3: Satlujdhara's GSTIN has spaces: the site refuses it. Ambalika's is in small letters: the site corrects it by itself.
 - A4: States: PUNJAB, Pb, H.P., HP, HARYANA.
 - A5: Doaba has no GSTIN and no price category: unregistered, contractor.
 - A6: The Rs 50,000 cheque (H8) is **not** a payment yet. Harmilap owes 82,600 on 30 Nov.
@@ -110,7 +110,7 @@ GSTINs: company 03BWMPK3329J1ZG. Satlujdhara Sanitary House 03ACMFS5520B1ZJ; Him
 - 6 customers in two groups, 3 suppliers, states and GSTINs right.
 - Cleaning log with I1 to I7 and A1 to A8.
 
-**M4 Trial run.** One pipe: 2 lengths and 3 metres on one bill = 15 metres. He checks the stock, cancels, deletes.
+**M4 Trial run.** One pipe: 2 lengths and 3 metres on one bill = 15 metres. He uses a TEST- series, checks the stock and cancels. It can't be deleted.
 
 **M5 Cutover, night of Mon 30 Nov.** Fiscal year is enough: all bills are after 1 April. 6 opening sales bills (2,11,220), 3 opening purchase bills (1,94,700), opening stock (4,26,740), one Opening Journal Entry with Retained Earnings as the balancing figure.
 
@@ -235,7 +235,7 @@ GST in all: 4,293, 5,364, 3,150, 6,237 and 477.
 - **T1 (Mon 7 Dec). Manoj:** "Satlujdhara sent back all 25 solvent. He wanted the big tin." Good: a return against Tuesday's invoice: 1,800 + GST 324 = **Rs 2,124**, stock back in. He now owes 26,019.
 - **T2 (Tue 8 Dec). Godown helper:** "Sir, I type BV-20, nothing comes." Good: check that the old code is on the item as a barcode or in the text that the search uses. Fix the item, not the person.
 - **T3 (Thu 10 Dec). Manoj:** "Today is 10. I put Harmilap's cheque in PNB. 50,000." Good: now it is a payment, against BS/2150. He still owes 67,764 in all. Ask him to keep a list of future cheques: a Payment Entry stays a draft until the date.
-- **T4 (Fri 11 Dec). Harleen:** "Doaba's owner will never pay the July bill. Take it out." Good: ask once: did anyone go there? He bought for cash last Saturday! If she still says yes: a journal against that bill to Bad Debts, **Rs 11,800**. The GST on it doesn't come back by itself: ask Ritika. VERIFY.
+- **T4 (Fri 11 Dec). Harleen:** "Doaba's owner will never pay the July bill. Take it out." Good: ask once: did anyone go there? He bought for cash last Saturday! If she still says yes: a journal against that bill to Bad Debts, **Rs 11,800**. The GST on it doesn't come back by itself: ask Ritika.
 - **T5 (Mon 14 Dec). Balwinder:** "Cut pieces of GI 15 are lying here. Three of 2 metre. Nobody buys." Good: take 6 metres out of stock to an expense "Cutting Loss", **Rs 570**. Or sell them as scrap. Then the better question: charge for cutting?
 - **T6 (Tue 15 Dec). CA Ritika (voice note):** "Himdhara's goods left in November and the bill is in December. Which month is it in GST? And did this happen with others?" Good: honest answer: the invoice is dated 3 December, so ERPNext puts it in December. The goods moved on 27 November on a challan. If the law wants it in November is her call. VERIFY. No others. From now on: a report of Delivery Notes not yet billed, every evening.
 - **T7 (Wed 16 Dec). Harleen:** "Lohvira raised the rate. From tomorrow GI pipe is 3% more for dealers. Old bills must not change." Good: a new price with "Valid From" 17 December in the Dealer list: 111.24 and 194.67 a metre. Submitted bills never change.
@@ -284,11 +284,14 @@ GST in all: 4,293, 5,364, 3,150, 6,237 and 477.
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, valves billed at 12%, CGST/SGST on Himdhara or Ambalika.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India Compliance 16.13.0). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - A Purchase Receipt posts stock against "Stock Received But Not Billed". The bill made from it clears that account.
 - A Delivery Note posts the cost of goods sold on its own date. The invoice made from it posts the sale on the invoice date.
 - GSTINs are checked for form and check digit. A letter O in place of zero fails.
 - The HSN list that India Compliance installs has 39174000, but not 391740.
 - An item price has "Valid From" and "Valid Upto".
 
-VERIFY: the real layout of a Busy export, all GST rates, GST on goods sent on a challan, GST on bad debts, keyboard shortcuts on his version.
+- The old code BV-20, stored as a barcode, finds the item when typed in the item field.
+- E-way bill: inside Punjab the limit is Rs 1,00,000, between states Rs 50,000 (several tax sites, 25 Dec 2026).
+
+VERIFY: the real layout of a Busy export, GST rates, GST on goods sent on a challan, GST on bad debts, keyboard shortcuts on his version.

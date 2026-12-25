@@ -1,6 +1,6 @@
 # IMP-09 Ekansh Pipes and Fittings: client pack
 
-Dojo, Yellow Belt (Clean Books), core case. From Busy to ERPNext, with goods on the road on cutover night.
+Dojo, Yellow Belt (Small Migrations), core case. From Busy to ERPNext, with goods on the road on cutover night.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts. The Busy file layout is a guess: real exports look different from one Busy version to the next.
 
 You read this file. Don't open `imp-09-ekansh-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -9,7 +9,11 @@ You read this file. Don't open `imp-09-ekansh-coach-notes.md`: it holds the hidd
 - **Your site:** a fresh ERPNext site on Frappe Cloud for this client only (ERPNext + India Compliance). You do all the work on the site yourself.
 - **Your coach:** Sensei plays the client (Harleen, Manoj, Balwinder, CA Ritika) and coaches you. Yellow Belt: no showing first.
 - **Checks:** Sensei looks at your site, read only. You sign in yourself. Never paste a password or API key into the chat.
-- **Story dates:** November and December 2026. Use the story dates on every document, not today's date.
+- **Story dates:** November and December 2026. Use the story dates on every document, not today's date. The site fills in today by itself, so watch these places:
+  - Bills, receipts, payments, stock entries: change the date. On most of them you first tick "Edit Posting Date and Time".
+  - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
+  - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
+  - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
 - **Time:** about 10 hours, in 4 sittings.
 
 ## What is new here
@@ -69,7 +73,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 | M1 | Site, wizard and account map | Company set up, and every Busy account has a home |
 | M2 | Users, roles and price lists | Right logins, dealer and contractor prices kept apart |
 | M3 | Masters | Items, codes, units, customers and suppliers imported and clean |
-| M4 | Trial run | A pipe sold by the length and by the metre, checked and removed |
+| M4 | Trial run | A pipe sold by the length and by the metre, checked and cancelled |
 | M5 | Cutover | Books and stock as on 30 Nov, every open paper handled, difference explained |
 | M6 | Go-live week 1 | Every message from the client is in ERPNext, stock and books match |
 | M7 | Training and sign-off | Manoj and Balwinder can do their part without you |

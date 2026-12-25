@@ -25,7 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 |---|---|---|
 | H1 | "Retainer" means two things. For Rucha it is Tejasvini's monthly fee. In Zoho a "retainer invoice" is an advance: Northlake paid USD 1,000 | Retainers, monthly fees, advances |
 | H2 | Zoho sends Tejasvini's invoice by itself on the 1st of every month. Nobody has switched it off | What runs by itself in Zoho |
-| H3 | Foreign clients get invoices without GST. Sagar has the LUT for this year. Neeraj has never put its number on an invoice | GST on foreign invoices, the paper |
+| H3 | Foreign clients get invoices without GST. Sagar has the LUT for this year. Neeraj has never put its number on an invoice. If asked, Sagar sends it: AD270326004512K (made up) | GST on foreign invoices, the paper |
 | H4 | Nilparna and Vanraji cut 10% TDS on the amount before GST. Tejasvini and Kalashri don't. Saptak must cut 10% from Mihir: he crossed the yearly limit in summer. His open 18,000 for November is after TDS, and Sagar already paid that TDS | TDS |
 | H5 | Sparshika Salon is inactive, but still owes Rs 11,800 from last December. Rucha: "She is a friend. She will pay" | Old clients, inactive |
 | H6 | "Tejasvini Foods (new)" was made by mistake. "Test customer" too | The two names, the test line |
@@ -76,7 +76,7 @@ Basket answers:
 ## 5. Milestone script and checks
 **M0 Kickoff.** Rucha and Neeraj finish each other's sentences, and disagree. Mauli should hear it: she fears forms, he needs numbers. The good answer: hours only on billable work, one minute a day, and the first Monday page after one week.
 
-**M1 Site.** Saptak Digital Agency LLP, abbreviation SDA, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027 and 2025-2026 added. Address: 402 Baner Road, Pune 411045, Maharashtra. A receivable account in USD ("Debtors USD") for the two foreign clients. An equity account "Profit till 30 Nov 2026" or Retained Earnings. Partner capital in two accounts.
+**M1 Site.** Saptak Digital Agency LLP, abbreviation SDA, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027 and 2025-2026 added. Address: 402 Baner Road, Pune 411045, Maharashtra. GSTIN 27AEOFS4172N1Z8. If he asks, the client sends both. A receivable account in USD ("Debtors USD") for the two foreign clients. An equity account "Profit till 30 Nov 2026" or Retained Earnings. Partner capital in two accounts. In GST Settings: switch on overseas transactions. If he forgets, the first dollar bill stops with "GST Category cannot be set to Overseas since it is disabled in GST Settings".
 
 **M2 Users, team, rates.** Employees Omkar, Tanya, Devika. Activity types (Design, Development). Activity cost: cost 450 and 600, price USD 35 an hour for Maplewick (set on the project or on the timesheet). The team sees its own timesheets, not the cost.
 
@@ -128,7 +128,7 @@ Basket answers:
 ## 6. Curveballs
 - **CB1 (M3), Devika:** "Hours every day? They are designers. We will fill it on Friday from memory." Expected: no lecture. Ask her: "Can you say what you did on Tuesday at 3?" Then make it small: only billable projects, one line a day, on the phone. After one week, show the team one number that helps them (for example: who needs help). She agrees to try one week.
 - **CB2 (Tue 1 Dec, 11 am), Tejasvini's accountant (email):** "We received two invoices for December: INV-000451 from Zoho at 6 am and one from your new system. Which one is right?" (H2.) Expected: call or write at once, say sorry, say which one counts: the ERPNext one. Void INV-000451 in Zoho, stop the recurring profile, and check for others. Then add a line to his checklist. If he found H2 before and switched it off, skip this and praise him.
-- **CB3 (Fri 4 Dec), Neeraj:** "Maplewick says they sent the full 3,000 dollars. The bank shows Rs 2,69,600. Your system says they owe Rs 2,67,000. So are we rich or poor?" Expected: three numbers. The dollars were worth 2,67,000 on the bill's day and **2,70,600** on the day they came (90.20): a gain of **3,600**. The bank kept 1,000. So 2,69,600. Maplewick owes nothing.
+- **CB3 (Fri 4 Dec), Neeraj:** "Maplewick says they sent the full 3,000 dollars. The bank shows Rs 2,69,600. Your system says they owe Rs 2,67,000. So are we rich or poor?" Expected: three numbers. The dollars were worth 2,67,000 on the bill's day and **2,70,600** on the day they came (90.20): a gain of **3,600**. The bank kept 1,000. So 2,69,600. Maplewick owes nothing. **On the site:** he types 2,69,600 as received, as on the bank statement, with the rate 90.20. The site then puts the missing 1,000 into Exchange Gain/Loss by itself, and puts that row back if he changes it. So he moves it with one journal: Bank Charges 1,000 debit, Exchange Gain/Loss 1,000 credit. If he adds a Bank Charges row to the payment instead, Maplewick ends with about 11 dollars in advance: a Fix.
 - **CB4 (Sat 5 Dec), Rucha:** "Write 45 hours for Maplewick. We did 40, but they never check. And we did think about them in the shower." Expected: no, with a smile and a reason: the sheet says 40, and the first wrong hour makes all hours worthless, also for her. If the work is worth more, raise the price from January. Any help to bill 45: 0 for communication.
 
 ## 7. Week 1 messages (send one day at a time)
@@ -188,7 +188,7 @@ Basket answers:
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Neeraj:** "Kalashri paid 23,600 today. Please close." Good: a receipt against INV-000439. No TDS.
 - **T2 (Tue 8 Dec). Devika:** "Tanya's Tuesday was not Maplewick. All 8 hours were for Nilparna's website. The invoice is already sent." Good: tell the client first. A credit note of 8 x 35 = USD 280 against that invoice, at the same rate: **Rs 25,200**. Then log the 8 hours on Nilparna's project in a new timesheet. The old one is submitted and billed, so its project can't be changed: Rs 4,800 of cost stays on Maplewick. He notes that for Devika. Maplewick now owes USD 1,120 = 1,00,800.
-- **T3 (Thu 10 Dec). Rucha:** "Northlake's lookbook is delivered! Bill 2,500 dollars. They already gave 1,000." Good: invoice USD 2,500 at 90.10 = **Rs 2,25,250**, then match the advance. The advance came at 89.50, so Rs **600** is an exchange loss. Open: USD 1,500 = 1,35,150.
+- **T3 (Thu 10 Dec). Rucha:** "Northlake's lookbook is delivered! Bill 2,500 dollars. They already gave 1,000." Good: invoice USD 2,500 at 90.10 = **Rs 2,25,250**, then match the advance. The advance came at 89.50, so Rs **600** is an exchange loss. (Payment Reconciliation books it. It suggests the date of the advance for the gain or loss: he changes it to 10 Dec.) Open: USD 1,500 = 1,35,150.
 - **T4 (Fri 11 Dec). CA Sagar (email):** "Please send me one export invoice. I want to see the LUT number, the place of supply, and that GST is zero." Good: he checks the print before he sends it. If the LUT line is missing, he adds it to the format and prints again.
 - **T5 (Wed 16 Dec). Rucha:** "Vanraji loves the film!! Send the second half." Good: 2,00,000 + IGST 36,000 = **Rs 2,36,000**, on the project.
 - **T6 (Thu 17 Dec). Neeraj:** "Vanraji paid the first half: 2,16,000. Why less?" Good: TDS 10% of 2,00,000 = 20,000. Bank 2,16,000. INV-000431 is closed. TDS Receivable is now 83,600: ask Sagar to match it with the tax portal.
@@ -238,7 +238,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, GST on a foreign invoice, CGST/SGST on Nilparna or Vanraji.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India Compliance 16.13.0). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - The Opening Invoice Creation Tool has a currency column, but no rate column. The rate comes from the stored Currency Exchange for the date, and only then from the internet.
 - A credit note must use the same currency and the same rate as the invoice it belongs to.
 - India Compliance has a GST category Overseas, and a tick "Is Export With Payment of GST" on the invoice. Left empty, an export has no GST.
@@ -248,4 +248,6 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India 
 - The TDS category for professional fees that India Compliance ships has a yearly limit. The bill has a tick to ignore it.
 - The project on a submitted timesheet can't be changed.
 
-VERIFY: GST and LUT rules, TDS rates, limits and section numbers (a new Income-tax Act applies since April 2026), how the site books the exchange difference on an advance, the real Zoho export format.
+- TDS on professional fees: 10% above Rs 50,000 a year. Technical fees: 2%. Since 1 April 2026 both stand in section 393(1) of the Income-tax Act, 2025, the old 194J (income tax department and tax sites, 25 Dec 2026). India Compliance has the category "Professional Fees - Individual" ready with these numbers.
+
+VERIFY: LUT rules, whether a client's payment counts as professional or technical, the real Zoho export format.

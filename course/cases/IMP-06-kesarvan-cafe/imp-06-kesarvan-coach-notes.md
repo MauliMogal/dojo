@@ -21,7 +21,7 @@ Same rules as IMP-01. Changes for this case:
 ## 3. Hidden facts (release only when asked)
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
-| H1 | GSTIN 32CMZPK4417D1ZZ. Restaurant rate: 5% on everything sold in the cafe and takeaway, no credit for tax paid on supplies | GST, CA |
+| H1 | GSTIN 32CMZPK4417D1ZZ. Address: 12 Princess Street, Fort Kochi, Kochi 682001, Kerala. Restaurant rate: 5% on everything sold in the cafe and takeaway, no credit for tax paid on supplies | GST, CA |
 | H2 | Menu prices already have GST inside. It is in the small print of the card | Prices with or without tax |
 | H3 | Iced coffee is now Rs 105. The printed 95 is old | Price changes |
 | H4 | Tea and coffee are made fresh. She doesn't want to count milk and coffee powder now | What to track, stock |
@@ -81,8 +81,8 @@ How: India Compliance has a tick box on the item and in the bill, "Is Ineligible
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Monday, the cafe is closed. Still noisy: the mixer runs, Joseph mops, and a supplier interrupts twice.
-**M1 to M4.** Company Kesarvan Cafe and Bakery, abbreviation KCB, Kerala (state code 32). One warehouse, Store. GST 5% in the price: tick "Is this Tax included in Basic Rate?" on both tax rows of the POS tax template. POS Profile: update stock on, discount change off, rate change off, 3 payment modes. Joseph: a login with only what a cashier needs.
-**Checkpoint after M3:** 10 sale items, 9 ingredient items, 3 BOMs with the right quantities, units and output. The BOM cost is still 0: a BOM takes the value of the stock, and there is none yet. That is fine.
+**M1 to M4.** Company Kesarvan Cafe and Bakery, abbreviation KCB, Kerala (state code 32). One warehouse, Store. GST 5% in the price: tick "Is this Tax included in Basic Rate?" on both tax rows of the POS tax template. POS Profile: update stock on, discount change off, rate change off, 3 payment modes. (A new site has Cash, Cheque, Credit Card, Wire Transfer and Bank Draft. He makes UPI and Card, and gives each one an account.) Joseph: a login with only what a cashier needs.
+**Checkpoint after M3:** 10 sale items, 9 ingredient items, 3 BOMs with the right quantities, units and output. The BOM cost is still 0, and the site says "Valuation Rate not found": a BOM takes the value of the stock, and there is none yet. That is fine. HSN for the ingredients: the site's list often has only the 8-digit code (flour 11010000, butter 04051000, cocoa 18050000). Tip: type the first 4 digits and pick.
 **M5 Opening on Thu 3 Dec:** bank 2,40,000; cash 6,000; deposit 1,50,000; equipment 3,10,000; Anitha's capital 7,06,000. Temporary Opening 0.
 **Fri 4 Dec:** supplies in (10,710 on credit), market 1,200 cash, one batch of each recipe (Stock Entry, Manufacture, from the BOM).
 **Checkpoint after M5:** 20 slices, 4 cakes, 15 packs in stock at the costs above. After "Update Cost" the three BOMs show 385, 510 and 693.
@@ -154,7 +154,7 @@ Drawer has 2,588. Perfect!"
 | Output Tax CGST, SGST | | 212 + 212 |
 | Capital, Anitha | | 7,06,000 |
 
-If the site uses Moving Average instead of FIFO, the cost of cookies differs a little. Ask him why.
+If the site uses Moving Average instead of FIFO, the cost of cookies differs a little. Ask him why. And if he enters Sunday's bake after Sunday's bills, cost of goods sold shows 1,590 for a while: the site corrects it to 1,537.50 in a job that runs every hour.
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Wed 9 Dec). Fathima:** "Your computer says 7.2 kg butter. My fridge has 6.9." Good: weigh again, ask about the staff's breakfast. Then a Stock Reconciliation to 6.9: Rs **157.50**. Count butter and cocoa weekly, not everything.
@@ -177,7 +177,7 @@ If the site uses Moving Average instead of FIFO, the cost of cookies differs a l
 | Documentation and handover | 10 | One-page open and close steps for the counter |
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch, 16.64.1; India Compliance develop branch).
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - The POS screen in v16 makes Sales Invoices by default. POS Settings can switch it to POS Invoice.
 - The POS closing form only picks up bills made on the POS screen. That is why the story days use a cash note.
 - In a POS Profile, rate change and discount change are off by default, and update stock is on.
@@ -186,4 +186,6 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch, 16.64.
 
 Critical failures (cap 60): GST charged on top of the card price, tax on supplies claimed back, Trial Balance not balanced.
 
-VERIFY: 5% without credit and SAC 996331 with a CA or the notification, GST rates on the supplier bill, delivery app GST, how the difference at POS closing reaches the books on your site, POS without internet.
+- The POS screen refuses a bill of today in a till session of another day ("outdated"), and a past date in a session of today. That is why the story days are normal Sales Invoices.
+
+VERIFY: SAC 996331 and the 5% without credit with a CA, GST rates on the supplier bill, delivery app GST, how the difference at POS closing reaches the books on your site, POS without internet.

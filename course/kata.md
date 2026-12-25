@@ -51,3 +51,11 @@ Report and form names were checked against the public source on 25 Dec 2026 (ERP
 | Q38 | "Can I get yesterday's data back?" | The site's backups on Frappe Cloud | Check the time of the last one first |
 | Q39 | "The print shows the wrong address." | The company's address and the letter head | Two places can hold it |
 | Q40 | "Work order can't start. Material not available." | BOM Stock Analysis | Need against stock for each part |
+| Q41 | "I typed a bill for last month. The rate comes up as zero." | Item Price of that item, "Valid From" | The price starts after the bill's date |
+| Q42 | "I made the credit note. The old bill still shows as unpaid." | The credit note, "Update Outstanding for Self", then Payment Reconciliation | The two are not joined yet |
+| Q43 | "Opening bills: it says 1 error and nothing else." | Error Log | The tool writes the reason there |
+| Q44 | "I corrected yesterday's stock entry. The stock value is still wrong." | Repost Item Valuation | The site corrects later entries in a job every hour |
+| Q45 | "The bill will not save. Transaction name must be 16 characters." | Document Naming Settings, the series of the invoice | GST allows 16 characters. `.FY.` is long, `.TFY.` is short |
+| Q46 | "Salary slips are ready, but Payroll Entry will not submit. Something with the account." | The account Payroll Payable, its account type | It must be Payable |
+| Q47 | "Our dollar customer: the bill says Overseas is disabled." | GST Settings | Overseas transactions are off on a new site |
+| Q48 | "The ticket target says 1 day, but it is due after three days." | The working hours in the SLA | Targets count working time: 1 day is 24 working hours |

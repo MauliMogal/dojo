@@ -279,6 +279,31 @@ def outdir():
     return out
 
 
+def _steady_save():
+    """Excel files with fixed times inside, so a rebuild with the same content gives the same file."""
+    import io
+    import zipfile
+    from openpyxl.workbook.workbook import Workbook
+    plain = Workbook.save
+
+    def save(self, filename):
+        buf = io.BytesIO()
+        plain(self, buf)
+        with zipfile.ZipFile(buf) as old, zipfile.ZipFile(filename, 'w', zipfile.ZIP_DEFLATED) as new:
+            for i in old.infolist():
+                data = old.read(i.filename)
+                if i.filename == 'docProps/core.xml':
+                    data = re.sub(rb'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', b'2026-12-25T00:00:00Z', data)
+                new.writestr(zipfile.ZipInfo(i.filename, (2026, 12, 25, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+    Workbook.save = save
+
+
+try:
+    _steady_save()
+except ImportError:  # no openpyxl: fine for cases without Excel files
+    pass
+
+
 def write_csv(path, rows):
     with open(path, 'w', newline='', encoding='utf-8') as f:
         csv.writer(f).writerows(rows)

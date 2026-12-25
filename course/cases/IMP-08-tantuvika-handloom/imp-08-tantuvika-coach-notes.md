@@ -8,7 +8,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
 1. **Yellow Belt: coach, don't show.** The first question for M3 is: "How many items will you have at the end?" Let him count on paper before he touches the site.
 2. If he plans 5 separate items per colour without templates, let him do one design that way. Then ask: "She adds a colour next month. What do you do?"
-3. For the story days he uses Sales Invoices with "Is POS" ticked. The POS screen is tested once in M4.
+3. For the story days he uses Sales Invoices with "Include Payment (POS)" ticked. The POS screen is tested once in M4.
 4. Trust his screen over these notes. Section 10 lists what was read in the source code and what was not.
 5. Save progress to `dojo-progress-imp-08.md` at the end of each sitting.
 
@@ -87,18 +87,18 @@ By piece (Shop / Store Room):
 Sarees: Indigo 3 / 4, Maroon 2 / 3, Mustard 2 / 2, Off White 1 / 3. Dupattas: Indigo 6 / 10, Maroon 5 / 8, Mustard 8 / 6, White 4 / 10. Potli bags 20 / 30.
 
 **HSN (practice values, VERIFY):** kurta 621142, shirt 620520, jacket 620432, saree 520852, dupatta 621410, potli bag 420222.
-**GST (practice values, VERIFY):** clothes up to Rs 2,500 a piece 5%, above that 18%. Sarees and dupattas are treated as 5% at any price here. Potli bags at 5% as handicraft: ask the CA.
+**GST:** clothes up to Rs 2,500 a piece 5%, above that 18%, since 22 Sep 2025 (told to Parliament by the Finance Ministry; checked on 25 Dec 2026). Sarees and dupattas are treated as 5% at any price here. Potli bags at 5% as handicraft: ask the CA.
 
 **Parties:** Tantuvika Handloom Boutique 08BMQPR4482K1Z5; Tanabana Weavers Collective LLP 23AAQFT6015C1ZE; Chhapakar Prints 08CLWPS3397D1ZA; Rangmala Haveli Hotels Pvt Ltd 08AAHCR9174B1Z7. Tanabana is in Madhya Pradesh: IGST. Chhapakar and the hotel are in Rajasthan.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Vasudha is in the shop. She stops twice to serve a customer. If Mauli asks "what makes two pieces different for you?", she lights up and gives H11.
 
-**M1 Site.** Tantuvika Handloom Boutique, abbreviation THB, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Address: 14 Ashok Marg, C-Scheme, Jaipur 302001, Rajasthan.
+**M1 Site.** Tantuvika Handloom Boutique, abbreviation THB, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Address: 14 Ashok Marg, C-Scheme, Jaipur 302001, Rajasthan. GSTIN 08BMQPR4482K1Z5. If he asks, the client sends both.
 
 **M2 People, places, tills.** Warehouses: Shop, Store Room, Fair. Payment modes: Cash, UPI (to HDFC Bank), Card (to an account like "Card Receivable", because the bank pays later and keeps a charge). Two POS profiles: Shop and Fair, each with its own warehouse and its own user. Kailash and Payal: no cost, no discount.
 
-**M3 Items and variants.** Two attributes: Size (S, M, L, XL) and Colour (Indigo, Maroon, Mustard, White, Off White), each value with a short code. Five templates. Kurta, shirt and jacket use both attributes. Saree and dupatta use Colour only. Potli Bag has no variants.
+**M3 Items and variants.** Size and Colour are already there on a new site, with their own values (Small, Medium...). He changes them, he doesn't make second ones. Two attributes: Size (S, M, L, XL) and Colour (Indigo, Maroon, Mustard, White, Off White), each value with a short code. Five templates. Kurta, shirt and jacket use both attributes. Saree and dupatta use Colour only. Potli Bag has no variants.
 **Curveball 1 (during M3), Vasudha.** See section 6.
 The jacket needs two GST rows on the item: 5% with a maximum net rate of 2,500, and 18% from 2,500.01 with a very high maximum. If he sets only 18%, don't warn him: Curveball 2 will.
 
@@ -156,7 +156,7 @@ The jacket needs two GST rows on the item: 5% with a maximum net rate of 2,500, 
 **Wed 9 Dec. Kailash:**
 "1. Monday's lady came back with the kurta. She wants L in the same colour. She has the bill.
 2. 2 shirts, white, L. Cash."
-(A return against Monday's bill and a new bill, or one bill with both lines. Money: zero.)
+(A return against Monday's bill and a new bill. Money: zero. One bill with a minus line and a plus line is refused: "quantity must be positive number".)
 
 **Thu 10 Dec. Vasudha:**
 "1. Payal takes these to the fair from the store room: dupattas 8 Indigo, 6 Maroon, 6 Mustard, 6 White. 20 potli bags. Sarees 3 Indigo, 2 Off White.
@@ -266,7 +266,7 @@ Plus Wednesday's exchange: 1,890 back and 1,890 out.
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, jackets on sale billed at 18% and not corrected, IGST missed on the Delhi bill.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India Compliance 16.13.0). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - A variant's code is the template's code plus the short codes of its values. HSN and GST rows are copied from the template unless Item Variant Settings say otherwise.
 - The GST rows on an item have a minimum and a maximum net rate. A row with a maximum is used only inside its range. A row without a maximum applies at any price, but a matching range wins. When the rate on a bill changes, the site updates the GST template and shows a message.
 - An Item Price can't be made for a template. A pricing rule on the template does cover its variants.
@@ -274,4 +274,7 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch; India 
 - The POS screen makes Sales Invoices by default in v16.
 - Six-digit HSN codes above are in the list that India Compliance installs.
 
-VERIFY: the Rs 2,500 limit and all GST rates with a CA, POS without internet, label printing on their printer.
+- The pricing rule on the jacket template worked on its variants, and the GST row changed to 5% by itself: 4,640 + 232.
+- A Sales Invoice with "Include Payment (POS)" and a past date works without an open till session. A bill on the POS screen does not.
+
+VERIFY: GST on sarees, dupattas and potli bags with a CA, POS without internet, label printing on their printer.

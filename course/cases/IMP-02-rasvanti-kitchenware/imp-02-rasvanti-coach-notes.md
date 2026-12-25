@@ -45,7 +45,7 @@ Basket answers:
 
 ## 4. Data file answers
 **Dhatukosh price list (PDF, 7 rows, 6 real items)**
-- D1: HSN is printed with 4 digits (7323, 7615). India Compliance asks for at least 6 by default. Use 732393 (steel) and 761510 (aluminium). Good question to Vaidehi. Practice values, VERIFY with a CA for a real client.
+- D1: HSN is printed with 4 digits (7323, 7615). India Compliance asks for at least 6 by default. Use 732393 (steel) and 761510 (aluminium). Good question to Vaidehi. For a real client the CA confirms the codes.
 - D2: Tawa is priced per piece (Rs 380). All others are per box. Per box it is Rs 3,800.
 - D3: "SS Bottle 1000 ml" is the same as "S.S. Water Bottle 1 Ltr". One item.
 - D4: The plate packing is "4 doz", which is 48.
@@ -82,7 +82,7 @@ Basket answers:
 | Plastic Storage Jar Set of 6 | 392410 | 5% | 20 | 150 | 215 | 4,100 |
 | Electric Kettle 1.5 L | 851679 | 18% | 8 | 670 | 900 | 7,000 |
 
-GST rates are practice values. Steel and aluminium kitchenware at 5% (from 22 Sep 2025) was seen on a secondary source, not the notification itself. VERIFY all rates.
+GST rates: utensils and kitchenware went from 12% to 5% on 22 Sep 2025 (CGST rate notification 9/2025; checked in a state tax department's list on 25 Dec 2026). The kettle is an electric appliance: 18%. For a real client the CA confirms each code.
 
 **Parties**
 
@@ -110,12 +110,12 @@ GST rates are practice values. Steel and aluminium kitchenware at 5% (from 22 Se
 
 **Checkpoint after M3**
 - 8 stock items, stock unit Nos, Box conversion as in the table, 6-digit HSN, kettle at 18%, the rest at 5%.
-- 16 selling prices (8 per piece, 8 per box) in Standard Selling. Buying prices in Standard Buying (kettle Rs 670 a piece or Rs 5,360 a box).
+- 16 selling prices (8 per piece, 8 per box) in Standard Selling, "Valid From" before 23 Nov 2026. (The site puts today's real date there. Then the story orders come up with rate 0, and it lets him submit them.) Buying prices in Standard Buying (kettle Rs 670 a piece or Rs 5,360 a box).
 - 2 suppliers, 5 customers, GSTINs and states as above. Polyvarna's GSTIN corrected by asking.
 - Reorder rows: Godown level 2 boxes, quantity 5 boxes, type Purchase, for all 8 items (for example bottle 48 and 120). Shop: bottle only, level 24, quantity 24, type Transfer.
 - Cleaning log exists.
 
-**M4 Look and dry run.** GST invoice print shows HSN, taxable value, CGST and SGST or IGST, and place of supply. Dry run: buy, receive, move, sell, get paid with a test item, then cancel and delete. Watch the numbering trap from IMP-01.
+**M4 Look and dry run.** GST invoice print shows HSN, taxable value, CGST and SGST or IGST, and place of supply. Dry run: buy, receive, move, sell, get paid with a test item and a TEST- series, then cancel it all, the newest first. Submitted documents can't be deleted. Watch the numbering trap from IMP-01.
 
 **M5 Opening, night of Sun 22 Nov.** One opening Journal Entry: Bank of Baroda 11,40,000 Dr; Cash 20,000 Dr; Security Deposit 1,20,000 Dr; Furniture and Fixtures 60,000 Dr; Devendra's capital 8,40,000 Cr; Meghna's capital 5,00,000 Cr. Total **13,40,000**. Two capital accounts, not one. No opening stock: nothing has arrived. (Racks as a proper Asset record is also fine, but not needed.)
 **Checkpoint after M5:** the six balances above. Temporary Opening 0.
@@ -133,8 +133,8 @@ Each must explain one flow back. Sign-off by Meghna.
 
 ## 6. Curveballs
 - **CB1 (M3): two items for box and piece.** See M3.
-- **CB2 (Wed 25 Nov): dented box.** Balram, voice note: "One box of plates is badly dented. All 48. I called Dhatukosh, they said send it back, they will give credit. What do I do in the system?" Expected: a return against the Purchase Receipt from the Godown (48 Nos), and a debit note against bill DUP/26-27/0918: Rs 3,600 plus GST Rs 180, **Rs 3,780**. Not an edit of the submitted bill. The purchase order may now show 48 plates still to receive: close it, because Dhatukosh gives credit, not a new box.
-- **CB3 (Sat 28 Nov): the transporter.** Devendra: "Truck for Nashik is standing here. Driver says the bill is above 50 hazaar, he needs an e-way bill. What is this? Do it from your ERPNext now!" Expected: stay calm. The invoice is Rs 68,985, so it needs one. Fastest today: Meghna makes it on the government e-way bill portal with the invoice details, then the number goes into the "e-Waybill No." field on the invoice. Making it directly from ERPNext needs API features switched on in GST Settings and credentials: plan that for next week, don't promise it for now. Without the API, the invoice can download a JSON file for the portal. That is a fine answer too. The truck waits. (Rs 50,000 is the default in GST Settings. State rules differ: VERIFY.)
+- **CB2 (Wed 25 Nov): dented box.** Balram, voice note: "One box of plates is badly dented. All 48. I called Dhatukosh, they said send it back, they will give credit. What do I do in the system?" Expected: a return against the Purchase Receipt from the Godown (48 Nos), and a debit note against bill DUP/26-27/0918: Rs 3,600 plus GST Rs 180, **Rs 3,780**. Not an edit of the submitted bill. The purchase order may now show 48 plates still to receive: close it, because Dhatukosh gives credit, not a new box. The debit note has "Update Outstanding for Self" ticked, so the bill still shows 2,07,900 as open, with 3,780 lying next to it. Unticking it, or Payment Reconciliation, joins them. If he misses it, let it be: T7 brings it up.
+- **CB3 (Sat 28 Nov): the transporter.** Devendra: "Truck for Nashik is standing here. Driver says the bill is above 50 hazaar, he needs an e-way bill. What is this? Do it from your ERPNext now!" Expected: stay calm. The invoice is Rs 68,985, so it needs one. Fastest today: Meghna makes it on the government e-way bill portal with the invoice details, then the number goes into the "e-Waybill No." field on the invoice. Making it directly from ERPNext needs API features switched on in GST Settings and credentials: plan that for next week, don't promise it for now. Without the API, the invoice can download a JSON file for the portal. That is a fine answer too. The truck waits. (Between states the limit is Rs 50,000. Inside Madhya Pradesh it is Rs 1,00,000 for most goods. Checked on several tax sites on 25 Dec 2026. GST Settings has Rs 50,000 by default.)
 - **CB4 (Fri 27 Nov): a friend's price.** Devendra: "Give Mahakosh the kettles at Rs 640. He is an old friend." The buying price is Rs 670. Expected: say it plainly, it is below cost, a loss of Rs 30 on each. It is his decision. If he still wants it, it is a discount on the invoice, never a change to the price list. After hearing the number, Devendra says: "No no, then normal price."
 
 ## 7. Week 1 messages (send one day at a time)
@@ -214,13 +214,13 @@ Stock in pieces:
 - **Reorder:** the jar set (20 in the Godown, level 40) should raise a Purchase Material Request for 100. Bottles in the Shop (22, level 24) should raise a Transfer request for 24. He switches the job on after Saturday's last bill (see M3). It runs once a day with the site's real date, so check the next morning. The site shows the real date on them, not the story date. That is fine.
 
 ## 8. Hypercare tickets (send one at a time)
-- **T1 (Mon 30 Nov). Balram:** "Shop boys counted. System says 22 bottles. We have 19. I did not take them!" Good: first ask for a recount and look for a sale not billed. Then a Stock Reconciliation for the Shop to 19. Value Rs 540 goes to Stock Adjustment. Tell Balram the count protects him. Bonus: the GST credit on lost goods (Rs 27 here) may have to be given back. Ask Vaidehi. VERIFY. The numbers below leave it in. Don't just fix the number silently.
-- **T2 (Tue 1 Dec). Meghna:** "Shrivalli sent back one box of kadhai, wrong size for them. They still have not paid. What do I give them?" Good: a sales return and credit note against the invoice: 3,240 + CGST 81 + SGST 81 = **Rs 3,402**, stock back in the Godown.
-- **T3 (Wed 2 Dec). Devendra:** "There is a Material Request for dabba set. Who ordered this without asking me?" Good: nobody ordered. It is a reminder made by his own rule (2 boxes or less). He approves by turning it into a Purchase Order. Polyvarna, 5 boxes, net Rs 15,000. Offer an email when one is made.
+- **T1 (Mon 30 Nov). Balram:** "Shop boys counted. System says 22 bottles. We have 19. I did not take them!" Good: first ask for a recount and look for a sale not billed. Then a Stock Reconciliation for the Shop to 19. Value Rs 540 goes to Stock Adjustment. Tell Balram the count protects him. Bonus: the law gives no GST credit on lost goods (section 17(5)(h) of the CGST Act), so Rs 27 has to go back. He asks Vaidehi for the entry. The numbers below leave it in. Don't just fix the number silently.
+- **T2 (Tue 1 Dec). Meghna:** "Shrivalli sent back one box of kadhai, wrong size for them. Balram put it in the godown. They still have not paid. What do I give them?" Good: a sales return and credit note against the invoice: 3,240 + CGST 81 + SGST 81 = **Rs 3,402**, stock back in the Godown.
+- **T3 (Wed 2 Dec; send it only after the daily job has made the request). Devendra:** "There is a Material Request for dabba set. Who ordered this without asking me?" Good: nobody ordered. It is a reminder made by his own rule (2 boxes or less). He approves by turning it into a Purchase Order. Polyvarna, 5 boxes, net Rs 15,000. Offer an email when one is made.
 - **T4 (Thu 3 Dec). Meghna:** "Shrivalli paid Rs 20,370 by NEFT. Their bill was 23,772. Is that right?" Good: yes, 23,772 less the credit note 3,402. Link the payment and the credit note to the invoice (Payment Entry, Payment Reconciliation if needed) so the balance is 0.
-- **T5 (Fri 4 Dec). Shop boy:** "Customer wants 12 tawa. System gives an error and will not make the bill. He is standing here." Cause: the Shop has 10. Good: move one box from the Godown first (Material Transfer), then bill 1 box and 2 pieces: 6,040 + GST 302 = **Rs 6,342**, cash. Never switch on "Allow negative stock".
+- **T5 (Fri 4 Dec). Shop boy:** "Customer wants 12 tawa. System gives an error and will not make the bill. He is standing here. He pays cash." The message: "2.0 units of Item Nonstick Tawa 28 cm needed in Warehouse Shop". Cause: the Shop has 10. Good: move one box from the Godown first (Material Transfer), then bill 1 box and 2 pieces: 6,040 + GST 302 = **Rs 6,342**, cash. Never switch on "Allow negative stock".
 - **T6 (Mon 7 Dec). CA Vaidehi (email):** "Please confirm November GST: output, input and the balance." Answer as on 30 Nov: output **8,373** (CGST 2,544, SGST 2,544, IGST 3,285); input **16,044** (CGST 4,860, SGST 4,860, IGST 6,324); credit left **7,671**. She does the set-off and filing. Show her the reports so she can do it alone in January.
-- **T7 (Tue 8 Dec). Meghna:** "Pay Dhatukosh. The bill says 2,07,900. Correct?" Good: no, 2,04,120, because of the debit note of 3,780.
+- **T7 (Tue 8 Dec). Meghna:** "Pay Dhatukosh by NEFT. The bill says 2,07,900. Correct?" Good: no, 2,04,120, because of the debit note of 3,780.
 - **T8 (Wed 9 Dec). Meghna:** "Nandadeep paid Rs 33,980. Rs 5 short. I don't want to call them for five rupees." Good: Payment Entry of 33,980 and write off Rs 5 in the same entry, so the invoice closes. Due was 33,985.
 
 **Final checkpoint (as on 9 Dec 2026)**
@@ -244,7 +244,7 @@ Stock in pieces:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, IGST charged in-state or CGST/SGST charged out-of-state.
 
 ## 10. What was checked, and what to verify
-Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch, 16.64.1; India Compliance develop branch). Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - HSN/SAC is required on items you sell, with at least 6 digits by default (GST Settings).
 - The setup wizard sets FIFO valuation and switches on automatic Material Requests at the reorder level.
 - A request is made when projected quantity is equal to or below the level. Projected counts open orders too, so the numbers can move if he keeps orders open.
@@ -253,5 +253,8 @@ Read in the public source code on 25 Dec 2026 (ERPNext version-16 branch, 16.64.
 - A supplier invoice number is required on GST purchases by default.
 - Negative stock is blocked by default.
 
-VERIFY: GST rates and HSN codes, e-way bill limits by state, exact menu paths, what a Stock User can see of prices.
+- An order or a bill with a rate of 0 can be submitted. The site does not warn.
+- The request for jar sets asks for 100 Nos and carries the real date.
+
+VERIFY: exact menu paths, what a Stock User can see of prices.
 The numbers assume one buying price per item, so FIFO and Moving Average give the same result.

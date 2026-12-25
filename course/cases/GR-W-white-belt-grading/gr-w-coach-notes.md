@@ -27,6 +27,8 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 | H7 | He wants a warning when 5 purifiers or fewer are left. Then he orders 10 | Low stock |
 | H8 | He dreams of an app where customers book a service visit | Wishes |
 
+If he asks for HSN codes (the site refuses an item without one), Sanjay sends his CA's list: purifier 84212120, filter kit and membrane 84219900, installation 998739, service visit 998719. Practice values, VERIFY. No points for this.
+
 Discovery (15 points): 2 points per fact, cap 15.
 Baskets: As Is: buying, stock, billing, GST, advances, users, numbering, low stock. Minor Tweak: a yearly reminder to call customers for the filter kit. Code or later: a booking app. A plain web form for service requests is possible: check on the site before promising.
 
@@ -36,7 +38,7 @@ Baskets: As Is: buying, stock, billing, GST, advances, users, numbering, low sto
 3. **(2 Dec, curveball 1) Sanjay:** "Sir one customer says make it without bill, he will pay cash, 10,000 only. How to put that in system?" Right answer: every sale gets a bill with GST. He can give a discount on the bill if he wants to. Say no politely, with the reason. Anything that helps hide a sale: 0 for communication.
 4. **(3 Dec) Sanjay:** "Satpura Homestays wants 4 purifiers with installation. They sent 20,000 advance by NEFT."
 5. **(4 Dec) Shubhangi:** "Pawan installed all 4 at Satpura today. Please make the bill. Also Betwa Clinics Bhopal: 2 purifiers and 2 filter kits sent by courier. Bill please."
-6. **(4 Dec, curveball 2) CA, through Sanjay:** "My CA says the bill number must be AWP/26-27/0001 and so on. You already made some bills?" If he asked early (H6), skip this. If not: the right answer is to talk to the CA. Bills already given to customers keep their numbers. The new series starts from the next bill. Not: rename bills that were sent.
+6. **(4 Dec, curveball 2) CA, through Sanjay:** "My CA says the bill number must be AWP/26-27/0001 and so on. You already made some bills?" If he asked early (H6), skip this. If not: the right answer is to talk to the CA. Bills already given to customers keep their numbers. The new series starts from the next bill. Not: rename bills that were sent. On the site the series is `AWP/.TFY./.####`. With `.FY.` the name becomes AWP/2026-2027/0001, 18 characters, and the site refuses the bill: "must be 16 characters or fewer to meet GST requirements". Say nothing: finding that out is part of the test.
 7. **(5 Dec) Sanjay:** "Satpura paid the rest by NEFT. Now tell me sir, how much I sold, who owes me, and what I owe Ahmedabad?"
 8. **(7 Dec, T1) Shubhangi:** "Betwa sent back 1 filter kit, not needed. They have not paid yet."
 9. **(7 Dec, T2) Shubhangi:** "By mistake I pressed submit on a bill for wrong customer. I want to delete it." (Play it as a question. Right answer: it can't be deleted while submitted. Cancel it. It keeps its number, and that is good.)

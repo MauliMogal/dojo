@@ -17,6 +17,7 @@ A case is a folder in `course/cases/`: client pack, coach notes, build script an
 
 - Every expected number comes from the build script. It uses `scripts/caselib.py`, and fails if a computed number is missing from the coach notes.
 - After a change, run the case's own script, then `scripts/build.py`.
+- Before a case counts as done, enter it on an empty test site from the first item to the last ticket. Put what surprised you in `skill/dojo/references/site-facts.md`.
 - New names only. Check the company name on the web first. **Never use a real customer's name, files or numbers.**
 
 ## Add a ticket

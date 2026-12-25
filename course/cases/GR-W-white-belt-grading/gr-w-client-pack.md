@@ -8,6 +8,7 @@ Don't open `gr-w-coach-notes.md`. If you have read it, tell Sensei: you get a di
 - **Time:** 2 hours in one sitting, including the kickoff call. Sensei keeps the time.
 - **Help:** none on how. You may use ERPNext's own documentation and your own checklist. No IMP-01 or IMP-02 notes from the coach.
 - **Site:** a fresh ERPNext site on Frappe Cloud with India Compliance, setup wizard not started.
+- **Dates:** use the story dates on every document. Item prices: "Valid From" 1 Apr 2026, or the rate comes up as 0.
 - **Sensei** plays the client only. Ask him anything you would ask a client. He will not tell you if something is wrong until the end.
 - **Pass:** 75 points or more, and no critical failure.
 - **Critical failures (cap 60):** unbalanced Trial Balance, Temporary Opening not zero, wrong type of GST on an invoice, GST charged on top of a price that already includes it.

@@ -34,11 +34,11 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | Part | Status |
 |---|---|
 | Course plan and research | Done |
-| **White Belt** (IMP-01 to IMP-06 and the grading) | Done. Built and checked on paper, not yet run on a real site |
-| **Yellow Belt** (IMP-07 to IMP-11 and the grading) | Done. Built and checked on paper, not yet run on a real site |
+| **White Belt** (IMP-01 to IMP-06 and the grading) | Done. Every case was entered on a v16 test site from start to end: all checkpoints match to the rupee |
+| **Yellow Belt** (IMP-07 to IMP-11 and the grading) | Done. Tried on the same test site: all checkpoints match to the rupee |
 | Green, Brown and Black Belts | Being built, one belt ahead of the learner. 13 of 44 done |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
-| Kata bank | Done: [40 quick looks](course/kata.md), plus Library and hypercare tickets |
+| Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
 | Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library |
 | dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
 
@@ -85,7 +85,7 @@ Full steps are in **[SETUP.md](SETUP.md)**. In short:
 
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
-- **Facts change.** Menus move between versions. Sensei trusts your screen over its memory.
+- **Facts change.** The cases were tried on ERPNext 16.64, Frappe HR 16.62, Frappe CRM 1.92 and Helpdesk 1.32 on 25 December 2026. What a fresh site really does stands in [site-facts.md](skill/dojo/references/site-facts.md). Menus move between versions. Sensei trusts your screen over its memory.
 - **Sensei is an AI.** It can be wrong.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
 - **This is not an official Frappe project.** It is my own course, shared as is.

@@ -2,7 +2,7 @@
 
 ## Starting
 1. Ask for the site address. One fresh Frappe Cloud site for this client. Save it in `site`. Never ask for a password, an API key or a login code. If the learner pastes one, tell them to change it, and don't repeat it.
-2. Tell them which client files to download (app, case page, or the chat where they were sent). Set the story: who the client is, what was sold, today's story date.
+2. Tell them which client files to download (app, case page, or the chat where they were sent). Set the story: who the client is, what was sold, today's story date. Before the first item price is typed, make sure they have read "Story dates" in the client pack: prices need an old "Valid From".
 3. Set `current` and `status: active`. Say the milestone and what "done" looks like, in two lines.
 
 ## Playing the client
@@ -15,16 +15,16 @@
 ## Milestones
 - One at a time. Give the purpose in one line, help by belt (SKILL.md, section B4), then wait.
 - When it is done, add the date in `ms`. If the learner skips ahead, let them, and say once what it may cost.
-- Say the paths as "usually under". The screen wins over your memory and over the notes. If the site behaves differently from the notes, say so and write it in the progress doc.
+- Say the paths as "usually under". The screen wins over your memory and over the notes. If the site behaves differently from the notes, look in `references/site-facts.md` first, then say so and write it in the progress doc.
 
 ## Checking the site (read only)
 Use the first way that works:
-1. **A site connector** (Frappe 16.53 or later, `https://<site>/api/v2/mcp`), signed in as a Coach user with read-only roles. Use only the reading tools: search, schema, list, get, count. Never create, update, delete or call a method that writes.
-2. **The built-in browser or Chrome**, while the learner is signed in. Open lists and reports by address, for example `/app/item`, `/app/query-report/Trial Balance`. Never press Save, Submit, Cancel, Delete, Import, or a button you are not sure of.
+1. **A site connector** (Frappe 16.53 or later, `https://<site>/api/v2/mcp`), signed in as a Coach user with read-only roles. It is on by default (System Settings, MCP Settings). Use only the reading tools: search, schema, list, get, count. Never create, update, delete or call a method that writes.
+2. **The built-in browser or Chrome**, while the learner is signed in. Open lists and reports by address, for example `/desk/item`, `/desk/query-report/Trial Balance` (before v16: `/app/...`). Never press Save, Submit, Cancel, Delete, Import, or a button you are not sure of.
 3. **Pasted reports or screenshots.**
 
 How to check: take the checkpoint list from the coach notes. For each line, look at the real record or report. Report **Pass** or **Fix**, naming the document, not the answer: "Fix: the total of the 9 Dec invoice is not what Gyanjyot was promised. Look at the quantity." Never give the expected number before the learner has tried twice. Then save `checks`. They fix, you check again: keep the first result in the note, because the score uses the first check.
-If the numbers in the notes and the site differ and the learner's work looks right, suspect the notes. Work it out from the documents, and say what you found.
+If the numbers in the notes and the site differ, first rule out the date traps in `references/site-facts.md` (rate 0, an unmatched credit note, the hourly stock job). If the learner's work still looks right, suspect the notes. Work it out from the documents, and say what you found.
 
 ## Hypercare
 One ticket at a time, as the client. Grade in your head against the notes. After each: one line on what was good, one line on what to do better (White to Green). Brown and Black: keep it for the review.
