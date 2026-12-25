@@ -256,6 +256,13 @@ Tried on CRM 16.1 (November 2026, the time of 16.60) and on 16.10 (December). Sa
 - **A promise on answers (SLA):** a new site has none. The clock starts when the record is made on the site, and for an old record at its next save. Keep imported ones out with a condition on a tick of your own.
 - The team's logins stand among the contacts. Deleted, they come back when the login is saved.
 - WhatsApp: since December 2026 with Frappe's own app WhatsApp, before that with a community app. Both need a business account at Meta.
+- **CRM beside ERPNext on one site.** Two switches: in the CRM (Settings, ERPNext) and in ERPNext (CRM Settings, "Enable Frappe CRM Data Synchronization"). Only the first one on, and a deal can't be Won: "Frappe CRM data synchronization is not enabled on ERPNext...".
+  - The switch gives the role Sales User the right to create and delete **items** in ERPNext. Take the ticks off and leave the line with Read: a deleted line comes back at the next save.
+  - All items become products in the CRM, with the price 0: it takes "Standard Selling Rate" of the item, not the price list. New products are made in ERPNext ("ERPNext integration is active. Create an Item in ERPNext..."). Disabling a product disables the item.
+  - A won deal, or an order from the CRM's quotation, makes the customer in ERPNext. The exact name decides if it is a new one. A new one has no group, no tax number, no address. Merging two customers in ERPNext leaves the old name on the deal.
+  - A quotation made from a deal has no tax and the company's own state as place of supply. After an address of another state: "Cannot charge IGST for intra-state supplies" until Place of Supply is right.
+  - An order in ERPNext doesn't move the deal to Won. Newer: a switch for it.
+- **A form for the website:** Settings, Forms. Source is "Web Form". The field is Phone, not Mobile No. The areas need "Grant Access". An assignment rule runs once: if the area changes later, the person stays.
 
 ## Helpdesk
 Tried on Helpdesk 16.2 (November 2026, the time of 16.60) and on 16.4 (December). Same on both, unless it says "newer".
@@ -270,4 +277,10 @@ Tried on Helpdesk 16.2 (November 2026, the time of 16.60) and on 16.4 (December)
 - A status with the category Paused stops the clock. "% SLA Fulfilled" on the board counts only solved tickets.
 - Merging tickets of two companies gives no warning. Each would see the other's messages.
 - **An article for everybody has two locks:** its own access (Public) and Settings, Knowledge Base, "Make knowledge base public".
+- **"Replied" stops the clock for the repair too.** The first answer counts with a written reply, or with the status Replied. After a reply the ticket can stay Open, and the clock runs on.
+- **A ticket that an agent writes for a caller** carries the agent as "Raised By (Email)". The caller doesn't see it on the customer page, and the reply goes to the agent. Put "Raised By (Email)" into the template (Agents). The first save ignores it: fill it in after "Create ticket".
+- **Different promises for different customers:** a field on HD Customer, a field on HD Ticket with "Fetch From" `customer.<field>`, and the SLA condition on the ticket's field. With "Fetch on Save if Empty" the ticket keeps the contract of its first day. Around the clock: 0:00 to 23:59 and a holiday list of its own, an empty one. A promise without a repair time shows "Resolution: Overdue" from the first minute: write a long time instead.
+- **Who belongs to a customer:** the list Contacts on the customer's page in Helpdesk. Only then a mail from this person gets the customer, the contract and the promise. "Is Manager" there: sees all tickets of the customer. Others see their own.
+- A ticket without a team goes to nobody, because the ready rule "Support Rotation" is off and has no people. A person's status "Unavailable" keeps a rule from giving him tickets, unless he is the only one.
+- **Helpdesk beside ERPNext on one site:** Desk, ERPNext HD Settings, Enabled. New customers come over by themselves, old ones with "Sync Customers", people linked in ERPNext don't. **A customer deleted in Helpdesk is deleted in ERPNext too**, if no document hangs on it. Back: Deleted Documents, the Customer first. A Link field to an ERPNext list (Serial No) needs a right to read for the role Agent.
 - WhatsApp: newer versions (16.4) have it built in, with Frappe's own app WhatsApp. 16.2 has not.

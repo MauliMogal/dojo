@@ -1,0 +1,174 @@
+Serial No,Item Code,Item Name,Customer
+D1-25-0101,DEFI-D1,Defibrillator D1,Chittirai Hospital
+A3-20-0102,ANAE-A3,Anaesthesia workstation A3,Chittirai Hospital
+P2-22-0103,PUMP-P2,Syringe pump P2,Chittirai Hospital
+V7-24-0104,VENT-V7,Ventilator V7,Chittirai Hospital
+D1-20-0105,DEFI-D1,Defibrillator D1,Chittirai Hospital
+D1-19-0106,DEFI-D1,Defibrillator D1,Chittirai Hospital
+V7-20-0107,VENT-V7,Ventilator V7,Chittirai Hospital
+M12-23-0108,MON-M12,Patient monitor M12,Chittirai Hospital
+A3-19-0109,ANAE-A3,Anaesthesia workstation A3,Poonguzhal Medical Centre
+A3-26-0110,ANAE-A3,Anaesthesia workstation A3,Poonguzhal Medical Centre
+P2-24-0111,PUMP-P2,Syringe pump P2,Poonguzhal Medical Centre
+V7-19-0112,VENT-V7,Ventilator V7,Arivukodi Nursing Home
+A3-21-0113,ANAE-A3,Anaesthesia workstation A3,Arivukodi Nursing Home
+A3-26-0114,ANAE-A3,Anaesthesia workstation A3,Arivukodi Nursing Home
+M12-19-0115,MON-M12,Patient monitor M12,Arivukodi Nursing Home
+V7-19-0116,VENT-V7,Ventilator V7,Vaigaimalar Hospital
+V7-20-0117,VENT-V7,Ventilator V7,Vaigaimalar Hospital
+P2-20-0118,PUMP-P2,Syringe pump P2,Vaigaimalar Hospital
+A3-20-0119,ANAE-A3,Anaesthesia workstation A3,Kavinmozhi Hospital
+P2-24-0120,PUMP-P2,Syringe pump P2,Kavinmozhi Hospital
+V7-21-0121,VENT-V7,Ventilator V7,Kavinmozhi Hospital
+V7-23-0122,VENT-V7,Ventilator V7,Kavinmozhi Hospital
+D1-20-0123,DEFI-D1,Defibrillator D1,Kavinmozhi Hospital
+M12-24-0124,MON-M12,Patient monitor M12,Kavinmozhi Hospital
+P2-22-0125,PUMP-P2,Syringe pump P2,Kavinmozhi Hospital
+M12-23-0126,MON-M12,Patient monitor M12,Selvamani Medical Centre
+P2-22-0127,PUMP-P2,Syringe pump P2,Selvamani Medical Centre
+P2-26-0128,PUMP-P2,Syringe pump P2,Selvamani Medical Centre
+V7-26-0129,VENT-V7,Ventilator V7,Selvamani Medical Centre
+P2-19-0130,PUMP-P2,Syringe pump P2,Selvamani Medical Centre
+V7-21-0131,VENT-V7,Ventilator V7,Selvamani Medical Centre
+M12-25-0132,MON-M12,Patient monitor M12,Selvamani Medical Centre
+V7-22-0133,VENT-V7,Ventilator V7,Selvamani Medical Centre
+A3-25-0134,ANAE-A3,Anaesthesia workstation A3,Kavinmozhi Nursing Home
+A3-26-0135,ANAE-A3,Anaesthesia workstation A3,Kavinmozhi Nursing Home
+D1-26-0136,DEFI-D1,Defibrillator D1,Kavinmozhi Nursing Home
+V7-20-0137,VENT-V7,Ventilator V7,Oviyaselvi Medical Centre
+V7-19-0138,VENT-V7,Ventilator V7,Oviyaselvi Medical Centre
+M12-19-0139,MON-M12,Patient monitor M12,Oviyaselvi Medical Centre
+V7-22-0140,VENT-V7,Ventilator V7,Oviyaselvi Medical Centre
+P2-21-0141,PUMP-P2,Syringe pump P2,Tamilarasi Hospital
+M12-24-0142,MON-M12,Patient monitor M12,Tamilarasi Hospital
+D1-23-0143,DEFI-D1,Defibrillator D1,Tamilarasi Hospital
+M12-20-0144,MON-M12,Patient monitor M12,Tamilarasi Hospital
+V7-25-0145,VENT-V7,Ventilator V7,Tamilarasi Hospital
+V7-21-0146,VENT-V7,Ventilator V7,Tamilarasi Hospital
+V7-22-0147,VENT-V7,Ventilator V7,Tamilarasi Hospital
+A3-24-0148,ANAE-A3,Anaesthesia workstation A3,Nilavarasi Nursing Home
+M12-21-0149,MON-M12,Patient monitor M12,Nilavarasi Nursing Home
+V7-26-0150,VENT-V7,Ventilator V7,Nilavarasi Nursing Home
+D1-25-0151,DEFI-D1,Defibrillator D1,Nilavarasi Nursing Home
+M12-21-0152,MON-M12,Patient monitor M12,Nilavarasi Nursing Home
+V7-24-0153,VENT-V7,Ventilator V7,Nilavarasi Nursing Home
+A3-26-0154,ANAE-A3,Anaesthesia workstation A3,Nilavarasi Nursing Home
+P2-19-0155,PUMP-P2,Syringe pump P2,Nilavarasi Nursing Home
+A3-25-0156,ANAE-A3,Anaesthesia workstation A3,Tamilarasi Medical Centre
+M12-21-0157,MON-M12,Patient monitor M12,Tamilarasi Medical Centre
+V7-21-0158,VENT-V7,Ventilator V7,Tamilarasi Medical Centre
+M12-25-0159,MON-M12,Patient monitor M12,Jeevamalar Hospital
+M12-19-0160,MON-M12,Patient monitor M12,Jeevamalar Hospital
+M12-25-0161,MON-M12,Patient monitor M12,Jeevamalar Hospital
+M12-23-0162,MON-M12,Patient monitor M12,Amudhavalli Hospital
+V7-25-0163,VENT-V7,Ventilator V7,Amudhavalli Hospital
+P2-24-0164,PUMP-P2,Syringe pump P2,Amudhavalli Hospital
+M12-23-0165,MON-M12,Patient monitor M12,Amudhavalli Hospital
+P2-25-0166,PUMP-P2,Syringe pump P2,Amudhavalli Hospital
+A3-20-0167,ANAE-A3,Anaesthesia workstation A3,Amudhavalli Hospital
+M12-22-0168,MON-M12,Patient monitor M12,Amudhavalli Hospital
+D1-26-0169,DEFI-D1,Defibrillator D1,Tamilarasi Nursing Home
+D1-20-0170,DEFI-D1,Defibrillator D1,Tamilarasi Nursing Home
+A3-21-0171,ANAE-A3,Anaesthesia workstation A3,Tamilarasi Nursing Home
+M12-23-0172,MON-M12,Patient monitor M12,Ilavenil Hospital
+M12-21-0173,MON-M12,Patient monitor M12,Ilavenil Hospital
+V7-26-0174,VENT-V7,Ventilator V7,Ilavenil Hospital
+V7-19-0175,VENT-V7,Ventilator V7,Ilavenil Hospital
+M12-20-0176,MON-M12,Patient monitor M12,Ilavenil Hospital
+P2-19-0177,PUMP-P2,Syringe pump P2,Ilavenil Hospital
+A3-24-0178,ANAE-A3,Anaesthesia workstation A3,Ilavenil Hospital
+V7-20-0179,VENT-V7,Ventilator V7,Kuzhalvai Medical Centre
+M12-23-0180,MON-M12,Patient monitor M12,Kuzhalvai Medical Centre
+M12-22-0181,MON-M12,Patient monitor M12,Kuzhalvai Medical Centre
+P2-24-0182,PUMP-P2,Syringe pump P2,Kuzhalvai Medical Centre
+M12-22-0183,MON-M12,Patient monitor M12,Kuzhalvai Hospital
+M12-25-0184,MON-M12,Patient monitor M12,Kuzhalvai Hospital
+D1-26-0185,DEFI-D1,Defibrillator D1,Kuzhalvai Hospital
+P2-24-0186,PUMP-P2,Syringe pump P2,Manimekhala Medical Centre
+V7-26-0187,VENT-V7,Ventilator V7,Manimekhala Medical Centre
+V7-22-0188,VENT-V7,Ventilator V7,Manimekhala Medical Centre
+A3-22-0189,ANAE-A3,Anaesthesia workstation A3,Manimekhala Medical Centre
+V7-26-0190,VENT-V7,Ventilator V7,Thenmozhiyal Nursing Home
+M12-24-0191,MON-M12,Patient monitor M12,Thenmozhiyal Nursing Home
+M12-20-0192,MON-M12,Patient monitor M12,Thenmozhiyal Nursing Home
+A3-21-0193,ANAE-A3,Anaesthesia workstation A3,Thenmozhiyal Nursing Home
+M12-24-0194,MON-M12,Patient monitor M12,Thenmozhiyal Nursing Home
+P2-19-0195,PUMP-P2,Syringe pump P2,Elankodi Hospital
+V7-21-0196,VENT-V7,Ventilator V7,Elankodi Hospital
+P2-21-0197,PUMP-P2,Syringe pump P2,Elankodi Hospital
+M12-23-0198,MON-M12,Patient monitor M12,Elankodi Hospital
+V7-19-0199,VENT-V7,Ventilator V7,Elankodi Hospital
+A3-24-0200,ANAE-A3,Anaesthesia workstation A3,Kavinmozhi Medical Centre
+P2-22-0201,PUMP-P2,Syringe pump P2,Kavinmozhi Medical Centre
+V7-23-0202,VENT-V7,Ventilator V7,Kavinmozhi Medical Centre
+V7-20-0203,VENT-V7,Ventilator V7,Selvamani Nursing Home
+M12-23-0204,MON-M12,Patient monitor M12,Selvamani Nursing Home
+V7-19-0205,VENT-V7,Ventilator V7,Selvamani Nursing Home
+V7-23-0206,VENT-V7,Ventilator V7,Bharathiyam Medical Centre
+V7-26-0207,VENT-V7,Ventilator V7,Bharathiyam Medical Centre
+M12-20-0208,MON-M12,Patient monitor M12,Bharathiyam Medical Centre
+P2-22-0209,PUMP-P2,Syringe pump P2,Yazhini Hospital
+V7-24-0210,VENT-V7,Ventilator V7,Yazhini Hospital
+P2-21-0211,PUMP-P2,Syringe pump P2,Yazhini Hospital
+D1-22-0212,DEFI-D1,Defibrillator D1,Yazhini Hospital
+M12-23-0213,MON-M12,Patient monitor M12,Arivukodi Hospital
+A3-21-0214,ANAE-A3,Anaesthesia workstation A3,Arivukodi Hospital
+D1-25-0215,DEFI-D1,Defibrillator D1,Arivukodi Hospital
+M12-23-0216,MON-M12,Patient monitor M12,Arivukodi Hospital
+P2-19-0217,PUMP-P2,Syringe pump P2,Arivukodi Hospital
+V7-20-0218,VENT-V7,Ventilator V7,Poonguzhal Nursing Home
+M12-19-0219,MON-M12,Patient monitor M12,Poonguzhal Nursing Home
+P2-24-0220,PUMP-P2,Syringe pump P2,Poonguzhal Nursing Home
+M12-20-0221,MON-M12,Patient monitor M12,Gnanavel Medical Centre
+P2-24-0222,PUMP-P2,Syringe pump P2,Gnanavel Medical Centre
+D1-20-0223,DEFI-D1,Defibrillator D1,Gnanavel Medical Centre
+V7-24-0224,VENT-V7,Ventilator V7,Gnanavel Medical Centre
+M12-26-0225,MON-M12,Patient monitor M12,Gnanavel Medical Centre
+P2-23-0226,PUMP-P2,Syringe pump P2,Amudhavalli Children's Hospital
+A3-20-0227,ANAE-A3,Anaesthesia workstation A3,Amudhavalli Children's Hospital
+P2-24-0228,PUMP-P2,Syringe pump P2,Amudhavalli Children's Hospital
+M12-22-0229,MON-M12,Patient monitor M12,Amudhavalli Children's Hospital
+D1-25-0230,DEFI-D1,Defibrillator D1,Amudhavalli Children's Hospital
+M12-26-0231,MON-M12,Patient monitor M12,Chittirai Nursing Home
+V7-23-0232,VENT-V7,Ventilator V7,Chittirai Nursing Home
+V7-19-0233,VENT-V7,Ventilator V7,Chittirai Nursing Home
+M12-20-0234,MON-M12,Patient monitor M12,Chittirai Nursing Home
+V7-26-0235,VENT-V7,Ventilator V7,Chittirai Nursing Home
+P2-25-0236,PUMP-P2,Syringe pump P2,Poonguzhal Hospital
+M12-24-0237,MON-M12,Patient monitor M12,Poonguzhal Hospital
+D1-23-0238,DEFI-D1,Defibrillator D1,Nilavarasi Hospital
+M12-21-0239,MON-M12,Patient monitor M12,Nilavarasi Hospital
+V7-25-0240,VENT-V7,Ventilator V7,Nilavarasi Hospital
+P2-22-0241,PUMP-P2,Syringe pump P2,Nilavarasi Hospital
+P2-19-0242,PUMP-P2,Syringe pump P2,Nilavarasi Hospital
+V7-25-0243,VENT-V7,Ventilator V7,Nilavarasi Hospital
+A3-22-0244,ANAE-A3,Anaesthesia workstation A3,Nilavarasi Hospital
+M12-22-0245,MON-M12,Patient monitor M12,Kuzhalvai Children's Hospital
+M12-20-0246,MON-M12,Patient monitor M12,Kuzhalvai Children's Hospital
+M12-22-0247,MON-M12,Patient monitor M12,Kuzhalvai Children's Hospital
+P2-21-0248,PUMP-P2,Syringe pump P2,Nilavarasi Medical Centre
+P2-20-0249,PUMP-P2,Syringe pump P2,Nilavarasi Medical Centre
+A3-22-0250,ANAE-A3,Anaesthesia workstation A3,Nilavarasi Medical Centre
+P2-25-0251,PUMP-P2,Syringe pump P2,Nilavarasi Medical Centre
+M12-25-0252,MON-M12,Patient monitor M12,Nilavarasi Medical Centre
+V7-26-0253,VENT-V7,Ventilator V7,Nilavarasi Medical Centre
+V7-26-0254,VENT-V7,Ventilator V7,Nilavarasi Medical Centre
+D1-23-0255,DEFI-D1,Defibrillator D1,Vaigaimalar Medical Centre
+M12-20-0256,MON-M12,Patient monitor M12,Vaigaimalar Medical Centre
+V7-26-0257,VENT-V7,Ventilator V7,Vaigaimalar Medical Centre
+D1-23-0258,DEFI-D1,Defibrillator D1,Vaigaimalar Medical Centre
+V7-22-0259,VENT-V7,Ventilator V7,Selvamani Children's Hospital
+D1-20-0260,DEFI-D1,Defibrillator D1,Selvamani Children's Hospital
+P2-24-0261,PUMP-P2,Syringe pump P2,Selvamani Children's Hospital
+M12-23-0262,MON-M12,Patient monitor M12,Selvamani Children's Hospital
+M12-19-0263,MON-M12,Patient monitor M12,Yazhini Nursing Home
+P2-20-0264,PUMP-P2,Syringe pump P2,Yazhini Nursing Home
+M12-22-0265,MON-M12,Patient monitor M12,Yazhini Nursing Home
+V7-24-0266,VENT-V7,Ventilator V7,Elankodi Medical Centre
+V7-20-0267,VENT-V7,Ventilator V7,Elankodi Medical Centre
+M12-24-0268,MON-M12,Patient monitor M12,Elankodi Medical Centre
+V7-21-0269,VENT-V7,Ventilator V7,Elankodi Medical Centre
+D1-22-0270,DEFI-D1,Defibrillator D1,Thenmozhiyal Medical Centre
+M12-19-0271,MON-M12,Patient monitor M12,Thenmozhiyal Medical Centre
+A3-25-0272,ANAE-A3,Anaesthesia workstation A3,Thenmozhiyal Medical Centre
+V7-24-0273,VENT-V7,Ventilator V7,Thenmozhiyal Medical Centre

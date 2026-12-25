@@ -28,7 +28,7 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
 | 5 | Mon 1 Mar to Wed 31 Mar | Black | About 83 h | Black Belt grading passed |
 
-Core work: about 270 hours. Everything including stretch cases: about 510 hours. Core is a little more than half of the whole course.
+Core work: about 270 hours. Everything including stretch cases: about 525 hours. Core is a little more than half of the whole course.
 
 **Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. White and Yellow also have clients for Frappe CRM and Helpdesk. Green, Brown and Black get theirs next. The column App says which one.
 
@@ -45,7 +45,7 @@ Core work: about 270 hours. Everything including stretch cases: about 510 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 45 cases and 5 gradings
+## The catalogue: 46 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -89,6 +89,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 | ERPNext |
 | IMP-43 | Sagarvela Resort, Alibag | Hiring for an opening: 62 people in five weeks, openings, a careers page, interviews, offers, onboarding tasks, from applicant to employee | Applicants from three sources, hiring plan | Stretch (built) | 8 | HR |
 | IMP-44 | Toyavarta Water Systems, Vadodara | Frappe CRM beside a running ERPNext: items as products, a won deal becomes a customer, a quotation with the right tax, a form for the website, areas, rights in two apps | Lists from their ERPNext, quotation log, enquiries | Stretch (built) | 8 | CRM |
+| IMP-45 | Shvasadhara Medical Systems, Chennai | Helpdesk beside a running ERPNext: contracts with three promises, nights and holidays, machines by serial number, the hospital's own page, what the software can't do at night | Contract list, service book with 239 calls, people of 38 hospitals | Stretch (built) | 8 | Helpdesk |
 | GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 | ERPNext |
 
 ### Brown Belt: Manufacturing and Complex. Phase 4

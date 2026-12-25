@@ -1,6 +1,6 @@
 # The clients
 
-45 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+46 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -50,6 +50,7 @@
 | [IMP-20 Vayuveg Transport Co., Surat](IMP-20-vayuveg-transport) | ERPNext | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Stretch | 10 |
 | [IMP-43 Sagarvela Resort, Alibag](IMP-43-sagarvela-resort) | HR | Hiring for an opening: 62 people in five weeks, openings, a careers page, interviews, offers, onboarding tasks, from applicant to employee | Stretch | 8 |
 | [IMP-44 Toyavarta Water Systems, Vadodara](IMP-44-toyavarta-water) | CRM | Frappe CRM beside a running ERPNext: items as products, a won deal becomes a customer, a quotation with the right tax, a form for the website, areas, rights in two apps | Stretch | 8 |
+| [IMP-45 Shvasadhara Medical Systems, Chennai](IMP-45-shvasadhara-medical) | Helpdesk | Helpdesk beside a running ERPNext: contracts with three promises, nights and holidays, machines by serial number, the hospital's own page, what the software can't do at night | Stretch | 8 |
 | [GR-G Green Belt grading](GR-G-green-belt-grading) | ERPNext | Unseen compliance case, solo | Grading | 3 |
 
 ## Brown Belt: Manufacturing and Complex
