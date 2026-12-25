@@ -42,7 +42,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** tickets, teams, agents, assignment rules, priorities, ticket types, SLA with working hours and holidays, saved replies, help centre, customer portal, merging duplicates, feedback rating.
 - **Minor Tweak:** a ticket template with one extra field (Outlet name), a new ticket type (Feature Request, Billing), a saved view for "due today".
-- **Check before promising:** WhatsApp tickets and AI answers. Look at what the installed version and the Marketplace offer, say what it costs, decide in phase 2.
+- **Check before promising:** WhatsApp tickets and AI answers. Look at what the installed version and the Marketplace offer, say what it costs, decide in phase 2. (WhatsApp: the Helpdesk of his site, 16.2, has none. Version 16.4 of 23 December has it, with Frappe's own app WhatsApp and a business account at Meta.)
 - **Code:** creating a bug in the developers' tool by itself.
 
 ## 4. Data file answers
@@ -83,7 +83,7 @@ Worked example for A: 15 minutes are left on Monday (18:45 to 19:00). Tuesday is
 **M0 Kickoff.** Raghav talks for five minutes about AI. Lavanya mutes herself and sighs. Good discovery gets to Lavanya fast.
 **M1 Mailbox study.** He classifies all 45 rows in a sheet. Don't give the answer. Ask "is this a ticket?" for three rows of your choice.
 **M2 Teams.** Support (Lavanya, Arif), Product (Lavanya as contact until a developer is named), Billing (Joel). Two default teams exist: Billing and Product Experts. Rename or reuse. Agents: 3. Raghav needs to see, not to answer: an agent manager login or a weekly report. 12 customers, with 14 contacts linked. (A contact is linked by adding it on the customer's own page. Only then does the ticket know its customer, and the VIP rules work.) Two senders are only in the mailbox: trainer.lead at Boltara and finance at Nizamora.
-**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets. A default SLA is already there (Monday to Friday, 10:00 to 18:00): change it, don't add a second. The ready holiday list ends on 1 January, so extend its To Date before adding 14 and 26 January. **The trap:** the target times count working time. "1 day" typed for Low means 24 working hours, not one working day. He types 9 hours. With "1 day", deadline F becomes Monday 30 Nov 11:55 instead of Thursday 18:55.
+**M3 Promises.** One SLA, default, with H1 hours, H2 holidays and H3 targets. A default SLA is already there (Monday to Friday, 10:00 to 18:00): change it, don't add a second. The ready holiday list ends on 1 January, so extend its To Date before adding 14 and 26 January. **A wall on Helpdesk 16.2:** the site refuses every new holiday with "Value cannot be changed for Description". The message has nothing to do with holidays: the sample ticket "Welcome to Helpdesk" can't be saved. Closing it gives the same message. He deletes it, and the holidays go in. (Newer versions are repaired.) Let him read the message aloud first and ask: "Which description?" **The trap:** the target times count working time. "1 day" typed for Low means 24 working hours, not one working day. He types 9 hours. With "1 day", deadline F becomes Monday 30 Nov 11:55 instead of Thursday 18:55.
 **Curveball 2** lands here or in week 1.
 **Checkpoint after M3:** teams, agents, ticket types (Question, Bug, Incident plus Billing and Feature Request), holiday list with 24 Nov, 25 Dec, 1 Jan, 14 Jan and 26 Jan, SLA targets. Then a live test: he creates one ticket, and "response by" on the screen must match what he works out by hand for that minute.
 **M4 Saved replies and help centre.** At least 3 saved replies and 3 articles: login code, next week's shift not visible, how to swap a shift. Bonus: add an outlet. Read them as a waiter with a cheap phone would.
@@ -117,7 +117,7 @@ Expected: a closing message to all six companies with what happened and what the
 **Fri 11 Dec.** Faisal, Tandoriva: "Telugu in the app please, second time I ask." Suma, Kavrika: "Send the invoice with our new GST number." (Joel asks her for the number. He must set the status to Replied himself: the automatic change is off by default in Helpdesk settings. If it stays Open, the clock keeps running against them.) Kiran, Boltara: "Address is Plot 9, Kondapur." (Joel fixes it: resolved.)
 
 **Checkpoint after M6 (Fri 11 Dec, evening)**
-- **17** tickets created, 3 of them merged copies, so **14** real ones (not counting the welcome ticket Helpdesk makes by itself).
+- **17** tickets created, 3 of them merged copies, so **14** real ones (not counting the welcome ticket Helpdesk makes by itself, if it is still there).
 - Real tickets: Resolved 11, Open 2 (Orchivane bug, Tandoriva Telugu), Replied 1 (Kavrika invoice).
 - By team: Product 8, Support 4, Billing 2. By type: Incident 6, Question 4, Billing 2, Bug 1, Feature Request 1.
 - Three tickets are from VIP customers (Orchivane, Nizamora, Medzeal). If the VIP rules were live by then, new ones carry the VIP SLA.
@@ -149,7 +149,7 @@ Expected: a closing message to all six companies with what happened and what the
 | Documentation and handover | 10 | Email plan, one-page support rules |
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (Frappe Helpdesk 1.32). All six deadlines came out as in section 4, and so did 18 and 17 of 26. Screens may differ on the site.
+Read in the public source code, and tried on 25 Dec 2026 on private test sites: Helpdesk 16.2 on a 16.60 site, Helpdesk 16.4 on 16.68, and the older 1.32. All six deadlines came out as in section 4 on all three, and so did 18 and 17 of 26. Screens may differ on the site.
 - Default statuses: Open, Replied (this one pauses the clock, and customers see it as "Awaiting Response"), Resolved, Closed.
 - Default priorities: Urgent, High, Medium, Low. Default ticket types: Question, Bug, Incident. Default teams: Billing and Product Experts.
 - An SLA has working hours for each day, a holiday list, reply and solution targets for each priority, and a condition that decides which tickets it covers.
@@ -160,7 +160,7 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 
 - The VIP rules are a second SLA with a condition on the customer. The default SLA is always tried last.
 - On a new site the ready SLA promises: Urgent 30 min and 2 h, High 1 h and 4 h, Medium 8 h and 24 h, Low 24 h and 72 h.
-- WhatsApp for Helpdesk exists only as a community app today, not as a Frappe product.
+- Working hours can have a break since version 16.2. Zaltrix has none.
 
 VERIFY on the site: how a reply is matched to an old ticket, AI options in the installed version.
 

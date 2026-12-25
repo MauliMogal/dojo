@@ -116,7 +116,7 @@ a.plate:focus-visible{outline-offset:3px}
 .mrow{grid-template-columns:28px minmax(0,1fr) 34px 100px 76px}
 
 /* clients */
-.crow{grid-template-columns:52px minmax(0,1fr) 56px 40px 104px 28px}
+.crow{grid-template-columns:52px minmax(0,1fr) 60px 56px 40px 100px 36px}
 .crow .sc{text-align:right;font-weight:500}
 .srow{grid-template-columns:56px minmax(0,1fr) 104px 66px}
 .trow{grid-template-columns:40px minmax(0,1fr) 60px 104px}
@@ -295,7 +295,8 @@ claude-share[hidden]+.noshare{display:block}
   .crow{grid-template-columns:minmax(0,1fr) auto}
   .crow .id{display:none}
   .crow .sc:empty{display:none}
-  .crow .sc:not(:empty)~*,.crow .stat+.sc{grid-column:2}
+  .crow .stat+.sc{grid-column:2}
+  .crow:has(.stat+.sc:not(:empty)) .t{grid-row:span 2}
   .srow{grid-template-columns:minmax(0,1fr) auto}
   .mrow{grid-template-columns:28px minmax(0,1fr) auto}
   .srow .id,.trow .id{display:none}
@@ -305,7 +306,9 @@ claude-share[hidden]+.noshare{display:block}
   .row::after{inset:auto 0 0}
   .prac{grid-template-columns:20px minmax(0,1fr) auto}
   .find{width:100%}
-  .bartool .seg{flex:1}
+  .bartool .seg{flex:1 1 100%}
+  .bartool .seg button{flex:1 0 auto;justify-content:center}
+  .bartool [data-do=fapp] small{display:none}
   .bartool .end{margin-left:0;width:100%!important}
   .two.even{grid-template-columns:minmax(0,1fr);gap:32px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}

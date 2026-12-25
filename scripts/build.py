@@ -125,6 +125,13 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
             for t in re.finditer(r"^- \*\*(T\d) \(([^)]*)\)\.? ([^*]*?):\*\* (.+?)(?=^- \*\*|^\*\*|^## |\Z)", ntext, re.M | re.S):
                 course["hypercare"].append({"id": f"{cid}-{t.group(1)}", "case": cid, "who": t.group(3), "text": " ".join(t.group(4).split())})
         course["cases"].append(c)
+for p in PHASES:  # the hours of a belt: its core clients and the grading
+    p["hours"] = sum(c["hours"] for c in course["cases"] if c["belt"] == p["belt"] and c["type"] != "Stretch")
+course["core_hours"] = sum(p["hours"] for p in PHASES)
+every = sum(c["hours"] for c in course["cases"])
+said = re.search(r"Core work: about (\d+) hours\. Everything including stretch cases: about (\d+) hours", plan)
+if not said or abs(int(said[1]) - course["core_hours"]) > 5 or abs(int(said[2]) - every) > 10:
+    problems.append(f"PLAN.md: the hours in the text don't fit the tables: core {course['core_hours']}, all {every}")
 facts = check_text(SKILL / "references" / "site-facts.md")
 (APP / "data" / "coach" / "site-facts.md").write_text(facts, encoding="utf-8")
 data["data/coach/site-facts.md"] = facts

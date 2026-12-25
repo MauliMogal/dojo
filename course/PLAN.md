@@ -23,12 +23,14 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | Phase | Dates | Belt | Time (estimate) | Goal |
 |---|---|---|---|---|
 | 1 | Fri 25 to Sun 27 Dec | White | 3 full days, about 33 h | White Belt earned |
-| 2 | Mon 28 Dec to Sun 17 Jan | Yellow | Office week evenings, then at home for the wedding from 2 Jan: about 48 h | Yellow Belt earned by 18 Jan |
-| 3 | Mon 18 Jan to Sun 31 Jan | Green | About 42 h (offsite from 1 Feb) | Green Belt earned |
-| 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 68 h (offsite at the start) | Brown Belt earned |
-| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 85 h | Black Belt grading passed |
+| 2 | Mon 28 Dec to Sun 17 Jan | Yellow | Office week evenings, then at home for the wedding from 2 Jan: about 49 h | Yellow Belt earned by 18 Jan |
+| 3 | Mon 18 Jan to Sun 31 Jan | Green | About 41 h (offsite from 1 Feb) | Green Belt earned |
+| 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
+| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 83 h | Black Belt grading passed |
 
-Core work: about 275 hours. Everything including stretch cases: about 465 hours. Core is about 60% of the whole course.
+Core work: about 270 hours. Everything including stretch cases: about 510 hours. Core is a little more than half of the whole course.
+
+**Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. White and Yellow also have clients for Frappe CRM and Helpdesk. Green, Brown and Black get theirs next. The column App says which one.
 
 ## Daily rhythm
 - **Full day** (holidays, weekends): kata in the morning; two case blocks of 3 to 4 hours; a randori in the evening; a 10-minute note on what you learned.

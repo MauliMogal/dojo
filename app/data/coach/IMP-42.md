@@ -89,7 +89,7 @@ No other line of the register has a heater from September 2026. One of the seven
 - Types: Repair, Installation, Spare Part, Replacement. Question is there already.
 - A status "Waiting for Part", category **Paused**: the clock stops.
 - Teams: Phone Desk, Field Service, Spare Parts. Each team gets a rule by itself that gives new tickets to its people in turn.
-- The promise (SLA): Monday to Saturday, 9:30 to 18:30, break 1:30 to 2:15. Practice values: Urgent one hour, High two, Medium four, Low eight.
+- The promise (SLA): Monday to Saturday, 9:30 to 18:30, break 1:30 to 2:15. Practice values: Urgent one hour, High two, Medium four, Low eight. Holidays: 14 and 15 January, and the ready list ends on 1 January, so first a later To Date. **On Helpdesk 16.2 the site refuses:** "Value cannot be changed for Description". That is the sample ticket "Welcome to Helpdesk". He deletes it, then it works.
 - Fields: Customize Form on HD Ticket. Then the HD Ticket Template "Default", in the Desk: the fields that the form shows.
 **Two walls for a brand with phone customers:**
 1. The form for a new ticket has **no field for the caller**. An agent's ticket carries the agent's own name.

@@ -2,7 +2,7 @@
 
 An implementation-first course for Frappe onboarding, in one app, with Claude as your coach.
 
-You don't read chapters. You take fictional clients live on real ERPNext sites on Frappe Cloud. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a pharmacy on Marg, a factory with job work. Your coach, **Sensei**, plays the client, guides you step by step, checks your work and scores it. All of it happens in the app.
+You don't read chapters. You take fictional clients live on real Frappe Cloud sites, on ERPNext, Frappe HR, Frappe CRM and Helpdesk. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a factory with three shifts, a sales team leaving another CRM, a service desk that runs on Excel. Your coach, **Sensei**, plays the client, guides you step by step, checks your work and scores it. All of it happens in the app.
 
 ![The Dojo app. Today: your client, the next step, and one black button](docs/img/today.webp)
 
@@ -79,8 +79,8 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 |---|---|
 | Course plan and research | Done |
 | **All five belts:** 44 cases and 5 gradings | Done. IMP-33 has no site: it is about scoping |
-| **Version 16.60** | The menus, forms, messages and roles were compared on a private 16.60 site. Then 34 clients and all 5 gradings were entered there by script, from the first item to the last ticket: every total matches the coach notes. Five things behave differently from newer versions. The notes carry the numbers of 16.60 and name the newer ones. Tried on their own, newer app versions: Frappe CRM (IMP-03), Helpdesk (IMP-04), the Tally Migrator (IMP-12) and Education (IMP-14) |
-| Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed |
+| **Version 16.60** | The menus, forms, messages and roles were compared on a private 16.60 site. Then the clients and all 5 gradings were entered there by script, from the first item to the last ticket: every total matches the coach notes. The clients for Frappe CRM and Helpdesk ran on the versions of the same weeks (16.1 and 16.2), and again on the newest ones. Five things behave differently from newer versions. The notes carry the numbers of 16.60 and name the newer ones. Tried only on their own, newer app versions: the Tally Migrator (IMP-12) and Education (IMP-14) |
+| Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed. The clients from IMP-40 on are new, and this check is still to come |
 | Real screens | Key steps of the White Belt were clicked through on real screens (wizard, bill, payment, credit note, opening entry, roles), and so were the till, Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
@@ -187,7 +187,7 @@ Don't read the coach notes in `course/cases/`. They hold the answers. Sensei rea
 
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
-- **Facts change.** The course is made for version **16.60** of Frappe and ERPNext. What a fresh 16.60 site really does, and what newer versions do differently, stands in [site-facts.md](skill/dojo/references/site-facts.md). Frappe CRM (1.92) and Helpdesk (1.32) have version numbers of their own. Sensei trusts your screen over its memory.
+- **Facts change.** The course is made for version **16.60** of Frappe and ERPNext. What a fresh 16.60 site really does, and what newer versions do differently, stands in [site-facts.md](skill/dojo/references/site-facts.md). Frappe CRM and Helpdesk have version numbers of their own (16.1 and 16.2 at the time). Sensei trusts your screen over its memory.
 - **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). And nobody has taken a client from kickoff to score in the client room yet, or used First week with a real customer. The first one who does it should write down what differs.
 - **Sensei is an AI.** It can be wrong. It sees only what you send it, never your site.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.

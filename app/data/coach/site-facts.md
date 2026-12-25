@@ -1,6 +1,6 @@
 # Site facts: what a fresh 16.60 site really does
 
-**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and 34 clients and all five gradings were entered there again, from the first item to the last ticket: every total matches the coach notes. Not entered on 16.60: IMP-03 (Frappe CRM), IMP-04 (Helpdesk), IMP-12 (Tally Migrator) and IMP-14 (Education). Those apps have versions of their own. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About. A backup goes into the same version or a newer one, never into an older one.
+**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and 34 clients and all five gradings were entered there again, from the first item to the last ticket: every total matches the coach notes. The clients for Frappe CRM and Helpdesk were entered on CRM 16.1 and Helpdesk 16.2, the versions of the same weeks, and again on CRM 16.10 and Helpdesk 16.4. These two apps have version numbers of their own. Not entered on 16.60: IMP-12 (Tally Migrator) and IMP-14 (Education). The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About. A backup goes into the same version or a newer one, never into an older one.
 
 **What newer sites have, and 16.60 has not.** Everything else that this course names is the same.
 
@@ -15,9 +15,9 @@
 | A credit note without a bill brings goods in at their old cost, also with "Allow Zero Valuation Rate" | With that tick they come in at 0 |
 | Job work with rejected pieces: their charge is taken from Cost of Goods Sold | It is taken from the job work account. The totals are the same |
 
-The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
+The first half is for every case with ERPNext. **"By topic"** below is for Green, Brown and Black: read only the topics of the case. Frappe HR, Frappe CRM and Helpdesk have a part of their own at the end.
 
-**How to use this file.** The learner is stuck, or a check shows a strange number: look here before you guess. Follow the help rule of the belt: first ask them to read the message aloud, then ask what it could mean, then point to the place. Don't recite this list.
+**How to use this file.** The learner is stuck, or a check shows a strange number: look here before you guess. Follow the help rule of the belt: first ask them to read the message aloud, then ask what it could mean, then point to the place. Don't recite this list. When the learner's site does something that is not here: write it down in the progress doc, with the message word for word.
 
 ## Story dates (every case)
 The story is in the past, and the site fills in the real today. This causes most of the strange numbers.
@@ -122,7 +122,6 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 | "You had ... errors while creating opening invoices" | The reason stands in the Error Log. Rows that worked are already in |
 | "Account type should be set Payable for payroll payable account" | Give the account Payroll Payable the type Payable |
 | "Employee advance account ... should be of type Receivable" | The ready account has the wrong type. Make one with type Receivable |
-| "Unable to send email. Please setup default outgoing email account." (Helpdesk) | Settings, General: "Skip email workflow" on a practice site |
 
 ## Behaviour worth knowing
 - **Credit and debit notes** don't close the old bill by themselves. "Update Outstanding for Self" is ticked: untick it before submit, or join them in Payment Reconciliation.
@@ -131,11 +130,6 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - **Opening entries:** profit and loss accounts are refused, stock accounts are refused in a journal, stock comes in by Stock Reconciliation.
 - **Payment in another currency:** the difference between the dollars' worth and the money received goes to Exchange Gain/Loss by itself. A bank charge is moved from there with a journal.
 - **POS screen:** it shows every item, raw materials too, with a price of 0. Choose the selling groups in the POS Profile, table Item Groups. A sale: tap the item, Checkout, payment mode, Complete Order, Yes.
-- **Helpdesk, where things are:** Tickets, Knowledge Base, Customers and Contacts on the left. Settings is behind the name at the top left: Email Accounts, Agents, Invite Agents, Teams, SLA Policies, Business Holidays, Assignment Rules, Saved Replies. On a ticket, Reply and Comment stand side by side: one goes to the customer, the other stays inside.
-- **Helpdesk targets** count working time. "1 day" is 24 working hours.
-- **CRM, selling to people, not firms:** the Deals list shows Organization and Annual Revenue. Without an organization every row has no name and Rs 0.00. Give each home or person an Organization with that name (type it on the lead before converting), and swap Annual Revenue for Deal Value under Columns.
-- **CRM, first look:** an admin first gets a guided setup (email, leads, team): "Skip setup" needs a second click. The Getting Started panel covers Filter and Columns until you close it. Settings is behind the name at the top left: Users, Invite User, Accounts and Templates (email), Assignment Rules, SLA Policies, Forms, Lead Syncing.
-- **CRM:** keep one deal stage with the type Open, or "Convert to Deal" stops. A Sales User may export and delete leads and deals by default. The deal page has no field for the value until you add it.
 - **Addresses in the browser** start with `/desk/` in v16. Old `/app/` addresses still work.
 
 ## By topic (Green, Brown, Black)
@@ -211,4 +205,69 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - It stops at the opening stock: it looks for the default warehouse in Stock Settings, and that field moved to the Company. The opening stock also lands on the real today.
 - Opening bills lose their age, the profit and loss stays in Temporary Opening, and Tally's GST ledgers stand beside those of India Compliance.
 
-When the learner's site does something that is not here: write it down in the progress doc, with the message word for word.
+## Frappe HR: leave, claims, shifts, hiring
+**Leave**
+- A Leave Policy Assignment in the middle of the year gives the **full** yearly number for every type that isn't earned leave. Only earned leave is shared by months. For the rest of the first year: import Leave Allocations with the balances.
+- Monthly credits run up to the real today.
+- Over New Year: "Application period cannot be across two allocation records". Two requests, one for each year.
+- After the year-end run with carry forward, a December request is refused: "Leave cannot be applied/cancelled before 01-01-2027, as leave balance has already been carry-forwarded". Way out: Leave Adjustment, Reduce. Sick leave and leave without pay still go in.
+- A new closed day doesn't correct leave that is approved already. Cancel it and enter it again.
+- Comp-off needs an attendance "Present" on that day, and a Leave Period. Optional days need a Leave Period with "Holiday List for Optional Leave".
+- A person can approve his own leave, until HR Settings has "Prevent self approval for leaves even if user has permissions". The same tick exists for expense claims.
+
+**Logins**
+- "Create User Permission" on the Employee is ticked and locks the login to that one person. An HR Manager then sees one employee. Take the tick off and save.
+- The role Employee disappears from a login that has no employee yet.
+- A lead sees only the requests that name him as approver.
+
+**Expense claims and advances**
+- "Account is required": the company needs a "Default Expense Claim Payable Account" (type Payable). Every line needs a cost centre. The advance account must be Receivable.
+- What is left of an advance comes back with "Return": it makes a Journal Entry.
+
+**Shifts, punches, overtime**
+- "Allow check-out after shift end time (in minutes)" is 60. Who works two hours longer is **Absent** that day. Set it as long as the longest overtime. Shift and both windows together must stay under 24 hours.
+- The shift plan goes in before the punches. Otherwise "Fetch Shifts" on the punches.
+- "Absent" is written only in the shift that a worker has at the end of the period. For the payslip: "Consider Unmarked Attendance As" Absent.
+- Night shifts: "Last Sync of Checkin" on the afternoon after the last night.
+- "Allow Overtime" pays every minute above the shift: no minimum, nobody asked, nothing on Sundays. Overtime Slips by import: bring them in as drafts, then submit.
+- A punch number belongs to one person for ever, also after he left.
+- A punch that comes too late gets "Skip Auto Attendance". Cancel the attendance of that day first.
+
+**Hiring**
+- Every applicant needs an email, and it becomes the name of the record. The tick against doubles compares only the email, for one opening.
+- The vacancy check counts every submitted offer, also a declined one: "There are no vacancies under staffing plan". Cancel the declined one.
+- Onboarding can't begin before the joining date. Import of onboardings: first "Allow Import" in Customize Form.
+- No age check. A submitted interview doesn't change the applicant.
+
+## Frappe CRM
+Tried on CRM 16.1 (November 2026, the time of 16.60) and on 16.10 (December). Same on both, unless it says "newer". The number stands in the Desk under Help, About.
+- **Where things are:** on the left Dashboard, Leads, Deals, Contacts, Organizations, Notes, Tasks. Settings is behind the name at the top left: Dashboard (currency, "Enable Forecasting"), Users, Invite User, Sales Hierarchy, Accounts and Templates (email), Assignment Rules, SLA Policies, Forms, Lead Syncing. Import and Export: any list, the three dots. Stages, sources and lost reasons are lists in the Desk: CRM Deal Status, CRM Lead Source, CRM Lost Reason.
+- **First look:** an admin first gets a guided setup (email, leads, team): "Skip setup" needs a second click. The Getting Started panel covers Filter and Columns until you close it.
+- **Selling to people, not firms:** the Deals list shows Organization and Annual Revenue. Without an organization every row has no name and Rs 0.00. Give each home or person an Organization with that name (type it on the lead before converting), and swap Annual Revenue for Deal Value under Columns.
+- **The chance of a deal is set once, from its first stage.** Moving the deal doesn't change it. The forecast is wrong until somebody types the new chance.
+- Keep one stage with the type Open, or "Convert to Deal" stops ("list index out of range"). The deal page has no field for the value until you add it. With forecasting on: "Expected deal value is required." The currency can be chosen once.
+- **Import:** organizations, contacts, deals, then notes. A contact takes any spelling of its company without a word. A deal refuses it: "... is not a valid Organization". The owner is the login, not the name. No warning about a double phone or email.
+- **Every won deal gets today as its Closed Date**, whatever the file says. Second import: "Update Existing Records" with ID and Closed Date. A deal in dollars gets today's rate from the web: Exchange Rate in the same second import.
+- Every imported deal gives its owner a to-do and a bell, also deals that are over.
+- "You do not have import permission for FCRM Note": nobody has it on a new site. Role Permissions Manager, FCRM Note, System Manager, tick Import. The same for CRM Product.
+- **The dashboard after a move:** won deals and the forecast go by Closed Date. "Sales trend" and the charts by source and by person go by the day of the import. "Avg. time to close a deal" is below zero. On 16.1 the forecast line of past months also counts lost deals. Newer: not.
+- **Who sees what:** a Sales User sees leads and deals that he owns or that are assigned to him. Change the owner, and the old one still sees the deal until he is taken off "Assigned To". Somebody on top of others in the Sales Hierarchy sees theirs. A Sales Manager outside the tree sees all. Companies and people are open to all. Notes too on 16.1. Newer: only the notes of the own deals.
+- A Sales User may export and delete by default. Role Permissions Manager takes it away.
+- **A promise on answers (SLA):** a new site has none. The clock starts when the record is made on the site, and for an old record at its next save. Keep imported ones out with a condition on a tick of your own.
+- The team's logins stand among the contacts. Deleted, they come back when the login is saved.
+- WhatsApp: since December 2026 with Frappe's own app WhatsApp, before that with a community app. Both need a business account at Meta.
+
+## Helpdesk
+Tried on Helpdesk 16.2 (November 2026, the time of 16.60) and on 16.4 (December). Same on both, unless it says "newer".
+- **Where things are:** Tickets, Knowledge Base, Customers and Contacts on the left. Settings is behind the name at the top left: Email Accounts, Agents, Invite Agents, Teams, SLA Policies, Business Holidays, Assignment Rules, Saved Replies, Knowledge Base. On a ticket, Reply and Comment stand side by side: one goes to the customer, the other stays inside. Ticket types, statuses and the template of the form are lists in the Desk.
+- **First wall on a new 16.2 site:** a new holiday is refused with "Value cannot be changed for Description". The reason is the sample ticket "Welcome to Helpdesk". Closing it gives the same message. **Delete it**, then the holidays go in. Newer: repaired.
+- The ready holiday list ends on 1 January: first a later To Date.
+- **Targets count working time.** "1 day" is 24 working hours. Working hours can have a break.
+- "Unable to send email. Please setup default outgoing email account.": Settings, General, "Skip email workflow" on a practice site.
+- **Phone customers:** the form for a new ticket has no field for the caller, and a contact needs an email ("At least one email address is required"). Way out: fields of your own for name and mobile, put into the HD Ticket Template "Default". A field shows in the form only when it is in the template. "Required" there counts for the form, not for an import.
+- **Old tickets by import:** "You do not have import permission for HD Ticket": nobody has it on a new site. Role Permissions Manager, tick Import. The status in the file is ignored, all come in as Open: second import with ID and Status. The clock starts at the import. The column "SLA Creation" brings the true start, and then old tickets are late from the first minute. Without a contact in the file the importer's own name stands on each ticket.
+- **Teams:** each new team gets an assignment rule of its own, and it gives out tickets at once, also at an import. A ticket without a team goes to nobody. When the team changes, the ticket gets a new person. Every agent sees all tickets. "Restrict tickets by Team" hides those of other teams, also from a manager who is in no team.
+- A status with the category Paused stops the clock. "% SLA Fulfilled" on the board counts only solved tickets.
+- Merging tickets of two companies gives no warning. Each would see the other's messages.
+- **An article for everybody has two locks:** its own access (Public) and Settings, Knowledge Base, "Make knowledge base public".
+- WhatsApp: newer versions (16.4) have it built in, with Frappe's own app WhatsApp. 16.2 has not.

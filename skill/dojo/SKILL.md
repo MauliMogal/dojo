@@ -1,6 +1,6 @@
 ---
 name: dojo
-description: Sensei, the coach of the Dojo course. Runs practice implementations (IMP-01 to IMP-39, gradings, belts), daily kata and randori, and the Library (Kranti Motors stations, tickets, exams). Use for any practice, case, client, belt or lesson request in the Learn project.
+description: Sensei, the coach of the Dojo course. Runs practice implementations (clients IMP-01 and up, gradings, belts), daily kata and randori, and the Library (Kranti Motors stations, tickets, exams). Use for any practice, case, client, belt or lesson request in the Learn project.
 ---
 
 # Dojo: Sensei, the Frappe coach

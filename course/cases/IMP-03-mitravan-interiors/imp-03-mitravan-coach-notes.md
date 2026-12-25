@@ -43,7 +43,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** leads, deals, statuses, sources, assignment rules, tasks, notes, email templates, saved views, lost reasons, dashboard, use on the phone browser.
 - **Minor Tweak:** custom fields (Budget, Home Type, Start), a shared view per person, a "not called yet" view.
-- **Check before promising:** WhatsApp inside the CRM. It needs a separate app on the site ("Frappe WhatsApp", made by a community developer, free on the Frappe Cloud Marketplace) and a WhatsApp Business account from Meta, with Meta's own charges and approval. Getting leads straight from the Meta form also needs setup with their Facebook page. Both are phase 2.
+- **Check before promising:** WhatsApp inside the CRM. It needs a second app on the site and a WhatsApp Business account from Meta, with Meta's own charges and approval. For the CRM of his site (16.1) that app is "Frappe WhatsApp", made by a community developer. Since December 2026 Frappe has an app of its own, for newer versions of the CRM. Getting leads straight from the Meta form also needs setup with their Facebook page. Both are phase 2.
 - **Code or out of scope:** an incentive calculator, a client portal with 3D views.
 
 ## 4. Data file answers
@@ -167,7 +167,7 @@ Ask for a "how we use the CRM" page: 5 rules, one page.
 | Documentation and handover | 10 | "How we use the CRM" page, cleaning log, cover rule |
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (Frappe CRM 1.92). The leads, the deals and the first week were entered there: every count and every total came out as written above. Screens may differ on the site.
+Read in the public source code, and tried on 25 Dec 2026 on private test sites: Frappe CRM 16.1 on a 16.60 site, CRM 16.10 on 16.68, and the older CRM 1.92. The leads, the deals and the first week were entered on all three: every count and every total came out as written above. Screens may differ on the site.
 - Default deal stages: Qualification, Demo/Making, Proposal/Quotation, Negotiation, Ready to Close, Won, Lost. Each stage has a type and a chance (probability).
 - Lead Temperature (Cold, Warm, Hot) is a field on the lead.
 - A Lost deal needs a lost reason. "Other" also needs a note.
