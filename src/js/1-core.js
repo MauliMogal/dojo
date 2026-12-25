@@ -103,7 +103,7 @@ function pickNode(){
   const rdy=open.filter(n=>prereqs(n).every(p=>BY[p].boss||BY[p].track=='CAP'||lvl(p)>=1));const base=rdy.length?rdy:open;
   const core=base.filter(n=>tier(n)=='Core');const pool=core.length?core:base;
   const minL=Math.min(...pool.map(n=>lvl(n.id)));
-  return[pool.filter(n=>lvl(n.id)==minL).sort((a,b)=>ORDER.indexOf(a.track)-ORDER.indexOf(b.track)||NODES.indexOf(a)-NODES.indexOf(b))[0],core.length?'Your weakest Core station':'Next on this level'];
+  return[pool.filter(n=>lvl(n.id)==minL).sort((a,b)=>ORDER.indexOf(a.track)-ORDER.indexOf(b.track)||NODES.indexOf(a)-NODES.indexOf(b))[0],core.length?'Your weakest core station':'Next on this level'];
 }
 function weakCore(k){const {T}=levelProgress();return NODES.filter(n=>T[n.id]&&tier(n)=='Core'&&lvl(n.id)<T[n.id]).sort((a,b)=>lvl(a.id)-lvl(b.id)||ORDER.indexOf(a.track)-ORDER.indexOf(b.track)).slice(0,k)}
 const unlocked=c=>lvl(c.node)>=1;

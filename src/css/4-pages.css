@@ -2,8 +2,6 @@
 .lead{max-width:80ch;margin-bottom:16px;color:var(--ink-gray-7);text-wrap:balance}
 .foot{margin-top:16px;max-width:80ch}
 .sech{font-size:14px;font-weight:600;margin-bottom:8px}
-.sech2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sech2 .sech{margin:0}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-content:start;min-width:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
 .two.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}

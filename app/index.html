@@ -40,7 +40,6 @@
   --green-bg:light-dark(oklch(.965 .03 156),oklch(.295 .057 157.4));    --green-ink:light-dark(oklch(.425 .101 155.3),oklch(.766 .089 162.2));  --green-dot:light-dark(oklch(.57 .119 158.1),oklch(.607 .116 158.8));
   --amber-bg:light-dark(oklch(.967 .045 91.7),oklch(.303 .062 60.1));   --amber-ink:light-dark(oklch(.472 .124 46.7),oklch(.763 .137 69.8));    --amber-dot:light-dark(oklch(.659 .142 67.5),oklch(.638 .14 62.5));
   --red-bg:light-dark(oklch(.947 .026 17.6),oklch(.333 .082 22.5));     --red-ink:light-dark(oklch(.497 .185 27.3),oklch(.8 .12 22));           --red-dot:light-dark(oklch(.595 .208 26.3),oklch(.639 .196 24.6));
-  --violet-bg:light-dark(oklch(.943 .031 297.7),oklch(.318 .121 284.7));--violet-ink:light-dark(oklch(.438 .155 286.4),oklch(.8 .107 294.7));
   --shadow-sm:0 0 1px light-dark(#00000040,#0000),0 1px 3px light-dark(#00000024,#00000040);
   --shadow-md:0 0 1px light-dark(#00000033,#ffffff1f),0 6px 8px -4px light-dark(#0000001f,#00000066);
   --shadow-2xl:0 0 1.5px light-dark(#00000040,#ffffff33),0 0 10px 2px #00000008,0 44px 52px -10px light-dark(#0000001a,#000000a0);
@@ -79,9 +78,7 @@ code{font:500 .93em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:v
 main:focus{outline:0}
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mut{color:var(--ink-gray-6)}
-.dim{color:var(--ink-gray-5)}
 .s{font-size:13px}
-.xs{font-size:12px}
 .tn{font-variant-numeric:tabular-nums}
 .nb{white-space:nowrap}
 .link{text-decoration:underline;text-decoration-color:var(--outline-gray-4);text-underline-offset:3px;background:none;border:0;padding:0}
@@ -161,7 +158,7 @@ main:focus{outline:0}
 .stat::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--outline-gray-4)}
 .stat.off{color:var(--ink-gray-5)}
 .stat.off::before{background:none;box-shadow:inset 0 0 0 1.5px var(--outline-gray-4)}
-.blue{background:var(--blue-bg);color:var(--blue-ink)}.green{background:var(--green-bg);color:var(--green-ink)}.amber{background:var(--amber-bg);color:var(--amber-ink)}.red{background:var(--red-bg);color:var(--red-ink)}.violet{background:var(--violet-bg);color:var(--violet-ink)}
+.blue{background:var(--blue-bg);color:var(--blue-ink)}.green{background:var(--green-bg);color:var(--green-ink)}.amber{background:var(--amber-bg);color:var(--amber-ink)}.red{background:var(--red-bg);color:var(--red-ink)}
 .stat.blue,.stat.green,.stat.amber,.stat.red,.btn.red{background:none}
 .stat.blue,.stat.green,.stat.amber,.stat.red{color:var(--ink-gray-7)}
 .btn.red{background:var(--surface-gray-2)}
@@ -215,7 +212,6 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 .row .t b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .t small{display:block;font-size:13px;line-height:1.45;color:var(--ink-gray-6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .id{font-size:13px;color:var(--ink-gray-5);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lhead{display:grid;align-items:center;gap:12px;padding:0 12px;height:32px;font-size:13px;color:var(--ink-gray-5)}
 @media(hover:hover){button.row:hover,a.row:hover{background:var(--surface-gray-1)}}
 .group{margin-bottom:8px}
 .group>summary{position:sticky;top:48px;z-index:5;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;background:var(--surface-gray-1);cursor:pointer;list-style:none}
@@ -228,7 +224,7 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 
 .empty{display:grid;justify-items:start;gap:6px;padding:12px 0 20px;color:var(--ink-gray-6);max-width:60ch}
 .empty b{color:var(--ink-gray-8);font-weight:500}
-.sech+.empty,.sech2+.empty{padding:0}
+.sech+.empty{padding:0}
 .note{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-gray-1);font-size:13px;line-height:1.5;color:var(--ink-gray-7)}
 .note .ic{margin-top:2px}
 .note.amber{background:var(--amber-bg);color:var(--amber-ink)}
@@ -237,8 +233,6 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 .belt{flex:none;display:block}
 .sk{display:block;height:14px;border-radius:6px;background:var(--surface-gray-3);animation:pulse 1.4s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.45}}
-.spin{animation:spin .9s linear infinite}
-@keyframes spin{to{rotate:360deg}}
 
 /* dialogs: a window on a desk, a sheet on a phone */
 dialog{width:min(520px,calc(100vw - 32px));max-width:none;max-height:min(86dvh,760px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--surface-dialog);color:inherit;box-shadow:var(--shadow-2xl);overflow:hidden}
@@ -252,8 +246,6 @@ dialog[open]{animation:pop .18s var(--ease)}
 .db{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:16px;align-content:start;padding:2px 24px 24px}
 .df{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 24px 20px}
 .df .l{margin-right:auto}
-.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;align-items:baseline}
-.kv dt{font-size:13px;color:var(--ink-gray-6)}
 @media(max-width:640px){
   dialog:not(.pal){width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:90dvh;padding-bottom:env(safe-area-inset-bottom)}
   dialog:not(.pal)[open]{animation:rise .26s var(--ease)}
@@ -284,8 +276,6 @@ dialog[open]{animation:pop .18s var(--ease)}
 .lead{max-width:80ch;margin-bottom:16px;color:var(--ink-gray-7);text-wrap:balance}
 .foot{margin-top:16px;max-width:80ch}
 .sech{font-size:14px;font-weight:600;margin-bottom:8px}
-.sech2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sech2 .sech{margin:0}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-content:start;min-width:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
 .two.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
@@ -890,7 +880,7 @@ function pickNode(){
   const rdy=open.filter(n=>prereqs(n).every(p=>BY[p].boss||BY[p].track=='CAP'||lvl(p)>=1));const base=rdy.length?rdy:open;
   const core=base.filter(n=>tier(n)=='Core');const pool=core.length?core:base;
   const minL=Math.min(...pool.map(n=>lvl(n.id)));
-  return[pool.filter(n=>lvl(n.id)==minL).sort((a,b)=>ORDER.indexOf(a.track)-ORDER.indexOf(b.track)||NODES.indexOf(a)-NODES.indexOf(b))[0],core.length?'Your weakest Core station':'Next on this level'];
+  return[pool.filter(n=>lvl(n.id)==minL).sort((a,b)=>ORDER.indexOf(a.track)-ORDER.indexOf(b.track)||NODES.indexOf(a)-NODES.indexOf(b))[0],core.length?'Your weakest core station':'Next on this level'];
 }
 function weakCore(k){const {T}=levelProgress();return NODES.filter(n=>T[n.id]&&tier(n)=='Core'&&lvl(n.id)<T[n.id]).sort((a,b)=>lvl(a.id)-lvl(b.id)||ORDER.indexOf(a.track)-ORDER.indexOf(b.track)).slice(0,k)}
 const unlocked=c=>lvl(c.node)>=1;
@@ -1201,8 +1191,18 @@ function modeBrief(s){
 }
 
 // Each kind of session: its name, one line on how it goes, the first message, and which helpers it allows
+const MARKS={ticket:'Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.',randori:'You find the real need 3, honest and clear 3, a next step with a date 2, tone 2.'};
+// what the panel beside a session tells you, where there is no station or ticket to describe
+const ABOUT={
+  review:[['What counts','A pass moves the next review further away. A miss brings the station back tomorrow.']],
+  shift:[['How it is marked','Every ticket gets a score out of 10. From 8 on it is a pass.']],
+  exam:[['The three parts','A capstone, a ticket shift and an oral. All three must pass.'],['If it does not work out','Sensei names the weak stations. Drill them and try again after a week.']],
+  implement:[['The four phases','Initiation, process mapping, implementation, go live.'],['Sign-offs','Each task needs your output before the next one opens.']],
+  farah:[['How it is marked','Three lines: what worked, what lost her, and one sentence to say next time.']],
+  free:[['Good questions','“Why doesn’t my trial balance match?” “Show me a credit note after the payment.” “What is a bench on Frappe Cloud?”']],
+  kata:[['How it is marked','Out of 10. For a quick look: 1 point for the place, 1 for the reason.']]};
 const MODES={
-  lesson:{go:'Start the lesson.',how:'Sensei asks before he tells. Try first, then take a hint.',hint:1,check:1},
+  lesson:{go:'Start the lesson.',how:'Sensei asks first and tells later. Try, then take a hint.',hint:1,check:1},
   review:{go:'Start the review drill.',how:'Short questions on stations you have done. No notes, no hints.'},
   ticket:{go:'I am ready for the ticket.',how:'Sensei plays the customer. Ask questions, find the cause, then write the reply.',hint:1,check:1},
   shift:{go:'Start the shift.',how:'Five tickets in a row, about 4 minutes each. No hints.',time:1,check:1},
@@ -1325,6 +1325,7 @@ function route(first){
   const from=location.hash;const n=readHash();
   if(n.page=='session'){if(!SES){const sid=store.get('dojo-open');if(sid&&LIVE[sid])resumeSession(sid);else{location.replace('#'+lastPage);return}}return}
   if(SES)leaveSession();
+  {const f=document.activeElement;if(f&&$('#page').contains(f))f.blur()} // a field you were in saves itself before the page changes
   const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
   {const t=$('.tabs [aria-current]');if(t){const p=t.parentNode;p.scrollLeft=t.offsetLeft+t.offsetWidth-p.offsetLeft-p.clientWidth+8}} // on a phone the open tab may sit past the edge
@@ -1348,8 +1349,10 @@ function paintSync(){const e=$('#sync');if(e){e.textContent=SYNC.t;e.classList.t
 const MAC=/Mac|iPhone|iPad/.test(navigator.platform||'');
 const LOGO='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f1eee6"/><rect x=".5" y=".5" width="31" height="31" rx="7.500" fill="none" stroke="#00000014"/><path d="M11.200 8.600C10.900 13 10.700 18.300 10.700 23.300M11 8.800c5.900-.9 11.200 2.300 11.200 7.200 0 5-5.200 7.800-11.700 7.200" fill="none" stroke="#2b2a28" stroke-width="2.100" stroke-linecap="round"/></svg>';
 
-// Paint the page you are on. Safe to call at any time.
-function paint(){
+// Paint the page you are on. Safe to call at any time, also from an event that a paint sets off itself.
+let painting=false,repaint=false;
+function paint(){if(painting){repaint=true;return}painting=true;try{do{repaint=false;paintNow()}while(repaint)}finally{painting=false}}
+function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
   const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
@@ -1538,7 +1541,7 @@ function vClients(){
   const groups=CR.belts.map(b=>{const x=beltInfo(b.id);const l=x.all.filter(c=>is[f](c)&&(!q||words(q,c.id,clientName(c),c.about,c.teaches,c.data,c.type)));if(!l.length)return'';shown+=l.length;
     const open=q||f!='all'?true:'c-'+b.id in OPEN?OPEN['c-'+b.id]:b.id==nowB||x.all.some(is.open);
     return `<details class="group" data-g="c-${b.id}" data-k="c-${b.id}" ${open?'open':''}><summary>${icon('chevron-right','chev')}${beltMark(b.id)}<b>${esc(b.id)} Belt</b><span class="mut tt hm">${esc(b.title)}</span><span class="r"><span class="hm">${day(x.p.from)} to ${day(x.p.to)}</span><span class="tn">${x.earned?'Earned':x.done+' of '+x.core.length+' core'}</span></span></summary>
-      <div class="rows">${l.map(c=>`<a class="row crow" href="${cHref(c)}" data-k="cr-${c.id}"><span class="id">${esc(c.id)}</span><span class="t"><b>${esc(clientName(c))}${c.about?`<span class="mut">, ${esc(c.about)}</span>`:''}</b><small>${tx(c.teaches)}</small></span><span class="s mut hm">${c.type=='Core'?'Core':c.type}</span><span class="s mut tn hm">${c.hours} h</span>${cstat(c)=='new'&&!isGrading(c)?'<span></span>':statHtml(c)}<span class="tn sc">${caseScore(c.id)??(isGrading(c)?x.rec.score??'':'')}</span></a>`).join('')}</div></details>`}).join('');
+      <div class="rows">${l.map(c=>`<a class="row crow" href="${cHref(c)}" data-k="cr-${c.id}"><span class="id">${esc(c.id)}</span><span class="t"><b>${esc(clientName(c))}${c.about?`<span class="mut">, ${esc(c.about)}</span>`:''}</b><small>${tx(c.teaches)}</small></span><span class="s mut hm">${c.type=='Core'?'Core':c.type}</span><span class="s mut tn hm">${c.hours} h</span>${cstat(c)=='new'&&!isGrading(c)?'<span></span>':statHtml(c)}<span class="tn sc">${caseScore(c.id)??(isGrading(c)?x.rec.score??'':is.open(c)?`<span class="mut">${msDone(c)}/${(c.ms||[]).length}</span>`:'')}</span></a>`).join('')}</div></details>`}).join('');
   return{title:'Clients',sub:live().length+' of '+clients().length+' live',html:`<div class="bartool">${find('cFind',F.cq,'Search clients')}${seg('fc',[['all','All'],['open','In progress',cnt('open')],['todo','To do',cnt('todo')],['done','Done',cnt('done')]],f,'Show clients')}</div>
     ${groups||`<div class="empty"><b>${q?'No client matches “'+esc(q)+'”.':f=='open'?'No client is in progress.':'No client here yet.'}</b>${q?'Try a city, a trade or a topic, such as “payroll”.':f=='open'?'Start one from Today.':'Finish your first client and it shows here.'}</div>`}
     ${shown&&!q&&f=='all'?'<p class="s mut foot">Core clients count for the belt. Stretch clients are extra practice. Skip them first when time is short, and never skip the grading.</p>':''}`}}
@@ -1572,7 +1575,7 @@ function vClient(id,tab){const c=CC(id);if(!c)return vClients();
     ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2><ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}</section>`:''}
     ${tab=='pack'?'':`<section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}" aria-haspopup="menu">Log hours</button></section>
-    <section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="site-${c.id}">Practice site address</label><input class="in" id="site-${c.id}" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:''}</section>`}
+    ${!isGrading(c)&&!(c.checks||[]).length?'':`<section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="site-${c.id}">Practice site address</label><input class="in" id="site-${c.id}" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:s!='done'?`<a class="btn sm" href="https://frappecloud.com" target="_blank" rel="noopener">${icon('external-link')}Create one on Frappe Cloud</a>`:''}</section>`}`}
   </aside></div>`}}
 // Notes: beside the client pack on a wide screen, on their own tab everywhere
 const noteBox=c=>`<textarea class="in jot" id="jot-${c.id}" data-in="jot" data-c="${c.id}" aria-label="Your notes on ${esc(clientName(c))}" placeholder="What will you ask on the first call? Which numbers don’t you trust?">${esc(noteOf(c.id))}</textarea>`;
@@ -1645,12 +1648,20 @@ DO.tell=async d=>{const l='I earned the '+d.id+' Belt in Dojo: '+beltWord(beltIn
 function vProgress(){const am=areaMarks(),n=live().length,tot=hrs(K.hours),st=dayStreak(),sc=CR.cases.map(c=>caseScore(c.id)).filter(x=>x!=null),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
   const rows=[...am.rows].sort((a,b)=>a.v-b.v),w=rows[0];
   const pr=l=>{const v=(K[l]||[]).slice(-10);return v.length?Math.round(v.reduce((a,x)=>a+x.s,0)/v.length*10)/10:null},ka=pr('kata'),ra=pr('randori');
-  return{title:'Progress',html:`<dl class="kpis"><div><dt>Clients live</dt><dd>${n}<small> of ${clients().length}</small></dd></div><div><dt>Average score</dt><dd>${avg??'<small>No score yet</small>'}${avg!=null?'<small> of 100</small>':''}</dd></div><div><dt>Hours</dt><dd>${num(tot)}<small> of ${CR.core_hours}</small></dd></div><div><dt>Practice in a row</dt><dd>${st}<small> ${st==1?'day':'days'}</small></dd></div></dl>
+  return{title:'Progress',acts:practiceDays().size?'<button class="btn" data-do="week">Copy my week</button>':'',html:`<dl class="kpis"><div><dt>Clients live</dt><dd>${n}<small> of ${clients().length}</small></dd></div><div><dt>Average score</dt><dd>${avg??'<small>No score yet</small>'}${avg!=null?'<small> of 100</small>':''}</dd></div><div><dt>Hours</dt><dd>${num(tot)}<small> of ${CR.core_hours}</small></dd></div><div><dt>Days in a row</dt><dd>${st}<small> ${st==1?'day':'days'}</small></dd></div></dl>
   <section><h2 class="sech">Your days until ${endDay()}</h2><p class="mut" style="margin:-4px 0 12px">${planLine(tot)}</p>${calendar()}</section>
   <div class="two even"><section><h2 class="sech">Where you lose marks</h2>${am.n?`<p class="mut" style="margin-bottom:12px">Weakest: <b>${esc(w.a.toLowerCase())}</b>, ${w.v}% of the marks. Train it with ${esc(TRAIN[w.i])}.</p><ul class="areas">${rows.map(x=>`<li><span>${x.a}</span><span class="mut tn">${x.v}%</span><span class="bar"><i style="width:${x.v}%"></i></span></li>`).join('')}</ul><p class="s mut" style="margin-top:12px">From ${plural(am.n,'scored client')}.</p>`:`<p class="mut">Sensei scores every client in six areas, from discovery to handover. After your first score you see here which one costs you the most.</p>`}</section>
   <section><h2 class="sech">Daily practice</h2>${K.kata.length||K.randori.length?`<dl class="nums"><div><dt>Katas done</dt><dd>${K.kata.length}</dd></div>${ka!=null?`<div><dt>Average of the last ${Math.min(10,K.kata.length)}</dt><dd>${ka} of 10</dd></div>`:''}<div><dt>Randoris done</dt><dd>${K.randori.length}</dd></div>${ra!=null?`<div><dt>Average of the last ${Math.min(10,K.randori.length)}</dt><dd>${ra} of 10</dd></div>`:''}</dl>`:`<p class="mut">No kata or randori yet. Both are on Today. Together they take 25 minutes.</p>`}</section></div>
   <div class="two even"><section><h2 class="sech">Mistakes to revisit</h2>${S.mistakes.length?`<ul class="plain">${S.mistakes.slice(-8).reverse().map(m=>`<li>${tx(m)}</li>`).join('')}</ul>`:`<p class="mut">Sensei notes a mistake here when it is worth a second look.</p>`}</section>
   <section><h2 class="sech">Session notes</h2>${(S.log||[]).length?`<ul class="plain">${(S.log||[]).slice(-6).reverse().map(l=>`<li><b>${day(l.d)}</b><div class="mut notes">${md(curl(String(l.t||'').replace(/`/g,'')))}</div></li>`).join('')}</ul>`:`<p class="mut">Press “Wrap up” at the end of a session. Its three lines land here.</p>`}</section></div>`}}
+// The last seven days in a few lines, for a manager or a team chat. Only what happened, nothing invented.
+function weekText(){const a=addDays(-6),inw=d=>d>=a&&d<=today(),av=l=>Math.round(l.reduce((t,x)=>t+x.s,0)/l.length*10)/10,L=['My week in Dojo, '+day(a)+' to '+day(today())];
+  const belts=CR.belts.filter(b=>{const r=K.belts[b.id]||{};return r.grading=='passed'&&inw(r.d||'')}).map(b=>b.id+' Belt'),lv=CR.cases.filter(c=>{const s=kc(c.id).score;return s&&inw(s.d||'')}).map(c=>clientName(c)+' ('+kc(c.id).score.total+' of 100)'),on=clients().filter(c=>cstat(c)=='active').map(c=>c.name+', '+msDone(c)+' of '+(c.ms||[]).length+' milestones');
+  const h=hrs(K.hours.filter(x=>inw(x.d))),ka=K.kata.filter(x=>inw(x.d)),ra=K.randori.filter(x=>inw(x.d)),am=areaMarks();
+  if(belts.length)L.push('Earned: '+belts.join(', '));if(lv.length)L.push('Live: '+lv.join(', '));if(on.length)L.push('Working on: '+on.join('; '));if(h)L.push('Hours: '+num(h));
+  if(ka.length)L.push('Kata: '+ka.length+', average '+av(ka)+' of 10');if(ra.length)L.push('Randori: '+ra.length+', average '+av(ra)+' of 10');
+  if(am.n)L.push('Weakest area: '+[...am.rows].sort((x,y)=>x.v-y.v)[0].a.toLowerCase());L.push('In all: '+plural(live().length,'client')+' live of '+clients().length+', '+num(hrs(K.hours))+' hours');return L.join('\n')}
+DO.week=async()=>{const t=weekText();if(await copyText(t))toast('Your week is copied.');else dialog(dlgHead('Your week')+`<div class="db"><textarea class="in" id="wkTxt" rows="8" readonly>${esc(t)}</textarea></div>`,'#wkTxt')};
 // the plan's hours up to yesterday, spread evenly over each belt's days
 function planLine(tot){const t=plusDays(today(),-1);let h=0;for(const p of plan().phases){const n=daysBetween(p.from,p.to)+1,d=Math.max(0,Math.min(n,daysBetween(p.from,t)+1));h+=p.hours*d/n}h=Math.round(h);const left=daysBetween(today(),plan().end);
   return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
@@ -1682,7 +1693,7 @@ function vStations(){const P=levelProgress(),T=P.T,g=Math.min(S.game,5),e=Math.m
       <div class="lvp"><span class="bar"><i style="width:${P.total?P.met/P.total*100:0}%"></i></span><p class="s mut">${S.game>4?'':all?'Every station is on target.':P.met+' of '+P.total+' stations on target. The exam opens when all are.'} ${num(S.xp)} XP, ${rank()}.</p></div>
       ${S.game<=4?`<button class="btn ${all?'solid':''}" data-do="exam" ${all?'':'disabled'}>Take the L${e} exam</button>`:''}</section>
     <div class="bartool">${find('sFind',F.sq,'Search stations')}${seg('fs',[['level','This level'],['all','All',NODES.length],['due','Reviews due',dn],['boss','Boss fights']],f,'Show stations')}</div>
-    ${groups||`<div class="empty"><b>${q?'No station matches “'+esc(q)+'”.':f=='due'?'No review is due.':'Nothing here yet.'}</b>${q?'Ask Sensei for it. If it is new, he adds a station.':f=='due'?'Reviews start the day after a station reaches level 2.':''}${q?`<button class="btn" data-do="free">Ask Sensei</button>`:''}</div>`}
+    ${groups||`<div class="empty"><b>${q?'No station matches “'+esc(q)+'”.':f=='due'?'No review is due.':'Nothing here yet.'}</b>${q?'Ask Sensei for it. A new topic gets its own station.':f=='due'?'Reviews start the day after a station reaches level 2.':''}${q?`<button class="btn" data-do="free">Ask Sensei</button>`:''}</div>`}
     <section style="margin-top:28px"><h2 class="sech">Longer practice</h2><ul class="rows">
       <li class="row ses two2"><span class="t"><b>A call with Farah</b><small>The owner of Kranti Motors is nervous about cost and change. Keep her calm and move her forward.</small></span><button class="btn sm" data-do="farah">Start</button></li>
       <li class="row ses two2"><span class="t"><b>The Kranti Motors project</b><small>A whole implementation in four phases, with sign-offs. Best from L3 on.</small></span><button class="btn sm" data-do="implement">Start</button></li>
@@ -1716,7 +1727,7 @@ DO.ftrack=(d,el)=>{F.track=el.value;paint()};
 DO.shift=()=>openSession('shift',5);
 DO.tod=()=>{const c=ticketOfDay();if(c)openSession('ticket',c.id);else toast('No ticket today. Do a station first.')};
 DO.ticket=d=>{const c=BYC[d.id];if(!c)return;closePal();const r=S.cases[c.id],n=BY[c.node],tod=ticketOfDay(),ok=unlocked(c)||tod&&tod.id==c.id;
-  dialog(dlgHead('“'+curl(c.say)+'”','Ticket '+c.id+', '+c.prod)+`<div class="db"><dl class="kv2">${n?`<div><dt>Station</dt><dd class="chips"><button class="chipb ${unlocked(c)?'ok':''}" data-do="node" data-id="${esc(n.id)}">${unlocked(c)?icon('check'):''}${esc(n.title)}</button></dd></div>`:''}<div><dt>Difficulty</dt><dd>${HARD[c.diff]}</dd></div>${r?`<div><dt>Your last try</dt><dd>${r.s} of 10 on ${day(r.d)}${r.due?'. Comes back on '+day(r.due):''}</dd></div>`:''}<div><dt>How it is marked</dt><dd class="s mut">Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>
+  dialog(dlgHead('“'+curl(c.say)+'”','Ticket '+c.id+', '+c.prod)+`<div class="db"><dl class="kv2">${n?`<div><dt>Station</dt><dd class="chips"><button class="chipb ${unlocked(c)?'ok':''}" data-do="node" data-id="${esc(n.id)}">${unlocked(c)?icon('check'):''}${esc(n.title)}</button></dd></div>`:''}<div><dt>Difficulty</dt><dd>${HARD[c.diff]}</dd></div>${r?`<div><dt>Your last try</dt><dd>${r.s} of 10 on ${day(r.d)}${r.due?'. Comes back on '+day(r.due):''}</dd></div>`:''}<div><dt>How it is marked</dt><dd class="s mut">${MARKS.ticket}</dd></div></dl>
     ${ok?'':`<p class="note">${icon('info')}<span>You have not done its station yet. Do that first, or try it cold.</span></p>`}</div>
     <div class="df">${ok||!n?'':`<button class="btn solid" data-do="learn" data-id="${esc(n.id)}">Start the station</button>`}<button class="btn ${ok?'solid':'l'}" data-do="taketicket" data-id="${c.id}">${ok?r?'Take it again':'Take this ticket':'Try it anyway'}</button></div>`)};
 DO.taketicket=d=>{closeDlg();openSession('ticket',d.id)};
@@ -1764,7 +1775,7 @@ DO.noplan=()=>{const old=PROF.plan;PROF.plan=null;saveProfile();toast('Back to t
 DO.shared=(d,el)=>{PROF.shared=el.checked;saveProfile();toast('Saved.')};
 DO.showme=(d,el)=>{PROF.hide=!el.checked;saveProfile();toast(el.checked?'Your plate is on the wall.':'Your plate is off the wall.')};
 DO.backup=async()=>{const t=exportProgress();if(await copyText(t))toast('Backup copied. Paste it in a note.');else{dialog(dlgHead('Your backup')+`<div class="db"><p class="mut">Copy this text and keep it in a note.</p><textarea class="in" id="expTxt" rows="12" readonly>${esc(t)}</textarea></div>`,'#expTxt')}};
-DO.wipe=()=>dialog(dlgHead('Clear Library progress?')+`<div class="db"><p>${plural(Object.keys(S.nodes).length,'station')}, ${plural(Object.keys(S.cases).length,'ticket')} and ${num(S.xp)} XP go back to zero. Your clients, belts and hours stay.</p></div><div class="df"><button class="btn" data-do="close">Keep it</button><button class="btn solid" data-do="wipeyes">Clear it</button></div>`,'.df [data-do=close]');
+DO.wipe=()=>!Object.keys(S.nodes).length&&!Object.keys(S.cases).length&&!S.xp?toast('There is nothing to clear yet.'):dialog(dlgHead('Clear Library progress?')+`<div class="db"><p>${plural(Object.keys(S.nodes).length,'station')}, ${plural(Object.keys(S.cases).length,'ticket')} and ${num(S.xp)} XP go back to zero. Your clients, belts and hours stay.</p></div><div class="df"><button class="btn" data-do="close">Keep it</button><button class="btn solid" data-do="wipeyes">Clear it</button></div>`,'.df [data-do=close]');
 DO.wipeyes=()=>{closeDlg();const old=copy(S);const r=S.rev;S=blank();S.rev=r;save();toast('Library progress cleared.','Undo',()=>{const rev=S.rev;S=old;S.rev=rev;adoptCustom();save()},12000)};
 DO.import=()=>{const el=$('#impTxt'),v=el.value,all=restoreAll(v);if(all){el.value='';toast('Restored: '+plural(live().length,'client')+' live, '+num(hrs(K.hours))+' hours, '+plural(Object.keys(S.nodes).length,'station')+'.');return}
   const n=importProgress(v);if(n){el.value='';save();toast(plural(n,'station')+' restored.')}else toast('Nothing to restore in this text. Paste the whole backup.')};
@@ -1820,7 +1831,7 @@ function vWelcome(){const c=CR.cases[0];
   return{title:'Welcome',html:`<div class="hello">
     <h2>Learn to take a customer live, by doing it.</h2>
     <p class="mut">The Dojo gives you ${clients().length} made-up client companies. You set up each one on a fresh Frappe Cloud site, from the first call to the week after go-live. Sensei, your coach in Claude, plays the client, checks your site and scores your work. Every client you take live gets a plate on your wall.</p>
-    <div class="mini-wall" aria-hidden="true"><div class="rail2"></div><div class="plates">${CR.cases.slice(0,6).map((x,i)=>`<span class="plate ${i<3?'done':i==3?'active':'new'}" style="--p:40%"><span class="nm">${esc(x.name.split(' ')[0])}</span></span>`).join('')}</div></div>
+    <div class="mini-wall" aria-hidden="true"><div class="rail2"></div><div class="plates">${CR.cases.filter(x=>x.belt=='Yellow').slice(0,6).map((x,i)=>`<span class="plate ${i<3?'done':i==3?'active':'new'}" style="--p:40%"><span class="nm">${esc(x.name.split(' ')[0])}</span></span>`).join('')}</div></div>
     <form id="helloF" class="fld"><label for="hName">What should Sensei call you?</label><div class="join"><input class="in" id="hName" maxlength="40" autocomplete="given-name" placeholder="Your first name" required><button class="btn solid" type="submit">Begin</button></div></form>
     <p class="s mut">Your first client is ${esc(c.name)}, a ${esc(c.about)}. Plan about ${c.hours} hours. <button class="link" data-do="help">How the Dojo works</button></p>
     ${BASE!='dojo'&&!LOCAL?`<p class="s mut">Your work is private. Colleagues here see only your name, your belt, your current client and how many are live. You can turn that off in Settings.</p>`:''}</div>`}}
@@ -1842,7 +1853,8 @@ DO.skillok=()=>{PROF.su={...(PROF.su||{}),skill:!(PROF.su||{}).skill};saveProfil
 DO.copyprompt=async()=>{const t=PROMPT();if(await copyText(t))toast('Copied. Paste it in your project’s instructions.');else{dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
 DO.help=()=>dialog(dlgHead('How it works')+`<div class="db" tabindex="0"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site.</p>
   <ol class="loop"><li><span class="av">${icon('house')}</span><p><b>Here you see what is next.</b> <span class="mut">Read the client’s pack, then press the black button.</span></p></li><li><span class="av">${icon('message-circle')}</span><p><b>In a Claude chat you do the work.</b> <span class="mut">Sensei plays the client, coaches you and checks your site. It only reads.</span></p></li><li><span class="av">${icon('belt')}</span><p><b>The result comes back here.</b> <span class="mut">Milestones, messages and the score show up by themselves. A client that is live gets a plate on your wall.</span></p></li></ol>
-  <h3>The words</h3>
+  <p class="mut">In the chat, just talk. Some words help: “check my site”, “hint”, “log 2 hours”, “kata”, “status”, “help”.</p>
+  <h3>The words we use</h3>
   <dl class="gloss">${[['Client','A made-up company with a real mess: old files, odd requests, a deadline. Core clients count for the belt. Stretch clients are extra.'],['Milestone','A step of the go-live, with a clear “done when”. After some of them Sensei checks your site, read only.'],['Belt','White, Yellow, Green, Brown, Black. You earn one when every core client is scored, the average is 75 or more, and you pass the grading.'],['Grading','One unseen client, alone, with no hints.'],['Kata','Ten minutes a day. Quick questions, or one support ticket.'],['Randori','Fifteen minutes a day. A client talks, you answer, with nothing prepared.'],['Station','One topic in the Library, such as price lists. It has levels: introduced, practised, proven, mastered.'],['Ticket','A question a customer asks support. You find the cause and write the reply.']].map(([a,b])=>`<div><dt>${a}</dt><dd class="mut">${b}</dd></div>`).join('')}</dl></div>
   <div class="df"><button class="btn l" data-do="setup">Set up my project</button><button class="btn solid" data-do="close">Got it</button></div>`);
 DO.appmenu=(d,b)=>openMenu(b,[{icon:'settings-2',t:'Settings',href:'#preferences'},...(teamOn()?[{icon:'users',t:'Team',href:'#team'}]:[]),{icon:'list-checks',t:'Set up my project',do:DO.setup},{icon:'circle-help',t:'How it works',do:DO.help},{icon:'sparkles',t:'Ask Sensei anything',do:DO.free},'-',{icon:'copy',t:'Copy a backup',do:DO.backup}]);
@@ -1853,7 +1865,7 @@ let palI=0,palL=[];
 function openPal(){const d=$('#pal');closeDlg();closeMenu();if(d.open)return;d.innerHTML=`<div class="pq">${icon('search')}<input id="palQ" type="text" placeholder="Search clients, stations, tickets and actions" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="palR" autocomplete="off" spellcheck="false"><button class="btn ghost sm" data-do="palx" aria-label="Esc, close search"><span class="fine">Esc</span>${icon('x','coarse')}</button></div><div class="pr" id="palR" role="listbox" aria-label="Results"></div>`;d.showModal();$('#palQ').focus();palI=0;paintPal()}
 function closePal(){const d=$('#pal');if(d.open)d.close()}
 DO.search=openPal;DO.palx=closePal;
-function palItems(q){const act=[['Continue with '+clientName(heroCase()),'flag',()=>go('client-'+slug(heroCase().id)),'client now'],['Log hours','clock',()=>DO.hourform({}),'time'],['Start today’s kata','timer',()=>DO.kata({id:kataToday().id}),'practice drill'],['Start today’s randori','message-circle',()=>DO.randori({id:randoriToday().id}),'practice talk role-play'],['Take today’s ticket','inbox',DO.tod,'support'],['Ask Sensei anything','sparkles',DO.free,'teach learn free'],['How it works','circle-help',DO.help,'help glossary'],['Set up my project','list-checks',DO.setup,'learn skill'],['Settings','settings-2',()=>go('preferences'),'name photo site']];
+function palItems(q){const act=[['Continue with '+clientName(heroCase()),'flag',()=>go('client-'+slug(heroCase().id)),'client now'],['Log hours','clock',()=>DO.hourform({}),'time'],['Copy my week','copy',DO.week,'report summary share'],['Start today’s kata','timer',()=>DO.kata({id:kataToday().id}),'practice drill'],['Start today’s randori','message-circle',()=>DO.randori({id:randoriToday().id}),'practice talk role-play'],['Take today’s ticket','inbox',DO.tod,'support'],['Ask Sensei anything','sparkles',DO.free,'teach learn free'],['How it works','circle-help',DO.help,'help glossary'],['Set up my project','list-checks',DO.setup,'learn skill'],['Settings','settings-2',()=>go('preferences'),'name photo site']];
   const pages=NAV.filter(x=>x&&(x[0]!='team'||teamOn())).map(([p,t,i])=>[t,i,()=>go(p),'page']);
   if(!q)return[['Actions',act.slice(0,6)],['Pages',pages]];
   const m=(l,n)=>l.filter(x=>words(q,x[0],x[3]||'')).slice(0,n);
@@ -1955,9 +1967,9 @@ function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#fe
   if(near)f.scrollTop=f.scrollHeight;paintInfo()}
 function paintInfo(){const m=sessMeta(),n=m.n,c=m.c,r=m.r;let h='';
   if(n){const T=levelProgress().T;h=`<h2>${esc(n.boss?bossName(n):n.title)}</h2><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[lvl(n.id)]}</span></div><dl class="kv2"><div><dt>Do this</dt><dd>${esc(stop(n.mission))}</dd></div><div><dt>You pass when</dt><dd>${esc(stop(n.check))}</dd></div></dl>`}
-  else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>`;
-  else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>You find the real need 3, honest and clear 3, a next step with a date 2, tone 2.</dd></div></dl>`;
-  else h=`<h2>${esc(m.title)}</h2><p class="mut">${esc(MODES[SES.mode].how)}</p>`;
+  else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.ticket}</dd></div></dl>`;
+  else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.randori}</dd></div></dl>`;
+  else{const ab=SES.mode=='kata'&&SES.id[0]=='T'?[['How it is marked',MARKS.ticket]]:ABOUT[SES.mode]||[];h=`<h2>${esc(m.title)}</h2>${ab.length?`<dl class="kv2">${ab.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}`}
   h+=`<h3>Good to know</h3><ul class="plain s"><li>You can leave at any time. The session waits on Today.</li>${MODES[SES.mode].hint?'<li>A hint climbs one step at a time. The full answer comes after two real tries.</li>':''}${MODES[SES.mode].check?'<li>To prove a task, send a screenshot of your site.</li>':''}<li>“Wrap up” ends the session and saves three lines to your notes.</li></ul>`;
   morph($('#sinfo'),h)}
 

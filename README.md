@@ -38,7 +38,7 @@ You open Dojo in the morning and it answers one question: what do I do now?
 - **Today** shows your client, the next milestone and one black button. The button takes you to a Claude chat with the right line for Sensei. When you come back, one tap logs your hours. Below it: your daily kata and randori.
 - **A client** has its milestones, its messages and its client pack on one page, with every file it sent you in one download. Your own notes sit beside the pack while you read. What Sensei found on your site stands there until you fix it.
 - **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate, and a belt gets its colour when you earn it.
-- **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover.
+- **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover. One button copies your week, ready for your manager or your team chat.
 - **The Library** has 161 stations and 125 tickets, for the gaps you feel in your client work.
 
 It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing are from Frappe's own design system. It works on a phone, in light and dark, and with a keyboard. The design rules are in [docs/design.md](docs/design.md).
@@ -68,7 +68,7 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 700 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Then tried in Claude's own artifact viewer, as the owner and as a colleague: a colleague saves in a place of their own and cannot read yours. A real colleague has not used it yet |
+| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 710 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus 4,500 random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague: a colleague saves in a place of their own and cannot read yours. A real colleague has not used it yet |
 | dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
 
 <details>
@@ -147,7 +147,9 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 
 ## Set it up
 
-Full steps are in **[SETUP.md](SETUP.md)**. In short:
+**Did a colleague share the app with you?** Open the link, type your name, and follow the short list on the screen. You need nothing from this repo.
+
+**Do you want your own copy?** Full steps are in **[SETUP.md](SETUP.md)**. In short:
 
 1. Create a Claude project called **Learn** and add the five files in [`project/`](project).
 2. Add the skill: [`dist/dojo.skill`](dist/dojo.skill).

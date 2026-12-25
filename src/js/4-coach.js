@@ -54,8 +54,18 @@ function modeBrief(s){
 }
 
 // Each kind of session: its name, one line on how it goes, the first message, and which helpers it allows
+const MARKS={ticket:'Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.',randori:'You find the real need 3, honest and clear 3, a next step with a date 2, tone 2.'};
+// what the panel beside a session tells you, where there is no station or ticket to describe
+const ABOUT={
+  review:[['What counts','A pass moves the next review further away. A miss brings the station back tomorrow.']],
+  shift:[['How it is marked','Every ticket gets a score out of 10. From 8 on it is a pass.']],
+  exam:[['The three parts','A capstone, a ticket shift and an oral. All three must pass.'],['If it does not work out','Sensei names the weak stations. Drill them and try again after a week.']],
+  implement:[['The four phases','Initiation, process mapping, implementation, go live.'],['Sign-offs','Each task needs your output before the next one opens.']],
+  farah:[['How it is marked','Three lines: what worked, what lost her, and one sentence to say next time.']],
+  free:[['Good questions','“Why doesn’t my trial balance match?” “Show me a credit note after the payment.” “What is a bench on Frappe Cloud?”']],
+  kata:[['How it is marked','Out of 10. For a quick look: 1 point for the place, 1 for the reason.']]};
 const MODES={
-  lesson:{go:'Start the lesson.',how:'Sensei asks before he tells. Try first, then take a hint.',hint:1,check:1},
+  lesson:{go:'Start the lesson.',how:'Sensei asks first and tells later. Try, then take a hint.',hint:1,check:1},
   review:{go:'Start the review drill.',how:'Short questions on stations you have done. No notes, no hints.'},
   ticket:{go:'I am ready for the ticket.',how:'Sensei plays the customer. Ask questions, find the cause, then write the reply.',hint:1,check:1},
   shift:{go:'Start the shift.',how:'Five tickets in a row, about 4 minutes each. No hints.',time:1,check:1},

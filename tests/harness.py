@@ -2,10 +2,10 @@
 
 Every test drives the real page in a real browser. Nothing here talks to Claude or to the live app.
 """
-import json,copy,time,threading,http.server,functools,pathlib
+import json,copy,os,time,threading,http.server,functools,pathlib
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
-SRC=str(ROOT/'app')
+SRC=str(ROOT/'app'); PORT=int(os.environ.get('DOJO_PORT','8123')) # another port lets two tests run side by side
 class Store:
     def __init__(s,docs=None): s.d=copy.deepcopy(docs or {}); s.v={k:1 for k in s.d}; s.log=[]; s.fail=set(); s.delay=0
     def call(s,op,path,data=None):
@@ -40,11 +40,12 @@ window.claude={hot:opt.hot?{snapshot:f=>{hs=f;window.__snap=()=>JSON.stringify(f
 """
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-def serve(port=8123):
+def serve(port=None):
+    port=port or PORT
     h=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(H,directory=SRC)); threading.Thread(target=h.serve_forever,daemon=True).start(); return h
 def page(b,store,errs,w=1280,h=860,scheme='light',ls=None,ctx=None,date=None,**opt):
     c=ctx or b.new_context(viewport={'width':w,'height':h},color_scheme=scheme,has_touch=w<500)
-    c.grant_permissions(['clipboard-read','clipboard-write'],origin='http://127.0.0.1:8123')
+    c.grant_permissions(['clipboard-read','clipboard-write'],origin=f'http://127.0.0.1:{PORT}')
     p=c.new_page(); p.set_default_timeout(4000)
     p.on('pageerror',lambda e:errs.append('PAGEERR '+str(e)[:300])); p.on('console',lambda m:errs.append('CONSOLE '+m.text[:200]) if m.type=='error' and 'fonts.g' not in m.text and 'ERR_' not in m.text else None)
     p.expose_function('__srv',lambda op,path,data:store.call(op,path,data))
@@ -52,7 +53,7 @@ def page(b,store,errs,w=1280,h=860,scheme='light',ls=None,ctx=None,date=None,**o
     if date: p.clock.set_fixed_time(date) if False else p.add_init_script("(()=>{const D=Date,o=new D('%s').getTime()-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}})()"%date)
     if ls: p.add_init_script('if(!localStorage.getItem("__seed")){localStorage.setItem("__seed","1");'+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(v if isinstance(v,str) else json.dumps(v))});' for k,v in ls.items())+'}')
     p.add_init_script(MOCK.replace('__OPT__',json.dumps(opt)))
-    p.goto('http://127.0.0.1:8123/index.html'); p.wait_for_timeout(opt.get('wait',700)); return p
+    p.goto(f'http://127.0.0.1:{PORT}/index.html'); p.wait_for_timeout(opt.get('wait',700)); return p
 LIVE_STATE={"at":"2026-12-19T12:58:39.413Z","cases":{},"custom":[],"days":["2026-12-19"],"game":1,"log":[{"d":"2026-12-19","t":"- Done"}],"mistakes":[],"nodes":{"ERP-01":{"due":"2026-12-20","iv":0,"l":3,"pAt":"2026-12-19"}},"rev":5,"tod":{"cid":"C85","date":"2026-12-19"},"v":2,"xp":110}
 LIVE_COURSE={"at":"2026-12-24T19:45:00.000Z","belts":{},"cases":{},"current":"IMP-01","hours":[],"kata":[],"randori":[],"rev":1,"v":1}
 def fresh(): return Store({'dojo/state':LIVE_STATE,'dojo/course':LIVE_COURSE})

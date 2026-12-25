@@ -17,9 +17,7 @@ code{font:500 .93em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:v
 main:focus{outline:0}
 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mut{color:var(--ink-gray-6)}
-.dim{color:var(--ink-gray-5)}
 .s{font-size:13px}
-.xs{font-size:12px}
 .tn{font-variant-numeric:tabular-nums}
 .nb{white-space:nowrap}
 .link{text-decoration:underline;text-decoration-color:var(--outline-gray-4);text-underline-offset:3px;background:none;border:0;padding:0}

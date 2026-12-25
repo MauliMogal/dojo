@@ -83,9 +83,9 @@ function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#fe
   if(near)f.scrollTop=f.scrollHeight;paintInfo()}
 function paintInfo(){const m=sessMeta(),n=m.n,c=m.c,r=m.r;let h='';
   if(n){const T=levelProgress().T;h=`<h2>${esc(n.boss?bossName(n):n.title)}</h2><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[lvl(n.id)]}</span></div><dl class="kv2"><div><dt>Do this</dt><dd>${esc(stop(n.mission))}</dd></div><div><dt>You pass when</dt><dd>${esc(stop(n.check))}</dd></div></dl>`}
-  else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>`;
-  else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>You find the real need 3, honest and clear 3, a next step with a date 2, tone 2.</dd></div></dl>`;
-  else h=`<h2>${esc(m.title)}</h2><p class="mut">${esc(MODES[SES.mode].how)}</p>`;
+  else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.ticket}</dd></div></dl>`;
+  else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>${MARKS.randori}</dd></div></dl>`;
+  else{const ab=SES.mode=='kata'&&SES.id[0]=='T'?[['How it is marked',MARKS.ticket]]:ABOUT[SES.mode]||[];h=`<h2>${esc(m.title)}</h2>${ab.length?`<dl class="kv2">${ab.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}`}
   h+=`<h3>Good to know</h3><ul class="plain s"><li>You can leave at any time. The session waits on Today.</li>${MODES[SES.mode].hint?'<li>A hint climbs one step at a time. The full answer comes after two real tries.</li>':''}${MODES[SES.mode].check?'<li>To prove a task, send a screenshot of your site.</li>':''}<li>“Wrap up” ends the session and saves three lines to your notes.</li></ul>`;
   morph($('#sinfo'),h)}
 

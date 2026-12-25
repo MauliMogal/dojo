@@ -37,6 +37,7 @@ function route(first){
   const from=location.hash;const n=readHash();
   if(n.page=='session'){if(!SES){const sid=store.get('dojo-open');if(sid&&LIVE[sid])resumeSession(sid);else{location.replace('#'+lastPage);return}}return}
   if(SES)leaveSession();
+  {const f=document.activeElement;if(f&&$('#page').contains(f))f.blur()} // a field you were in saves itself before the page changes
   const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
   {const t=$('.tabs [aria-current]');if(t){const p=t.parentNode;p.scrollLeft=t.offsetLeft+t.offsetWidth-p.offsetLeft-p.clientWidth+8}} // on a phone the open tab may sit past the edge
@@ -60,8 +61,10 @@ function paintSync(){const e=$('#sync');if(e){e.textContent=SYNC.t;e.classList.t
 const MAC=/Mac|iPhone|iPad/.test(navigator.platform||'');
 const LOGO='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f1eee6"/><rect x=".5" y=".5" width="31" height="31" rx="7.500" fill="none" stroke="#00000014"/><path d="M11.200 8.600C10.900 13 10.700 18.300 10.700 23.300M11 8.800c5.900-.9 11.200 2.300 11.200 7.200 0 5-5.200 7.800-11.700 7.200" fill="none" stroke="#2b2a28" stroke-width="2.100" stroke-linecap="round"/></svg>';
 
-// Paint the page you are on. Safe to call at any time.
-function paint(){
+// Paint the page you are on. Safe to call at any time, also from an event that a paint sets off itself.
+let painting=false,repaint=false;
+function paint(){if(painting){repaint=true;return}painting=true;try{do{repaint=false;paintNow()}while(repaint)}finally{painting=false}}
+function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
   const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
