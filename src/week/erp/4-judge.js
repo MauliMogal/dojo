@@ -1,4 +1,4 @@
-// ---------- is it right? Each function returns the points that are wrong, in plain words. An empty list means right ----------
+// ---------- ERPNext: is it right? Each function returns the points that are wrong, in plain words. An empty list means right ----------
 const stockQty=i=>i.stock_qty!=null&&i.stock_qty!==''&&+i.stock_qty?+i.stock_qty:(+i.qty||0)*(+i.conversion_factor||1);
 const qw=(n,u)=>num(n)+' '+u;
 function judgeTrade(d,x){const m=[],s=x.ret?-1:1,got=d.customer||d.supplier||d.party_name||'';

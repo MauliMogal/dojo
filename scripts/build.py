@@ -175,39 +175,49 @@ js = js.replace("/*ICONS*/{}", "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dum
 html = check_text(SRC / "app.html").replace("/*CSS*/", css).replace("/*JS*/", js)
 (APP / "index.html").write_text(html, encoding="utf-8")
 
-# 3b. First week: one page for the customer's own practice site (src/week/ joined into one file)
+# 3b. First week: one page for the customer's own practice site, one for each app (src/week/ joined into one file)
 W = SRC / "week"
 tokens = re.search(r":root\{\n(.*?)\n\}", check_text(SRC / "css" / "1-tokens.css"), re.S).group(1)
 tokens = ":host{\n" + "\n".join(l for l in tokens.splitlines() if not re.search(r"--(belt|wood)|/\* (belts|the name)", l)) + "\n}\n"
-wjs = "\n\n".join(check_text(f).strip() for f in sorted(W.glob("[0-9]*.js"), key=order))
-used = sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", wjs)) | {"check", "repeat", "minus", "circle"})
-for name in used:
-    if name not in icons:
-        problems.append(f"src/icons: {name}.svg is missing")
-wjs = wjs.replace("/*ICONS*/{}", json.dumps({n: icons.get(n, "") for n in used}, ensure_ascii=False)).replace("/*CSS*/", (tokens + check_text(W / "week.css").strip()).replace("\\", "\\\\").replace("`", "\\`"))
-week = (
-    "<!-- First week: a rehearsal for the people who will work on this ERPNext site. It only reads, it never changes anything.\n"
-    "     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->\n"
-    "<script>\n{\nconst PLAN=/*PLAN*/{}/*END*/;\n" + wjs + "\n}\n</script>\n"
-)
-if re.search(r"\{[{%#]|<!-- jinja", week):  # Frappe would read the page as a template
-    i = re.search(r"\{[{%#]|<!-- jinja", week).start()
-    problems.append("first-week.html: has two curly brackets in a row: " + week[max(0, i - 40):i + 40])
-if re.search(r"method:|POST|PUT|DELETE|XMLHttpRequest|frappe\.call|\.save\(|\.submit\(", wjs):
-    problems.append("first-week.html: it must only read. Found a call that could write")
-hosts = set(re.findall(r"https?://([\w.-]+)", week)) - {"github.com", "wa.me"}
-if hosts:
-    problems.append("first-week.html: it must not call another site. Found " + ", ".join(sorted(hosts)))
-(APP / "data" / "first-week.html").write_text(week, encoding="utf-8")
+WEEKS = {"erp": ("first-week", "ERPNext", "desk"), "hr": ("first-week-hr", "Frappe HR", "desk"), "crm": ("first-week-crm", "Frappe CRM", "spa"), "hd": ("first-week-helpdesk", "Helpdesk", "spa")}
+WORD = re.compile(r"(\w+):'([^'\\]*)'")
 DIST.mkdir(exist_ok=True)
-(DIST / "first-week.html").write_text(week, encoding="utf-8")
-(APP / "data" / "first-week-demo.js").write_text(check_text(W / "demo.js"), encoding="utf-8")
-words = dict(re.findall(r"(\w+):'([^'\\]*)'", (W / "1-words.js").read_text(encoding="utf-8")))
-if len(words) < 200:
-    problems.append("src/week/1-words.js: only %d texts found" % len(words))
-(APP / "data" / "first-week.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=0), encoding="utf-8")
-for name in ("first-week.html", "first-week-demo.js", "first-week.json"):
-    data["data/" + name] = (APP / "data" / name).read_text(encoding="utf-8")
+for kit, (file, app_name, beside) in WEEKS.items():
+    if not (W / kit / "3-jobs.js").exists():
+        continue
+    parts = [W / "words.js", W / kit / "1-words.js", W / "site.js", W / "frame.js", W / f"{beside}.js"] + [W / kit / f for f in ("2-site.js", "3-jobs.js", "4-judge.js")] + [W / f for f in ("state.js", "ui.js", "start.js")]
+    wjs = "\n\n".join(check_text(f).strip() for f in parts)
+    used = sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", wjs)) | {"check", "repeat", "minus", "circle"})
+    for name in used:
+        if name not in icons:
+            problems.append(f"src/icons: {name}.svg is missing")
+    wjs = wjs.replace("/*ICONS*/{}", json.dumps({n: icons.get(n, "") for n in used}, ensure_ascii=False)).replace("/*CSS*/", (tokens + check_text(W / "week.css").strip()).replace("\\", "\\\\").replace("`", "\\`"))
+    week = (
+        f"<!-- First week: a rehearsal for the people who will work with {app_name} on this site. It only reads, it never changes anything.\n"
+        "     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->\n"
+        "<script>\n{\nconst PLAN=/*PLAN*/{}/*END*/;\n" + wjs + "\n}\n</script>\n"
+    )
+    if re.search(r"\{[{%#]|<!-- jinja", week):  # Frappe would read the page as a template
+        i = re.search(r"\{[{%#]|<!-- jinja", week).start()
+        problems.append(f"{file}.html: has two curly brackets in a row: " + week[max(0, i - 40):i + 40])
+    if re.search(r"method:|POST|PUT|DELETE|XMLHttpRequest|frappe\.call|\.save\(|\.submit\(", wjs):
+        problems.append(f"{file}.html: it must only read. Found a call that could write")
+    hosts = set(re.findall(r"https?://([\w.-]+)", week)) - {"github.com", "wa.me"}
+    if hosts:
+        problems.append(f"{file}.html: it must not call another site. Found " + ", ".join(sorted(hosts)))
+    # every text that the code asks for must exist, and the other way round
+    words = {**dict(WORD.findall((W / "words.js").read_text(encoding="utf-8"))), **dict(WORD.findall((W / kit / "1-words.js").read_text(encoding="utf-8")))}
+    if len(words) < 150:
+        problems.append(f"src/week/{kit}/1-words.js: only {len(words)} texts found")
+    asked = set(re.findall(r"\b(?:w|lab|own)\('(\w+)'(?=[,)])", wjs))
+    for k in sorted(asked - set(words)):
+        problems.append(f"src/week/{kit}: the text {k} is missing")
+    (APP / "data" / f"{file}.html").write_text(week, encoding="utf-8")
+    (DIST / f"{file}.html").write_text(week, encoding="utf-8")
+    (APP / "data" / f"{file}-demo.js").write_text(check_text(W / kit / "demo.js").strip() + "\n" + check_text(W / "demo.js"), encoding="utf-8")
+    (APP / "data" / f"{file}.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=0), encoding="utf-8")
+    for name in (f"{file}.html", f"{file}-demo.js", f"{file}.json"):
+        data["data/" + name] = (APP / "data" / name).read_text(encoding="utf-8")
 
 # 4. One-file app: serve data/*.md from inside the page
 shim = (

@@ -23,7 +23,7 @@ function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t
 function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
 function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
   if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
-  const d=C1[S.doc[u]],m=mins(t),sum=d&&(total(d)||+d.paid_amount||+d.total_debit)||0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?nameOf(d):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
 function talk(){let h='',day=-1;if(S.i<0)return welcome();
   RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
     if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
@@ -45,23 +45,23 @@ function dockHtml(){const t=T();
   if(ui.stuck){const wa=(PLAN.coach||{}).wa;return `<label class="fl" for="stk">${esc(w('stuck1'))}</label><p class="mut s">${esc(w('stuck2'))}</p><textarea id="stk" rows="3" maxlength="400"></textarea><div class="row">${wa?btn('stuckwa',esc(w('stuckSend',{coach:coach()})),'solid'):btn('stuckkeep',esc(w('stuckKeep')),'solid')}${btn('skip',esc(w('stuckSkip')))}${btn('unstuck',esc(w('cancel')),'ghost')}</div>`}
   let h='';
   if(ui.says)h+=`<div class="note amber">${icon('triangle-alert')}<div><p class="mut s">${esc(w('siteSays'))}</p><p>${fmt(ui.says)}</p></div></div>`;
-  if(t.ask){const x=t.x||{};h+=t.ask=='pick'?`<p class="fl">${esc(w('choose'))}</p><div class="opts">${((x.want||{}).opts||[]).map(o=>btn('pick',esc((X.cust.find(c=>c.id==o)||{}).name||o),'outline',`data-v="${esc(o)}"`)).join('')}</div>`:`<form class="ansf" data-form="ans"><label class="sr" for="ans">${esc(w('answer'))}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${esc(w('answer'))}">${btn('ans',esc(w('check')),'solid')}</form>`;if(ui.bad)h+=`<p class="st re">${icon('circle-help')}<span>${esc(ui.bad)}</span></p>`}
-  else{const l=LOOK&&LOOK.state!='wait'?LOOK:null,n=noun(t.dt()),pts=()=>`<ul class="miss">${l.miss.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`;
+  if(t.ask){const x=t.x||{};h+=t.ask=='pick'?`<p class="fl">${esc(w('choose'))}</p><div class="opts">${((x.want||{}).opts||[]).map(o=>btn('pick',esc(((x.want||{}).label||{})[o]||o),'outline',`data-v="${esc(o)}"`)).join('')}</div>`:`<form class="ansf" data-form="ans"><label class="sr" for="ans">${esc(w('answer'))}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${esc(w('answer'))}">${btn('ans',esc(w('check')),'solid')}</form>`;if(ui.bad)h+=`<p class="st re">${icon('circle-help')}<span>${esc(ui.bad)}</span></p>`}
+  else{const l=LOOK&&LOOK.state!='wait'?LOOK:null,n=noun(t.what||t.dt()),pts=()=>`<ul class="miss">${l.miss.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`;
     if(off)h+=`<p class="st re">${icon('cloud-off')}<span>${esc(w('loadFail'))}</span></p>`;
     else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
     else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
     else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
-    else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:l.doc.name}))}</p>${pts()}<p class="mut">${fmt(w(SAVED.has(t.dt())?'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p></div></div>`}
+    else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:nameOf(l.doc)}))}</p>${pts()}${l.quiet?'':`<p class="mut">${fmt(w(isSaved(t.dt())||(t.x&&t.x.want||{}).draft?t.mend||'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p>`}</div></div>`}
   if(ui.guide)h+=guideHtml(t);
   if(PLAN.demo&&!wide())h+=DEMO.mini(t);
   return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
-function stepsNow(t){const H=(t.x&&t.x.how)||[],f=t.ask?null:desk.form(t.dt()),live=f?f.doc:LOOK&&LOOK.doc||null,o=desk.route()[2],q=desk.quick();let d=null;const ok=H.map(s=>{try{d=q&&t.job=='cust'?desk.win().cur_dialog.doc||{}:live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
   H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
-function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
 
 function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
   return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}
-  <h2>${esc(w('uses'))}</h2><p class="mut">${esc(w('usesT'))}</p><ul class="uses">${[X.A,X.B,X.C,X.cx,X.cz,X.cy,X.s1,X.w1&&{name:wn(X.w1)},X.w2&&{name:wn(X.w2)}].filter(Boolean).map(x=>x.name).filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  <h2>${esc(w('uses'))}</h2><p class="mut">${esc(w('usesT'))}</p><ul class="uses">${KIT.uses().filter(Boolean).map(x=>x.name).filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
   ${ui.ask?`<p>${esc(w('restartQ'))}</p><div class="row">${btn('restart',esc(w('restartY')),'solid')}${btn('norestart',esc(w('cancel')),'ghost')}</div>`:`<div class="row">${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')))}${btn('askrestart',esc(w('restart')),'ghost')}</div>`}`}
 function teamHtml(){const L=ui.team;if(!L)return `<p class="typing"><i></i><i></i><i></i></p>`;return `<h2>${esc(w('teamT'))}</h2>${L.length?`<ul class="jobs">${L.map(p=>`<li><span class="av ${tint(p.n)}" aria-hidden="true">${esc(initials(p.n))}</span><span>${esc(p.n)}<small class="bl">${esc(p.t)}</small></span></li>`).join('')}</ul>`:''}${L.length<2?`<p class="mut">${esc(w('teamNone'))}</p>`:''}`}
 // who made what since the week began: counts only, from the lists this person may read
@@ -79,7 +79,7 @@ function paint(){if(!S)return;put($('#top'),topBar());const f=$('#feed'),low=f.s
 const DO={
   tab:v=>{ui.tab=v;ui.jump=v=='talk';ui.ask=false;if(v=='team'){ui.team=null;team()}paint();if(v!='talk')$('#feed').scrollTop=0},
   hide:()=>{const c=$('#fw').classList.toggle('shut');$('#tab').hidden=!c;put($('#tab'),icon('message-circle')+`<span>${esc(w('tabTalk'))}</span>`);$('#tab').setAttribute('aria-label',w('show'));if(c)$('#tab').focus()},
-  erp:()=>window.open('/desk','erpnext'),
+  erp:()=>window.open(KIT.home,'site'),
   begin:async()=>{S.i=-1;S.open=RUN[0].day;S.begun=Date.now();ui.jump=true;await next()},
   go:async()=>{S.open=S.pause;delete S.pause;ui.jump=true;keep();paint();await show();paint();tick()},
   guide:()=>{ui.guide=!ui.guide;if(ui.guide){S.help[T().uid]=1;keep()}paint()},
@@ -96,7 +96,7 @@ const DO={
 };
 const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};
 function note(){const x=($('#stk')||{}).value||'';if(x.trim())S.stuck.push({job:T().job,t:x.trim().slice(0,400)});S.help[T().uid]=1;delete ui.val.stk;keep();return x.trim()}
-async function answer(v){const t=T(),x=t.x.want;if(t.ask=='pick'){if(v!=x.pick){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=(X.cust.find(c=>c.id==v)||{}).name||v}
+async function answer(v){const t=T(),x=t.x.want;if(t.ask=='pick'){if(![].concat(x.pick).includes(v)){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=(x.label||{})[v]||v}
   else{const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));if(!isFinite(n))return;let L=[];try{L=await sums(x.sum,x)}catch(e){off=true;return paint()}if(!L.some(z=>near(z,n,Math.max(1,Math.abs(z)*.0005))&&(z>1||n==z))){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=num(n)}
   S.t1[t.uid]=Date.now();reset();keep();paint();setTimeout(next,ui.quick?0:900)}
 async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){ui.raw=true;paint();const a=$('#raw');if(a){a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}}}if(ok){ui.copied=true;paint();setTimeout(()=>{ui.copied=false;paint()},2500)}}
@@ -113,7 +113,7 @@ async function boot(){frame();put($('#feed'),`<p class="typing"><i></i><i></i><i
   try{me=await api.user()}catch(e){if(e.status!=403&&e.status!=401)return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
   if(!me||me=='Guest')return block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide'));
   if(cookie('system_user')=='no')return block(w('login1'),`<p>${esc(w('notStaff',{coach:coach()}))}</p>`);
-  if(wide()&&!PLAN.demo){$('#desk').innerHTML='<iframe src="/desk" title="ERPNext"></iframe>';desk.el=$('#desk iframe');await desk.wait()}
+  if(wide()&&!PLAN.demo){$('#desk').innerHTML=`<iframe src="${KIT.home}" title="${KIT.app}"></iframe>`;desk.el=$('#desk iframe');await desk.wait()}
   if(!PLAN.demo&&!desk.boot())desk.el=null;$('#fw').classList.toggle('solo',!desk.el&&!PLAN.demo);
   try{await readSite()}catch(e){return e.guest?block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide')):block(w(e.status==403?'login1':'loadFail'),e.status==403?`<p>${esc(w('notStaff',{coach:coach()}))}</p>`:'',btn('retry',esc(w('again')),'solid'))}
   if(X.need.length)return block(w('few1'),`<p>${esc(w('few2'))}</p><ul class="jl">${X.need.map(k=>`<li>${esc(w(k))}</li>`).join('')}</ul>`,btn('retry',esc(w('fewAgain')),'solid'));

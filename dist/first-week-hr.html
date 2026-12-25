@@ -1,0 +1,597 @@
+<!-- First week: a rehearsal for the people who will work with Frappe HR on this site. It only reads, it never changes anything.
+     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->
+<script>
+{
+const PLAN=/*PLAN*/{}/*END*/;
+// ---------- words that every app shares. Each app adds its own. Dojo can replace any of them, with the customer's own story or with another language ----------
+// {app} is the name of the app: ERPNext, Frappe HR, Frappe CRM or Helpdesk
+const WORDS={
+  title:'Your first week',practice:'Practice copy',tabTalk:'Messages',tabJobs:'Jobs',tabTeam:'Team',hide:'Hide the messages',show:'Show the messages',openErp:'Open {app}',
+  hello1:'Hello {name}. This is a rehearsal of your first week on {app}.',hello2:'People write to you here, as they will when it is real. You do the work in {app}. I look at what you save and tell you if it is right.',hello3:'This is a practice copy, so you can’t break anything. I only read. I never change anything.',hello4:'{n} small jobs, about {h} in all. Stop whenever you like. Your place is kept.',hour1:'1 hour',hours:'{n} hours',mins:'{n} minutes',start:'Start with {day}',begin:'Go on with {day}',stop:'Or stop here. Your place is kept.',
+  login1:'Log in first',login2:'This page works with your own login for {app}.',loginBtn:'Log in',notStaff:'This page is for people who work in {app}. Your login has no access to it. Ask {coach}.',few1:'The site is not ready for practice yet',fewAgain:'Look again',loadFail:'The page could not read the site. Check your internet, then try again.',again:'Try again',
+  // a copy of a real site can still send things out, or fetch them. The page looks, as far as the login may
+  safeT:'Before the others start:',safe_gst:'This copy can make real e-invoices and e-waybills. Open `GST Settings` and untick `Enable API Features`.',safe_mail:'Emails can still go out, from {list}. Open each `Email Account` and untick `Enable Outgoing`.',safe_in:'This copy still picks up mail for {list}. The real site would miss it. Open each `Email Account` and untick `Enable Incoming`.',safe_hook:'Data still goes to other systems, through {n} of your webhooks. Open `Webhook` and untick `Enabled` on each.',safeOk:'I looked at this copy: no mail goes out or comes in, and no webhook is on.',safeTell:'Wait. This copy can still make real e-invoices. Tell {coach} before you start.',
+  day0:'Monday',day1:'Tuesday',day2:'Wednesday',day3:'Thursday',day4:'Friday',d0:'Mon',d1:'Tue',d2:'Wed',d3:'Thu',d4:'Fri',day5:'One more round',d5:'More',day5t:'The jobs that needed help',
+  owner:'The owner',helper:'Your helper',chWa:'WhatsApp',chPhone:'phone',chMail:'email',chOffice:'in the office',
+  // what the page says about the work
+  waiting:'Waiting for your {doc}',draftOk:'I see your {doc}. It looks right. Now press `Submit`.',draftBad:'I see your {doc}. Look again before you submit it:',wrong:'I see {name}. Something is not right yet:',mend:'A submitted document can’t be changed. Press `Cancel`, then `Amend`. Correct it, save it and submit it again.',mend2:'Cancel it, amend it, correct it.',mendNew:'Correct it and save it.',right:'Right.',rightAlone:'Right at the first go.',rightHelp:'Right. You did it with help this time.',minutes:'{n} min',
+  how:'Show me how',howHide:'Hide the steps',stuck:'I am stuck',openIt:'Open it for me',stepsHelp:'The next field has a blue frame in {app}.',answer:'Your answer',check:'Check',notYet:'Not yet. I count something else. Look again, or press “Show me how”.',choose:'Choose one:',
+  stuck1:'What did you try, and what happened?',stuck2:'In your own words. It helps the next person too.',stuckSend:'Ask {coach} on WhatsApp',stuckKeep:'Keep it and go on',stuckSkip:'Skip this job',skipped:'Skipped.',skipDep:'Left out, because it needs a job that you skipped.',cancel:'Back',siteSays:'{app} shows a message.',
+  dayDone:'{day} is done.',dayAlone:'{a} of {n} jobs alone.',end1:'That was your first week.',endReady:'You can do these alone:',endMore:'Practise these once more:',endNone:'A good start. Now try these alone:',endAll:'You can do every job alone. You are ready.',endAgain:'Practise them now',copyRes:'Copy the result',sendRes:'Send it to {coach}',copied:'Copied.',copyFail:'Copy it from here:',
+  jobAlone:'alone',jobHelp:'with help',jobSkip:'skipped',jobTodo:'to do',leftOut:'Not in your week',lo_perm:'Your login can’t make these documents:',lo_off:'Not needed at your place:',uses:'What this week uses',restart:'Start the week again',restartQ:'Everything you made stays in {app}. Only this list starts again.',restartY:'Start again',teamT:'Everyone who practised on this site',teamNone:'Nobody else has practised yet. Send them this page’s address. Each person uses their own login.',
+  shareWa:'I am stuck in my first week on {app}, at: {job}. {text}',resHead:'First week on {app}: {name}',resLine:'{done} of {n} jobs done. {alone} alone, {help} with help, {skip} skipped.',resHelp:'With help: {list}',resSkip:'Skipped: {list}',resStuck:'Stuck: {list}',
+  // what can be wrong, and messages of the app in plain words
+  x_party:'It is for {got}. The message came from {want}.',x_none:'empty',x_is:'`{f}` should be {want}. You have {got}.',x_no:'`{f}` is empty. It should be {want}.',e_empty:'A field is still empty. The message names it. Fill it and save again.',e_fine:'This is only for your information. Close the box and go on.',e_linked:'Another document hangs on this one, for example a payment. Cancel that one first.',e_dup:'This number is there already. Look if you entered it before.',e_perm:'Your login may not do this. That belongs to the setup. Tell {coach}.',
+  // the steps
+  s_new:'Open `{menu}`, then `{doc}`. Press `Add {doc}`.',s_open:'Open {name}.',s_acct:'`{label}`: {v}',s_saveP:'Press `Save`.',s_submit:'Press `Submit`, then `Yes`.',s_cancel:'Press `Cancel`, then `Yes`.',s_amend:'Press `Amend`.',s_press:'Press `{v}`.',s_menu:'Press `{btn}`, then `{item}`.',s_rep:'Press Ctrl+K (Cmd+K on a Mac) and type {v}. Open the report.',
+};
+// the customer's own words first, then the text for this kind of business (_s) or place (_x), then the standard one
+const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'&&WORDS[k+'_s']?k+'_s':'',x=!s&&X.india===false&&WORDS[k+'_x']?k+'_x':'';return String(W[x]||W[k]||W[s]||WORDS[x]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??(x=='app'?KIT.app:m))};
+
+// ---------- the words of the week in Frappe HR ----------
+Object.assign(WORDS,{
+  few2:'The week uses your own people. This is still missing:',fewEmp:'3 people in the list Employee, with the status Active',
+  usesT:'Your own people and leave types, picked by the page.',
+  day0t:'Who is here, who is not',day1t:'New people, small mistakes',day2t:'Money for people',day3t:'When plans change',day4t:'Salary',
+  chDesk:'at your desk',today:'today',onday:'on {date}',he:'a man',she:'a woman',
+
+  // the messages: the page writes the people, the days and the leave types of this site in the places with curly brackets
+  leave_open:'Good morning. I need {type} from {from} to {to}. It is a wedding in the family. My manager has said yes.',
+  bal_open:'How many days of {type} do I still have?',
+  duty_open:'I was at a customer all day on {date}, so I could not punch. Please correct it.',
+  out_open:'Who is away on {date}?',
+  join_open:'A new colleague starts on {date}: {name}, {sex}, born on {born}. Please put everything in.',joind_open:'A new colleague starts on {date}: {name}, {sex}, born on {born}. The department is {dept}. Please put everything in.',
+  alloc_open:'{name} gets {n} days of {type}, from the first day until {to}.',
+  lfix_open:'Sorry, my mistake. I need only {from}. The day after, I am back.',
+  shift_open:'From {from} to {to} I work in the shift “{shift}”. My manager knows.',
+  claim_open:'I was at a customer in another town. These are my bills:',claim_close:'The owner has said yes.',
+  bonus_open:'{name} worked on a Sunday. Please add {amt} to the salary for {month}.',
+  half_open:'My son is ill. I go home at lunch {date}. Please take half a day of {type}. My manager knows.',
+  no_open:'I asked for {type} on {date}. My manager says no, because {other} is away that day. Please enter it, so that I have it in writing.',
+  mob_open:'I have a new mobile number: {mobile}. Please change it.',
+  bye_open:'I give notice today. My last day is {date}.',
+  slip_open:'Please make the salary slip of {name} for {month}. Don’t submit it. I want to look at it first.',
+  net_open:'What does {name} get on the bank account for {month}?',
+  heads_open:'How many people work for us now?',
+
+  // the jobs, for the list at the end
+  j_leave:'Enter leave',j_bal:'Look up leave days',j_duty:'Correct a missing punch',j_out:'See who is away',j_join:'Add a new colleague',j_alloc:'Give leave days',j_lfix:'Correct a leave',j_shift:'Change a shift',j_claim:'Enter an expense claim',j_bonus:'Add an extra to a salary',j_half:'Enter half a day',j_no:'Enter a “no”',j_mob:'Change a person’s data',j_bye:'Enter a last day',j_slip:'Make a salary slip',j_net:'Read a salary slip',j_heads:'Count the people',
+  n_LeaveApplication:'leave application',n_AttendanceRequest:'attendance request',n_Employee:'new employee',n_LeaveAllocation:'leave allocation',n_ShiftAssignment:'shift assignment',n_ExpenseClaim:'expense claim',n_AdditionalSalary:'additional salary',n_SalarySlip:'salary slip',n_change:'change',
+  lo_leave:'Nobody has leave days in Frappe HR yet:',lo_shift:'There are not two shifts to choose from:',lo_claim:'The company has no account for expense claims yet:',lo_pay:'Nobody has a salary structure yet:',
+  faster:'Your first leave took {a} min. Your last one took {b} min.',resBill:'A leave took {a} min at first, {b} min at the end.',
+
+  // what can be wrong
+  x_half:'It is half a day. Tick `Half Day`.',x_whole:'It is a whole day. Untick `Half Day`.',x_old:'The old leave {old} still counts. Cancel it first.',x_row:'{item} is missing.',x_amt:'{item}: the bill says {want}. You have {got}.',x_sanc:'{item}: nothing is allowed yet. `Sanctioned Amount` should be {want}.',x_more:'{item} is not in the message.',
+  x_comp:'{got} takes money away. Choose something that adds money, for example {want}.',x_active:'This person still works here until the last day. Leave `Status` on Active.',x_month:'The slip is for {got}. It should be for {want}.',x_net:'The slip shows no salary. Choose `Payroll Frequency` Monthly first, then the employee again.',x_pdate:'`Payroll Date` should be a day in {want}. You have {got}.',
+
+  // messages of the site, in plain words
+  e_status:'First set `Status` to Approved or Rejected and save. Then submit. After `Amend` the status says Cancelled, so set it again.',e_apst:'First set `Approval Status` to Approved and save. Then submit.',e_struct:'Choose `Payroll Frequency` Monthly first, then the employee. If the message comes back, this person has no salary structure. Tell {coach}.',e_tpl:'The leave is saved. Only a mail template is missing. That belongs to the setup. Close the box and go on.',
+  e_over:'There is leave for this person on these days already. Look at the list of leave applications.',e_bal:'This person has not enough days of this leave type left. Look at the type and the dates.',e_alloc:'This person has days of this leave type for this time already.',e_hol:'There is no holiday list for this person. That belongs to the setup. Tell {coach}.',e_appr:'Nobody is set who may approve this. That belongs to the setup. Tell {coach}.',e_acct:'An account is missing in the setup. Tell {coach}.',e_minus:'The date is before the person joined, or after the last day.',
+
+  // the steps
+  s_status:'`{label}`: {v}. Without this you can’t submit it.',s_halfd:'Tick `Half Day`.',s_tab:'Open the tab `{tab}`. `{label}`: {v}',s_bank:'In the table: `Expense Claim Type` {type}, `Amount` {v}',s_list:'Open `{menu}`, then `{doc}`.',s_out:'Look for leave with the status Approved on {date}.',s_bal:'Find {name}. Read the column {type}.',s_heads:'Filter `Status`: Active. The number stands at the top right of the list.',s_net:'Open the tab `Net Pay Info`. Read `Rounded Total`.',s_toone:'`To Date`: {v}. It is only one day now.',
+});
+
+// ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
+const enc=encodeURIComponent,num=(n,d=2)=>(+n||0).toLocaleString(X.cur=='INR'?'en-IN':'en-US',{maximumFractionDigits:d}),near=(a,b,t=1)=>Math.abs((+a||0)-(+b||0))<=t;
+async function GET(u){const r=await fetch(u,{headers:{Accept:'application/json'},credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return r.json()}
+let api={
+  user:async()=>(await GET('/api/method/frappe.auth.get_logged_user')).message,
+  list:async(dt,fields,filters=[],o={})=>(await GET('/api/resource/'+enc(dt)+'?'+new URLSearchParams({fields:JSON.stringify(fields),filters:JSON.stringify(filters),order_by:o.order||'creation asc',limit_page_length:o.n||200}))).data||[],
+  doc:async(dt,name)=>(await GET('/api/resource/'+enc(dt)+'/'+enc(name))).data,
+  ask:async(path,args)=>(await GET('/api/method/'+path+'?'+new URLSearchParams(args))).message, // a question that the site's own forms ask too
+};
+const soft=(p,d)=>p.catch(()=>d);
+const cookie=k=>{const m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+const money=n=>{try{return new Intl.NumberFormat(X.cur=='INR'?'en-IN':'en-US',{style:'currency',currency:X.cur||'INR',currencyDisplay:'narrowSymbol',...(KIT.round?{maximumFractionDigits:0}:{})}).format(+n||0)}catch(e){return num(n)}};
+const same=(a,b)=>String(a||'').replace(/\W/g,'').toLowerCase()==String(b||'').replace(/\W/g,'').toLowerCase();
+
+// X holds what the week uses: things and people of the site itself. KIT says what is different from app to app
+let X={cur:'INR'};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dmy=s=>{const [y,m,d]=String(s).slice(0,10).split('-');return X.date=='mm-dd-yyyy'?`${m}-${d}-${y}`:X.date=='yyyy-mm-dd'?`${y}-${m}-${d}`:`${d}-${m}-${y}`};
+const plusDays=(n,from)=>{const d=from?new Date(from+'T12:00'):new Date();d.setDate(d.getDate()+n);return today(d)};
+const dayText=(s,o)=>new Date(s+'T12:00').toLocaleDateString(PLAN.lang&&PLAN.lang!='en'?PLAN.lang:'en-GB',o||{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+// who is there, and a list that keeps to things from before the week when there are enough of them
+async function readMe(){const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
+  const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',date:def.date_format||'dd-mm-yyyy',can:boot&&boot.user?boot.user.can_create:null,wr:boot&&boot.user?boot.user.can_write:null};return def}
+const before=()=>PLAN.start?[['creation','<=',PLAN.start]]:[];
+const older=async(dt,f,flt)=>{const b=before();let r=await soft(api.list(dt,f,[...flt,...b]),null);if(r&&!r.length&&b.length)r=await soft(api.list(dt,f,flt),null);return r};
+// what could still leave this copy, or come in: real e-invoices, emails, webhooks. A login sees only what its roles allow
+async function safety(){const b=desk.boot(),R=X.roles||b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[],names=L=>L.slice(0,4).map(m=>m.name).join(', ');
+  const [g,out,inn,hook,own]=await Promise.all([get(X.india&&may('System Manager','Accounts Manager','Accounts User'),()=>api.doc('GST Settings','GST Settings')),get(boss,()=>api.list('Email Account',['name'],[['enable_outgoing','=',1]])),get(boss,()=>api.list('Email Account',['name'],[['enable_incoming','=',1]])),get(boss,()=>api.list('Webhook',['name'],[['enabled','=',1]])),KIT.safety?soft(KIT.safety(may),[]):[]]);
+  if(g&&+g.enable_api&&!+g.sandbox_mode&&(+g.enable_e_invoice||+g.enable_e_waybill))P.push(w('safe_gst'));
+  if(out&&out.length)P.push(w('safe_mail',{list:names(out)}));if(inn&&inn.length)P.push(w('safe_in',{list:names(inn)}));if(hook&&hook.length)P.push(w('safe_hook',{n:hook.length}));
+  return{boss:!!hook,points:P.concat(own)}}
+
+// a blue frame around one element in the app beside the messages
+function frameOn(f,el){const doc=f.document;
+  if(!doc.getElementById('fw-style')){const s=doc.createElement('style');s.id='fw-style';s.textContent='.fw-next{outline:2px solid #0289f7!important;outline-offset:4px;border-radius:8px;transition:outline-color .2s}';doc.head.append(s)}
+  if(desk.on===el)return;if(desk.on)desk.on.classList.remove('fw-next');desk.on=el&&el.getClientRects().length?el:null;
+  if(desk.on){desk.on.classList.add('fw-next');const r=desk.on.getBoundingClientRect(),h=f.innerHeight;if(r.top<60||r.top>h-120)desk.on.scrollIntoView({block:'center',behavior:'smooth'})}}
+
+// ---------- the Desk beside the messages (ERPNext, Frappe HR): the same site in a frame, so the page can open a form and see what is on it ----------
+const slug=dt=>dt.toLowerCase().replace(/ /g,'-');
+const desk={el:null,
+  win(){try{const f=desk.el&&desk.el.contentWindow;return f&&f.frappe&&f.frappe.boot?f:null}catch(e){return null}},
+  boot(){const f=desk.win();return f?f.frappe.boot:null},
+  async wait(ms=15000){const t=Date.now();while(!desk.boot()&&Date.now()-t<ms)await new Promise(r=>setTimeout(r,250));return desk.boot()},
+  route(){const f=desk.win();try{return f&&f.frappe.get_route()||[]}catch(e){return[]}},
+  name:()=>desk.route()[2],
+  form(dt){const f=desk.win(),r=desk.route();return f&&f.cur_frm&&f.cur_frm.doctype==dt&&r[0]=='Form'&&r[1]==dt?f.cur_frm:null},
+  // the small window for a new customer or colleague
+  quick(dt){const f=desk.win(),d=f&&f.cur_dialog;return!!(d&&d.display&&d.fields_dict&&d.doc&&(!dt||d.doc.doctype==dt))},
+  quickDoc:()=>desk.win().cur_dialog.doc||{},
+  open(o){const f=desk.win();
+    if(f)try{if(o.report)f.frappe.set_route('query-report',o.report);else if(o.list)f.frappe.set_route('List',o.list);else if(o.name)f.frappe.set_route('Form',o.dt,o.name);else f.frappe.new_doc(o.dt);return}catch(e){}
+    window.open(o.report?'/desk/query-report/'+enc(o.report):o.list?'/desk/'+slug(o.list):'/desk/'+slug(o.dt)+'/'+(o.name?enc(o.name):'new'),'site')},
+  // a blue frame around the next field, or around the tab that hides it. It changes how the form looks, never what is in it
+  mark(st){const f=desk.win();if(!f)return;const doc=f.document;let el=null;
+    try{if(st&&st.f){const q=desk.quick()&&f.cur_dialog.fields_dict[st.f],c=q||f.cur_frm&&f.cur_frm.fields_dict[st.f];el=c&&c.$wrapper&&c.$wrapper[0];
+        const p=el&&!el.getClientRects().length&&el.closest('.tab-pane');if(p&&p.id)el=doc.querySelector('[aria-controls="'+p.id+'"]')||el}
+      else if(st&&st.sel){const vis=e=>e.getClientRects().length>0,t=e=>e.textContent.trim(),yes=[...doc.querySelectorAll('[role=dialog] button, .modal.show button')].filter(vis).find(b=>/^(yes|confirm)$/i.test(t(b))),btn=[...doc.querySelectorAll('.page-head button, .page-actions button')].filter(vis);
+        el=yes||(st.sel=='save'?btn.find(b=>b.classList.contains('primary-action')):btn.find(b=>new RegExp('^'+st.sel,'i').test(t(b))))}}catch(e){}
+    frameOn(f,el)},
+  // the message box that is open now
+  says(){const f=desk.win();if(!f)return'';try{return[...f.document.querySelectorAll('.modal.show .msgprint, [role=dialog] .msgprint')].filter(e=>e.getClientRects().length).map(e=>e.innerText.trim()).filter(Boolean)[0]||''}catch(e){return''}},
+  // look again right after something was saved
+  listen(fn){const f=desk.win();if(!f||f.__fw)return;f.__fw=true;try{f.$(f.document).on('ajaxComplete',(e,x,o)=>{if(/savedocs|cancel|save|submit|insert/.test(String((o||{}).url||'')+String((o||{}).data||'').slice(0,300)))setTimeout(fn,350)})}catch(e){}}};
+
+// steps: t the text, f the field that gets a frame, ok when it is ticked (d is the open form)
+const lab=(k,v)=>w(k,v),formOpen=dt=>({t:lab('s_new',{menu:MENU[dt],doc:dt}),open:{dt},ok:(d,o,q)=>!!d||!!q}),stSave=(k='s_saveP')=>({t:lab(k),sel:'save',ok:d=>!d.__islocal&&!d.__unsaved}),stSubmit=()=>({t:lab('s_submit'),sel:'save',ok:d=>d.docstatus==1});
+const stEnd=()=>({...stSave(),ok:()=>false}); // the last step when an old document changes: the page itself says when it is right
+const stOpen=(dt,name)=>({t:lab('s_open',{name}),open:{dt,name},ok:(d,o)=>o==name||!!d});
+function repSteps(v,...more){return[{t:lab('s_rep',{v}),open:{report:v}},...more.map(t=>({t}))]}
+
+// ---------- Frappe HR: the site's own people, leave types, shifts and salary structures ----------
+const KIT={id:'hr',app:'Frappe HR',home:'/desk',saved:['Employee'],speed:'leave',round:true,
+  worth:d=>d.doctype=='Salary Slip'?+d.rounded_total||+d.net_pay||0:+d.grand_total||+d.total_claimed_amount||+d.amount||0,
+  nameOf:d=>d.doctype=='Employee'&&d.employee_name||d.name,
+  uses:()=>[...(X.L?[X.L.e,{name:X.L.t}]:[]),X.e2,X.e3,X.e4,X.e5,X.shift&&{name:X.shift}],
+  // one more round comes with other people
+  other(){const L=X.L2||X.L,E=[X.e3,X.e4,X.e5,X.e2],n=NEW.findIndex(p=>p[0]==X.new[0]);return{...X,L,e2:E[0],e3:E[1],e4:E[2],e5:E[3],new:NEW[(n+1)%NEW.length],mob:'90000 00022'}}};
+// new colleagues for the story. The page takes one whose name is not on the site
+const NEW=[['Meera','Kamat','Female','1998-03-12'],['Rohit','Salunke','Male','1996-11-05'],['Zoya','Merchant','Female','1999-07-21']];
+const LD='hrms.hr.doctype.leave_application.leave_application.get_leave_details',first=n=>String(n||'').split(' ')[0],bare=n=>String(n||'').replace(/ - [^-]*$/,'');
+const isOff=d=>X.hol.size?X.hol.has(d):new Date(d+'T12:00').getDay()==0;
+const workdays=(from,n,max=70)=>{const L=[];for(let i=from;i<from+max&&L.length<n;i++){const d=plusDays(i);if(!isOff(d))L.push(d)}return L};
+const isAway=(e,a,b=a)=>X.away.some(l=>l.employee==e&&l.from_date<=b&&l.to_date>=a),hasDays=(e,t,a,b=a)=>X.alloc.some(l=>l.employee==e&&l.leave_type==t&&l.from_date<=a&&l.to_date>=b);
+const daysLeft=async(e,t,d)=>{const r=await soft(api.ask(LD,{employee:e,date:d}),null),x=r&&r.leave_allocation&&r.leave_allocation[t];return x?+x.remaining_leaves:null};
+// somebody with enough leave, and days on which they would work. It asks the site for the balance of a few people at most
+async function leaveFor(skip,days,from,types=X.types){let tries=0;for(const a of workdays(from,24)){const b=days==2?plusDays(1,a):a;if(b!=a&&isOff(b))continue;
+    for(const e of X.emps)if(!skip.includes(e.id)&&!isAway(e.id,a,b))for(const t of types)if(hasDays(e.id,t,a,b)){if(await daysLeft(e.id,t,a)>=days)return{e,t,a,b};if(++tries>9)return null}}return null}
+
+async function readSite(){
+  const def=await readMe(),EF=['name','employee_name','first_name','department','user_id','company','cell_number','relieving_date','date_of_joining'],all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
+  const [co,emps,types,shifts,claims,comps,pay,alloc,away,hla]=await Promise.all([api.list('Company',['name','abbr','default_currency','country']),older('Employee',EF,[['status','=','Active']]),all('Leave Type',['name','is_lwp','is_compensatory','is_optional_leave','is_earned_leave']),all('Shift Type',['name'],[],30),all('Expense Claim Type',['name'],[],40),all('Salary Component',['name'],[['type','=','Earning'],['disabled','=',0]],80),
+    all('Salary Structure Assignment',['employee','from_date'],[['docstatus','=',1]],900),all('Leave Allocation',['employee','leave_type','from_date','to_date'],[['docstatus','=',1],['to_date','>=',today()]],900),all('Leave Application',['employee','from_date','to_date'],[['docstatus','<',2],['to_date','>=',plusDays(-10)]],500),all('Holiday List Assignment',['holiday_list','assigned_to'],[['docstatus','=',1],['applicable_for','=','Company']],20)]);
+  const E=emps||[],size=x=>E.filter(e=>e.company==x.name).length,c=(size(co.find(x=>x.name==def.company)||{})>2&&co.find(x=>x.name==def.company))||co.slice().sort((a,b)=>size(b)-size(a))[0];if(!c)throw new Error('no company');
+  const C=await soft(api.doc('Company',c.name),{});
+  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',alloc,away,hol:new Set(),types:[]});
+  // holidays of the company, so that nobody asks for leave on a Sunday
+  const HL=[...new Set([C.default_holiday_list,...hla.filter(h=>h.assigned_to==c.name).map(h=>h.holiday_list)].filter(Boolean))].slice(0,3);
+  for(const h of await Promise.all(HL.map(n=>soft(api.doc('Holiday List',n),{}))))(h.holidays||[]).forEach(d=>X.hol.add(d.holiday_date));
+  // people: first those with leave days and a salary. Not the person who plays, and nobody who leaves
+  const paid=new Set(pay.filter(p=>p.from_date<=plusDays(31)).map(p=>p.employee)),given=new Set(alloc.map(a=>a.employee)),rank=e=>(given.has(e.name)?0:2)+(paid.has(e.name)?0:1);
+  X.emps=E.filter(e=>e.company==c.name&&e.user_id!=X.me&&!e.relieving_date&&e.date_of_joining<=today()).sort((a,b)=>rank(a)-rank(b)).slice(0,60).map(e=>({id:e.name,name:e.employee_name,dept:e.department||'',mob:e.cell_number||'',doj:e.date_of_joining,paid:paid.has(e.name)}));
+  const ok=types.filter(t=>!t.is_lwp&&!t.is_compensatory&&!t.is_optional_leave),many=t=>alloc.filter(a=>a.leave_type==t.name).length;X.types=ok.sort((a,b)=>many(b)-many(a)).map(t=>t.name);
+  X.give=(ok.find(t=>!t.is_earned_leave&&many(t))||ok.find(t=>!t.is_earned_leave)||{}).name||'';
+  X.L=await leaveFor([],2,7)||await leaveFor([],2,2);X.L2=X.L&&await leaveFor([X.L.e.id],2,7);
+  const rest=X.emps.filter(e=>!X.L||e!=X.L.e),at=i=>rest.length?rest[i%rest.length]:X.emps[0];X.e2=at(0);X.e3=at(1);X.e4=[at(2),at(3),at(0)].find(e=>e&&e.paid)||at(2);X.e5=at(4)==X.e2?at(3):at(4);
+  X.shifts=shifts.map(s=>s.name);X.shift=X.shifts.length>1?X.shifts[X.shifts.length-1]:'';X.comps=comps.map(p=>p.name);
+  // kinds of expenses that have an account in this company
+  const usual=n=>/travel|taxi/i.test(n)?2:/food|meal/i.test(n)?1:0,kinds=[...claims].sort((a,b)=>usual(b.name)-usual(a.name)).slice(0,6),docs=await Promise.all(kinds.map(k=>soft(api.doc('Expense Claim Type',k.name),{})));
+  X.kinds=docs.filter(d=>(d.accounts||[]).some(a=>a.company==c.name&&a.default_account)).map(d=>d.name).slice(0,2);X.payable=C.default_expense_claim_payable_account||'';
+  X.new=NEW.find(p=>!E.some(e=>same(e.employee_name,p[0]+p[1])))||NEW[0];X.mob='90000 00021';
+  X.need=X.emps.length<3?['fewEmp']:[];return X}
+// the picks stay the same for the whole week
+function hold(p){const id=e=>e?e.id:'',now={L:X.L?[X.L.e.id,X.L.t,X.L.a,X.L.b]:null,L2:X.L2?[X.L2.e.id,X.L2.t,X.L2.a,X.L2.b]:null,e2:id(X.e2),e3:id(X.e3),e4:id(X.e4),e5:id(X.e5),nw:X.new[0],sh:X.shift};if(!p)return now;const E=i=>X.emps.find(e=>e.id==i);
+  for(const k of ['L','L2'])X[k]=p[k]&&E(p[k][0])?{e:E(p[k][0]),t:p[k][1],a:p[k][2],b:p[k][3]}:X[k];for(const k of ['e2','e3','e4','e5'])X[k]=E(p[k])||X[k];X.new=NEW.find(n=>n[0]==p.nw)||X.new;if(X.shifts.includes(p.sh))X.shift=p.sh;return p}
+
+// ---------- the week in Frappe HR: who writes what, what must be on the site after it, and the steps to get there ----------
+const MENU={'Leave Application':'Leaves','Leave Allocation':'Leaves','Attendance Request':'Shift & Attendance','Shift Assignment':'Shift & Attendance',Employee:'HR Setup','Expense Claim':'Expenses','Additional Salary':'Payroll','Salary Slip':'Payroll'};
+const from=(e,ch)=>({n:e.name,ch:w(ch),k:'c'}),own=(k,ch)=>({n:w(k),ch:w(ch),k:'o'});
+const fld=(f,label,v,ok,k='s_acct',more={})=>({t:w(k,{label,v,...more}),f,ok});
+const whoStep=e=>fld('employee','Employee',e.name,d=>d.employee==e.id),dateStep=(f,label,d)=>fld(f,label,dmy(d),x=>x[f]==d),okStep=v=>({t:w('s_status',{label:'Status',v}),f:'status',ok:d=>d.status==v});
+const leaveSteps=(e,t,a,b,o={})=>[formOpen('Leave Application'),whoStep(e),fld('leave_type','Leave Type',t,d=>d.leave_type==t),dateStep('from_date','From Date',a),dateStep('to_date','To Date',b),...(o.half?[{t:w('s_halfd'),f:'half_day',ok:d=>!!+d.half_day}]:[]),okStep(o.status||'Approved'),stSave(),stSubmit()];
+const dayOr=d=>d==today()?w('today'):w('onday',{date:dayText(d)}),monthText=d=>dayText(d,{month:'long',year:'numeric'}),monthEnd=d=>{const x=new Date(d+'T12:00');return today(new Date(x.getFullYear(),x.getMonth()+1,0,12))};
+const byId=id=>X.emps.find(e=>e.id==id);
+// the month that still has to be paid for this person: this one, or the next if the slip is there already
+async function payMonth(e){const a=today().slice(0,8)+'01',L=await soft(api.list('Salary Slip',['name'],[['employee','=',e.id],['start_date','=',a],['docstatus','<',2]]),[]);return L.length?plusDays(1,monthEnd(a)):a}
+// people with approved leave on a day
+async function awayOn(d){const L=await api.list('Leave Application',['employee','employee_name'],[['status','=','Approved'],['docstatus','=',1],['from_date','<=',d],['to_date','>=',d]],{n:200});return[...new Map(L.map(l=>[l.employee,l.employee_name])).entries()].map(([id,name])=>({id,name}))}
+
+// off(): the reason why a job is not in this week. go(c, memo): the job itself. c holds the documents of the jobs before it, memo keeps what must not change
+const noLeave=()=>X.L?'':'lo_leave',noPay=()=>X.e4&&X.e4.paid?'':'lo_pay';
+const WEEK=[
+  {id:'leave1',day:0,job:'leave',dt:()=>'Leave Application',off:noLeave,go:()=>{const{e,t,a,b}=X.L;return{who:from(e,'chWa'),open:w('leave_open',{type:t,from:dayText(a),to:dayText(b)}),want:{leave:1,emp:e,type:t,a,b,status:'Approved'},how:leaveSteps(e,t,a,b)}}},
+  {id:'duty1',day:0,job:'duty',dt:()=>'Attendance Request',alt:'Attendance',go:async(c,memo)=>{const e=X.e3;if(!memo.d){const A=await soft(api.list('Attendance',['attendance_date','status'],[['employee','=',e.id],['attendance_date','>=',plusDays(-14)],['docstatus','=',1]]),[]);for(let i=1;i<14&&!memo.d;i++){const d=plusDays(-i);if(!isOff(d)&&d>=e.doj&&!isAway(e.id,d)&&!A.some(x=>x.attendance_date==d&&x.status!='Absent'))memo.d=d}if(!memo.d)return{gone:'lo_off'}}
+    const d=memo.d;return{who:from(e,'chWa'),open:w('duty_open',{date:dayText(d)}),want:{duty:1,emp:e,d},how:[formOpen('Attendance Request'),whoStep(e),dateStep('from_date','From Date',d),dateStep('to_date','To Date',d),fld('reason','Reason','On Duty',x=>x.reason=='On Duty'),stSave(),stSubmit()]}}},
+  {id:'bal1',day:0,job:'bal',ask:'num',dt:()=>'Leave Allocation',off:noLeave,go:async(c,memo)=>{if(!memo.e){for(const e of [X.e2,X.e3,X.e4,X.e5,X.L.e])for(const t of X.types)if(!memo.e&&e&&hasDays(e.id,t,today())&&await daysLeft(e.id,t,today())>0){memo.e=e.id;memo.t=t}if(!memo.e)return{gone:'lo_leave'}}
+    const e=byId(memo.e),t=memo.t;return{who:from(e,'chWa'),open:w('bal_open',{type:t}),want:{sum:'left',emp:e,type:t},how:repSteps('Employee Leave Balance Summary',w('s_bal',{name:e.name,type:t}))}}},
+  {id:'out1',day:0,job:'out',ask:'pick',after:['leave1'],dt:()=>'Leave Application',go:async c=>{const d=c.leave1.from_date,A=await awayOn(d),one=A.find(p=>p.id==X.L.e.id)||A[0];if(!one)return{gone:'lo_off'};const L=[one,...X.emps.filter(e=>!A.some(a=>a.id==e.id)).slice(0,3)].sort((a,b)=>a.name<b.name?-1:1);
+    return{who:own('owner','chPhone'),open:w('out_open',{date:dayText(d)}),want:{pick:[one.id],opts:L.map(p=>p.id),label:Object.fromEntries(L.map(p=>[p.id,p.name]))},how:[{t:w('s_list',{menu:'Leaves',doc:'Leave Application'}),open:{list:'Leave Application'}},{t:w('s_out',{date:dayText(d)})}]}}},
+
+  {id:'join1',day:1,job:'join',dt:()=>'Employee',go:(c,memo)=>{const[a,b,sex,dob]=X.new,doj=memo.d=memo.d||workdays(3,9).find(d=>new Date(d+'T12:00').getDay()==1)||workdays(3,1)[0],dept=(X.emps.find(e=>e.dept)||{}).dept||'',name=a+' '+b;
+    return{who:own('owner','chOffice'),open:w(dept?'joind_open':'join_open',{date:dayText(doj),name,sex:w(sex=='Male'?'he':'she'),born:dayText(dob,{day:'numeric',month:'long',year:'numeric'}),dept:bare(dept)}),want:{join:name,sex,dob,doj,dept},
+      how:[formOpen('Employee'),fld('first_name','First Name',a,d=>same(d.first_name,a)),fld('last_name','Last Name',b,d=>same(d.last_name,b)),fld('gender','Gender',sex,d=>d.gender==sex),dateStep('date_of_birth','Date of Birth',dob),dateStep('date_of_joining','Date of Joining',doj),...(dept?[fld('department','Department',bare(dept),d=>d.department==dept)]:[]),stSave()]}}},
+  {id:'alloc1',day:1,job:'alloc',after:['join1'],dt:()=>'Leave Allocation',off:()=>X.give?'':'lo_leave',go:(c,memo)=>{const j=c.join1,a=j.date_of_joining;if(!memo.b){const E=X.alloc.map(l=>l.to_date).sort((p,q)=>X.alloc.filter(l=>l.to_date==q).length-X.alloc.filter(l=>l.to_date==p).length)[0]||a.slice(0,4)+'-12-31';let b=E;while(b<plusDays(45,a))b=(+b.slice(0,4)+1)+b.slice(4);memo.b=b}const b=memo.b,n=4,e={id:j.name,name:j.employee_name};
+    return{who:own('owner','chOffice'),open:w('alloc_open',{name:j.employee_name,n,type:X.give,to:dayText(b,{day:'numeric',month:'long',year:'numeric'})}),want:{alloc:n,emp:e,type:X.give,a,b},how:[formOpen('Leave Allocation'),whoStep(e),fld('leave_type','Leave Type',X.give,d=>d.leave_type==X.give),dateStep('from_date','From Date',a),dateStep('to_date','To Date',b),fld('new_leaves_allocated','New Leaves Allocated',n,d=>near(d.new_leaves_allocated,n,.001)),stSave(),stSubmit()]}}},
+  {id:'lfix1',day:1,job:'lfix',after:['leave1'],redo:true,dt:()=>'Leave Application',go:c=>{const o=c.leave1,e=byId(o.employee)||X.L.e,a=o.from_date,old=o.name,mine=d=>d.amended_from==old;return{who:from(e,'chWa'),open:w('lfix_open',{from:dayText(a)}),want:{leave:1,emp:e,type:o.leave_type,a,b:a,status:'Approved',old},
+    how:[{t:w('s_open',{name:old}),open:{dt:'Leave Application',name:old},ok:(d,n)=>n==old||d&&mine(d)},{t:w('s_cancel'),sel:'cancel',ok:d=>d.docstatus==2||mine(d)},{t:w('s_amend'),sel:'amend',ok:mine},{t:w('s_toone',{v:dmy(a)}),f:'to_date',ok:d=>mine(d)&&d.to_date==a},{...okStep('Approved'),ok:d=>mine(d)&&d.status=='Approved'},{...stSave(),ok:d=>mine(d)&&!d.__islocal&&!d.__unsaved},{...stSubmit(),ok:d=>mine(d)&&d.docstatus==1}]}}},
+  {id:'shift1',day:1,job:'shift',dt:()=>'Shift Assignment',off:()=>X.shift?'':'lo_shift',go:async(c,memo)=>{const e=X.e2;if(!memo.a){const L=await soft(api.list('Shift Assignment',['start_date','end_date'],[['employee','=',e.id],['docstatus','=',1],['status','=','Active']]),[]),W=workdays(1,30),i=W.findIndex(d=>new Date(d+'T12:00').getDay()==1),k=i<0?0:i;memo.a=W[k];memo.b=W.slice(k,k+7).filter(d=>d<plusDays(6,W[k])).pop();if(L.some(l=>l.start_date<=memo.b&&(!l.end_date||l.end_date>=memo.a)))memo.busy=1}if(memo.busy)return{gone:'lo_off'};const{a,b}=memo;
+    return{who:from(e,'chPhone'),open:w('shift_open',{from:dayText(a),to:dayText(b),shift:X.shift}),want:{shift:X.shift,emp:e,a,b},how:[formOpen('Shift Assignment'),whoStep(e),fld('shift_type','Shift Type',X.shift,d=>d.shift_type==X.shift),dateStep('start_date','Start Date',a),dateStep('end_date','End Date',b),stSave(),stSubmit()]}}},
+
+  {id:'claim1',day:2,job:'claim',dt:()=>'Expense Claim',off:()=>X.kinds.length&&X.payable?'':'lo_claim',go:()=>{const e=X.e3,rows=X.kinds.map((k,i)=>[k,[640,320][i]]);return{who:from(e,'chDesk'),open:w('claim_open'),lines:rows.map(([k,a])=>['',k,num(a)]),close:w('claim_close'),want:{claim:rows,emp:e},
+    how:[formOpen('Expense Claim'),whoStep(e),...rows.map(([k,a])=>({t:w('s_bank',{type:k,v:num(a)}),f:'expenses',ok:d=>(d.expenses||[]).some(r=>r.expense_type==k&&near(r.amount,a))})),fld('approval_status','Approval Status','Approved',d=>d.approval_status=='Approved','s_status'),stSave(),stSubmit()]}}},
+  {id:'bonus1',day:2,job:'bonus',dt:()=>'Additional Salary',off:()=>noPay()||(X.comps.length?'':'lo_pay'),go:async(c,memo)=>{const e=X.e4,m=memo.m=memo.m||await payMonth(e),d=monthEnd(m),p=X.comps.find(k=>/bonus|incentive|overtime|extra|arrear|special/i.test(k))||X.comps[0],amt=2000;return{who:own('owner','chPhone'),open:w('bonus_open',{name:e.name,amt:money(amt),month:monthText(m)}),want:{extra:amt,emp:e,m,eg:p},
+    how:[formOpen('Additional Salary'),whoStep(e),fld('salary_component','Salary Component',p,d=>X.comps.includes(d.salary_component)),fld('payroll_date','Payroll Date',dmy(d),x=>String(x.payroll_date).slice(0,7)==m.slice(0,7)),fld('amount','Amount',num(amt),d=>near(d.amount,amt)),stSave(),stSubmit()]}}},
+  {id:'heads1',day:2,job:'heads',ask:'num',dt:()=>'Employee',go:()=>({who:own('owner','chPhone'),open:w('heads_open'),want:{sum:'heads'},how:[{t:w('s_list',{menu:'HR Setup',doc:'Employee'}),open:{list:'Employee'}},{t:w('s_heads')}]})},
+
+  {id:'half1',day:3,job:'half',dt:()=>'Leave Application',off:noLeave,go:async(c,memo)=>{if(!memo.e){const h=await leaveFor([X.L.e.id,X.e2.id,X.e3.id],1,0)||await leaveFor([X.L.e.id],1,0);if(!h)return{gone:'lo_leave'};Object.assign(memo,{e:h.e.id,t:h.t,d:h.a})}const e=byId(memo.e),d=memo.d,t=memo.t;return{who:from(e,'chPhone'),open:w('half_open',{date:dayOr(d),type:t}),want:{leave:1,emp:e,type:t,a:d,b:d,half:1,status:'Approved'},how:leaveSteps(e,t,d,d,{half:1})}}},
+  {id:'mob1',day:3,job:'mob',on:1,dt:()=>'Employee',what:'change',go:()=>{const e=X.e2;return{who:from(e,'chWa'),open:w('mob_open',{mobile:X.mob}),want:{on:e.id,look:['cell_number'],mob:X.mob},how:[{t:w('s_open',{name:e.name}),open:{dt:'Employee',name:e.id},ok:(d,o)=>o==e.id},fld('cell_number','Mobile',X.mob,d=>digits(d.cell_number)==digits(X.mob),'s_tab',{tab:'Personal'}),stEnd()]}}},
+  {id:'no1',day:3,job:'no',after:['leave1'],dt:()=>'Leave Application',go:async(c,memo)=>{const l=c.leave1,d=l.from_date,o=byId(l.employee)||X.L.e;if(!memo.e){for(const e of [...X.emps].reverse())if(!memo.e&&e.id!=l.employee&&!isAway(e.id,d))for(const t of X.types)if(!memo.e&&hasDays(e.id,t,d)&&await daysLeft(e.id,t,d)>=1){memo.e=e.id;memo.t=t}if(!memo.e)return{gone:'lo_leave'}}const e=byId(memo.e),t=memo.t;
+    return{who:from(e,'chMail'),open:w('no_open',{type:t,date:dayText(d),other:o.name}),want:{leave:1,emp:e,type:t,a:d,b:d,status:'Rejected'},how:leaveSteps(e,t,d,d,{status:'Rejected'})}}},
+  {id:'bye1',day:3,job:'bye',on:1,dt:()=>'Employee',what:'change',go:(c,memo)=>{const e=X.e5,d=memo.d=memo.d||workdays(33,1)[0];return{who:from(e,'chDesk'),open:w('bye_open',{date:dayText(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}),want:{on:e.id,look:['relieving_date','status'],bye:d},how:[{t:w('s_open',{name:e.name}),open:{dt:'Employee',name:e.id},ok:(x,o)=>o==e.id},fld('relieving_date','Relieving Date',dmy(d),x=>x.relieving_date==d,'s_tab',{tab:'Exit'}),stEnd()]}}},
+
+  {id:'slip1',day:4,job:'slip',dt:()=>'Salary Slip',off:noPay,go:async(c,memo)=>{const e=X.e4,m=memo.m=memo.m||(c.bonus1?String(c.bonus1.payroll_date).slice(0,8)+'01':await payMonth(e));return{who:own('owner','chOffice'),open:w('slip_open',{name:e.name,month:monthText(m)}),want:{slip:m,emp:e,draft:1},
+    how:[formOpen('Salary Slip'),fld('payroll_frequency','Payroll Frequency','Monthly',d=>d.payroll_frequency=='Monthly'),dateStep('start_date','Start Date',m),whoStep(e),stSave()]}}},
+  {id:'net1',day:4,job:'net',ask:'num',after:['slip1'],dt:()=>'Salary Slip',go:c=>{const s=c.slip1;return{who:own('owner','chPhone'),open:w('net_open',{name:s.employee_name||X.e4.name,month:monthText(s.start_date)}),want:{sum:'net',slip:s.name},how:[{t:w('s_open',{name:s.name}),open:{dt:'Salary Slip',name:s.name}},{t:w('s_net')}]}}},
+];
+// the right answers to a number question
+async function sums(k,x){if(k=='left'){const r=await api.ask(LD,{employee:x.emp.id,date:today()}),l=((r||{}).leave_allocation||{})[x.type]||{};return[+l.remaining_leaves||0,(+l.remaining_leaves||0)-(+l.leaves_pending_approval||0)]}
+  if(k=='net'){const s=await api.doc('Salary Slip',x.slip);return[+s.net_pay||0,+s.rounded_total||0]}
+  const L=await api.list('Employee',['name','company'],[['status','=','Active']],{n:5000});return[L.length,L.filter(e=>e.company==X.co).length]}
+
+// ---------- Frappe HR: is it right? Each function returns the points that are wrong, in plain words. An empty list means right ----------
+const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
+const must=(m,f,got,want,ok=got==want,shown=got,v=want)=>{if(!ok)m.push(got==null||got===''?w('x_no',{f,want:v}):w('x_is',{f,want:v,got:shown}))},mustDay=(m,f,got,want)=>must(m,f,got,want,got==want,got?dmy(got):'',dmy(want));
+const person=(m,d,x)=>{if(d.employee!=x.emp.id)m.push(w('x_party',{got:d.employee_name||d.employee||w('x_none'),want:x.emp.name}))};
+function judgeLeave(d,x){const m=[];person(m,d,x);if(x.old){const o=C1[x.old];if(d.amended_from!=x.old&&o&&o.docstatus==1)m.push(w('x_old',{old:x.old}))}
+  must(m,'Leave Type',d.leave_type,x.type);mustDay(m,'From Date',d.from_date,x.a);mustDay(m,'To Date',d.to_date,x.b);if(x.half&&!+d.half_day)m.push(w('x_half'));if(!x.half&&+d.half_day)m.push(w('x_whole'));must(m,'Status',d.status,x.status);return m}
+function judgeDuty(d,x){const m=[];person(m,d,x);if(d.doctype=='Attendance'){mustDay(m,'Attendance Date',d.attendance_date,x.d);must(m,'Status',d.status,'Present');return m}mustDay(m,'From Date',d.from_date,x.d);mustDay(m,'To Date',d.to_date,x.d);must(m,'Reason',d.reason,'On Duty');return m}
+function judgeJoin(d,x){const m=[],n=[d.first_name,d.middle_name,d.last_name].filter(Boolean).join(' ')||d.employee_name;must(m,'Full Name',n,x.join,same(n,x.join));must(m,'Gender',d.gender,x.sex);mustDay(m,'Date of Birth',d.date_of_birth,x.dob);mustDay(m,'Date of Joining',d.date_of_joining,x.doj);if(x.dept)must(m,'Department',d.department,x.dept,d.department==x.dept,bare(d.department),bare(x.dept));return m}
+function judgeAlloc(d,x){const m=[];person(m,d,x);must(m,'Leave Type',d.leave_type,x.type);mustDay(m,'From Date',d.from_date,x.a);mustDay(m,'To Date',d.to_date,x.b);must(m,'New Leaves Allocated',d.new_leaves_allocated,x.alloc,near(d.new_leaves_allocated,x.alloc,.001),num(d.new_leaves_allocated));return m}
+function judgeShift(d,x){const m=[];person(m,d,x);must(m,'Shift Type',d.shift_type,x.shift);mustDay(m,'Start Date',d.start_date,x.a);mustDay(m,'End Date',d.end_date,x.b);must(m,'Status',d.status,'Active');return m}
+function judgeClaim(d,x){const m=[],R=d.expenses||[];person(m,d,x);for(const[k,a]of x.claim){const L=R.filter(r=>r.expense_type==k),sum=f=>L.reduce((s,r)=>s+(+r[f]||0),0);if(!L.length)m.push(w('x_row',{item:k}));else if(!near(sum('amount'),a))m.push(w('x_amt',{item:k,want:num(a),got:num(sum('amount'))}));else if(d.approval_status!='Rejected'&&!near(sum('sanctioned_amount'),a))m.push(w('x_sanc',{item:k,want:num(a)}))}
+  R.filter(r=>r.expense_type&&!x.claim.some(([k])=>k==r.expense_type)).forEach(r=>m.push(w('x_more',{item:r.expense_type})));must(m,'Approval Status',d.approval_status,'Approved');return m}
+function judgeExtra(d,x){const m=[];person(m,d,x);if(d.salary_component&&!X.comps.includes(d.salary_component))m.push(w('x_comp',{got:d.salary_component,want:x.eg}));must(m,'Amount',d.amount,x.extra,near(d.amount,x.extra),num(d.amount),num(x.extra));if(!+d.is_recurring&&String(d.payroll_date||'').slice(0,7)!=x.m.slice(0,7))m.push(w('x_pdate',{want:monthText(x.m),got:d.payroll_date?dmy(d.payroll_date):w('x_none')}));return m}
+function judgeSlip(d,x){const m=[];person(m,d,x);if(String(d.start_date||'').slice(0,7)!=x.slip.slice(0,7))m.push(w('x_month',{want:monthText(x.slip),got:d.start_date?monthText(d.start_date):w('x_none')}));if(!(+d.gross_pay>0))m.push(w('x_net'));return m}
+const judgeMob=(d,x)=>{const m=[];must(m,'Mobile',d.cell_number,x.mob,digits(d.cell_number)==digits(x.mob));return m},judgeBye=(d,x)=>{const m=[];mustDay(m,'Relieving Date',d.relieving_date,x.bye);if(d.status=='Left')m.push(w('x_active'));return m};
+const judge=(d,x)=>(x.leave?judgeLeave:x.duty?judgeDuty:x.join?judgeJoin:x.alloc?judgeAlloc:x.shift?judgeShift:x.claim?judgeClaim:x.extra?judgeExtra:x.slip?judgeSlip:x.mob?judgeMob:judgeBye)(d,x);
+// how much a document looks like an answer to this message: right person, right day
+const like=(d,x)=>(x.emp&&d.employee==x.emp.id?4:0)+(x.a&&(d.from_date||d.start_date)==x.a?2:0)+(x.type&&d.leave_type==x.type?1:0)+(x.old&&d.amended_from==x.old?5:0)+(d.docstatus==1?1:0)+(d.docstatus==2?-20:0)-(d.doctype=='Attendance'?3:0); // a request makes an attendance too
+
+// messages of the site, in plain words. The second value marks what belongs to the setup, not to the person
+const SAYS=[[/only leave applications with status/i,'status'],[/approval status must be/i,'apst'],[/salary structure/i,'struct'],[/default template/i,'tpl'],[/already applied for|has already been applied|overlap/i,'over'],[/insufficient leave balance|not enough leave balance|leave balance/i,'bal'],[/leaves? already allocated|already allocated|allocation .* already/i,'alloc'],[/holiday list/i,'hol',1],[/(leave|expense) approver/i,'appr',1],[/joining date|date of joining|relieving date/i,'minus'],
+  [/linked with|is linked|cannot (?:cancel|delete)/i,'linked'],[/not permitted|no permission|not have .*permission|insufficient permission/i,'perm',1],[/payable account|default .*account|account .*(?:missing|not found|required)/i,'acct',1],[/duplicate|already exists|already marked/i,'dup'],[/mandatory|missing (?:fields|values?)|value missing|is required/i,'empty']];
+
+// ---------- where the person is. The site holds the documents, the browser holds the rest ----------
+let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null;
+const key=()=>'first-week:'+(KIT.id=='erp'?'':KIT.id+':')+(PLAN.start||'open')+':'+(X.co||'')+':'+X.me,mem={};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const keep=()=>store.set(key(),S);
+const tz=()=>{const b=desk.boot();return(b&&b.sysdefaults&&b.sysdefaults.time_zone)||Intl.DateTimeFormat().resolvedOptions().timeZone};
+const siteTime=d=>{try{return new Date(d).toLocaleString('sv-SE',{timeZone:tz()}).replace('T',' ')}catch(e){return new Date(d).toLocaleString('sv-SE')}};
+const blank=()=>({v:1,start:siteTime(PLAN.start||Date.now()-60000),day0:today(),i:-1,round:0,t0:{},t1:{},help:{},hint:{},wrong:{},skip:{},ans:{},doc:{},had:{},view:{},memo:{},stuck:[],says:{},bill:[]});
+const needs=t=>(t.after||[]).filter(a=>!(t.may||[]).includes(a)),T=()=>RUN[S.i]||null,
+  done=t=>t.uid in S.doc||t.uid in S.skip||t.uid in S.ans,alone=t=>!S.help[t.uid]&&!S.wrong[t.uid]&&!S.hint[t.uid]&&!(t.uid in S.skip);
+
+// which jobs belong in this person's week. A job that changes a document needs the right to write, the others the right to make one
+async function plan(){const seen={},can=async t=>{const dt=t.dt(),L=t.on?X.wr:X.can;if(L&&!t.ask)return L.includes(dt);if(!(dt in seen))seen[dt]=await api.list(dt,['name'],[],{n:1}).then(()=>true,e=>e.status!=403);return seen[dt]};
+  S.pick=hold(S.pick);RUN=[];LEFT=[];const out=new Set();
+  for(const t of WEEK){if(t.when&&!t.when())continue;let why=(PLAN.off||[]).some(o=>o==t.job||o==t.id)?'lo_off':!(await can(t))?'lo_perm':t.off&&t.off()||'';if(!why&&needs(t).some(a=>out.has(a)))why='dep';if(why){out.add(t.id);LEFT.push({job:t.job,id:t.id,why});continue}RUN.push({...t,uid:t.id,round:0})}
+  LEFT=LEFT.filter((l,i)=>!RUN.some(t=>t.job==l.job)&&LEFT.findIndex(k=>k.job==l.job)==i&&l.why!='dep');
+  if(S.round)addRound()}
+// one more round: the jobs that needed help, with the jobs they build on, with other things and people
+function addRound(){const ids=new Set();const take=id=>{const t=WEEK.find(x=>x.id==id);if(!t||ids.has(id))return;(t.after||[]).forEach(take);ids.add(id)};(S.again||[]).forEach(take);for(const t of WEEK)if(ids.has(t.id)&&RUN.some(r=>r.id==t.id))RUN.push({...t,uid:t.id+'#1',round:1,day:5})}
+const ctx=t=>{const c={};for(const r of RUN)if(r.round<=t.round&&S.doc[r.uid]&&C1[S.doc[r.uid]])c[r.id]=C1[S.doc[r.uid]];return c};
+async function build(t){if(t.x)return t.x;const keepX=X;if(t.round)X=KIT.other();
+  try{const x=await t.go(ctx(t),S.memo[t.uid]=S.memo[t.uid]||{});if(x.gone){return t.x=x}x.view={who:x.who,open:x.open,close:x.close||'',lines:(x.lines||[]).map(r=>r.item?[num(r.q)+' '+r.uom,r.item.name,x.priced?num(r.rate):'']:r)};return t.x=x}finally{X=keepX}}
+
+// the person's own documents of this week. Some apps give all that is needed in the list, others need the document itself
+const hold1=(dt,r)=>{r.doctype=r.doctype||dt;(D[dt]=D[dt]||new Map()).set(r.name,r);C1[r.name]=r;return r},FIELDS=KIT.fields||{};
+async function pull(dts){for(const dt of new Set(dts)){if(dt=='Bin')continue;const M=D[dt]=D[dt]||new Map(),F=FIELDS[dt],mine=[['owner','=',X.me],['creation','>=',S.start],...((KIT.only||{})[dt]||[])],L=await api.list(dt,F?['name','owner','creation','modified',...F]:['name','modified','docstatus'],mine),names=new Set(L.map(r=>r.name));
+    for(const [n,r] of [...M])if(!names.has(n)&&!r.seen)M.delete(n);
+    if(F){L.forEach(r=>hold1(dt,r));continue}
+    const need=L.filter(r=>{const c=M.get(r.name);return!c||c.modified!=r.modified||c.docstatus!=r.docstatus});
+    for(let k=0;k<need.length;k+=6)(await Promise.all(need.slice(k,k+6).map(r=>api.doc(dt,r.name)))).forEach(d=>hold1(dt,d))}}
+// one document that a message is about, also when somebody else made it
+async function see(dt,n){let r=null;const F=FIELDS[dt];if(F)r=(await api.list(dt,['name','owner','creation','modified',...F],[['name','=',n]]))[0]||null;else try{r=await api.doc(dt,n)}catch(e){if(e.status!=403&&e.status!=404)throw e}
+  if(r){r.seen=1;hold1(dt,r)}else if(D[dt])D[dt].delete(n);return r}
+const typesOf=t=>[...(t.ask||t.on?[]:[t.dt(),...(t.alt?[t.alt]:[])]),...(t.also?t.also():[])],fetchFor=async t=>{await pull(typesOf(t));const x=t.x&&t.x.want;if(x&&x.on)await see(t.dt(),x.on)};
+const SAVED=new Set(KIT.saved||[]),isSaved=dt=>KIT.spa||SAVED.has(dt); // no submit
+const signOf=(d,x)=>JSON.stringify((x.look||[]).map(k=>d&&d[k]||'')),nameOf=d=>KIT.nameOf&&KIT.nameOf(d)||d.name;
+// what stands on the site for this message: nothing yet, a draft, something wrong, or the right thing
+function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_);if(e)return e;
+  if(x_.on){const d=(D[dt]||new Map()).get(x_.on);if(!d)return x_.lost&&(S.memo[t.uid]||{}).sign?{state:'right',doc:{name:x_.on,creation:S.start},miss:[]}:{state:'wait'};const miss=judge(d,x_);if(!miss.length)return{state:'right',doc:d,miss};
+    const oops=!replay&&t.oops&&t.oops(x_,newOnes(t));if(oops)return{state:'wrong',...oops};
+    return{state:!replay&&(S.memo[t.uid]||{}).sign!=signOf(d,x_)?'wrong':'wait',doc:d,miss}}
+  const used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]);
+  let L=[dt,...(t.alt?[t.alt]:[])].flatMap(k=>[...(D[k]||new Map()).values()]).filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
+  L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
+  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:miss.length?'wrong':'right',doc:d,miss}}
+// what else was made since this message came, for mistakes like a second ticket instead of a comment
+const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
+
+// after a reload, or on another computer: find the jobs that are done already
+async function replay(){let after=S.start,maybe=[];await pull(RUN.flatMap(typesOf));let i=0;
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
+    if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
+    if(t.ask){maybe.push(t);continue}
+    const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
+    if(x.want.on)await soft(see(t.dt(),x.want.on),null);
+    const l=look(t,x,after);if(l.state!='right')break;maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+
+async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
+  if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();await soft(fetchFor(t),0);const dts=typesOf(t);S.had[t.uid]=dts.flatMap(dt=>[...(D[dt]||new Map()).values()]).filter(d=>d.docstatus!=2||t.redo).map(d=>d.name).filter(n=>n!=x.want.old);
+    if(x.want.on)S.memo[t.uid].sign=signOf((D[t.dt()]||new Map()).get(x.want.on),x.want)}
+  keep()}
+async function next(){reset();S.i++;while(T()&&(done(T())||needs(T()).some(a=>!ctx(T())[a]))){if(!done(T()))S.skip[T().uid]='dep';S.i++}keep();const t=T(),was=RUN[S.i-1];if(t&&was&&t.day!=was.day&&S.open!=t.day){S.pause=t.day;keep();return paint()}await show();paint();tick()}
+function finish(t,d){S.doc[t.uid]=d.name;C1[d.name]=d;S.t1[t.uid]=Date.now();if(KIT.after)KIT.after(t,d);if(t.job==KIT.speed&&S.t0[t.uid])S.bill.push(Math.round((S.t1[t.uid]-S.t0[t.uid])/6000)/10);keep();LOOK=null;desk.mark(null);paint();setTimeout(()=>{next()},ui.quick?0:1300)}
+
+// look at the site: every few seconds, and right after a save
+let again=false;
+async function tick(){const t=S&&T();if(!t||t.ask||S.pause!=null||!t.x||done(t))return;if(looking){again=true;return}looking=true;
+  try{await fetchFor(t);off=false;const l=look(t,t.x);LOOK=l;if(l.state=='wrong'&&!S.wrong[t.uid]){S.wrong[t.uid]=1;keep()}if(l.state=='draft'&&l.miss.length&&!S.hint[t.uid]){S.hint[t.uid]=1;keep()}if(l.state=='right'&&!done(t))finish(t,l.doc)}catch(e){off=true}
+  looking=false;paint();if(again){again=false;tick()}}
+// what the app says in a message box, in plain words
+let said='';
+function hear(){const t=S&&T(),m=desk.says();if(m==said)return;said=m;if(!m){ui.says='';return paint()}
+  const s=SAYS.find(x=>x[0].test(m));if(!s){ui.says='';return}if(s[1]!='fine'){S.says[s[1]]=(S.says[s[1]]||0)+1;keep()}
+  ui.says=KIT.hear&&t&&t.x&&t.x.want&&KIT.hear(s[1],t.x.want)||w('e_'+s[1],{coach:coach()});paint()}
+const coach=()=>(PLAN.coach&&PLAN.coach.name)||'your Frappe contact';
+
+// the result, in words for a person and in a code for Dojo. The code holds no names of people, customers or items
+function result(){const R=RUN.filter(t=>done(t)),by={};for(const t of RUN){const b=by[t.job]=by[t.job]||{n:0,alone:0,help:0,skip:0,todo:0};b.n++;if(!done(t))b.todo++;else if(t.uid in S.skip){if(S.skip[t.uid]!='dep')b.skip++;else b.n--}else if(alone(t))b.alone++;else b.help++}
+  const last={};R.forEach(t=>{if(!(t.uid in S.skip))last[t.job]=alone(t)?'alone':'help';else if(S.skip[t.uid]!='dep'&&!last[t.job])last[t.job]='skip'});
+  const jobs=Object.keys(by).filter(j=>by[j].n>0),ready=jobs.filter(j=>last[j]=='alone'),more=jobs.filter(j=>last[j]&&last[j]!='alone');
+  return{by,last,jobs,ready,more,done:R.filter(t=>S.skip[t.uid]!='dep').length,n:RUN.filter(t=>S.skip[t.uid]!='dep').length,alone:R.filter(t=>alone(t)).length,help:R.filter(t=>!alone(t)&&!(t.uid in S.skip)).length,skip:R.filter(t=>t.uid in S.skip&&S.skip[t.uid]!='dep').length}}
+function resultText(){const r=result(),nm=l=>l.map(j=>w('j_'+j)).join(', '),B=S.bill,L=[w('resHead',{name:X.name}),w('resLine',r)],h=r.more.filter(j=>r.last[j]=='help'),k=r.more.filter(j=>r.last[j]=='skip');
+  if(h.length)L.push(w('resHelp',{list:nm(h)}));if(k.length)L.push(w('resSkip',{list:nm(k)}));if(B.length>1)L.push(w('resBill',{a:num(B[0],1),b:num(B[B.length-1],1)}));if(S.stuck.length)L.push(w('resStuck',{list:S.stuck.map(x=>w('j_'+x.job)+': '+x.t).join('; ')}));
+  const code={v:1,kit:KIT.id,room:PLAN.id||'',jobs:Object.fromEntries(r.jobs.map(j=>[j,[r.by[j].alone,r.by[j].help,r.by[j].skip,r.by[j].todo,r.last[j]||'']])),bill:B.slice(0,12),says:S.says,stuck:S.stuck.map(x=>[x.job,x.t.slice(0,300)]),left:LEFT.map(l=>[l.job,l.why]),done:r.done,n:r.n,alone:r.alone,day:today()};
+  return L.join('\n')+'\n\nFW1:'+btoa(unescape(encodeURIComponent(JSON.stringify(code))))}
+
+// ---------- the screen ----------
+const ICON={"check": "<path d=\"M20 6 9 17l-5-5\"/>", "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "cloud-off": "<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "minus": "<path d=\"M5 12h14\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>"};
+const icon=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const ui={tab:'talk',guide:false,stuck:false,says:'',val:{},quick:false,bad:'',copied:false,team:null,ask:false};
+const host=document.createElement('div');host.id='first-week';host.lang=PLAN.lang||'en';const root=host.attachShadow({mode:'open'});
+const $=s=>root.querySelector(s),wide=()=>innerWidth>=1000;
+const btn=(d,t,c='',a='')=>`<button type="button" class="btn ${c}" data-do="${d}" ${a}>${t}</button>`;
+const initials=n=>{const p=n.replace(/^(the|your|m\/s)\s+/i,'').split(/\s+/);return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()};
+const tint=n=>'t'+([...n].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
+const dayName=d=>w('day'+d),mins=t=>S.t0[t.uid]&&S.t1[t.uid]?Math.max(1,Math.round((S.t1[t.uid]-S.t0[t.uid])/6e4)):0;
+const noun=dt=>w('n_'+dt.replace(/ /g,''));
+
+function frame(){root.innerHTML=`<style>:host{
+  color-scheme:light dark;
+  --surface-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --surface-gray-1:light-dark(oklch(.979 0 0),oklch(.239 0 0));
+  --surface-gray-2:light-dark(oklch(.964 0 0),oklch(.281 0 0));
+  --surface-gray-3:light-dark(oklch(.946 0 0),oklch(.341 0 0));
+  --surface-gray-4:light-dark(oklch(.913 0 0),oklch(.379 0 0));
+  --surface-gray-5:light-dark(oklch(.83 0 0),oklch(.457 0 0));
+  --surface-gray-8:light-dark(oklch(.439 0 0),oklch(.754 0 0));
+  --surface-gray-9:light-dark(oklch(.341 0 0),oklch(.885 0 0));
+  --surface-gray-10:light-dark(oklch(.205 0 0),oklch(.979 0 0));
+  --surface-sidebar:light-dark(oklch(.979 0 0),oklch(.185 0 0));
+  --surface-raised:light-dark(oklch(1 0 0),oklch(.341 0 0));
+  --surface-dialog:light-dark(oklch(1 0 0),oklch(.26 0 0));
+  --ink-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --ink-gray-4:light-dark(oklch(.683 0 0),oklch(.58 0 0));
+  --ink-gray-5:light-dark(oklch(.52 0 0),oklch(.66 0 0)); /* a step darker than Espresso: small text must pass 4.5 to 1 */
+  --ink-gray-6:light-dark(oklch(.439 0 0),oklch(.72 0 0));
+  --ink-gray-7:light-dark(oklch(.341 0 0),oklch(.8 0 0));
+  --ink-gray-8:light-dark(oklch(.205 0 0),oklch(.885 0 0));
+  --ink-gray-9:light-dark(oklch(.168 0 0),oklch(.979 0 0));
+  --outline-gray-1:light-dark(oklch(.946 0 0),oklch(.26 0 0));
+  --outline-gray-2:light-dark(oklch(.913 0 0),oklch(.341 0 0));
+  --outline-gray-3:light-dark(oklch(.83 0 0),oklch(.42 0 0));
+  --outline-gray-4:light-dark(oklch(.683 0 0),oklch(.5 0 0));
+  --blue-bg:light-dark(oklch(.96 .021 241.3),oklch(.305 .092 256.7));   --blue-ink:light-dark(oklch(.477 .149 253.4),oklch(.777 .112 244.7));   --blue-dot:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --green-bg:light-dark(oklch(.965 .03 156),oklch(.295 .057 157.4));    --green-ink:light-dark(oklch(.425 .101 155.3),oklch(.766 .089 162.2));  --green-dot:light-dark(oklch(.57 .119 158.1),oklch(.607 .116 158.8));
+  --amber-bg:light-dark(oklch(.967 .045 91.7),oklch(.303 .062 60.1));   --amber-ink:light-dark(oklch(.472 .124 46.7),oklch(.763 .137 69.8));    --amber-dot:light-dark(oklch(.659 .142 67.5),oklch(.638 .14 62.5));
+  --red-bg:light-dark(oklch(.947 .026 17.6),oklch(.333 .082 22.5));     --red-ink:light-dark(oklch(.497 .185 27.3),oklch(.8 .12 22));           --red-dot:light-dark(oklch(.595 .208 26.3),oklch(.639 .196 24.6));
+  --shadow-sm:0 0 1px light-dark(#00000040,#0000),0 1px 3px light-dark(#00000024,#00000040);
+  --shadow-md:0 0 1px light-dark(#00000033,#ffffff1f),0 6px 8px -4px light-dark(#0000001f,#00000066);
+  --shadow-2xl:0 0 1.5px light-dark(#00000040,#ffffff33),0 0 10px 2px #00000008,0 44px 52px -10px light-dark(#0000001a,#000000a0);
+  --focus:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+:host{all:initial;color-scheme:light dark;position:fixed;inset:0;z-index:99999;display:block;font:420 15px/1.55 InterVariable,Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--ink-gray-8);background:var(--surface-base);-webkit-font-smoothing:antialiased}
+.fw{display:flex;height:100%}
+.side{display:flex;flex-direction:column;width:400px;flex:none;min-width:0;background:var(--surface-base);border-right:1px solid var(--outline-gray-2)}
+.desk{flex:1;min-width:0;background:var(--surface-gray-1)}
+.desk iframe{display:block;width:100%;height:100%;border:0}
+.solo .side{width:100%;max-width:640px;margin:0 auto;border:0}.solo .desk{display:none}
+.shut .side{display:none}
+.tab{position:fixed;left:0;bottom:96px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border:0;border-radius:0 10px 10px 0;background:var(--surface-gray-10);color:var(--ink-base);font:500 14px/1 inherit;font-family:inherit;box-shadow:var(--shadow-md);cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:15px;font-weight:600;line-height:28px;white-space:nowrap}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.feed:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--ink-gray-6)}.s{font-size:13px}
+code{font:inherit;font-weight:600;color:var(--ink-gray-9)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 10px;border:0;border-radius:8px;background:var(--surface-gray-2);color:var(--ink-gray-8);font-size:14px;font-weight:500;line-height:1.3;text-align:center;transition:background .15s}
+.btn.solid{background:var(--surface-gray-10);color:var(--ink-base)}.btn.ghost{background:none;color:var(--ink-gray-7)}.btn.outline{background:var(--surface-base);box-shadow:inset 0 0 0 1px var(--outline-gray-2)}
+.btn:disabled{color:var(--ink-gray-4);background:var(--surface-gray-2);cursor:default}
+.btn.lg{min-height:40px;padding:0 14px;border-radius:10px;font-size:15px}.btn.wide{width:100%}.btn.icon{width:32px;padding:0;margin-left:-4px}.btn.sm{min-height:28px;font-size:13px}
+@media (hover:hover){.btn:hover{background:var(--surface-gray-3)}.btn.solid:hover{background:var(--surface-gray-9)}.tabs button:hover{color:var(--ink-gray-9)}}
+.lk{padding:0;border:0;background:none;color:inherit;font-size:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--outline-gray-3);text-underline-offset:3px;text-align:left}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.top{padding:10px 16px 12px;border-bottom:1px solid var(--outline-gray-1)}
+.r1{display:flex;align-items:center;gap:10px}.r1 h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface-gray-2)}
+.tabs button{height:24px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink-gray-6);font-size:13px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--surface-raised);color:var(--ink-gray-9);box-shadow:var(--shadow-sm)}
+.days{display:flex;gap:6px;margin-top:10px}
+.days li{flex:1;font-size:12px;font-weight:500;color:var(--ink-gray-5)}
+.days li.now{color:var(--ink-gray-9)}
+.days i{display:block;height:4px;margin-top:4px;border-radius:9px;background:linear-gradient(var(--ink-gray-9),var(--ink-gray-9)) no-repeat 0/calc(var(--n)*100%) 100% var(--surface-gray-3);transition:background-size .5s}
+.days li.full i{background-image:linear-gradient(var(--green-dot),var(--green-dot))}
+
+.feed{flex:1;overflow:auto;padding:4px 16px 20px;overscroll-behavior:contain}
+.feed h2{margin:22px 0 14px;font-size:14px;font-weight:600}.feed h2 small{margin-left:4px;font-size:13px;font-weight:420;color:var(--ink-gray-6)}
+.hello{display:grid;gap:12px;padding-top:20px}.hello h3{font-size:17px;font-weight:600}.hello>p:first-child{font-size:17px;line-height:1.45;font-weight:500;color:var(--ink-gray-9)}
+.msg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-bottom:20px}
+.msg.cur{animation:in .35s var(--ease)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:600;flex:none}
+.t0{background:var(--blue-bg);color:var(--blue-ink)}.t1{background:var(--amber-bg);color:var(--amber-ink)}.t2{background:var(--green-bg);color:var(--green-ink)}.t3{background:var(--red-bg);color:var(--red-ink)}
+.who{font-size:13px;line-height:28px;overflow-wrap:anywhere}.who b{font-weight:600}.who small{font-size:12px;color:var(--ink-gray-6)}
+.bub{width:fit-content;max-width:100%;padding:9px 13px;border-radius:4px 14px 14px 14px;background:var(--surface-gray-2);overflow-wrap:anywhere}
+.bub>*+*{margin-top:6px}
+.bub table{border-collapse:collapse;font-weight:500}.bub td{padding:2px 0;vertical-align:top}.bub .q{padding-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.bub .r{padding-left:14px;text-align:right;font-variant-numeric:tabular-nums}
+.res{display:flex;gap:6px;margin-top:8px;font-size:14px;line-height:20px}.res .ic{margin-top:2px}.res.ok .ic{color:var(--green-dot);stroke-width:2.2}.res small{margin-left:2px;color:var(--ink-gray-6);font-size:13px}.res b{font-weight:600}
+.card{margin-top:20px;padding:16px;border-radius:12px;background:var(--surface-gray-1);display:grid;gap:8px}.card h3{font-size:17px;font-weight:600}
+.jl{display:grid;gap:2px;padding-left:20px;list-style:disc}.jl li::marker{color:var(--outline-gray-4)}.jl.ok li::marker{color:var(--green-dot)}.jl.re li::marker{color:var(--amber-dot)}
+
+.dock{padding:12px 16px 16px;border-top:1px solid var(--outline-gray-1);display:grid;gap:12px;max-height:62%;overflow:auto}
+.dock.empty{display:none}
+.st.ok .ic{color:var(--green-dot);stroke-width:2.2}.note b{font-weight:600}.note .miss{margin-top:4px}
+.st{display:flex;gap:8px;font-size:14px;line-height:21px}.st .ic{margin-top:2px;color:var(--amber-dot)}.st>div{display:grid;gap:6px}
+.pulse{flex:none;width:8px;height:8px;margin:6px 4px 0;border-radius:50%;background:var(--outline-gray-4);animation:pulse 2s infinite}.st.ok .pulse{background:var(--green-dot)}
+.miss{display:grid;gap:4px;padding-left:18px;list-style:disc}.miss li::marker{color:var(--amber-dot)}
+.note{display:flex;gap:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:21px}.note.amber{background:var(--amber-bg);color:var(--ink-gray-8)}.note .ic{margin-top:2px;color:var(--amber-ink)}.note .mut{color:var(--amber-ink)}
+.steps{display:grid;gap:8px;font-size:14px;line-height:21px}
+.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-style:normal;font-weight:500}
+.steps .now i{background:#0276d6;color:#fff}.steps .ic{width:20px;height:20px;padding:2px;color:var(--green-dot);stroke-width:2.2}.steps li.ok{color:var(--ink-gray-6)}
+.fl{font-size:14px;font-weight:500}
+input,textarea{width:100%;min-width:0;padding:7px 10px;border:1px solid var(--outline-gray-2);border-radius:8px;background:var(--surface-base);color:var(--ink-gray-9);font:inherit;font-size:15px}
+textarea{resize:vertical}
+.ansf{display:flex;gap:8px}.ansf input{height:36px}.ansf .btn{min-height:36px}
+.opts{display:grid;gap:6px}.opts .btn{justify-content:flex-start;min-height:36px;text-align:left}
+.jobs{display:grid}.jobs li{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 0;border-bottom:1px solid var(--outline-gray-1);font-size:14px;line-height:20px}.jobs li>span:not(.av){flex:1;min-width:0}.jobs small{font-size:13px;color:var(--ink-gray-6)}.jobs small.bl{display:block}
+.jobs .ic{color:var(--ink-gray-4)}.jobs .ok .ic{color:var(--green-dot);stroke-width:2.2}.jobs .re .ic{color:var(--amber-dot)}
+.lo{margin-top:8px;color:var(--ink-gray-6)}.lo b{font-weight:500;color:var(--ink-gray-8)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}.uses li{padding:2px 8px;border-radius:7px;background:var(--surface-gray-2);font-size:13px}
+.typing{display:flex;gap:4px;padding:14px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--outline-gray-3);animation:pulse 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{50%{opacity:.35}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:999px){.desk{display:none}.side{width:100%;max-width:640px;margin:0 auto;border:0}.btn{min-height:40px;padding:0 14px}.btn.sm{min-height:36px}.tabs button{height:32px}.ansf input,.ansf .btn{min-height:44px}input,textarea{font-size:16px}.lk{padding:4px 0}}</style><div class="fw" id="fw"><section class="side" aria-label="${esc(w('title'))}"><header class="top" id="top"></header><div class="feed" id="feed" tabindex="0" role="region" aria-label="${esc(w('tabTalk'))}"></div><footer class="dock" id="dock"></footer><p class="sr" role="status" aria-live="polite" id="live"></p></section><button type="button" class="tab" data-do="hide" id="tab" hidden></button><div class="desk" id="desk"></div></div>`;
+  document.body.append(host);document.documentElement.style.overflow='hidden';document.title=w('title')}
+const put=(el,h)=>{if(!el||el.__h===h)return false;const a=root.activeElement,id=a&&el.contains(a)?a.id:'',c=id&&a.selectionStart,dd=!id&&a&&el.contains(a)?a.dataset.do+(a.dataset.v||''):'';el.__h=h;el.innerHTML=h;for(const k in ui.val){const i=el.querySelector('#'+k);if(i)i.value=ui.val[k]}
+  if(id&&$('#'+id)){$('#'+id).focus();try{$('#'+id).setSelectionRange(c,c)}catch(e){}}else if(dd){const b=[...el.querySelectorAll('[data-do]')].find(b=>b.dataset.do+(b.dataset.v||'')==dd);if(b)b.focus()}return true};
+
+function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t=>t.day))]:[],tabs=[['talk','tabTalk'],['jobs','tabJobs'],['team','tabTeam']];
+  return `<div class="r1"><h1>${esc(w('title'))}</h1>${has?`<div class="tabs" role="group">${tabs.map(([v,k])=>`<button type="button" data-do="tab" data-v="${v}" aria-pressed="${ui.tab==v}">${esc(w(k))}</button>`).join('')}</div>`:`<span class="badge">${esc(w('practice'))}</span>`}${wide()&&desk.el?btn('hide',icon('panel-left-close'),'ghost icon',`aria-label="${esc(w('hide'))}" title="${esc(w('hide'))}"`):S&&has&&!PLAN.demo?btn('erp',icon('external-link')+esc(w('openErp')),'sm'):''}</div>${has?`<ol class="days">${days.map(d=>{const L=RUN.filter(t=>t.day==d&&!(S.skip[t.uid]=='dep')),n=L.filter(done).length,now=(S.pause??(T()||{}).day)==d;return `<li class="${n==L.length?'full':''} ${now?'now':''}"><span>${esc(w('d'+d))}</span><i style="--n:${L.length?n/L.length:1}"></i><b class="sr">${n} / ${L.length}</b></li>`}).join('')}</ol>`:''}`}
+
+function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
+function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
+  if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?nameOf(d):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+function talk(){let h='',day=-1;if(S.i<0)return welcome();
+  RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
+    if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
+    h+=v?bubble(v,cur)+(done(t)?outcome(t):'')+'</div></div>':cur?`<p class="typing"><i></i><i></i><i></i></p>`:''});
+  if(S.pause!=null&&T())h+=dayCard(RUN[S.i-1].day,T().day);else if(!T()&&S.i>=RUN.length)h+=endCard();return h}
+function welcome(){const m=RUN.length*5,h=Math.round(m/30)/2,time=m<50?w('mins',{n:Math.ceil(m/10)*10}):h==1?w('hour1'):w('hours',{n:num(h,1)});return `<div class="hello">${[1,2,3].map(n=>`<p>${fmt(w('hello'+n,{name:X.name.split(' ')[0]}))}</p>`).join('')}<p class="mut">${esc(w('hello4',{n:RUN.length,h:time}))}</p>${safeHtml()}</div>`}
+function safeHtml(){const s=X.safe;if(!s||!s.boss&&!s.points.length)return'';if(!s.points.length)return `<p class="st ok">${icon('check')}<span>${esc(w('safeOk'))}</span></p>`;
+  return `<div class="note amber">${icon('triangle-alert')}<div>${s.boss?`<p><b>${esc(w('safeT'))}</b></p><ul class="miss">${s.points.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:`<p>${esc(w('safeTell',{coach:coach()}))}</p>`}</div></div>`}
+function dayCard(d,n){const L=RUN.filter(t=>t.day==d&&S.skip[t.uid]!='dep'),a=L.filter(t=>done(t)&&alone(t)).length;return `<div class="card"><h3>${esc(w('dayDone',{day:dayName(d)}))}</h3><p>${esc(w('dayAlone',{a,n:L.length}))}</p><p class="mut">${esc(w('stop'))}</p></div>`}
+function endCard(){const r=result(),B=S.bill,li=l=>`<ul class="jl">${l.map(j=>`<li>${esc(w('j_'+j))}</li>`).join('')}</ul>`;
+  return `<div class="card end"><h3>${esc(w('end1'))}</h3>${r.more.length?(r.ready.length?`<p>${esc(w('endReady'))}</p>${li(r.ready).replace('jl','jl ok')}`:'')+`<p>${esc(w(r.ready.length?'endMore':'endNone'))}</p>${li(r.more).replace('jl','jl re')}`:`<p>${esc(w('endAll'))}</p>`}${B.length>1&&B[B.length-1]<B[0]?`<p>${esc(w('faster',{a:num(B[0],1),b:num(B[B.length-1],1)}))}</p>`:''}</div>`}
+
+// the lower part: what I see now, and what you can do
+function dockHtml(){const t=T();
+  if(S.i<0)return `<div class="row">${btn('begin',esc(w('start',{day:dayName(RUN[0].day)})),'solid lg wide')}</div>`;
+  if(S.pause!=null&&t)return `<div class="row">${btn('go',esc(w('begin',{day:dayName(t.day)})),'solid lg wide')}</div>`;
+  if(!t){const r=result(),wa=(PLAN.coach||{}).wa;return `<div class="row">${r.more.length&&!S.round?btn('again',icon('repeat')+esc(w('endAgain')),'solid'):''}${wa?btn('send',esc(w('sendRes',{coach:coach()})),r.more.length&&!S.round?'':'solid'):''}${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')),wa||r.more.length&&!S.round?'':'solid')}</div>${ui.raw?`<label class="fl" for="raw">${esc(w('copyFail'))}</label><textarea id="raw" rows="5" readonly>${esc(resultText())}</textarea>`:''}`}
+  if(done(t)||!t.x&&!S.view[t.uid])return '';
+  if(ui.stuck){const wa=(PLAN.coach||{}).wa;return `<label class="fl" for="stk">${esc(w('stuck1'))}</label><p class="mut s">${esc(w('stuck2'))}</p><textarea id="stk" rows="3" maxlength="400"></textarea><div class="row">${wa?btn('stuckwa',esc(w('stuckSend',{coach:coach()})),'solid'):btn('stuckkeep',esc(w('stuckKeep')),'solid')}${btn('skip',esc(w('stuckSkip')))}${btn('unstuck',esc(w('cancel')),'ghost')}</div>`}
+  let h='';
+  if(ui.says)h+=`<div class="note amber">${icon('triangle-alert')}<div><p class="mut s">${esc(w('siteSays'))}</p><p>${fmt(ui.says)}</p></div></div>`;
+  if(t.ask){const x=t.x||{};h+=t.ask=='pick'?`<p class="fl">${esc(w('choose'))}</p><div class="opts">${((x.want||{}).opts||[]).map(o=>btn('pick',esc(((x.want||{}).label||{})[o]||o),'outline',`data-v="${esc(o)}"`)).join('')}</div>`:`<form class="ansf" data-form="ans"><label class="sr" for="ans">${esc(w('answer'))}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${esc(w('answer'))}">${btn('ans',esc(w('check')),'solid')}</form>`;if(ui.bad)h+=`<p class="st re">${icon('circle-help')}<span>${esc(ui.bad)}</span></p>`}
+  else{const l=LOOK&&LOOK.state!='wait'?LOOK:null,n=noun(t.what||t.dt()),pts=()=>`<ul class="miss">${l.miss.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`;
+    if(off)h+=`<p class="st re">${icon('cloud-off')}<span>${esc(w('loadFail'))}</span></p>`;
+    else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
+    else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
+    else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
+    else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:nameOf(l.doc)}))}</p>${pts()}${l.quiet?'':`<p class="mut">${fmt(w(isSaved(t.dt())||(t.x&&t.x.want||{}).draft?t.mend||'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p>`}</div></div>`}
+  if(ui.guide)h+=guideHtml(t);
+  if(PLAN.demo&&!wide())h+=DEMO.mini(t);
+  return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
+function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+  H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+
+function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
+  return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}
+  <h2>${esc(w('uses'))}</h2><p class="mut">${esc(w('usesT'))}</p><ul class="uses">${KIT.uses().filter(Boolean).map(x=>x.name).filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  ${ui.ask?`<p>${esc(w('restartQ'))}</p><div class="row">${btn('restart',esc(w('restartY')),'solid')}${btn('norestart',esc(w('cancel')),'ghost')}</div>`:`<div class="row">${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')))}${btn('askrestart',esc(w('restart')),'ghost')}</div>`}`}
+function teamHtml(){const L=ui.team;if(!L)return `<p class="typing"><i></i><i></i><i></i></p>`;return `<h2>${esc(w('teamT'))}</h2>${L.length?`<ul class="jobs">${L.map(p=>`<li><span class="av ${tint(p.n)}" aria-hidden="true">${esc(initials(p.n))}</span><span>${esc(p.n)}<small class="bl">${esc(p.t)}</small></span></li>`).join('')}</ul>`:''}${L.length<2?`<p class="mut">${esc(w('teamNone'))}</p>`:''}`}
+// who made what since the week began: counts only, from the lists this person may read
+async function team(){const m={};for(const dt of new Set(RUN.filter(t=>!t.ask).map(t=>t.dt()))){const L=await soft(api.list(dt,['owner'],[['creation','>=',S.start],['docstatus','!=',2]],{n:500}),[]);L.forEach(r=>{const p=m[r.owner]=m[r.owner]||{};p[dt]=(p[dt]||0)+1})}
+  const U=await soft(api.list('User',['name','full_name'],[['name','in',Object.keys(m).concat('-')]]),[]);ui.team=Object.entries(m).map(([u,c])=>({n:(U.find(x=>x.name==u)||{}).full_name||u.split('@')[0],t:Object.entries(c).map(([dt,n])=>`${noun(dt)}: ${n}`).join(', '),k:Object.values(c).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.k-a.k);paint()}
+
+let lastLive='';
+function paint(){if(!S)return;put($('#top'),topBar());const f=$('#feed'),low=f.scrollHeight-f.scrollTop-f.clientHeight<140,ch=put(f,ui.tab=='talk'?talk():ui.tab=='jobs'?jobsHtml():teamHtml());
+  let dk=false;$('#dock').hidden=ui.tab!='talk';if(ui.tab=='talk')dk=put($('#dock'),dockHtml());else $('#dock').__h=null;$('#dock').classList.toggle('empty',!$('#dock').innerHTML);
+  if((ch||dk)&&ui.tab=='talk'&&(low||ui.jump)){f.scrollTop=f.scrollHeight;ui.jump=false}
+  const say=ui.tab=='talk'&&($('#dock .st')||{}).textContent||'';if(say!=lastLive){lastLive=say;$('#live').textContent=say}
+  if(PLAN.demo)put($('#desk'),wide()?DEMO.pane():'');
+  const t=T();desk.mark(ui.guide&&t&&!done(t)&&ui.tab=='talk'&&!ui.stuck?(z=>z.H[z.at])(stepsNow(t)):null)}
+
+const DO={
+  tab:v=>{ui.tab=v;ui.jump=v=='talk';ui.ask=false;if(v=='team'){ui.team=null;team()}paint();if(v!='talk')$('#feed').scrollTop=0},
+  hide:()=>{const c=$('#fw').classList.toggle('shut');$('#tab').hidden=!c;put($('#tab'),icon('message-circle')+`<span>${esc(w('tabTalk'))}</span>`);$('#tab').setAttribute('aria-label',w('show'));if(c)$('#tab').focus()},
+  erp:()=>window.open(KIT.home,'site'),
+  begin:async()=>{S.i=-1;S.open=RUN[0].day;S.begun=Date.now();ui.jump=true;await next()},
+  go:async()=>{S.open=S.pause;delete S.pause;ui.jump=true;keep();paint();await show();paint();tick()},
+  guide:()=>{ui.guide=!ui.guide;if(ui.guide){S.help[T().uid]=1;keep()}paint()},
+  open:v=>{const s=T().x.how[+v];desk.open(s.open)},doc:u=>{const t=RUN.find(x=>x.uid==u);desk.open({dt:(C1[S.doc[u]]||{}).doctype||t.dt(),name:S.doc[u]})},
+  stuck:()=>{ui.stuck=true;paint();$('#stk')&&$('#stk').focus()},unstuck:()=>{ui.stuck=false;paint()},
+  stuckkeep:()=>{note();ui.stuck=false;paint()},stuckwa:()=>{const x=note();ui.stuck=false;window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(w('shareWa',{job:w('j_'+T().job),text:x})),'_blank','noopener');paint()},
+  skip:()=>{const t=T();note();S.skip[t.uid]='own';ui.stuck=false;reset();keep();next()},
+  ans:()=>answer($('#ans').value),pick:v=>answer(v),
+  again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
+  copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
+  askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
+};
+const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};
+function note(){const x=($('#stk')||{}).value||'';if(x.trim())S.stuck.push({job:T().job,t:x.trim().slice(0,400)});S.help[T().uid]=1;delete ui.val.stk;keep();return x.trim()}
+async function answer(v){const t=T(),x=t.x.want;if(t.ask=='pick'){if(![].concat(x.pick).includes(v)){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=(x.label||{})[v]||v}
+  else{const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));if(!isFinite(n))return;let L=[];try{L=await sums(x.sum,x)}catch(e){off=true;return paint()}if(!L.some(z=>near(z,n,Math.max(1,Math.abs(z)*.0005))&&(z>1||n==z))){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=num(n)}
+  S.t1[t.uid]=Date.now();reset();keep();paint();setTimeout(next,ui.quick?0:900)}
+async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){ui.raw=true;paint();const a=$('#raw');if(a){a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}}}if(ok){ui.copied=true;paint();setTimeout(()=>{ui.copied=false;paint()},2500)}}
+
+root.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const f=DO[b.dataset.do];if(f)f(b.dataset.v)});
+root.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.form=='ans')DO.ans()});
+root.addEventListener('input',e=>{if(e.target.id)ui.val[e.target.id]=e.target.value});
+root.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ans'){e.preventDefault();DO.ans()}if(e.key=='Escape'&&ui.stuck)DO.unstuck()});
+
+// a full-screen word when the week can't begin
+function block(h,p,b=''){root.querySelector('#top').innerHTML=`<div class="r1"><h1>${esc(w('title'))}</h1></div>`;put($('#feed'),`<div class="hello"><h3>${esc(h)}</h3>${p}</div>`);$('#dock').__h=null;put($('#dock'),b?`<div class="row">${b}</div>`:'');$('#dock').classList.toggle('empty',!b)}
+
+async function boot(){frame();put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);let me='';
+  try{me=await api.user()}catch(e){if(e.status!=403&&e.status!=401)return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  if(!me||me=='Guest')return block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide'));
+  if(cookie('system_user')=='no')return block(w('login1'),`<p>${esc(w('notStaff',{coach:coach()}))}</p>`);
+  if(wide()&&!PLAN.demo){$('#desk').innerHTML=`<iframe src="${KIT.home}" title="${KIT.app}"></iframe>`;desk.el=$('#desk iframe');await desk.wait()}
+  if(!PLAN.demo&&!desk.boot())desk.el=null;$('#fw').classList.toggle('solo',!desk.el&&!PLAN.demo);
+  try{await readSite()}catch(e){return e.guest?block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide')):block(w(e.status==403?'login1':'loadFail'),e.status==403?`<p>${esc(w('notStaff',{coach:coach()}))}</p>`:'',btn('retry',esc(w('again')),'solid'))}
+  if(X.need.length)return block(w('few1'),`<p>${esc(w('few2'))}</p><ul class="jl">${X.need.map(k=>`<li>${esc(w(k))}</li>`).join('')}</ul>`,btn('retry',esc(w('fewAgain')),'solid'));
+  X.safe=PLAN.demo?null:await soft(safety(),null);S=store.get(key())||blank();
+  try{await plan();const n=S.begun;if(n)await pull(RUN.flatMap(typesOf));await replay();if(!S.begun)S.i=-1;else if(S.pause==null)await show()}catch(e){return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  ui.jump=true;paint();tick();
+  setInterval(()=>{if(!document.hidden)tick()},4000);setInterval(()=>{if(desk.el){desk.listen(tick);hear();const f=desk.win();if(f)host.style.colorScheme=f.document.documentElement.getAttribute('data-theme')=='dark'?'dark':'light'}if(ui.guide&&S&&T()&&!ui.stuck)paint()},700);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',()=>tick());addEventListener('resize',()=>paint())}
+
+boot();
+}
+</script>

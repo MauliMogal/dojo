@@ -1,26 +1,20 @@
-// ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
-const enc=encodeURIComponent,num=(n,d=2)=>(+n||0).toLocaleString(X.cur=='INR'?'en-IN':'en-US',{maximumFractionDigits:d}),near=(a,b,t=1)=>Math.abs((+a||0)-(+b||0))<=t;
-async function GET(u){const r=await fetch(u,{headers:{Accept:'application/json'},credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return r.json()}
-let api={
-  user:async()=>(await GET('/api/method/frappe.auth.get_logged_user')).message,
-  list:async(dt,fields,filters=[],o={})=>(await GET('/api/resource/'+enc(dt)+'?'+new URLSearchParams({fields:JSON.stringify(fields),filters:JSON.stringify(filters),order_by:o.order||'creation asc',limit_page_length:o.n||200}))).data||[],
-  doc:async(dt,name)=>(await GET('/api/resource/'+enc(dt)+'/'+enc(name))).data,
-  line:async ctx=>(await GET('/api/method/erpnext.stock.get_item_details.get_item_details?ctx='+enc(JSON.stringify(ctx)))).message, // what the form asks when an item is picked: price, tax, warehouse
-};
-const soft=(p,d)=>p.catch(()=>d);
-const cookie=k=>{const m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
-const money=n=>{try{return new Intl.NumberFormat(X.cur=='INR'?'en-IN':'en-US',{style:'currency',currency:X.cur||'INR',currencyDisplay:'narrowSymbol'}).format(+n||0)}catch(e){return num(n)}};
-
-// X holds what the week uses: the site's own items, customers, suppliers and places
-let X={cur:'INR'};
+// ---------- ERPNext: the site's own items, customers, suppliers and places ----------
+const total=d=>+d.rounded_total||+d.grand_total||0,wn=x=>x?(x.warehouse_name||x.name):'';
+const KIT={id:'erp',app:'ERPNext',home:'/desk',saved:['Customer'],speed:'sell',
+  worth:d=>total(d)||+d.paid_amount||+d.total_debit||0,
+  uses:()=>[X.A,X.B,X.C,X.cx,X.cz,X.cy,X.s1,X.w1&&{name:wn(X.w1)},X.w2&&{name:wn(X.w2)}],
+  // one more round comes with other goods and another customer
+  other(){const o=X.items.filter(i=>i!=X.A),A=o.find(i=>i.pack)||o[0]||X.A,B=o.find(i=>i!=A)||X.B,cx=X.cust.find(p=>p!=X.cx&&p!=X.cz&&(!X.cy||p!=X.cy)&&(!p.st||!X.gstin||p.st==X.gstin.slice(0,2)));const Y={...X,A,B,C:X.A,cx:cx||X.cx,new:{...X.new,name:NEW[1]==X.new.name?NEW[2]:NEW[1],mobile:'90000 00002'}};Y.new.id=Y.new.name;return Y},
+  // a bill of the till is paid already
+  early(t,x){if(t.job!='cash')return null;const b=C1[x.bill];return b&&b.is_pos&&near(b.outstanding_amount,0)?{state:'right',doc:b,miss:[]}:null},
+  // not enough stock: say where the goods are
+  hear(k,x){const r=k=='stock'&&(x.rows||[]).find(r=>onHand(r.item.id)>0&&!onHand(r.item.id,r.item.wh)),wh=r&&(X.bin.find(b=>b.item_code==r.item.id)||{}).warehouse;return r?w('e_stockIn',{item:r.item.name,wh:String(wh).replace(/ - [^-]*$/,'')}):''}};
+api.line=async ctx=>api.ask('erpnext.stock.get_item_details.get_item_details',{ctx:JSON.stringify(ctx)}); // what the form asks when an item is picked: price, tax, warehouse
 const STATES={'01':'Jammu and Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Dadra and Nagar Haveli and Daman and Diu','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman and Nicobar Islands','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh'};
 const NEW=['Navrang Stores','Anmol Traders','Shubham Enterprises','Kiran General Stores'];
 
 async function readSite(){
-  const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
-  const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};
-  X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',can:boot&&boot.user?boot.user.can_create:null};
-  const before=PLAN.start?[['creation','<=',PLAN.start]]:[],lt=async(dt,f,flt)=>{let r=await soft(api.list(dt,f,[...flt,...before]),null);if(r&&!r.length&&before.length)r=await soft(api.list(dt,f,flt),null);return r};
+  const def=await readMe(),lt=older;
   X.sell=def.selling_price_list||'Standard Selling';X.buy=def.buying_price_list||'Standard Buying';
   const IF=['name','item_name','stock_uom','is_stock_item','has_batch_no','has_serial_no','creation'],IW=[['disabled','=',0],['has_variants','=',0],['is_sales_item','=',1],['is_fixed_asset','=',0],['name','!=','Opening Invoice Item']],PW=[['disabled','=',0],['is_frozen','=',0]];
   const [co,first,cust,supp,wh,acc,bin,price]=await Promise.all([api.list('Company',['name','abbr','default_currency','country','gstin']).catch(()=>api.list('Company',['name','abbr','default_currency','country'])),
@@ -34,7 +28,7 @@ async function readSite(){
   const has=new Set(bin.map(b=>b.item_code)),pr=[...new Set(price.map(p=>p.item_code))],best=(pr.length?[...pr.filter(n=>has.has(n)),...pr.filter(n=>!has.has(n))]:[...has]).slice(0,48),more=best.length&&(first||[]).length>=200?await lt('Item',IF,[...IW,['name','in',best]])||[]:[],
     rank=i=>{const k=best.indexOf(i.name);return k<0?99:k},items=[...more,...(first||[]).filter(i=>!more.some(m=>m.name==i.name))].sort((a,b)=>rank(a)-rank(b));
   const c=co.find(x=>x.name==def.company)||co[0];if(!c)throw new Error('no company');
-  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',gstin:c.gstin||'',date:(boot&&boot.sysdefaults&&boot.sysdefaults.date_format)||'dd-mm-yyyy'});
+  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',gstin:c.gstin||''});
   // accounts and places
   const A=acc.filter(a=>a.company==c.name);X.root=Object.fromEntries(A.map(a=>[a.name,a.root_type]));X.cash=A.filter(a=>a.account_type=='Cash');X.bank=A.filter(a=>a.account_type=='Bank');
   X.exp=A.find(a=>a.root_type=='Expense'&&/electric|power/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/utilit/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/office|admin|misc/i.test(a.account_name));
@@ -59,16 +53,9 @@ async function readSite(){
   // the place the goods really come from: where the form looks first, or where they are
   X.w1=W.find(x=>x.name==(X.A||{}).wh&&(count(x)||!bin.length))||W[0]||null;X.w2=W.find(x=>x!=X.w1)||null;X.whs=W;X.formWh=(X.A||{}).wh||'';
   X.need=[...(ready.length<2?['fewItems']:[]),...(C.length<2?['fewCust']:[])];return X}
-// what could still go out from this copy: real e-invoices, emails, webhooks. A login sees only what its roles allow
-async function safety(){const b=desk.boot(),R=b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[];
-  const [g,mail,hook]=await Promise.all([get(X.india&&may('System Manager','Accounts Manager','Accounts User'),()=>api.doc('GST Settings','GST Settings')),get(boss,()=>api.list('Email Account',['name'],[['enable_outgoing','=',1]])),get(boss,()=>api.list('Webhook',['name'],[['enabled','=',1]]))]);
-  if(g&&+g.enable_api&&!+g.sandbox_mode&&(+g.enable_e_invoice||+g.enable_e_waybill))P.push(w('safe_gst'));
-  if(mail&&mail.length)P.push(w('safe_mail',{list:mail.slice(0,4).map(m=>m.name).join(', ')}));if(hook&&hook.length)P.push(w('safe_hook',{n:hook.length}));
-  return{boss:!!hook,points:P}}
 // the picks stay the same for the whole week, also when stock moves or new items come
 function hold(p){const now={A:X.A.id,B:X.B.id,C:X.C.id,cx:X.cx.id,cz:X.cz.id,cy:X.cy?X.cy.id:'',s1:X.s1?X.s1.id:'',w1:X.w1?X.w1.name:'',w2:X.w2?X.w2.name:'',nw:X.new.name};if(!p)return now;
   for(const k of ['A','B','C'])X[k]=X.items.find(i=>i.id==p[k])||X[k];for(const k of ['cx','cz','cy'])X[k]=X.cust.find(c=>c.id==p[k])||X[k];X.s1=X.supps.find(s=>s.id==p.s1)||X.s1;for(const k of ['w1','w2'])X[k]=X.whs.find(z=>z.name==p[k])||X[k];X.new={...X.new,name:p.nw,id:p.nw};if(X.cy)X.cy.state=STATES[X.cy.st]||'another state';return p}
-const wn=x=>x?(x.warehouse_name||x.name):'';
 
 // price, tax and pack of one item, as the form would fill them in
 const LINE=new Map(),mayMake=(...L)=>X.can?L.find(d=>X.can.includes(d)):L[0]; // the first paper of the list that this login can make
@@ -84,6 +71,3 @@ async function item(i){const it={id:i.name,name:i.item_name||i.name,uom:i.stock_
 async function buyRate(i){const l=await soft(ask(i,i.uom,'buy'),{});return rateOf(l)||+l.last_purchase_rate||nice(i.price*.7)}
 const nice=n=>n>=1000?Math.round(n/50)*50:n>=100?Math.round(n/5)*5:Math.max(1,Math.round(n));
 const onHand=(id,wh)=>X.bin.filter(b=>b.item_code==id&&(!wh||b.warehouse==wh)).reduce((s,b)=>s+b.actual_qty,0);
-const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const dmy=s=>{const [y,m,d]=String(s).slice(0,10).split('-');return X.date=='mm-dd-yyyy'?`${m}-${d}-${y}`:X.date=='yyyy-mm-dd'?`${y}-${m}-${d}`:`${d}-${m}-${y}`};
-const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return today(d)};
