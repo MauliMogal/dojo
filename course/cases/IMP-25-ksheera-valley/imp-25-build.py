@@ -64,6 +64,13 @@ MILK = {}
 for i, d in enumerate(DAYS):
     for j, c in enumerate(CEN):
         MILK[d, c] = (rnd.randrange(52, 74) * 10, D(rnd.randrange(42, 52)) / 10, D(rnd.randrange(84, 90)) / 10)
+def oldest(item, q):  # the older batch leaves first
+    L = []
+    for b in sorted((b for b in I[item]['batches'] if F.qty(item, COLD, b)), key=lambda b: (I[item]['batches'][b], b)):
+        a = min(int(F.qty(item, COLD, b)), q)
+        if a: L.append((b, a)); q -= a
+    assert not q, (item, q)
+    return L
 MILK[THU, C3] = (640, D('3.4'), D('7.2'))  # thin milk: somebody added water
 X['milk'] = {}
 PROD = {}
@@ -103,12 +110,15 @@ for d in DAYS:
             q -= int(a)
         if q:
             L.append((POU, q, 27, {'batch': bt(POU, d)}))
-        cb = bt(CUR, prev)
-        c_ = min(int(F.qty(CUR, COLD, cb)), (90, 60, 40)[i])
-        if c_:
-            L.append((CUR, c_, 38, {'batch': cb}))
+        c_ = (90, 60, 40)[i]
+        L += [(CUR, a, 38, {'batch': b}) for b, a in oldest(CUR, c_)]
         doc = F.sell(d, f'R{i + 1} {d:%d%m}', rt, L)
         SALE[d][rt] = (give[i], c_, doc['total'])
+        for x in L:
+            if x[0] == CUR and x[3]['batch'] == bt(CUR, WED):
+                X.setdefault('cd', []).append((d, rt, x[1]))
+    if d == WED:
+        F.sell(WED, 'KV/B/93', HOT, [(CUR, a, 36, {'batch': b}) for b, a in oldest(CUR, 60)] + [(GHE, 12, 610, {'batch': bt(GHE, CUT)})])
     # money of yesterday
     for i, rt in enumerate(RT):
         amt = AR[i][3] if d == TUE else SALE[prev][rt][2]
@@ -116,7 +126,6 @@ for d in DAYS:
         F.receive(d, rt, amt - sh, 'Cash', [(AR[i][1] if d == TUE else f'R{i + 1} {prev:%d%m}', amt)], ded=[('Route Shortage', sh)] if sh else ())
     F.journal(d, 'Cash to bank', [(BANK, 60000), ('Cash', -60000)])
 X['prod'], X['sale'] = PROD, SALE
-F.sell(WED, 'KV/B/93', HOT, [(CUR, 60, 36, {'batch': bt(CUR, TUE)}), (GHE, 12, 610, {'batch': bt(GHE, CUT)})])
 F.sell(THU, 'KV/B/94', SWE, [(CRE, 90, 262, {'wh': COLD})])
 F.receive(THU, SWE, 134400, BANK, [('KV/B/71', 134400)])
 for b, _, c, a, _ in [(r[0], 0, r[2], r[3], 0) for r in AP[:3]]:

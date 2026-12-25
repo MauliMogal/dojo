@@ -86,6 +86,7 @@ Notification,Bill Copy,Sales Invoice,1,mail to hemal.private@mailbox.example,hem
 Print Format,NC Bill,Sales Invoice,1,<h2>Nirmiti Ceramics</h2><p>Bill {{ doc.custom_bill_no }} &nbsp; Truck {{ doc.custom_truck_no }}</p><p>{{ doc.customer }}</p><table>{% for r in doc.items %}<tr><td>{{ r.item_name }}</td><td>{{ r.qty }} boxes</td><td>{{ r.rate }}</td></tr>{% endfor %}</table><p>{{ doc.custom_sqm_total }} sqm</p><h3>{{ doc.grand_total }}</h3>
 Stock Settings,Allow Negative Stock,,1,
 Company,Nirmiti Test,,,"a second company, empty"
+Customize Form,Due Date is hidden,Sales Invoice,,,hemal@freelance.example,2026-10-01 18:40
 
 --- Users ---
 User,Name,On,System Manager,Last login

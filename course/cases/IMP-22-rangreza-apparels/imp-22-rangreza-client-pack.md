@@ -102,4 +102,4 @@ A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary 
 2. Time to first value: site created to the first lot at the stitcher, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about variants, one about job work, one about losses.
-5. Teach back: explain to Karthika why she should not create all 2,016 items.
+5. Teach back: explain to Karthika, in one minute, how you chose the items that live on the site.

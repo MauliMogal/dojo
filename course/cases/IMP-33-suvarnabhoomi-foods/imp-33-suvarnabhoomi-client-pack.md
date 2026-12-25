@@ -53,7 +53,7 @@ Download these from the case page in the Dojo app, or from the course repo. The 
 1. `Mail from the CIO.txt`
 2. `Requirements of Suvarnabhoomi.xlsx`: 48 requirements with empty columns for you, and plants with volumes.
 
-The list is not clean. Some wishes are the same wish twice. Some come from the consultant, not from the department. Find out.
+The list is not clean. Ask about each line: who wants it, and what happens without it?
 
 **The three baskets:** *As Is* (it is there, switch it on), *Minor Tweak* (a field, a print, a workflow, a report, no code), *Partner* (code, an interface, an app). And a short honest list: *we don't do this*.
 
@@ -81,7 +81,7 @@ Don't read these out like a form.
 - **To the servers:** whose wish is that, and what is the fear behind it?
 
 ## Scoring (100 points)
-Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
+There is no site here, so the points are split another way: Discovery 15. Requirements and scoping 30. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 20.
 
 A critical failure caps the score at 60: a promise that isn't true, a fixed price or a fixed date from you, or Frappe as the one who writes the code.
 

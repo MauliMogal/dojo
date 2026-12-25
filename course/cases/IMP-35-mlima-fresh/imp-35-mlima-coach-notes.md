@@ -104,22 +104,22 @@ Basket answers:
 
 ## 7. Week 1 (send one day at a time)
 **Tue 1 Dec**
-- **Wanjiru:** "Kiambere: 175 crates of beans." = 3,150 kg at 112: 352,800. "960 boxes of 3 kg. 190 kilo second grade. The rest is for the cows." Packhouse cost 26 a box. Cost of the lot 418,500. (Second grade at 18.)
+- **Wanjiru:** "Kiambere: 175 crates of beans." = 3,150 kg at 112: 352,800. "960 boxes of 3 kg. 190 kilo second grade, at 18 a kilo. The rest is for the cows. The packhouse costs me 26 a box." Cost of the lot 418,500.
 - **Otieno:** "Bill for Bristol, MF/1140: 960 boxes at 8.40 pounds, rate 174.20." GBP 8,064 = 1,404,748.80.
 
 **Wed 2 Dec**
-- **Wanjiru:** "Ridgeline: 4,600 kilo avocados at 86." 395,600. "With the 1,200 from Monday: 1,340 boxes, 330 second grade." Packhouse 31 a box. Cost 593,640.
+- **Wanjiru:** "Ridgeline: 4,600 kilo avocados at 86." 395,600. "With the 1,200 from Monday: 1,340 boxes, 330 second grade, 31 a box in the packhouse." Cost 593,640.
 - **Otieno:** "Karibia Sky, KSC/5561: 3,260 kilo at 1.95 dollars, rate 129.30." 821,960.10. "Veldkade paid MF/1127: 18,360 euros at 151.60. The bank kept 2,850." Gain 12,852.
 
 **Thu 3 Dec**
 - **Otieno:** "Rotterdam, MF/1141: 1,560 boxes avocado at 9.20 euros, rate 151.40. First the 260 old ones." EUR 14,352 = 2,172,892.80. Then **CB2.** "And the farmers got their money of last week: 412,500 and 286,000."
 
 **Fri 4 Dec**
-- **Wanjiru:** "Kiambere, scale off: 144 crates and 8 kilo. 790 boxes, 170 second grade." 291,200, lot cost 345,020.
-- **Otieno:** "Karibia Sky, KSC/5570: 6,900 kilo at 1.90." 1,695,123.
+- **Wanjiru:** "Kiambere, scale off: 144 crates and 8 kilo. 790 boxes, 170 second grade, 26 a box in the packhouse." 291,200, lot cost 345,020.
+- **Otieno:** "Karibia Sky, KSC/5570: 6,900 kilo at 1.90, rate 129.30." 1,695,123.
 
 **Sat 5 Dec**
-- **Otieno:** "Ngongview Hotels: 500 kilo second grade at 65 plus VAT." MF/L/91, 37,700. "Rotterdam, MF/1142: 790 boxes beans at 9.60." EUR 7,584 = 1,148,217.60. Then **CB3.**
+- **Otieno:** "Ngongview Hotels: 500 kilo second grade at 65 plus VAT." MF/L/91, 37,700. "Rotterdam, MF/1142: 790 boxes beans at 9.60, rate 151.40." EUR 7,584 = 1,148,217.60. Then **CB3.**
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
 
@@ -166,10 +166,10 @@ Basket answers:
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
 - **Mon 7 Dec, the airline:** "Your 790 boxes stand here. The booking is for Sunday." (Which lot, which last day, who calls Pieter? The site gives lot and date in a minute. The decision is Njeri's.)
-- **Tue 8 Dec, an inspector in Rotterdam:** "Residue on beans, lot B-0412-KIA. Farms?" (Tracing: 2,600 kg from Kiambere on 4 December. Sold only on MF/1142. Answer in ten minutes, with a list. And: the other lots of that group on hold.)
-- **Wed 9 Dec, Wanjiru:** "The tablet froze. I wrote in the book again." (Good that she did. Type it later, same day. A paper sheet with the same fields as the screen is part of the system.)
-- **Thu 10 Dec, Otieno:** "A man offers an eTIMS app for 200 dollars. He needs my password for the tax office." (Never. An app comes from a known partner, is tested on another site, and has its own access.)
-- **Fri 11 Dec:** Saturday is Jamhuri Day. Nobody told the cold room company. (One line in the calendar of the case, and a call today.)
+- **Tue 8 Dec, Wanjiru:** "The tablet froze. I wrote in the book again." (Good that she did. Type it later, same day. A paper sheet with the same fields as the screen is part of the system.)
+- **Wed 9 Dec, Otieno:** "A man offers an eTIMS app for 200 dollars. He needs my password for the tax office." (Never. An app comes from a known partner, is tested on another site, and has its own access.)
+- **Thu 10 Dec:** Saturday is Jamhuri Day. Nobody told the cold room company. (One line in the calendar of the case, and a call today.)
+- **Fri 11 Dec, an inspector in Rotterdam:** "Residue on beans, lot B-0412-KIA. Farms?" (Tracing: 2,600 kg from Kiambere on 4 December. Sold only on MF/1142. Answer in ten minutes, with a list. And: the other lots of that group on hold.)
 
 **Final checkpoint (as on 11 Dec 2026)**
 
@@ -221,7 +221,7 @@ Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not ze
 
 ## 10. What was checked, and what to verify
 Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, no India Compliance, country Kenya).
-- Buyers in EUR and GBP, airline in USD, packing with second grade (Stock Entry, Manufacture, Secondary Item Type "Scrap", Valuation Type "Manual"), price cut, all weeks: the books matched.
+- Buyers in EUR and GBP, airline in USD, packing with second grade (Stock Entry, Manufacture, Type "Scrap" on the line of the second product, Valuation Type "Manual"), price cut, all weeks: the books matched.
 - The wizard makes one VAT template with 16%. Export bills go without a tax line.
 - Not tried: any eTIMS app, labels, a report in dollars.
 

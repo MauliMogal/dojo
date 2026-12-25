@@ -31,7 +31,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H2 | Bill TV/468 (86,140, 20 butterfly valves) was on a truck on 30 November. Hiral enters bills when goods arrive | Goods on the way, TV/468 |
 | H3 | Ventures lends 40 lakh to Valves at 9%. Pote kaka booked 2,40,000 interest for April to November. Swapnali: "Nobody told me" | The loan, interest |
 | H4 | The rent bill of November (TVH/R/22, 53,100) is not in the Valves book. It lies in Anant's car | Rent between the companies |
-| H5 | Valves sold 31,40,000 (without GST) to Flow Systems from April to November | Sales between the companies |
+| H5 | Valves sold 31,40,000 (without GST) to Flow Systems from April to November, after the 12 returned valves | Sales between the companies |
 | H6 | The valves in Vadodara stand in the stock at the price Flow Systems paid. The group paid less | Stock in Vadodara, prices |
 | H7 | Godavarika Water Works buys from both and mixes up the bank accounts, about twice a year | Customers of two companies |
 | H8 | All three accountants stay. Barve saheb has decided it. He told nobody | The people |
@@ -72,6 +72,8 @@ Both are right about the other one. That is the sentence for Anant and Ketaki.
 **Tally totals:** Ventures 2,29,81,440, Valves 2,48,61,988, Flow Systems 1,44,84,112. After the corrections: 2,29,81,440, 2,51,26,060, 1,45,70,252.
 
 **Stock after the corrections:** Valves 7,37,740 (172 gate valves, not 160), Flow Systems 6,34,700 (46 butterfly valves, not 26).
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Gate Valve 80 mm 84818030; Butterfly Valve 150 mm 84818090; Check Valve 100 mm 84813000; Seal Kit 40169330; Monoblock Pump 5 HP 84137010; Dosing Pump 84135010; Shed Rent 997212.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Everybody speaks at the same time. If Mauli draws three boxes with arrows on a sheet and asks "Is this right?", it gets quiet. Barve saheb takes a photo of the sheet.
@@ -298,7 +300,7 @@ Flow Systems:
 | Check Valve 100 mm | 30 | 2,600 | 2,080 | 15,600 |
 | Seal Kit | 100 | 130 | 95 | 3,500 |
 
-**Group profit since April: 30,86,960.** That is 73,510 less than the three together. The other lines change sales and costs, not the profit.
+**Group profit since April: 30,86,960.** That is 73,510 less than the three together. The other lines change sales and costs, not the profit. (Taken: no valves from Nashik lay in Vadodara on 1 April. If there were some, the CA corrects it: VERIFY.)
 
 | Account | Dr | Cr |
 |---|---|---|

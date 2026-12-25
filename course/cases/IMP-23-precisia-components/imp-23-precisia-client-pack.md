@@ -35,7 +35,7 @@ The customers pay 24 rupees for a pin and send mail about a hundredth of a milli
 
 In their words:
 - Nikhil: "I can tell you the size of each pin. I can't tell you where they are."
-- Madhavi: "If 300 pins are gone, I want to know on that day. Not in March."
+- Madhavi: "If pins are gone, I want to know on that day. Not in March."
 - Ashok: "Register is register. If it is not written, it did not come."
 
 ## People you will meet
@@ -51,7 +51,7 @@ In their words:
 |---|---|
 | Wed 11 Nov | Kickoff call (M0) |
 | Thu 12 to Sat 28 Nov | A walk with the parts, site, items, BOMs, one trial lot (M1 to M4) |
-| Mon 30 Nov, night | Count in seven places, opening (M5) |
+| Mon 30 Nov, night | Count in the shed and at both job workers, opening (M5) |
 | Tue 1 to Sat 5 Dec | Week 1 (M6) |
 | Sat 5 Dec | Training and sign-off (M7) |
 | Mon 7 to Fri 11 Dec | Hypercare (M8) |
@@ -95,7 +95,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or material at a job worker without a challan on the site.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or material at a job worker without any paper.
 
 ## Retrospective (M9)
 1. Your score, by area.

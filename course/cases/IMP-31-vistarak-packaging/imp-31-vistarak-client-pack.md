@@ -29,10 +29,10 @@ You read this file. Don't open `imp-31-vistarak-coach-notes.md`: it holds the hi
 - **Sold:** one Frappe Cloud site with ERPNext and India Compliance. Frappe onboards them itself. No per-user fees: that is why they called.
 - **In scope:** masters, opening, open orders, both plants' stock, sales, purchase, one production entry a day per plant, dues, roles for all, tests with users, cutover.
 - **Out of scope:** the corrugator machine, payroll, a transport planning tool, exact copies of old reports, any custom code.
-- **Promised date:** Tuesday 1 December 2026. SAP's yearly support ends on 31 December. Nobody told you that. We do.
+- **Promised date:** Tuesday 1 December 2026.
 
 ## Client brief
-Each morning at 8:30 Prakash prints his report and carries it to the owner. He built it in 2018. It has seven colours. Rustom reads two of its 40 lines. Prakash has a password for everything, and an answer for everybody. In the user tests of 23 November six of 16 scripts failed, and one wasn't done.
+Each morning at 8:30 Prakash prints his report and carries it to the owner. He built it in 2018. It has seven colours. Rustom reads two of its 40 lines. Prakash has a password for everything, and an answer for everybody.
 
 In their words:
 - Rustom Daruwala: "SAP costs me 14 lakh a year. Each new person costs more. I have 640 people."

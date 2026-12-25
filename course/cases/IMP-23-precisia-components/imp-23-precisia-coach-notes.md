@@ -63,6 +63,8 @@ Basket answers:
 
 **Stock on 30 November:** own shed 3,50,730 + outside 1,08,640 (4,200 pins at the plater, 560 kg at the turner) = **4,59,370**. Cost of goods sold = 4,86,000 + 62,48,000 - 4,59,370 = 62,74,630. Profit 14,90,770. Tally's total 1,95,24,590.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** EN8 Bright Bar 20 mm, Hex Bar 19 mm 72155090; Turning Scrap 72044100; Pin PN-1104 machined, Bush BX-220 machined, Pin PN-1104 zinc, Bush BX-220 zinc 87089900; Zinc Plating, CNC Turning Job Work 998898; Inserts and Drills 82090090.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** If Mauli walks with one pin (even by phone: "where is it now? and then?"), Nikhil gives H7 and H11, and Ashok gives H1.
 
@@ -129,7 +131,7 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 **Fri 4 Dec. Ashok:** "6,000 pins to the plater, 1.15, back on Tuesday. The bushes are back: 896 good, 4 bad. His bill ZP/802: 4,140 pins, 896 bushes." **Madhavi:** "I paid Dehurika's old bill, 3,18,600." Then **CB3.**
 (7,310.)
 
-**Sat 5 Dec. Ashok:** "The turner is on time: 1,500 bushes, all good, and 135 kg of chips. The scrap man took 900 kg at 28, with a bill." **Nikhil:** "Inserts and drills from Moshika, MT/1204, 12,600 plus GST." Then **CB4.**
+**Sat 5 Dec. Ashok:** "The turner is on time: 1,500 bushes, all good, and 135 kg of chips. Khedika Metal Traders took 900 kg scrap at 28, with a bill." **Nikhil:** "Inserts and drills from Moshika, MT/1204, 12,600 plus GST." Then **CB4.**
 (Scrap bill 29,736, tools 14,868.)
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
@@ -221,7 +223,7 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 | Client communication and curveballs | 15 | Ashok respected (4), old challan date stays (5), plater's oil (3), buyer's login (3) |
 | Documentation and handover | 10 | Card "a lot goes out, a lot comes back", list of open challans every Friday |
 
-Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, material at a job worker without a challan on the site.
+Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, material at a job worker without a paper: neither a challan on the site, nor a line "taken over" in the register.
 
 ## 10. What was checked, and what to verify
 Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).

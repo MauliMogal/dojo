@@ -75,7 +75,7 @@ The story is in the past, and the site fills in the real today. This causes most
 - A new batch name can't be one that exists, even for another item.
 - An expired batch is refused on submit in a sale and in a Material Receipt. Material Issue and Material Transfer work. Expired goods from a customer: credit note with Update Stock, "Allow Zero Valuation Rate" on the line. That note can't be cancelled later.
 - "Pick Serial / Batch Based On" = Expiry takes the batch that ends first, even if it ends next week.
-- "Quality Inspection is required for Item ...": the item has "Inspection Required before Delivery". A failed value sets the inspection to Rejected, and the bill stops too. Both can be set to Stop or Warn in Stock Settings.
+- "Quality Inspection is required for Item ...": the item has "Inspection Required before Delivery". A failed value sets the inspection to Rejected, and the bill stops too. The goods are gone already and the bill must exist? Stock Settings, "Allow to make Quality Inspection after Purchase / Delivery", for this bill only. ("Action if Quality Inspection is not submitted" = Warn doesn't help when there is no inspection at all.)
 - A serial that is sold: "You cannot outward following Serial No as either they are Delivered, Inactive or located in a different warehouse". "Serial No Ledger" shows the life of one number.
 - A second item with the same barcode is refused.
 
@@ -90,12 +90,12 @@ The story is in the past, and the site fills in the real today. This causes most
 
 **Schemes, limits, dues**
 - Pricing Rule 10 + 1: with "Is Recursive", 35 pieces give 3.5 free. Tick "Round Free Qty". The free line comes in the browser, when the item is typed.
-- A credit limit below what the customer owes today is refused. Above it: "Credit limit has been crossed for customer ...", with the name of the person who can open it.
+- A credit limit below what the customer owes today, open orders too, is refused. Above it: "Credit limit has been crossed for customer ...", with the name of the person who can open it. **Where it stops:** normally at the order. A bill made from an order that is in passes without a check. Tick "Bypass credit limit check at sales order" on the row of the limit, and the order goes in and the bill is stopped.
 - One person who sells and buys: Accounts Settings, "Enable Common Party Accounting", plus a Party Link. A bill is then set against his other account by itself.
 - **The first income account typed by hand on a bill becomes the item's own default,** if the item had none. An export bill can turn the next domestic bill into Export Sales. Set the income account on the item first.
 - Payment terms with 95% and 5% give two due dates on one bill: money kept back stays visible by customer. Percentages count the total **with** tax.
 - A bill made from an order can't go above it: "over limit". 
-- A project's "Total Billed Amount" counts only bills with the project on the bill's head, not on the lines.
+- A project's "Total Billed Amount" stays old until the night: Selling Settings, "How often should sales data be updated in Company/Project?" is on Daily. Set it to Each Transaction. The Profit and Loss report with the project filter is right at once.
 - A credit note against a bill can't have a rate above the bill's rate. A price cut is quantity x small rate, not 1 x a big number.
 
 **Foreign money**

@@ -93,7 +93,7 @@ X['end'] = F.snap(day('Fri 11 Dec 2026'), 'end')
 
 # ================================================================ client files
 LIM = {KS: ('Active 39.0 to 41.0 %', 'pH 4.5 to 5.5', 'Look: milky, no lumps'), CI: ('Active 12.0 to 13.0 %', 'pH 8.0 to 9.0', 'Look: clear')}
-qc = [['#Laboratory book, November and December 2026 (Dr Naik)'], [], ['#Batch', 'Product', 'Taken', 'Result ready', 'Active %', 'pH', 'Look', 'Signed'],
+qc = [['#Laboratory book, November 2026 (Dr Naik)'], [], ['#Batch', 'Product', 'Taken', 'Result ready', 'Active %', 'pH', 'Look', 'Signed'],
       ['KS-1126-09', KS, '24-Nov', '25-Nov', 40.1, 5.0, 'ok', 'GN'], ['CI-1126-04', CI, '18-Nov', '19-Nov', 12.4, 8.4, 'clear', 'GN'], ['KS-1226-01', KS, '1-Dec', '2-Dec', 39.6, 4.9, 'ok', 'GN'], ['CI-1226-01', CI, '2-Dec', '4-Dec', 10.9, 8.6, 'clear', 'GN'], ['KS-1226-02', KS, '4-Dec', '5-Dec', 40.3, 5.1, 'ok', 'GN'], ['CI-1226-02', CI, '9-Dec', '10-Dec', 12.2, 8.5, 'clear', 'GN']]
 lim = [['#Limits'], [], ['#Product', 'Active', 'pH', 'Look']] + [[k, *v] for k, v in LIM.items()]
 rc = [['#Batch cards (Paresh)'], [], ['#Product', 'Batch size kg', 'Material', 'Kg'], [KS, 1000, F18, 430], ['', '', S3, 340], ['', '', 'Water', 290], ['', '', 'gives back: Recovered Solvent', 60], [CI, 500, A7, 180], ['', '', S3, 260], ['', '', P2, 22], ['', '', 'Water', 38], [], ['#Plant cost per kg'], [KS, 11], [CI, 18], ['Recovered Solvent: value 40 a kg']]

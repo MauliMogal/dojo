@@ -26,7 +26,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 |---|---|---|
 | H1 | Only 574 size and colour pairs have stock. The rest of the 2,016 was never made or is long sold | Which ones are alive |
 | H2 | Colours are written in many ways: Navy, NAVY BLUE, Nevy. Grey Mel, GREY. B.Green. Sizes: 2XL is XXL | Names of colours and sizes |
-| H3 | In style RG-214, size M, the pieces are text ("64 pcs"). The total skips them: 73 | The total, or RG-214 |
+| H3 | In style RG-214, size M, four cells are text: "8 pcs" in navy, "29 pcs" in sky blue, "8 pcs" in bottle green, "28 pcs" in lavender. The totals of the rows count them, the grand total skips them: 73 | The total, or RG-214 |
 | H4 | Palanivel pays for missing pieces: 100 a piece. Agreed over tea in 2023, never written. Ilango has not used it for a year | Who pays for missing pieces |
 | H5 | The stitcher is paid only for good pieces. His bill usually says all | How the stitcher bills |
 | H6 | Bad pieces are sold as seconds in March, 40 a piece, for cash. Revathi doesn't know | Rejected pieces |
@@ -56,12 +56,14 @@ Basket answers:
 
 **The opening stock has more than 100 lines:** the site then works in the background. He splits the file or waits, and checks the total, not the message.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **5%:** Fabric Cotton Indigo 180 GSM, Fabric Pique Maroon 220 GSM 60062200; Label and Tag Set 58071020; Stitching Tee, Stitching Polo 998822. **5% or 18%, by price:** RG-201, RG-203, RG-208, RG-210, RG-215, RG-217, RG-222, RG-224 61091000; RG-202, RG-209, RG-216, RG-223 61051010; RG-204, RG-206, RG-211, RG-213, RG-218, RG-220, RG-225, RG-227 61034200; RG-205, RG-212, RG-219, RG-226 61102000; RG-207, RG-214, RG-221, RG-228 61012000.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Ilango wants to show the knitting machines. If Mauli asks Karthika what she does between 6 and 8 pm, she turns her screen around. H2 and H3 come for free.
 
-**M1 Site.** Rangreza Apparels, RGA, Tamil Nadu, 44 Kangeyam Road, Tiruppur 641602, GSTIN 33AAXFR4470H1ZR. Warehouses: Finished Goods (ready), Fabric Store, At Job Worker, Rejected.
+**M1 Site.** Rangreza Apparels, RGA, Tamil Nadu, 44 Kangeyam Road, Tiruppur 641602, GSTIN 33AAXFR4470H1ZR. Warehouses: Finished Goods and Work In Progress (ready), Fabric Store, At Job Worker, Rejected.
 
-**M3 Styles.** 28 templates, each with GST by price: two lines in the item's tax table, 5% up to 2,500 and 18% from 2,500.01. Variants only for what has stock, plus what the two lots will make: 576 in all.
+**M3 Styles.** 28 templates, each with GST by price: two lines in the item's tax table, 5% up to 2,500 and 18% from 2,500.01. Variants only for what has stock: **574**. The two lots make only sizes that are there already. After ticket T2 (Coral M and L) there are 576.
 **Curveball 1 (during M3), Karthika.** See section 6.
 
 **Checkpoint after M3:** take three codes from the sheet and look for them. The same colour and size twice in one style is refused: "Item variant … exists with same attributes".
@@ -131,7 +133,7 @@ Basket answers:
 **Fri 4 Dec. Palanivel (through Ilango):** "Bill PS/131: 1,200 pieces, 14 each." **Ilango:** "And Yamunavika takes 200 M and 220 L of the new Indigo." Then **CB3.**
 (He pays for 1168: 17,170 with GST. He asks for a corrected bill, he doesn't correct it himself. Missing: cloth and labels for 18 pieces, 1,165, leave the stitcher's shed as a cost; 18 x 100 = 1,800 is taken from his account. Bill 83,349.)
 
-**Sat 5 Dec. Ilango:** "Kadalkarika: 10 jackets RG-207 Black L at 2,650, and 120 Indigo tees XL. Vaigaika: 8 jackets, 10% off." **Revathi:** "I paid Noyyalika's old bill, 4,12,650." Then **CB4.**
+**Sat 5 Dec. Ilango:** "Kadalkarika: 10 jackets RG-207 Black L at 2,650, and 120 Indigo tees XL. Vaigaika: 8 of the same jackets, RG-207 Black L, 10% off." **Revathi:** "I paid Noyyalika's old bill, 4,12,650." Then **CB4.**
 (55,084 and 20,034.)
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
@@ -226,7 +228,7 @@ Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not ze
 
 ## 10. What was checked, and what to verify
 Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
-- 576 real variants from 28 templates, made by script in under a minute.
+- 576 real variants (574, and the two in coral of T2) from 28 templates, made by script in under a minute.
 - Two lots with real subcontracting orders: cost for each size is the same as in these notes. Rejected pieces come in with value 0.
 - The stitching cost leaves through the account of the service item. If the item has no account, it lands in Cost of Goods Sold.
 - GST by price works from the item's tax table, on the price after the discount.

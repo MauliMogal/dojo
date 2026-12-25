@@ -54,6 +54,8 @@ Basket answers:
 
 **Trucks:** cost 2,01,60,000, depreciation till 30 November 93,87,000. Both match the balances. December will take 1,90,000, not 2,10,000: Vayu 8 is at zero.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **5%:** Freight 996511. **0%:** Freight, unregistered party, Truck Hire 996511; Diesel 27101930.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Ghanshyambhai asks: "Have you ever sat in a truck?" The honest answer is the right one.
 

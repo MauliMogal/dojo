@@ -26,11 +26,11 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 |---|---|---|
 | H1 | The bracket needs 2.6 kg of sheet, not 2.3. 2.3 is the finished weight. 0.3 comes back as scrap | What the 2.3 kg is, or scrap |
 | H2 | 7 guard panels from one sheet of 29.4 kg: 4.2 kg each | The BOM line in sheets |
-| H3 | The trolley's line "tube 6.4 kg, for the frame" is there twice in effect: the frame has its own BOM. Welding wire too | The trolley's BOM |
+| H3 | The trolley's line "tube 6.4 kg, for the frame" is there twice in effect: the frame has its own BOM. | The trolley's BOM |
 | H4 | The cable tray gets powder too: 0.08 kg. Suhas forgot it in the Excel | Powder, or "is anything missing?" |
 | H5 | One kilo of bolts is 52 pieces. The supplier bills kilos at 130 | Bolts |
 | H6 | Material for 120 guard panels lies on the floor since Saturday: 504 kg sheet, 480 bolts, 14.4 kg powder. In Tally it is already used | What is on the floor |
-| H7 | The scrap yard holds 1,850 kg. It was never in the books. A dealer pays 32 to 34 a kilo | Scrap |
+| H7 | The scrap yard holds 1,850 kg. It was never in the books. Neeta values it at 32 a kilo, the safe price of the dealer | Scrap |
 | H8 | Till October the scrap went out for cash, about once a month. Ganpat knows. Abhijit does not | Who buys the scrap, who is paid |
 | H9 | Bad pieces go into the scrap box. About 2 in 100. Nobody writes it down | Rejected pieces |
 | H10 | The March count was short because of the shop floor material and the bolts. Not theft | The 11% in March |
@@ -65,6 +65,8 @@ Basket answers:
 | **ERPNext** | **6,86,147.60** |
 
 The profit till November is higher by the same sum: 16,19,347.60 instead of 15,22,659.60. Neeta tells the CA. Tally's total 1,95,83,700 is the same as ERPNext's, because closing stock and cost of goods sold together are always opening stock and purchases.
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** HR Sheet 3 mm 72085110; CR Sheet 1.2 mm 72091690; MS Tube 25x25 73066100; Welding Wire 72292000; Bolt M8x25 73181500; Powder Grey 32089090; Castor Wheel 4 in 83022000; MS Scrap 72044900; Motor Bracket MB-3, Guard Panel GP-12, Trolley Frame 73269099; Cable Tray 2 m 73089090; Tool Trolley TT-1 87168090.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Abhijit talks about machines. If Mauli asks to see one bracket being made, Suhas takes over, and H1 comes for free.
@@ -123,16 +125,16 @@ If he wants operations: "Enable Operations & Job Cards" in Manufacturing Setting
 **Tue 1 Dec. Suhas:** "The 120 guard panels are done, all good, 60 kilos of scrap. Start 400 brackets now: 1,040 kg sheet, 16 kg powder." **Abhijit:** "Shaktidharika's truck is here: 150 panels at 452, 200 brackets at 268."
 (One guard panel cost 322.40. Bill 1,43,252. All 200 brackets come from the old stock.)
 
-**Wed 2 Dec. Neeta:** "Steel came. Dakkhanika, bill DST/7866: 2,355 kg CR at 67, 1,472 kg HR at 58." **Suhas:** "Brackets are finished: 392 good, 8 bad, in the scrap box. 138 kg scrap in all. Next: 25 trolley frames, 160 kg tube, 3.75 kg wire." Then **CB2.**
-(Purchase 2,86,930. A bracket now costs **162.41** instead of 160.60: the 8 bad ones are paid by the good ones.)
+**Wed 2 Dec. Neeta:** "Steel came. Dakkhanika, bill DST/7866: 2,355 kg CR at 67, 1,472 kg HR at 58." **Suhas:** "Brackets: we are nearly through. Next: 25 trolley frames, 160 kg tube, 3.75 kg wire." Then **CB2.**
+(Purchase 2,86,930.)
 
-**Thu 3 Dec. Suhas:** "Frames are done, 25, 10 kg scrap. Start 200 cable trays: 600 kg CR, 16 kg powder." **Neeta:** "Shaktidharika paid KF/402, 2,14,760." Then **CB3** and **Abhijit:** "380 brackets for Malnadika, Bengaluru."
-(1,20,171 with IGST. One frame: 551.)
+**Thu 3 Dec. Suhas:** "Frames are done, 25, 10 kg scrap. Start 200 cable trays: 600 kg CR, 16 kg powder." **Neeta:** "Shaktidharika paid KF/402, 2,14,760." Then **CB3.** After it, **Suhas:** "Brackets are finished: 392 good, 8 bad, in the scrap box. 138 kg scrap in all." **Abhijit:** "380 brackets for Malnadika, Bengaluru."
+(A bracket now costs **162.41** instead of 160.60: the 8 bad ones are paid by the good ones. Bill 1,20,171 with IGST. One frame: 551.)
 
 **Fri 4 Dec. Neeta:** "Fastenrika, bill FS/1021: 30 kg of bolts at 130, 40 castor wheels at 66. And we paid Dakkhanika's old bill, 3,41,020." **Suhas:** "200 trays done, 40 kg scrap. Start 25 trolleys: 25 frames, 137.5 kg CR, 400 bolts, 100 castors, 7.5 kg powder."
 (7,717. 30 kg = 1,560 bolts at 2.50.)
 
-**Sat 5 Dec. Suhas:** "Only 20 trolleys. Five frames have a bad weld, they stay here till Tuesday. For the 20 we used 116 kg CR, not 110. 18 kg scrap." **Abhijit:** "Krantivika takes 22 trolleys at 2,380 and 60 trays at 326. And the scrap dealer took 1,500 kg at 34, with a bill!" Then **CB4.**
+**Sat 5 Dec. Suhas:** "Only 20 trolleys. Five frames have a bad weld, they stay here till Tuesday. For the 20 we used 116 kg CR, not 110. 18 kg scrap." **Abhijit:** "Krantivika takes 22 trolleys at 2,380 and 60 trays at 326. And Loharvadika Metals took 1,500 kg scrap at 34, with a bill!" Then **CB4.**
 (Trolley 1,507.20. Bill 84,866, scrap 60,180. Tell Krantivika that 3 trolleys come next week.)
 
 **Checkpoint after M6 (as on 5 Dec 2026)**

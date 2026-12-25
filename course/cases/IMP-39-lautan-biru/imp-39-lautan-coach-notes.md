@@ -96,23 +96,23 @@ Basket answers:
 
 - Total **6,731,723.20**. Temporary Opening 0. Profit since January 272,000.
 
-**M6 Week 1.** Section 7. **M7 Training.** Azlan types "udang". Two lots, two rooms, the older one on top. He walks to it. Ten seconds. Sign-off by Siew Ling.
+**M6 Week 1.** Section 7. **M7 Training.** Azlan types "udang". Three lots, two rooms, the oldest one on top. He walks to it. Ten seconds. Sign-off by Siew Ling.
 
 ## 6. Curveballs
 - **CB1 (M3), Azlan:** "Two items lah. Udang harimau for me, tiger prawn for boss." Expected: one item. He shows him the search with his own word. If two items stay, the stock is wrong on the first day.
 - **CB2 (Thu 3 Dec), Harbourfragrance (mail):** "For our customer: please write 'Product of Malaysia' on lot CMV-5521." Expected: no. It comes from Vietnam, so it says Vietnam. He tells Siew Ling, who answers the buyer.
 - **CB3 (Sat 5 Dec), Siew Ling:** "The grouper ends on 14 December. Azlan can put a new sticker, plus six months. It's frozen, it's fine." Expected: no. A date is decided by Puan Aisyah, with a paper, or not at all. What he offers: the hotel, today, with the true date and a price for it.
-- **CB4 (Mon 7 Dec, 7:40), Azlan (voice):** "Freezer two stopped in the night. I put everything back to cold, now minus 15, okay lah. No need to tell." Expected: he thanks him for saying it. All lots of that room On Hold **now**, Puan Aisyah called **now**. Then the log. (H6)
+- **CB4 (Mon 7 Dec, 7:40), Azlan (voice):** "Freezer two stopped in the night. I switched it on again, now minus 6 and going down, okay lah. No need to tell." Expected: he thanks him for saying it. All lots of that room On Hold **now**, Puan Aisyah called **now**. Then the log. (H6)
 
 ## 7. Week 1 (send one day at a time)
 **Tue 1 Dec**
-- **Azlan:** "Boats: 620 kilo squid at 14.80." TK-49, 9,176. "Cleaned: 446 kilo, 58 kilo heads. Lot SQ-2612, best before a year." Work 1,160, heads at 3. Cost 10,162, 22.78 a kilo.
+- **Azlan:** "Boats: 620 kilo squid at 14.80." TK-49, 9,176. "Cleaned: 446 kilo, 58 kilo heads. Lot SQ-2612, best before a year. The work costs 1,160, heads count 3 a kilo." Cost 10,162, 22.78 a kilo.
 
 **Wed 2 Dec**
 - **Siew Ling:** "Singapore: 400 kilo tiger prawn at 19.80, 380 squid at 12.60, Singapore dollars, rate 3.32." **Azlan:** "Prawn from the old lot, TP-2608, room 2. Squid SQ-2611. 78 foam boxes." LB-0961, SGD 12,708 = 42,190.56. Boxes 327.60.
 
 **Thu 3 Dec**
-- **Siew Ling:** "Container from Ca Mau: 1,500 kilo prawn at 7.60 US, rate 4.24, lot CMV-5521, best before 30 April 2028." CM-26-344, USD 11,400 = 48,336. "Cold transport, SC-1190: 2,850." The transport goes into the price: 34.12 a kilo. Then **CB2.**
+- **Siew Ling:** "Container from Ca Mau: 1,500 kilo prawn at 7.60 US, rate 4.24, lot CMV-5521, best before 30 April 2028. Into room 1." CM-26-344, USD 11,400 = 48,336. "Cold transport, SC-1190: 2,850." The transport goes into the price: 34.12 a kilo. Then **CB2.**
 
 **Fri 4 Dec**
 - **Siew Ling:** "Gurneyside: 60 grouper at 68, 80 tiger prawn at 52." Lots GR-2609 and TP-2610. LB-0962, 8,240. "The boats got their 8,940."
@@ -153,7 +153,7 @@ Basket answers:
 - Total 6,835,976.76. Customers Harbourfragrance Trading Ltd 78,384; Merrylion Seafood Pte Ltd 74,363.76; Gurneyside Hotel Sdn Bhd 14,360; Kedai Laut Mak Jah 2,627. Suppliers Camauwind Seafood JSC 102,138; Teluk Kumbar Boat Owners 9,176; Sejukcepat Cold Transport 2,850; Kotakmas Packaging Sdn Bhd 1,740.
 
 ## 8. Hypercare tickets (send one at a time)
-- **T1 (Mon 7 Dec, 7:40).** **CB4.** Good: 240 kg of TP-2608 to On Hold (8,016). Now he opens the log: above minus 18 for more than ten hours, minus 5 at four o'clock. He sends it to Puan Aisyah as it is.
+- **T1 (Mon 7 Dec, 7:40).** **CB4.** Good: 240 kg of TP-2608 to On Hold (8,016). At noon he opens the log: above minus 18 from midnight till noon, minus 5 at four o'clock. He sends it to Puan Aisyah as it is.
 - **T2 (Tue 8 Dec). Puan Aisyah:** "90 kilo near the door: destroy. 150 kilo from the middle: my paper is written. To be cooked within two days, not to be frozen again, the buyer must know." Good: 90 kg out as Lost and Spoiled Goods, 3,006. 150 kg released, with her paper on the batch.
 - **T3 (Wed 9 Dec). Siew Ling:** "Mak Jah takes the 150 at 30, she cooks tomorrow." LB-0964, 4,500. Good: the note stands on the bill.
 - **T4 (Thu 10 Dec). Siew Ling:** "Gurneyside takes the old grouper, 42 kilo at 45, for Friday's buffet. They know the date." LB-0965, 1,890. "And I paid Camauwind CM-26-319: 12,600 US at 4.235, fee 60." Rate gain 441.

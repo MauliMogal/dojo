@@ -14,14 +14,14 @@ You read this file. Don't open `imp-35-mlima-coach-notes.md`: it holds the hidde
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
   - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
   - Foreign bills: the rate comes from the internet for today. Type the rate of the story day.
-  - Batches: switch on "Enable Serial and Batch No for Item" in Stock Settings before you make items.
+  - Batches: switch on "Activate Serial / Batch No for Item" in Stock Settings before you make items.
 - **Time:** about 12 hours, in 4 sittings.
 
 ## What is new here
 - **Fresh goods with a lot number.** From one box in Rotterdam back to one group of farmers.
 - **A price that isn't final.** The buyer looks at the goods when they land. Then he tells you what they were worth.
 - **Farmers without tax papers.**
-- **An invoice that must first exist at the tax office** (eTIMS). ERPNext doesn't do that alone.
+- **eTIMS**, the invoices of the Kenyan tax office. Find out what the site can do there, and what not.
 - **Five currencies in one week:** KES, EUR, GBP, USD, and time.
 
 ## The handoff from sales
@@ -33,7 +33,7 @@ You read this file. Don't open `imp-35-mlima-coach-notes.md`: it holds the hidde
 - **Promised date:** Tuesday 1 December 2026.
 
 ## Client brief
-At noon the trucks come from Embu and Murang'a. At six the boxes are cold. At eleven the plane leaves. In between, Wanjiru writes crates in a book, Otieno makes the papers, and Njeri fights for space on the plane. In October an importer refused a pallet. Nobody could say from which farm it came. All 40 farms were stopped for a week.
+At noon the trucks come from Embu and Murang'a. At six the boxes are cold. At eleven the plane leaves. In between, Wanjiru writes crates in a book, Otieno makes the papers, and Njeri fights for space on the plane.
 
 In their words:
 - Njeri Kamau: "I sell in euros, I pay in shillings, I freeze in dollars."
@@ -96,7 +96,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, a lot packed against the spray rule, or a promise that ERPNext talks to eTIMS by itself.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, a box that should not have been packed, or a promise about eTIMS that isn't true.
 
 ## Retrospective (M9)
 1. Your score, by area.

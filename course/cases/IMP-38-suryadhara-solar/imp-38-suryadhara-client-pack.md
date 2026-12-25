@@ -1,6 +1,6 @@
 # IMP-38 Suryadhara Solar EPC: client pack
 
-Dojo, Black Belt (Real World), stretch case. Roofs in Jaipur: 14 projects a month, a subsidy that isn't theirs, and 5 lakh that somebody won't pay.
+Dojo, Black Belt (Real World), stretch case. Roofs in Jaipur: 14 projects a month, a subsidy that everybody talks about, and 5 lakh that somebody won't pay.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-38-suryadhara-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -18,7 +18,7 @@ You read this file. Don't open `imp-38-suryadhara-coach-notes.md`: it holds the 
 ## What is new here
 - **Many small projects** instead of a few big ones. The danger is not the plan, it is forgetting one.
 - **One plant, two taxes:** a part is goods, a part is work.
-- **A subsidy** that the government pays to the house owner. It is in everybody's talk and in nobody's books.
+- **A subsidy** that is in everybody's talk. Find out where it belongs.
 - **A dispute:** a customer who holds money back. With a reason.
 
 ## The handoff from sales
@@ -30,7 +30,7 @@ You read this file. Don't open `imp-38-suryadhara-coach-notes.md`: it holds the 
 - **Promised date:** Tuesday 1 December 2026.
 
 ## Client brief
-Ritu left a bank to put modules on roofs. In summer they did 19 in a month, and forgot to bill two. A house owner pays the last part when "the subsidy comes". Whose problem is it when it doesn't come? A cold storage in Bagru says his plant is smaller than promised, and holds back 5,28,000. Devendra climbs, measures, and says: "It's the winter sun."
+Ritu left a bank to put modules on roofs. In summer they did 19 in a month. A house owner pays the last part when "the subsidy comes". Whose problem is it when it doesn't come? A cold storage in Bagru says his plant is smaller than promised, and holds back 5,28,000. Devendra climbs, measures, and says: "It's the winter sun."
 
 In their words:
 - Ritu: "I know the price of a kilowatt. I don't know the price of a roof."
@@ -92,11 +92,11 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, the subsidy booked as income or as a debt of the government to the firm, or a finished roof without a bill.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, a wrong booking of the subsidy, or a finished roof without a bill.
 
 ## Retrospective (M9)
 1. Your score, by area.
 2. Time to first value: site created to first submitted document, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about many small projects, one about subsidies, one about disputes.
-5. Teach back: explain to Pooja, in one minute, whose money the subsidy is.
+5. Teach back: explain to Pooja, in one minute, what you do with the subsidy, and why.

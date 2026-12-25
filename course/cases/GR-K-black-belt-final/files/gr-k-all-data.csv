@@ -24,9 +24,18 @@ Date,Bill,Name,Amount,
 20-Nov-2026,LS/337,Laminika Stampings,94400,we owe
 17-Nov-2026,JP/2044,Jalvahika Pipes,56640,we owe
 
+--- Prices ---
+"Prices, plus GST 18%"
+
+Item,Dealer,Farmer at the counter,For
+Pump NP-3,8900,9900,one
+Pump NP-5,12400,13800,one
+Riser Pipe 3 m,640,720,one
+Flat Cable 3 Core,78,90,a meter
+
 --- Stock ---
 Item,Place,Quantity,Unit,Cost,Value,Serial numbers
-Pump NP-3,Rajkot,64,Nos,6308,403712,"NP3-40101 to NP3-40162, and NP3-40044, NP3-40071 (in repair for customers)"
+Pump NP-3,Rajkot,64,Nos,6308,403712,"NP3-40101 to NP3-40162, and NP3-40044, NP3-40071 (in repair)"
 Pump NP-5,Rajkot,18,Nos,8669,156042,NP5-50201 to NP5-50218
 Casting 3 HP,Rajkot,45,Nos,1450,65250,
 Casting 5 HP,Rajkot,30,Nos,1980,59400,
@@ -51,7 +60,7 @@ Pump NP-3,Casting 3 HP,1
 ,Seal Kit,1
 ,Bearing Pair,1
 Pump NP-5,Casting 5 HP,1
-,Copper Wire,4.6 kg (old: 5.1)
+,Copper Wire,"5.1 kg, or 4.6 kg"
 ,Stamping Set 5 HP,1
 ,Seal Kit,1
 ,Bearing Pair,1

@@ -471,9 +471,9 @@ class Firm:
 
     # -------- money
     def receive(self, d, cust, amount, account, refs=None, ded=()):
-        """refs: [(bill, amount)]. ded: [(account, amount)] that the customer kept back."""
+        """refs: [(bill, amount)]. ded: [(account, amount[, {'cc', 'project'}])] that the customer kept back."""
         full = D(amount) + sum(D(x[1]) for x in ded)
-        self._post(d, f'Receipt {cust}', [(account, amount)] + [(x[0], x[1]) for x in ded] + [('Debtors', -full, cust)])
+        self._post(d, f'Receipt {cust}', [(account, amount)] + [(x[0], x[1], None, x[2]) if len(x) > 2 else (x[0], x[1]) for x in ded] + [('Debtors', -full, cust)])
         self._op('receive', d=d, party=cust, amount=D(amount), account=account, refs=refs, ded=ded)
 
     def pay(self, d, supp, amount, account, refs=None):

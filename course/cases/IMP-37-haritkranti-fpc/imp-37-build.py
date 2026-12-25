@@ -149,6 +149,7 @@ for o in F.ops:
     if o['op'] == 'open_stock':
         st += [[l[0], F._o(l).get('batch', ''), F._o(l).get('wh', GOD), l[1], I[l[0]]['uom'], l[2], D(l[1]) * D(l[2])] for l in o['lines']]
 st.append(['#Total', '', '', '', '', '', X['stock']])
+st += [[], ['#Prices in the input shop, plus GST'], [URE, '', '', 266, 'a bag'], [SPR, '', '', 720, 'a bottle'], [SED, '', '', 2340, 'a bag']]
 tl = [('Sundry Debtors', sum(r[3] for r in AR)), ('Sundry Creditors', -sum(r[3] for r in AP)), ('Closing Stock', X['stock'])] + BS + PL + [('Reserve', -X['reserve'])]
 assert not sum(D(v) for _, v in tl)
 X['tally_total'] = sum(D(v) for _, v in tl if v > 0)

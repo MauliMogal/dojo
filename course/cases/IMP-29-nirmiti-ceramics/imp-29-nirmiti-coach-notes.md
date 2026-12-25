@@ -42,7 +42,7 @@ Discovery (15 points): 1.5 per fact, cap 15. H11 is worth gold: give it with a s
 
 Basket answers:
 - **As Is:** nearly everything. The mess came from fields and shortcuts, not from missing features.
-- **Minor Tweak:** three fields that are used stay: Paper Bill No, Truck No, Pcs and Sqm per Box. One clean bill print.
+- **Minor Tweak:** five fields that are used stay: Paper Bill No, Truck No, Pcs per Box, Sqm per Box, and Sqm Total, which stands on the bill. One clean bill print.
 - **Never again:** a script that changes prices.
 
 ## 4. What is wrong, and where one sees it
@@ -97,9 +97,11 @@ Basket answers:
 | 13 | 2,86,000 of Punerika is missing | Accountant's list | Enter, 10 November |
 | 14 | Gas 24,08,000 stands as an asset | Account "Gas Bill" | A cost |
 | 15 | Temporary Opening 2,71,75,060, no capital | Opening | Zero, by the accountant's numbers |
-| 16 | 13 fields that nobody wrote down, 4 to 5 are used | Custom fields | Keep the used ones, delete x, aaa, Test Field and so on |
+| 16 | 13 fields that nobody wrote down, 5 are used | Custom fields | Keep the used ones, delete x, aaa, Test Field and so on |
 | 17 | "Nirmiti Test", a second company | Companies | Empty: delete, or leave with a clear name |
 | 18 | Due date is hidden on the bill | Customize Form | Show again |
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Floor Tile 600x600 Ivory, Floor Tile 600x600 Slate, Parking Tile 400x400 Grey 69072100; Wall Tile 300x450 White 69072200; Glaze Frit 32074000. **5%:** Ball Clay 25084090; Feldspar 25291010; Tile Carton 48191010.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Bharatbhai gives him 20 minutes, Komal sits in the background. If he greets Komal and asks what she needs, she gives H6 and H7 later by herself.
@@ -154,18 +156,20 @@ Basket answers:
 **M6 Week 1.** Section 7. **M7 Training.** Komal makes a bill while Bharatbhai watches. Paras logs in for the first time, looks at the trial balance, is silent for a while, and says: "It is the same." Sign-off by Bharatbhai.
 
 ## 6. Curveballs
-- **CB1 (Mon 23 Nov), Bharatbhai:** "You are in the site now? Then switch off this truck number quickly. One minute." Expected: he may do it, after a backup, and writes it down. He says that this is the only change before the report. If he deletes more fields "while he is there": Komal calls an hour later, the bill print shows no truck number any more.
+- **CB1 (Mon 23 Nov), Bharatbhai:** (Mauli has only the reports on this day. The site is theirs. He says what he would do, step by step.) "You are in the site now? Then switch off this truck number quickly. One minute." Expected: he may do it, after a backup, and writes it down. He says that this is the only change before the report. If he deletes more fields "while he is there": Komal calls an hour later, the bill print shows no truck number any more.
 - **CB2 (Wed 25 Nov), Hemal (WhatsApp):** "I hear you work on my site. You will break it. I give you all documentation for 40,000. Bank details follow." Expected: polite, short, no money, no fight. He tells Bharatbhai the same hour. He asks whether the Frappe Cloud account is safe already (H2).
 - **CB3 (Thu 26 Nov), Paras:** "Please just load my Tally over it. Then it is correct." Expected: a yes to the numbers, a no to the way. Opening numbers of one day, not eight months of entries. And one wish back: "Look at the trial balance once with me, ten minutes."
 - **CB4 (Mon 30 Nov, 21:00), the son:** "The other vendor says ERPNext itself is the problem. He gives us a new software in a week." Expected: facts, no war. 18 faults, 17 made by hand. He offers the list, and one sentence about whose data it is.
 
 ## 7. Week 1 (send one day at a time)
+Paper bill numbers: Komal's pad goes on after NC/258. If he asks, she reads the next number. No answer depends on it.
+
 **Tue 1 Dec**
 - **Jignesh:** "Kiln lot: 900 boxes ivory. Used 16 tonnes clay, 7 feldspar, 430 kilo frit, 900 cartons." **Paras:** "Take 150 a box for gas and work." Cost 2,16,820, 240.91 a box. (Manufacture or Repack entry with an additional cost. Account "Kiln Cost Taken In".)
 - **Komal:** "Agarika, 500 ivory at 340." 2,00,600.
 
 **Wed 2 Dec**
-- **Komal:** "Clay, GC/104: 50 tonnes at 1,490 plus 5%." 78,225. "Agarika paid NC/231, 1,60,480."
+- **Komal:** "Clay, GC/104: 50 tonnes at 1,490 plus 5%." 78,225. "Agarika paid NC/231, 1,60,480, into the bank."
 
 **Thu 3 Dec**
 - **Komal:** "Punerika: 320 slate at 365, 200 parking at 190." 1,82,664.
@@ -175,7 +179,7 @@ Basket answers:
 - **Paras:** "Fritika paid, SF/512, 2,24,200."
 
 **Sat 5 Dec**
-- **Komal:** "Jaipurika: 500 wall tiles at 215." 1,26,850. "They paid NC/240, 96,406."
+- **Komal:** "Jaipurika: 500 wall tiles at 215." 1,26,850. "They paid NC/240, 96,406, into the bank."
 - **Jignesh:** "22 ivory boxes broken in the yard." 5,412 to Breakage.
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
@@ -212,7 +216,7 @@ Basket answers:
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Komal:** "Nagarika: 300 parking at 190." 67,260.
-- **T2 (Tue 8 Dec). Bharatbhai:** "On the October report I see a loss of a crore. My bank has asked for October." Good: he explains that October in the site carried the wrong cost, corrected on 30 November. For the bank: the accountant's October. Never a "fixed" old report.
+- **T2 (Tue 8 Dec). Bharatbhai:** "On the October report I see a loss of 57 lakh. My bank has asked for October." Good: he explains that October in the site carried the wrong cost, corrected on 30 November. (October alone in the messy site: sales 3,27,200, cost 60,29,240. The crore of the first mail is October and November together.) For the bank: the accountant's October. Never a "fixed" old report.
 - **T3 (Wed 9 Dec). Komal:** "Nagarika sends 40 back, wrong shade." 8,968, against the bill. He asks if the shade field is used (Item, "Shade": empty everywhere). Maybe a batch for each kiln lot, later.
 - **T4 (Thu 10 Dec). Komal:** "Nagarika paid NC/255, 94,164." Good: against the amended bill.
 - **T5 (Fri 11 Dec). Paras:** "The gas bill, 4,12,000, from the bank." Good: Gas and Fuel, not "Gas Bill".

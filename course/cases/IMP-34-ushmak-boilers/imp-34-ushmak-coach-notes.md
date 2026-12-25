@@ -28,7 +28,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H2 | Kavin's drawing program can export a list as CSV: part, quantity, unit. He never thought it was of use | Exports of the drawing program |
 | H3 | A parts list changes about six times. The last change comes after the plates are cut | Changes of the list |
 | H4 | For each week of delay the customer keeps 0.5%, at most 5% | Delay |
-| H5 | B-203 runs since 4 November, two months late. The customer didn't sign, because a gauge is missing. So 10%, 2,85,000, are open | The last 10%, old orders |
+| H5 | B-203 runs since 4 November, four weeks late (promised 7 October). The customer didn't sign, because a gauge is missing. So 10%, 2,85,000, are open | The last 10%, old orders |
 | H6 | Selvi took two rolls of wool from B-205 for B-203 in October. She wrote it on a carton | Material between boilers |
 | H7 | The quotation counts work as 4,20,000 flat. Always. Since 2022 | How they quote |
 | H8 | The inspector's certificates lie in a cupboard, one folder per boiler. Two are lost | Certificates, papers |
@@ -50,6 +50,8 @@ Basket answers:
 - **Quotation of B-205:** cost 18,30,100: material 14,10,100 and work 4,20,000.
 - **Parts list of B-207:** missing after the stock of 30 November: Boiler Plate 8,200, Boiler Tube 1,030, Burner Set 1, Feed Pump 1, Control Panel 1, Refractory Brick 1,760, Insulation Wool 32. (After B-205 took the control panel and six rolls.)
 - **Tally** total 1,98,84,170. The site's total is lower, because the advance stands with the customers there.
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Boiler Plate 72085210; Boiler Tube 73041910; Burner Set 84162000; Feed Pump 84137010; Control Panel 90328990; Refractory Brick 69021090; Insulation Wool 68061000; Steel Scrap 72044900; Boiler B-205, Boiler B-207 84021990; Erection and Commissioning 998739; Weld Test 998346.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Kavin starts: "Show me the drawing thing!" Best answer: today, now, honestly. "It isn't there. I'm sorry that you were told so. Show me how you do it, and I'll find the shortest way." Kavin is silent, then angry for five minutes, then he shows it, and H2 comes. An evasive answer here costs more later: CB1 comes twice as loud.
@@ -111,7 +113,7 @@ Basket answers:
 - **Revathi:** "B-205 leaves. Bill UB/26-27/031: 36,00,000 plus GST." 42,48,000, IGST. Then **CB3.** The advance of 25,20,000 is put against it.
 
 **Sat 5 Dec**
-- **Revathi:** "Davangerika paid before the truck left: 20% and all GST." 13,68,000. Left: 3,60,000, due after commissioning.
+- **Revathi:** "Davangerika's money came yesterday, before the truck left: 20% and all GST." 13,68,000. Left: 3,60,000, due after commissioning.
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
 
@@ -148,7 +150,7 @@ Basket answers:
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Revathi:** "Palakkadika signed for B-203! Bill for erection, 2,20,000 plus GST." 2,59,600, IGST, UB/26-27/032.
 - **T2 (Tue 8 Dec). Revathi:** "They paid the last 10%, but 57,000 less. For the delay." Good: 2,28,000 in the bank, 57,000 to Delay Deductions, on B-203. 2% of 28,50,000 = four weeks at 0.5% (H4). He asks if that was agreed.
-- **T3 (Wed 9 Dec). Selvi:** "Scrap sold, 2,000 kg at 34. And 700 meters of tube came, SLT/9133, at 392." 80,240 and 3,23,792.
+- **T3 (Wed 9 Dec). Selvi:** "Scrap sold to Singanallurika, 2,000 kg at 34 plus GST. And 700 meters of tube came, SLT/9133, at 392." 80,240 and 3,23,792.
 - **T4 (Thu 10 Dec). Selvi:** "850 meters of tube to B-207." Good: the bay holds 9,43,930 now.
 - **T5 (Fri 11 Dec). Murugesan:** "What did I earn on B-205?" Good: sold 36,00,000, cost 18,88,760 + 64,000 tests. Against the quotation 18,30,100: 1,22,660 more. Where from? Work, tests and power 5,50,000 instead of 4,20,000. Burner, tubes and wool 36,200 dearer, plates 26,800 cheaper. Scrap gave 16,740 back. "Work is always 4,20,000" isn't true any more (H7). Before salaries and office!
 - **T6 (Fri 11 Dec). Revathi:** "Kongunadika sent the 40%, 19,20,000. That makes 33,60,000. What is it?" Good: their money, until the boiler leaves. And one quiet question: is the material for it bought (H10)?

@@ -1,6 +1,6 @@
 # IMP-30 Aushadhalaya Pharma Distributors: client pack
 
-Dojo, Black Belt (Real World), core case. Medicines for 12 shops: free strips, dates that end, licences that end, and batch numbers that are not alone.
+Dojo, Black Belt (Real World), core case. Medicines for 12 shops: free strips, dates that end, licences that end, and 30 batches.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-30-aushadhalaya-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -14,7 +14,7 @@ You read this file. Don't open `imp-30-aushadhalaya-coach-notes.md`: it holds th
   - Item prices: set "Valid From" to 1 Apr 2026, also as a column in an import file. Skip it, and your story bills come up with a rate of 0. The site lets you save them.
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
   - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
-  - Batches: switch on "Enable Serial and Batch No for Item" in Stock Settings before you make items. Set "Pick Serial / Batch Based On" to Expiry.
+  - Batches: switch on "Activate Serial / Batch No for Item" in Stock Settings before you make items. Set "Pick Serial / Batch Based On" to Expiry.
 - **Time:** about 18 hours, in 5 or 6 sittings.
 
 ## What is new here
@@ -65,7 +65,7 @@ Download these from the case page in the Dojo app, or from the course repo. Each
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.
 
-**Reconcile against:** the trial balance total, both totals of the open bills, the stock value. And the count of batches: how many are in Marg, how many on the site, and why not the same.
+**Reconcile against:** the trial balance total, both totals of the open bills, the stock value. And the number of batches.
 
 ## Milestones
 | # | Milestone | You are done when |
@@ -73,7 +73,7 @@ They are not clean. Find the problems, write them in a cleaning log, and ask the
 | M0 | Kickoff call | The life of one strip on paper, also the sad one |
 | M1 | Site and wizard | Places for good, cold and expired goods |
 | M2 | Users and roles | Suresh sees batches and no money. Salesmen see their shops |
-| M3 | Items, batches, shops, schemes | Every batch has one name. Every shop has a licence with a date |
+| M3 | Items, batches, shops, schemes | Each batch can be found again. Every shop has a licence with a date |
 | M4 | Trial bill | 25 strips with a scheme, picked by date, printed with batch and expiry. Then cancelled |
 | M5 | Opening | Books, dues and batches as on 30 Nov |
 | M6 | Week 1 | Five bills, a purchase with free goods, expired strips back |

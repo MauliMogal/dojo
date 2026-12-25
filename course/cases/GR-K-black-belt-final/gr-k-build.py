@@ -110,17 +110,18 @@ for o in F.ops:
     if o['op'] == 'open_stock':
         for i, q, r, k in [(l[0], l[1], l[2], F._o(l)) for l in o['lines']]:
             s_ = F.lots.get(k.get('batch'))
-            stk.append([i, 'Indore' if k.get('wh') == IND else 'Rajkot', q + (2 if i == N3 else 0), I[i]['uom'], r, (D(q) + (2 if i == N3 else 0)) * D(r), f'{s_[0]} to {s_[-1]}' + (', and NP3-40044, NP3-40071 (in repair for customers)' if i == N3 else '') if s_ else ''])
+            stk.append([i, 'Indore' if k.get('wh') == IND else 'Rajkot', q + (2 if i == N3 else 0), I[i]['uom'], r, (D(q) + (2 if i == N3 else 0)) * D(r), f'{s_[0]} to {s_[-1]}' + (', and NP3-40044, NP3-40071 (in repair)' if i == N3 else '') if s_ else ''])
 X['sheet'] = X['stock'] + 2 * c3
 stk.append(['#Total', '', '', '', '', X['sheet'], ''])
-pl = [['#Parts for one pump (Jayesh)'], [], ['#Pump', 'Part', 'How much']] + [[k if i == 0 else '', a, (q if not (k == N5 and a == WI) else '4.6 kg (old: 5.1)')] for k, b in BOM.items() for i, (a, q) in enumerate(b['rm'])] + [['Work and power: 420 for NP-3, 520 for NP-5']]
+pl = [['#Parts for one pump (Jayesh)'], [], ['#Pump', 'Part', 'How much']] + [[k if i == 0 else '', a, (q if not (k == N5 and a == WI) else '5.1 kg, or 4.6 kg')] for k, b in BOM.items() for i, (a, q) in enumerate(b['rm'])] + [['Work and power: 420 for NP-3, 520 for NP-5']]
 wish = [['#Wishes of the family, collected by Dhruv'], [], ['#No', 'Wish', 'Your basket', 'Why']] + [[i + 1, w, '', ''] for i, w in enumerate(['Two GST numbers in one system', 'Find a pump by its number: who has it, since when, warranty until', 'Our 40 service mechanics get their jobs on a phone app with GPS and photo', 'E-way bill for each truck', 'Price list for dealers, one for farmers', 'The testing bench writes its values into the pump\'s record by itself', 'Ask three suppliers for a price at once', 'Salary for 31 people', 'WhatsApp to the farmer when the pump is sold', 'A web shop for spare parts, with payment', 'Stop dealers who are 60 days late', 'All data since 2009'])]
-X['wish'] = ['As Is: company addresses with GSTIN', 'As Is: serial number with warranty date', 'Partner: an app of its own', 'As Is: India Compliance', 'As Is: two price lists', 'Partner: an interface', 'As Is: Request for Quotation', 'As Is: Frappe HR, another app, another project', 'Partner: paid service and a connection. By mail: As Is', 'Partner, or later: the Webshop app exists, with work', 'As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report', 'No: open balances, the rest stays readable in Tally']
+X['wish'] = ['As Is: company addresses with GSTIN', 'As Is: serial number with warranty date', 'Partner: an app of its own', 'As Is: India Compliance', 'As Is: two price lists', 'Partner: an interface', 'As Is: Request for Quotation', 'As Is: Frappe HR, another app, another project', 'Partner: paid service and a connection. By mail: As Is', 'Partner, or later: the Webshop app exists, with work', 'As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report. Also right: version 16 can stop bills when too much is overdue (Accounts Settings)', 'No: open balances, the rest stays readable in Tally']
 T = [(a, D(v)) for a, v in BS + [('Capital: Hansaben Ribadia', -X['capital']), ('Sundry Debtors', sum(r[3] for r in AR)), ('Sundry Creditors', -sum(r[3] for r in AP)), ('Opening Stock 1 April', OPS), ('Purchases', PUR), ('Sales', -SAL)] + EXP]
 assert not sum(v for _, v in T)
 X['tally'] = sum(v for _, v in T if v > 0)
 tal = [['#Tally trial balance 30 Nov 2026, Rajkot and Indore together', 'Dr', 'Cr']] + [[a, v if v > 0 else '', -v if v < 0 else ''] for a, v in T] + [['#Total', X['tally'], X['tally']]]
-tabs = {'Parties': par, 'Dues': due, 'Stock': stk, 'Parts': pl, 'Tally': tal, 'Wishes': wish}
+prc = [['#Prices, plus GST 18%'], [], ['#Item', 'Dealer', 'Farmer at the counter', 'For']] + [[N3, 8900, 9900, 'one'], [N5, 12400, 13800, 'one'], [PI, 640, 720, 'one'], [CB, 78, 90, 'a meter']]
+tabs = {'Parties': par, 'Dues': due, 'Prices': prc, 'Stock': stk, 'Parts': pl, 'Tally': tal, 'Wishes': wish}
 sheet(os.path.join(OUT, 'Nirjharika - all data 30 Nov.xlsx'), tabs)
 write_csv(os.path.join(OUT, 'gr-k-all-data.csv'), sum(([[f'--- {k} ---']] + plain(v) + [[]] for k, v in tabs.items()), []))
 open(os.path.join(OUT, 'Mail from Hansaben.txt'), 'w', encoding='utf-8').write(f"""From: Hansaben Ribadia, Nirjharika Pumps, Rajkot

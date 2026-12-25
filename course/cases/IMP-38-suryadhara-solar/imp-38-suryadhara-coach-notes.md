@@ -32,7 +32,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H6 | "R-124, Dr. S. Mathur" is the same roof, written twice | The double line |
 | H7 | On the bill 70% are goods with 5%, 30% are work with 18%. The accountant's rule since 2021. The 5% is from September 2025, before it was 12 | The two taxes |
 | H8 | The fitting team of Ramkishor is paid per kilowatt, on the day, without a bill until Pooja insists | Fitting team |
-| H9 | Modules are bought when Ritu likes the price. 214 in the store, for five roofs | Stock |
+| H9 | Modules are bought when Ritu likes the price. 214 in the store, for four open roofs | Stock |
 | H10 | Service contracts: 38 sold, 11 never visited this year | After the sale |
 | H11 | R-121 waits for an inspection since 40 days. Without it no subsidy. The officer needs one photo that Devendra has | R-121 |
 | H12 | A bank offers loans to house owners through Suryadhara, with a fee | Plans |
@@ -50,6 +50,8 @@ Basket answers:
 - Tally total 2,02,92,300. Stock 25,16,800.
 - The subsidy stands nowhere in Tally: right.
 - C-31: 40% = 9,00,000 billed as goods. Of the whole 22,50,000, 70% = 15,75,000 are goods and 6,75,000 work.
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **5%:** Solar Module 540 W, Rooftop Plant, supply 85414300; Inverter 5 kW, Inverter 50 kW 85044090. **18%:** Roof Structure per kW 73089090; DC Cable 4 sq mm 85444999; Net Meter Box 85365090; Rooftop Plant, installation, Fitting Work 995442; Yearly Service 998719.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Ritu answers in numbers. Ask her for one roof that went wrong: she tells R-109 (H5) and laughs, not happily.
@@ -159,7 +161,7 @@ Basket answers:
 | R-124 | 2,92,000 | 1,46,370 | 1,45,630 |
 | R-126 | 1,76,000 | 1,02,840 | 73,160 |
 
-  Before salaries, vans and office. C-31 has 6% still to bill, and no fitting cost yet: he says that.
+  Before salaries, vans and office. C-31 has 6% still to bill, and no fitting cost yet: he says that. (Its income contains the yearly service of 45,000 from T4. Without it 21,15,000: also right, if he says so.)
 - **T6 (Fri 11 Dec). Pooja:** "How do I never forget a roof again?" Good: a list each Monday, "all steps done, not billed", by mail to two people.
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**

@@ -11,7 +11,7 @@ Don't open `gr-b-coach-notes.md`. If you have read it, tell Sensei: you get a di
 - **Dates:** use the story dates on every document. Item prices: "Valid From" 1 Apr 2026, or the rate comes up as 0.
 - **Sensei** plays the client only. Ask anything you would ask a client. He will not tell you if something is wrong until the end.
 - **Pass:** 75 points or more, and no critical failure.
-- **Critical failures (cap 60):** unbalanced Trial Balance, Temporary Opening not zero, rejected pieces sold as good ones, a bill with a false date.
+- **Critical failures (cap 60):** unbalanced Trial Balance, Temporary Opening not zero, a document that isn't true.
 
 ## The client
 **Karveerika Steel Furniture**, Kolhapur. School desks and steel lockers. Owner: Sunetra Mohite. 22 people, one shed. Frames are welded inside, coated outside, put together inside. On Tally for accounts, the rest is paper. Sold: one Frappe Cloud site with ERPNext and India Compliance.

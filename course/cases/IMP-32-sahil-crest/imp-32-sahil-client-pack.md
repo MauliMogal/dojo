@@ -14,14 +14,14 @@ You read this file. Don't open `imp-32-sahil-coach-notes.md`: it holds the hidde
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
   - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
   - Item prices: "Valid From" 1 Jan 2026.
-  - The working week is Monday to Friday. 2 and 3 December are the national holiday.
+  - The working week is Monday to Friday.
 - **Time:** about 12 hours, in 4 sittings.
 
 ## What is new here
 - **Another country.** Your Indian reflexes are wrong here: no GST, no HSN, no lakh. VAT is 5%, the year is the calendar year (VERIFY for this client: ask).
 - **Two currencies that move together.** The dirham is tied to the dollar at 3.6725. Almost.
 - **Landed cost:** freight and duty belong to the lamp, not to the expenses.
-- **Questions that are not ours.** Free zones have their own tax rules. We are not tax agents.
+- **Questions that are not ours.** Some belong to their tax agent, some to a partner. Know which.
 
 ## The handoff from sales
 - **Client:** Sahil Crest General Trading LLC, Al Quoz, Dubai. Lamps and power tools for contractors and hardware shops. Nine people. Owner: Farid Rahmani. VAT number (TRN) 100913357200003.
@@ -29,7 +29,7 @@ You read this file. Don't open `imp-32-sahil-coach-notes.md`: it holds the hidde
 - **Sold:** one Frappe Cloud site with ERPNext. No per-user fees.
 - **In scope:** customers, suppliers in dollars, stock in two places, landed cost, sales with VAT, dues, books, the numbers for the VAT return.
 - **Out of scope:** filing the VAT return, tax advice, e-invoicing, payroll (WPS), a web shop, any custom code.
-- **Promised date:** Tuesday 1 December 2026. (Sales didn't look at the calendar of the Emirates.)
+- **Promised date:** Tuesday 1 December 2026.
 
 ## Client brief
 Farid buys containers of lamps in China and sells them by the box to contractors who pay late. He knows his price in dollars and his price in the shop. What a lamp costs him when it stands in Al Quoz, he guesses. Reema does QuickBooks since 2021. Shaji runs the warehouse and sends photos of a whiteboard.
@@ -94,7 +94,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or your own tax decision about the free zone.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or a tax decision that was not yours.
 
 ## Retrospective (M9)
 1. Your score, by area.

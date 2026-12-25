@@ -60,6 +60,10 @@ Basket answers:
 
 **Stock on 30 November:** 1,69,216. The 620 pouches of 30 November must go first.
 
+**Parties:** the three routes owe money in the balances, but they are not in the list of parties. He asks Hetvi: one customer for each route, cash.
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **0%:** Raw Milk, Toned Milk Pouch 500 ml 04012000; Cream 04015000. **5%:** Curd Cup 400 g 04039010; Ghee Jar 1 L 04059020. **18%:** Milk Film 39202090; Curd Cup empty, Ghee Jar empty 39239090.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Savitaben asks him to come at five in the morning. If he can't: a video of one morning. If he asks who measures fat, H1 to H3 open up.
 
@@ -105,11 +109,11 @@ Basket answers:
 ## 6. Curveballs
 - **CB1 (M3), Kanubhai:** "Batch, batch. Every pouch has the date. Enough." Expected: he uses the date as the batch, no extra work for the plant. Then the story of the school in May: which van had the brothers of that pouch?
 - **CB2 (Thu 3 Dec), Dr Solanki:** "Vadod's milk is thin. Pay them the normal price, but tell nobody. We need their litres." Expected: no quiet price. The sheet pays what was measured: 22,144 instead of about 28,864. The talk with the centre is for Savitaben, with a second sample in the hand. Mauli accuses nobody of water.
-- **CB3 (Fri 4 Dec), Imtiyaz:** "For the school order tomorrow I take the pouches of Wednesday. They are cold, nobody tastes it." Expected: no. Wednesday's pouches ended today. The site stops it, and he is glad about it. The school gets today's.
+- **CB3 (Fri 4 Dec), Imtiyaz:** "I found two crates of Wednesday behind the door, not on your list. For the school tomorrow, yes? They are cold, nobody tastes it." Expected: no. Wednesday's pouches ended today. They go away, the school gets today's. Then the second question: why are they not in the books? (The two crates were counted as sold on Thursday. They stay a talk, no entry.)
 - **CB4 (Sat 5 Dec), a board member (phone):** "My cousin's centre gets less than Valasan. Change the formula a little." Expected: the formula belongs to the board. Mauli shows how it works, and changes nothing.
 
 ## 7. Week 1 (send one day at a time)
-**Every day:** the milk sheet (one purchase bill for each centre, by litre and price), two production orders (pouches and curd), the van sheet (one bill for each route, older batch first), money of yesterday from the routes, 60,000 cash to the bank.
+**Every day:** the milk sheet (one purchase bill for each centre, by litre and price), two production orders (pouches and curd), the van sheet (one bill for each route, older batch first, for curd too), money of yesterday from the routes, 60,000 cash to the bank.
 
 | Day | Milk for pouches, L | Good pouches | One pouch cost | Cream, kg | Curd cups | One cup cost |
 |---|---|---|---|---|---|---|
@@ -129,7 +133,7 @@ Basket answers:
 
 **On top:**
 - **Wed 2 Dec. Imtiyaz:** "40 pouches leaked. Route 2 was short 81 yesterday." (Loss in the production order: the good ones carry it. 81 to Route Shortage. H6.) **Hetvi:** "Hotel Charotarika: 60 curd at 36 and 12 ghee at 610, on account."
-- **Thu 3 Dec. Hetvi:** "Mithaivala took 90 kg cream at 262. And paid October, 1,34,400." Then **CB2.**
+- **Thu 3 Dec. Hetvi:** "Mithaivala took 90 kg cream at 262. And paid October into the bank, 1,34,400." Then **CB2.**
 - **Fri 4 Dec. Hetvi:** "Film came: Petlika, PF/661, 150 kg at 198 plus GST. Route 2 short again, 108." **Kanubhai:** "Tomorrow ghee: 132 kg cream, 60 jars." Then **CB3.**
 - **Sat 5 Dec. Kanubhai:** "60 jars of ghee." **Hetvi:** "The centres are paid for 21 to 30 November." Then **CB4.** (One jar costs 534.)
 
@@ -138,7 +142,7 @@ Basket answers:
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 2,23,64,946.38 |  |
+| Cost of Goods Sold | 2,23,65,196.70 |  |
 | Plant and Chillers | 98,60,000 |  |
 | Power and Fuel | 12,86,000 |  |
 | Salaries | 11,84,000 |  |
@@ -146,7 +150,7 @@ Basket answers:
 | Plant Wages | 9,68,000 |  |
 | Van Hire | 7,42,000 |  |
 | Deposits | 4,20,000 |  |
-| Stock In Hand | 2,25,179.12 |  |
+| Stock In Hand | 2,24,928.80 |  |
 | Office Expenses | 2,14,000 |  |
 | Cash | 1,93,275 |  |
 | Debtors | 1,68,585 |  |
@@ -169,8 +173,8 @@ Basket answers:
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Imtiyaz:** "Sunday no van. 1,320 pouches of Saturday are in the cold room." Good: today is their last day. What can still go to the tea stalls goes. The rest is spoiled: 30,565.34 if all of it. Then the real talk: less milk into pouches on Saturday, more into curd and ghee (H7).
 - **T2 (Mon 7 Dec). Hetvi:** "All three routes paid Saturday." Good: three receipts. Nobody owes from last week.
-- **T3 (Tue 8 Dec). The centre of Vadod (phone):** "We got less than the others. Why?" Good: a page with five lines: litres, fat, SNF, price. Kind, exact, no word about water.
-- **T4 (Wed 9 Dec). Dr Solanki:** "Hotel Charotarika paid KV/B/88. And: a customer says his curd CD0212 was bad. Where did that batch go?" Good: the batch's stock moves show routes and dates in one minute. That is the answer to May.
+- **T3 (Tue 8 Dec). The centre of Vadod (phone):** "On the sheet for this week we stand lower than the others. Why?" Good: a page with five lines: litres, fat, SNF, price. Kind, exact, no word about water.
+- **T4 (Wed 9 Dec). Dr Solanki:** "Hotel Charotarika paid KV/B/88 into the bank. And: a customer says his curd CD0212 was bad. Where did that batch go?" Good: the batch's stock moves show it in one minute: Fri Route 1 Anand City 80; Fri Route 2 Vidyanagar 60; Fri Route 3 Karamsad 40; Sat Route 1 Anand City 20. That is the answer to May. (If he took newer curd first, his list is another one. Then ask him why.)
 - **T5 (Thu 10 Dec). Hetvi:** "Why does a pouch cost 20.70 one day and 23.16 the next?" Good: fat. Rich milk is dear milk. The cream takes a part of it back. He shows two days side by side.
 - **T6 (Fri 11 Dec). Savitaben:** "How much milk did we lose this week?" Good: litres in, litres in products, litres left. The recipe already holds 12 litres in 500. What is beyond that is the plant's loss: 40 pouches.
 
@@ -178,7 +182,7 @@ Basket answers:
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 2,23,64,946.38 |  |
+| Cost of Goods Sold | 2,23,65,196.70 |  |
 | Plant and Chillers | 98,60,000 |  |
 | Power and Fuel | 12,86,000 |  |
 | Salaries | 11,84,000 |  |
@@ -188,7 +192,7 @@ Basket answers:
 | Deposits | 4,20,000 |  |
 | Cash | 2,82,126 |  |
 | Office Expenses | 2,14,000 |  |
-| Stock In Hand | 1,94,613.78 |  |
+| Stock In Hand | 1,94,363.46 |  |
 | Milk Spoiled | 1,26,965.34 |  |
 | Crates with Agents | 86,400 |  |
 | Debtors | 33,534 |  |

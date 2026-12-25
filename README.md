@@ -35,7 +35,7 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 |---|---|
 | Course plan and research | Done |
 | **All five belts:** 39 cases and 5 gradings | Done. Each case with a site was entered on a private v16 test site from start to end: all checkpoints match. IMP-33 has no site: it is about scoping |
-| Separate check of the numbers | Done for White, Yellow and Green. Brown and Black: see the note in each case, section 10 |
+| Second check | Done for all belts: a separate reviewer worked out every number again from the client files, and read the stories. What it found is fixed |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
 | Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library |

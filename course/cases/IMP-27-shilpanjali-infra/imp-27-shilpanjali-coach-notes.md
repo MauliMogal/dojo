@@ -60,6 +60,8 @@ Stock value **10,56,880**, the same as "Site Stock" in Tally.
 
 **Income and cost by site** go into the opening journal with the project on each line. Skip it, and the first eight months of each site are gone.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** RCC Work, Brick Work, Plaster Work, Plain Concrete, Roof Sheet Work, Road Base, Concrete Road, Labour Work, Electrical Sub-Contract 995421; Excavation 995433; Cement 50 kg Bag 25232930; TMT Steel 12 mm 72142090; Excavator Hire 997313. **5%:** River Sand 25051019; Aggregate 20 mm 25171010; Fly Ash Brick 68159910.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Vilas drives. Three times "hello? hello?". If Mauli offers to write the questions as a message, Vilas answers all of them at a petrol pump.
 
@@ -117,7 +119,7 @@ Stock value **10,56,880**, the same as "Site Stock" in Tally.
 ## 7. Week 1 (send one day at a time)
 **Tue 1 Dec**
 - **Raju (voice):** "School needs 180 cement, 1,800 steel. Today!" (Material Request, then transfer from the yard.)
-- **Mangala:** "Cementika, CT/2316: 400 bags at 318 plus GST, to the yard. Godavarika, GS/151: 5 brass sand at 7,300 to the school, 12 brass aggregate at 3,950 to the road." 1,50,096 and 88,095.
+- **Mangala:** "Cementika, CT/2316: 400 bags at 318 plus GST, to the yard. Godavarika, GS/151: 5 brass sand at 7,300 to the school, 12 brass aggregate at 3,950 to the road, plus GST." 1,50,096 and 88,095.
 
 **Wed 2 Dec**
 - **Rohit:** "Measured at the school: concrete 412, bricks 148." Total so far. Billed before: 356 and 96. This bill SCH/RA4: **56 and 52**. 7,64,080 plus GST = 9,01,614. Then **CB2.**
@@ -189,13 +191,13 @@ Stock value **10,56,880**, the same as "Site Stock" in Tally.
 - **T3 (Wed 9 Dec). Mangala:** "At the godown 380 kilo steel are missing." Good: one question to Sopan, not a trial (H5). Booked as Material Lost, 20,520, on the godown.
 - **T4 (Thu 10 Dec). Mangala:** "The school paid bill 3 and bill 4 together, 15,09,466 in the bank. They kept 2% tax on both, and 5% of bill 4." Good: bill 3: 7,79,700, tax 13,800. Bill 4: 7,90,458 after the credit note, tax 13,398, kept back 33,494, bank 7,43,566. 33,494 stay open on bill 4, due when the guarantee ends.
 - **T5 (Thu 10 Dec). Bhika:** "25 cement go back to the yard, rain is coming." Good: transfer.
-- **T6 (Fri 11 Dec). Vilas:** "So. Which site earns?" Good: the table below, and one honest line: the cost of the office is not in it.
+- **T6 (Fri 11 Dec). Vilas:** "So. Which site earns?" Good: the table below, and one honest line: the cost of the office is not in it. (The labour cess of 6,000 belongs to the road. It came with a payment: he sets the project on the payment too. Without it, Road 17 looks 6,000 better.)
 
 | Site | Billed | Cost | Left | Work done / order |
 |---|---|---|---|---|
 | School Wing | 40,63,520 | 32,79,668 | **7,83,852** | 40,63,520 / 84,07,400 |
 | Godown Sinnar | 16,27,850 | 15,50,162 | **77,688** | 16,27,850 / 78,27,250 |
-| Road 17 | 19,95,100 | 14,25,794 | **5,69,306** | 19,95,100 / 62,61,500 |
+| Road 17 | 19,95,100 | 14,31,794 | **5,63,306** | 19,95,100 / 62,61,500 |
 
 **Final checkpoint (as on 11 Dec 2026)**
 
@@ -252,7 +254,7 @@ Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.
 - The advance as an opening journal, put against the bill with Payment Reconciliation: bill closed.
 - An order with rates, a bill for a part of it, payment terms 95/5 (two due dates on the bill), a bill above the order: refused.
 - Material Request to transfer: status Transferred.
-- The Project form shows "Total Billed Amount" only when the project is on the **bill's head**, not only on its lines. The Profit and Loss report with the project filter was right in both cases.
+- **"Total Billed Amount" on the Project form stays at the old number until the night.** Selling Settings, "How often should sales data be updated in Company/Project?" is on Daily on a new site. For the same moment: Each Transaction. The Profit and Loss report with the project filter is right at once.
 - Not tried: the storekeeper's phone, a user who sees one store.
 
 VERIFY: GST on works for schools and councils, SAC codes, income tax and GST tax kept back by customers, labour cess, the limits below which no tax is kept from a contractor, GST on money that is kept back.

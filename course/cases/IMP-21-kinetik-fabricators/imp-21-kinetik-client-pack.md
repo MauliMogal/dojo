@@ -65,7 +65,7 @@ Download these from the case page in the Dojo app, or from the course repo. Each
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.
 
-**Reconcile against:** Tally's trial balance and stock total. Your stock will be higher than Tally's. Explain the difference to the rupee.
+**Reconcile against:** Tally's trial balance and stock total. If your stock is not Tally's, explain the difference to the rupee.
 
 ## Milestones
 | # | Milestone | You are done when |
@@ -89,7 +89,7 @@ Don't read these out like a form.
 - **The BOM:** who changes it? When was the last time the floor and the paper agreed?
 - **Scrap:** how much, where does it lie, who buys it, who is paid?
 - **Bad pieces:** what happens to them? Who writes it down?
-- **The floor:** what is on the floor right now that the store thinks is gone?
+- **The floor:** walk with me. What is lying here tonight, and whose is it?
 - **Cost of work:** how do you price a bend, a weld, a coat?
 - **Buying:** how is steel billed, how is it handed out?
 - **The March count:** what was off, and what did you find out?

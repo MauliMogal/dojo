@@ -1,6 +1,6 @@
 # IMP-36 Ridgeway Sensorworks: client pack
 
-Dojo, Black Belt (Real World), stretch case. Eleven people in Colorado who measure water. Every box has a serial number and three years of warranty.
+Dojo, Black Belt (Real World), stretch case. Eleven people in Colorado who measure water. Every box has a serial number.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts. Amounts are in US dollars.
 
 You read this file. Don't open `imp-36-ridgeway-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -14,13 +14,13 @@ You read this file. Don't open `imp-36-ridgeway-coach-notes.md`: it holds the hi
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
   - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
   - Item prices: "Valid From" 1 Jan 2026.
-  - Serial numbers: switch on "Enable Serial and Batch No for Item" in Stock Settings before you make items.
+  - Serial numbers: switch on "Activate Serial / Batch No for Item" in Stock Settings before you make items.
 - **Time:** about 12 hours, in 4 sittings.
 
 ## What is new here
 - **Serial numbers.** Each instrument is a person: born, sold, repaired, replaced.
 - **Half a day away.** When you start, they sleep. Your messages must stand alone.
-- **American habits:** checks in a drawer, "Net 30", months before days, sales tax by address.
+- **American habits:** paper checks, "Net 30", months before days, sales tax by address.
 - **Sales tax is out of scope.** You must say so in a way that helps.
 
 ## The handoff from sales
@@ -37,7 +37,7 @@ Marcus builds instruments on Wednesdays and Fridays. Dana sells, writes manuals 
 In their words:
 - Dana: "We have 1,900 loggers out there in rivers. I'd like to know where."
 - Marcus: "The sheet is right. I counted. Twice."
-- Priscilla (CPA): "Send me a trial balance on January 5. Before that I'm on a boat."
+- Priscilla (CPA): "Send me a trial balance on January 5. From the 15th I'm on a boat."
 
 ## People you will meet
 | Person | Role | What they care about |

@@ -32,7 +32,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H5 | Crestline Storage sits in Jebel Ali. Farid billed them with 0% twice this year "because free zone". Nobody asked the agent | Free zones, customers with 0% |
 | H6 | QuickBooks has freight and duty in expenses. A panel stands there at 46, bought at 12.40 dollars | What a lamp costs, landed cost |
 | H7 | The shop takes goods without paper. Shaji counts it on Thursdays | Moves to the shop |
-| H8 | They file VAT each quarter. The next period ends on 31 December | VAT return |
+| H8 | They file VAT for three months. The last period ended on 30 November, the return and the money are due within 28 days (VERIFY). The next one ends on 28 February | VAT return |
 | H9 | "Opening Balance Equity" 84,250 is Farid's first money from 2021. The former bookkeeper left it there | Strange accounts |
 | H10 | 1,870 in "Uncategorized Expense" are three parking fines | The same |
 | H11 | Sales last year: 2.6 million. So e-invoicing comes later for them | E-invoicing, size of the business |
@@ -48,9 +48,9 @@ Basket answers:
 - **Partner, or later:** e-invoicing, WPS salary files, the free zone rules (tax agent).
 
 ## 4. Data file answers
-- **Dates:** month first. SC-1240 is of 11 November: no danger. But SC-1190 "10/12/2026" is 12 October, YT-4410 "11/12/2026" is 12 November, and RC/2207 "11/09/2026" is 9 November. Read as Indian dates, they lie in the future, or in September.
+- **Dates:** month first. SC-1240 is of 11 November: no danger. But SC-1190 "10/12/2026" is 12 October, YT-4410 "11/12/2026" is 12 November, and RC/2207 "11/09/2026" is 9 November. Read as Indian dates, they lie in the future, or in September. Three more: SC-1182 "10/05/2026" is 5 October, SC-1228 "11/03/2026" is 3 November, NB-26-771 "10/08/2026" is 8 October. Read the Indian way, they become very old dues.
 - One customer twice (H2). SC-1228 stands under the wrong name.
-- **Dollars:** NB-26-771 is USD 18,400 (67,574 in the export), YT-4410 is USD 9,650 (35,439.63). They enter in dollars, rate 3.6725.
+- **Dollars:** NB-26-771 is USD 18,400 (67,574 in the export), YT-4410 is USD 9,650 (35,439.62). They enter in dollars, rate 3.6725.
 - **Equity:** 84,250 "Opening Balance Equity" + owner's equity = capital 147,044.78. Draws stay on their own line.
 - 1,870 Uncategorized = Office Expenses: 27,430.
 - QuickBooks total **2,460,533.50**. Stock 117,327, in two places.

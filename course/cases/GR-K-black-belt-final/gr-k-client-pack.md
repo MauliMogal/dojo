@@ -11,14 +11,14 @@ Don't open `gr-k-coach-notes.md`. If you have read it, tell Sensei: you get a di
 - **Dates:** use the story dates on every document. Item prices: "Valid From" 1 Apr 2026.
 - **Sensei** is the client only, from the first word to the last. No review in between.
 - **Pass:** 75 points or more, and no critical failure.
-- **Critical failures (cap 60):** unbalanced Trial Balance, Temporary Opening not zero, a bill under the wrong GSTIN, a pump of the recall sold again before it is repaired, a promise that isn't true.
+- **Critical failures (cap 60):** unbalanced Trial Balance, Temporary Opening not zero, a bill under the wrong GSTIN, a faulty pump sold as a good one, a promise that isn't true.
 
 ## The client
 **Nirjharika Pumps**, Rajkot, with a branch in Indore. Makes borewell pumps, each with a number, and sells pipes and cables. 31 people. Owner: Hansaben Ribadia, 71. On Tally, with one Excel file made by her grandson. Sold: one Frappe Cloud site with ERPNext and India Compliance.
 
 ## What you have
 1. `Mail from Hansaben.txt`
-2. `Nirjharika - all data 30 Nov.xlsx`: six sheets (text copy `gr-k-all-data.csv`)
+2. `Nirjharika - all data 30 Nov.xlsx`: seven sheets (text copy `gr-k-all-data.csv`)
 
 Sensei gives you both when you start the clock. The rest comes from the kickoff call and from what happens.
 

@@ -167,7 +167,7 @@ PALL165,Pallavi Mangela,Purchase,pallavi.mangela@vistarak.example,N,20261111,N
 LATA166,Lata Chauhan,Purchase,lata.chauhan@vistarak.example,N,20261107,N
 FALG167,Falguni Rana,Purchase,falguni.rana@vistarak.example,N,20261129,N
 OMKA168,Omkar Naik,Purchase,omkar.naik@vistarak.example,N,20261123,N
-VIPU169,Vipul Naik,Accounts,vipul.naik@vistarak.example,N,20261111,N
+NEET169,Neeta Kapadia,Accounts,neeta.kapadia@vistarak.example,N,20261111,N
 GOPA170,Gopal Chauhan,Accounts,gopal.chauhan@vistarak.example,N,20261128,N
 KALP171,Kalpesh Dodia,Accounts,kalpesh.dodia@vistarak.example,N,20261124,N
 NISH172,Nisha Kokani,Accounts,nisha.kokani@vistarak.example,N,20261118,Y
@@ -192,10 +192,10 @@ AARA190,Aarav Dodia,Quality,aarav.dodia@vistarak.example,N,20261117,N
 MANI191,Manish Halpati,Quality,manish.halpati@vistarak.example,N,20261109,Y
 OMKA192,Omkar Gamit,Quality,omkar.gamit@vistarak.example,N,20261129,N
 DARS193,Darshana Chauhan,Quality,darshana.chauhan@vistarak.example,N,20261114,Y
-DARS194,Darshana Ahir,Management,darshana.ahir@vistarak.example,N,20261122,N
-HINA195,Hina Dhodi,Management,hina.dhodi@vistarak.example,N,20261122,N
-CHIR196,Chirag Panchal,Management,chirag.panchal@vistarak.example,N,20261125,Y
-LATA197,Lata Dhodi,Management,lata.dhodi@vistarak.example,N,20261130,Y
+RUST194,Rustom Daruwala,Management,rustom.daruwala@vistarak.example,N,20261122,N
+SAND195,Sandip Halpati,Management,sandip.halpati@vistarak.example,N,20261122,N
+ALPA196,Alpa Tandel,Management,alpa.tandel@vistarak.example,N,20261125,Y
+PRAK197,Prakash Rana,Management,prakash.rana@vistarak.example,N,20261130,Y
 URMI198,Urmila Rana,Management,urmila.rana@vistarak.example,N,20261107,Y
 LATA199,Lata Solanki,Management,lata.solanki@vistarak.example,N,20261120,N
 GOPA200,Gopal Kamli,Management,gopal.kamli@vistarak.example,N,20261112,N

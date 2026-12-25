@@ -14,11 +14,11 @@ You read this file. Don't open `imp-39-lautan-coach-notes.md`: it holds the hidd
   - Reports: set the date yourself. In the dues reports, keep "Age as on" on Report Date.
   - Stock typed in the wrong order: the site corrects the value in a job every hour. Wait for it before you compare.
   - Foreign bills: the rate comes from the internet for today. Type the rate of the story day.
-  - Batches: switch on "Enable Serial and Batch No for Item" in Stock Settings before you make items.
+  - Batches: switch on "Activate Serial / Batch No for Item" in Stock Settings before you make items.
 - **Time:** about 12 hours, in 4 sittings.
 
 ## What is new here
-- **Cold is part of the stock.** A lot in a freezer that stopped is not the same lot any more.
+- **Cold is part of the stock.** A lot is more than a weight and a date.
 - **One product, two names,** two units, two ways to write a lot.
 - **Three currencies** and a bank that takes its own rate.
 - **A tax set-up that the site gets wrong** if you let it.
@@ -60,7 +60,7 @@ In their words:
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo. The first one also has text copies (`imp-39-….csv`).
 1. `Stock and invoices 30 November.xlsx`: stock, unpaid invoices and bills, the accountant's trial balance, names.
-2. `Temperature log.xlsx`: Cold Store 2. **Open it only when Sensei sends you to it, in hypercare.**
+2. `Temperature log.xlsx`: a page from the cold rooms. **For later. Sensei tells you when.**
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.
 
@@ -86,7 +86,7 @@ Checkpoints: the coach checks your site after M3, M5, M6 and M8. In Black Belt n
 Don't read these out like a form.
 - **The lot:** who writes it, what does it mean, who reads it later?
 - **The date:** frozen on, best before: which one counts for whom?
-- **The rooms:** what stands where? What happens when a freezer stops?
+- **The rooms:** what stands where? Who looks at the thermometers?
 - **The weight:** kilo or carton? Before or after cleaning?
 - **Tax:** what do you put on a bill today? Which e-invoice rules hold for you?
 - **The currencies:** which rate, whose bank charges?

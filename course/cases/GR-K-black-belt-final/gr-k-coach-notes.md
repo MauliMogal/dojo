@@ -20,7 +20,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 ## 3. Hidden facts (release only when asked)
 | # | Fact | Asked about |
 |---|---|---|
-| H1 | Two pumps in the stock sheet, NP3-40044 and NP3-40071, belong to customers. They are here for repair | Pumps, serial numbers, repair |
+| H1 | Two pumps in the stock sheet, NP3-40044 and NP3-40071, belong to customers. They are here for repair. The sheet only says "in repair" | Pumps, serial numbers, repair |
 | H2 | Kota's right GSTIN: 08AAEFH6630D1ZN | The GSTIN that is refused |
 | H3 | "BHAVNAGARIKA AGRO" is Bhavnagarika Agro Agencies | Two names, one GSTIN |
 | H4 | Dewas is in Madhya Pradesh, not in Gujarat. Dhruv copied the line | State of Narmadika |
@@ -35,7 +35,11 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 
 Discovery (15 points): 1.5 points per fact, cap 15.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Pump NP-3, Pump NP-5 84137010; Casting 3 HP, Casting 5 HP 73259930; Copper Wire 74081190; Stamping Set 3 HP, Stamping Set 5 HP 85030090; Seal Kit 84842000; Bearing Pair 84821090; Riser Pipe 3 m 39172390; Flat Cable 3 Core 85444999.
+
 ## 4. Messages of sitting 2, in order
+Prices stand in his file (sheet Prices): dealers pay NP-3 8,900, NP-5 12,400, pipe 640, cable 78, plus 18% GST. The goods for Indore go at cost, 455 and 52, plus IGST: if he asks, Sangita says so.
+
 1. **(1 Dec) Sangita:** "Bhavnagarika takes 20 NP-3, 60 pipes and 400 meters cable, from Rajkot. NP3-40101 to 40120."
 2. **(1 Dec, curveball 1) The driver's boss, through Sangita:** "No e-way bill needed, says the driver. He goes at night." Right answer: a bill of this size needs one. Made in five minutes, with them. The truck waits.
 3. **(2 Dec) Irfan:** "Send me 100 pipes and 800 meters cable. Tonight." **Jayesh (voice):** "24 NP-3 are ready. Numbers from 40163."
@@ -109,7 +113,7 @@ Discovery (15 points): 1.5 points per fact, cap 15.
 | 5 Dec | 12 NP-5 | | | cost 1,04,028 | |
 | 5 Dec | NP/732 Kota | Rajkot | 1,63,400 | IGST 29,412 | 1,92,812 |
 | 7 Dec | SR/418 | Rajkot | 18,880 | 3,398.40 | 22,278 |
-| 7 Dec | NP/733 Bhavnagarika | Rajkot | 1,24,600 | IGST none, CGST + SGST | 1,47,028 |
+| 7 Dec | NP/733 Bhavnagarika | Rajkot | 1,24,600 | CGST 11,214 + SGST the same | 1,47,028 |
 | 9 Dec | the same 14 back | Rajkot | 1,24,600 | | 1,47,028 |
 | 10 Dec | NP/734 Bhavnagarika | Rajkot | 1,24,600 | | 1,47,028 |
 
@@ -173,7 +177,7 @@ Discovery (15 points): 1.5 points per fact, cap 15.
 | 8 | Salary for 31 people | As Is: Frappe HR, another app, another project |
 | 9 | WhatsApp to the farmer when the pump is sold | Partner: paid service and a connection. By mail: As Is |
 | 10 | A web shop for spare parts, with payment | Partner, or later: the Webshop app exists, with work |
-| 11 | Stop dealers who are 60 days late | As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report |
+| 11 | Stop dealers who are 60 days late | As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report. Also right: version 16 can stop bills when too much is overdue (Accounts Settings) |
 | 12 | All data since 2009 | No: open balances, the rest stays readable in Tally |
 
 **The partner:** number 3, the app for 40 mechanics. In the handoff: who they are (22 phones that can, H12), what a job is, what it must do on day one, what is out, which data it needs from the site (serial number, customer, warranty date), what was **not** promised, who decides, open questions. A handoff with "GPS, photo, app" only: half the points.

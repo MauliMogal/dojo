@@ -88,6 +88,8 @@ Basket answers:
 
 Together 43,434.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** ZN-FS30, ZN-SN50 33049990; ZN-FW100 340130; ZN-LB10 33041000; Marketplace Commission 998599. **5%:** ZN-SH200 33051090; ZN-HO100 33059019; ZN-SB75 34011190; Shipping Box 48191010.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Nikhil asks for the Shopify link in the first minute. If Mauli draws the way of one cash order on a sheet, Nikhil stops talking: "So that's where my money is."
 

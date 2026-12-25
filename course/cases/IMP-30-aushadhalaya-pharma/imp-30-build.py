@@ -22,15 +22,15 @@ last = lambda t: date(2000 + int(t[3:]), int(t[:2]), calendar.monthrange(2000 + 
 VL, NL, OR, SH, KS = 'Vaidurika Lifecare Pvt Ltd', 'Nirvedika Labs Ltd', 'Ojaskara Remedies', 'Suprabhika Healthcare Ltd', 'Kalpavika Surgicals'
 # retailer: city, pin, PAN, licence number, licence valid till, days
 RET = {
-    'Rajwadika Medicals': ('Indore', '452004', 'AAPFR3318C', '20B/IND/40417', '31 Mar 2029', 21), 'Palasika Medicos': ('Indore', '452001', 'BCXPP7742K', '20B/IND/38820', '30 Nov 2026', 21), 'Khajranika Drug House': ('Indore', '452016', 'AAKFK9925E', '20B/IND/41190', '30 Jun 2028', 30),
-    'Bhanwarika Chemists': ('Indore', '452012', 'AFQPB1184L', '20B/IND/39977', '31 Dec 2027', 21), 'Dewasika Pharmacy': ('Dewas', '455001', 'CNBPD6630A', '20B/DWS/11208', '30 Sep 2028', 30), 'Mhowika Medical Hall': ('Mhow', '453441', 'AADFM5507R', '20B/IND/40862', '31 May 2029', 21),
-    'Ujjainika Health Store': ('Ujjain', '456001', 'BMKPU2291H', '20B/UJN/20744', '31 Aug 2027', 30), 'Sanwerika Medico': ('Sanwer', '453551', 'DGTPS4418M', '', '', 21), 'Annapurnika Pharmacy': ('Indore', '452009', 'AAXFA7093J', '20B/IND/42015', '31 Jan 2030', 21),
-    'Ratlamika Drug Centre': ('Ratlam', '457001', 'AHWPR8856B', '20B/RTM/09331', '30 Apr 2028', 30), 'Pithampurika Medicals': ('Pithampur', '454775', 'AALFP3372N', '20B/DHR/13380', '31 Jul 2027', 21), 'Navlakhika Chemist': ('Indore', '452001', 'CKJPN1909T', '20B/IND/40001', '28 Feb 2029', 21)}
+    'Rajwadika Medicals': ('Indore', '452004', 'AAPFR3318C', '20-21/IND/40417', '31 Mar 2029', 21), 'Palasika Medicos': ('Indore', '452001', 'BCXPP7742K', '20-21/IND/38820', '30 Nov 2026', 21), 'Khajranika Drug House': ('Indore', '452016', 'AAKFK9925E', '20-21/IND/41190', '30 Jun 2028', 30),
+    'Bhanwarika Chemists': ('Indore', '452012', 'AFQPB1184L', '20-21/IND/39977', '31 Dec 2027', 21), 'Dewasika Pharmacy': ('Dewas', '455001', 'CNBPD6630A', '20-21/DWS/11208', '30 Sep 2028', 30), 'Mhowika Medical Hall': ('Mhow', '453441', 'AADFM5507R', '20-21/IND/40862', '31 May 2029', 21),
+    'Ujjainika Health Store': ('Ujjain', '456001', 'BMKPU2291H', '20-21/UJN/20744', '31 Aug 2027', 30), 'Sanwerika Medico': ('Sanwer', '453551', 'DGTPS4418M', '', '', 21), 'Annapurnika Pharmacy': ('Indore', '452009', 'AAXFA7093J', '20-21/IND/42015', '31 Jan 2030', 21),
+    'Ratlamika Drug Centre': ('Ratlam', '457001', 'AHWPR8856B', '20-21/RTM/09331', '30 Apr 2028', 30), 'Pithampurika Medicals': ('Pithampur', '454775', 'AALFP3372N', '20-21/DHR/13380', '31 Jul 2027', 21), 'Navlakhika Chemist': ('Indore', '452001', 'CKJPN1909T', '20-21/IND/40001', '28 Feb 2029', 21)}
 P = {n: party('C', MP, v[0], v[1], v[2]) for n, v in RET.items()}
 P.update({VL: party('S', GJ, 'Ahmedabad', '382213', 'AAGCV4471P'), NL: party('S', HP, 'Baddi', '173205', 'AAECN8820D'), OR: party('S', MP, 'Indore', '452015', 'AAMFO2216K'), SH: party('S', MH, 'Thane', '421302', 'AAQCS9053G'), KS: party('S', MP, 'Indore', '452003', 'ALDPK7748F')})
 # item: company, HSN, GST, unit, cost, price to the shop, MRP
 IT = {
-    'Vaidumol 650 Tab': (VL, '30049099', 5, 'Strip', 18, 24, '31.50'), 'Vaidumol Syrup 60 ml': (VL, '30049099', 5, 'Bottle', 34, 44, '57.75'), 'Zyntrel 5 Tab': (VL, '30049099', 5, 'Strip', 26, 34, '44.60'), 'Corvadil 40 Tab': (VL, '30049099', 5, 'Strip', 62, 80, 105), 'Glucoren SR 500 Tab': (VL, '30049099', 5, 'Strip', 22, 29, '38.10'),
+    'Vaidumol 650 Tab': (VL, '30049099', 5, 'Strip', 18, 24, '31.50'), 'Vaidumol Syrup 60 ml': (VL, '30049099', 5, 'Bottle', 34, 44, '57.75'), 'Zyntrel 5 Tab': (VL, '30049099', 5, 'Strip', 26, 34, '44.60'), 'Vaihridin 40 Tab': (VL, '30049099', 5, 'Strip', 62, 80, 105), 'Vaimadhin SR 500 Tab': (VL, '30049099', 5, 'Strip', 22, 29, '38.10'),
     'Nirvaclox 625 Tab': (NL, '30042019', 5, 'Strip', 118, 152, '199.50'), 'Nirvazith 500 Tab': (NL, '30042064', 5, 'Strip', 54, 70, '91.90'), 'Nirvapod 200 Tab': (NL, '30042019', 5, 'Strip', 86, 112, 147), 'Nirvadol SP Tab': (NL, '30049066', 5, 'Strip', 48, 63, '82.70'), 'Nirvapan DSR Cap': (NL, '30049099', 5, 'Strip', 66, 86, '112.90'),
     'Ojasvit Gold Cap': (OR, '30045036', 5, 'Strip', 71, 92, '120.75'), 'Ojascal D3 Tab': (OR, '30045036', 5, 'Strip', 44, 58, '76.10'), 'Ojaferon Syrup 200 ml': (OR, '30045036', 5, 'Bottle', 82, 108, '141.75'), 'Ojazyme Drops 15 ml': (OR, '30049099', 5, 'Bottle', 31, 41, '53.80'),
     'Suprasulin 30 Vial': (SH, '30043110', 5, 'Vial', 124, 146, '191.60'), 'Suprasulin Pen Cart': (SH, '30043110', 5, 'Piece', 262, 308, '404.25'), 'Suprathyro 50 Tab': (SH, '30043911', 5, 'Bottle', 98, 121, '158.80'), 'Supravent Inhaler': (SH, '30049099', 5, 'Piece', 176, 214, '280.90'),
@@ -41,7 +41,7 @@ I[ER] = item(ER, '30049099', 5, 'Nos', False, income='Expiry Returns', expense='
 k_ = list(IT)
 # batch in the site: (item, batch in Marg, expiry, quantity)
 BT = {}
-ID = {'Vaidumol 650 Tab': 'A2601 A2608', 'Vaidumol Syrup 60 ml': 'S114 S121', 'Zyntrel 5 Tab': 'Z77', 'Corvadil 40 Tab': 'A2601 C905', 'Glucoren SR 500 Tab': 'G310 G322', 'Nirvaclox 625 Tab': 'N4410 N4452', 'Nirvazith 500 Tab': 'A2608 N4460', 'Nirvapod 200 Tab': 'N4391', 'Nirvadol SP Tab': 'S121 N4477', 'Nirvapan DSR Cap': 'N4480 N4485',
+ID = {'Vaidumol 650 Tab': 'A2601 A2608', 'Vaidumol Syrup 60 ml': 'S114 S121', 'Zyntrel 5 Tab': 'Z77', 'Vaihridin 40 Tab': 'A2601 C905', 'Vaimadhin SR 500 Tab': 'G310 G322', 'Nirvaclox 625 Tab': 'N4410 N4452', 'Nirvazith 500 Tab': 'A2608 N4460', 'Nirvapod 200 Tab': 'N4391', 'Nirvadol SP Tab': 'S121 N4477', 'Nirvapan DSR Cap': 'N4480 N4485',
       'Ojasvit Gold Cap': 'OG61 OG66', 'Ojascal D3 Tab': 'OC20 OC23', 'Ojaferon Syrup 200 ml': 'OF08', 'Ojazyme Drops 15 ml': 'OZ15', 'Suprasulin 30 Vial': 'SU701 SU733', 'Suprasulin Pen Cart': 'SU812', 'Suprathyro 50 Tab': 'N4460', 'Supravent Inhaler': 'SV29 SV34'}
 CO = {VL: 'VL', NL: 'NL', OR: 'OJ', SH: 'SH', KS: 'KS'}
 EXP_BAD = {('Zyntrel 5 Tab', 'Z77'): '10/26', ('Ojazyme Drops 15 ml', 'OZ15'): '11/26'}
@@ -142,16 +142,16 @@ def expiry_back(d, name, who, rows):
 
 
 X['s1'] = bill(TUE, 'S1 Rajwadika', 'Rajwadika Medicals', {'Vaidumol 650 Tab': 100, 'Vaidumol Syrup 60 ml': 60, 'Nirvaclox 625 Tab': 30, 'Suprasulin 30 Vial': 20, 'Kalpa Syringe 5 ml': 200})
-X['s2'] = bill(TUE, 'S2 Dewasika', 'Dewasika Pharmacy', {'Corvadil 40 Tab': 50, 'Glucoren SR 500 Tab': 80, 'Nirvazith 500 Tab': 40, 'Ojasvit Gold Cap': 30})
+X['s2'] = bill(TUE, 'S2 Dewasika', 'Dewasika Pharmacy', {'Vaihridin 40 Tab': 50, 'Vaimadhin SR 500 Tab': 80, 'Nirvazith 500 Tab': 40, 'Ojasvit Gold Cap': 30})
 I['Vaidumol 650 Tab']['batches']['A2612'] = (last('10/28'), d_('1 Nov 2026'))
 BT['A2612'] = ('Vaidumol 650 Tab', 'A2612', '10/28', 0)
-I['Corvadil 40 Tab']['batches']['C911'] = (last('09/28'), d_('1 Oct 2026'))
-BT['C911'] = ('Corvadil 40 Tab', 'C911', '09/28', 0)
-X['p1'] = F.buy(WED, 'VLP/22951', VL, [('Vaidumol 650 Tab', 500, 20, {'batch': 'A2612'}), ('Vaidumol 650 Tab', 50, 0, {'batch': 'A2612'}), ('Corvadil 40 Tab', 200, 66, {'batch': 'C911'}), ('Corvadil 40 Tab', 20, 0, {'batch': 'C911'})])
-for it, b in (('Vaidumol 650 Tab', 'A2612'), ('Corvadil 40 Tab', 'C911')):  # paid and free strips of one batch have one cost
+I['Vaihridin 40 Tab']['batches']['C911'] = (last('09/28'), d_('1 Oct 2026'))
+BT['C911'] = ('Vaihridin 40 Tab', 'C911', '09/28', 0)
+X['p1'] = F.buy(WED, 'VLP/22951', VL, [('Vaidumol 650 Tab', 500, 20, {'batch': 'A2612'}), ('Vaidumol 650 Tab', 50, 0, {'batch': 'A2612'}), ('Vaihridin 40 Tab', 200, 66, {'batch': 'C911'}), ('Vaihridin 40 Tab', 20, 0, {'batch': 'C911'})])
+for it, b in (('Vaidumol 650 Tab', 'A2612'), ('Vaihridin 40 Tab', 'C911')):  # paid and free strips of one batch have one cost
     q = F.q[it, MAIN, b]
     F.q[it, MAIN, b] = [[sum(l[0] for l in q), sum(l[0] * l[1] for l in q) / sum(l[0] for l in q)]]
-X['real'] = {'Vaidumol 650 Tab': D(500 * 20) / 550, 'Corvadil 40 Tab': D(200 * 66) / 220}
+X['real'] = {'Vaidumol 650 Tab': D(500 * 20) / 550, 'Vaihridin 40 Tab': D(200 * 66) / 220}
 X['e1'] = expiry_back(WED, 'E1 Khajranika', 'Khajranika Drug House', [('Zyntrel 5 Tab', 'Z77', 12), ('Ojazyme Drops 15 ml', 'OZ15', 6)])
 AMT = {n: [r for r in AR if r[2] == n] for n in RET}
 r_ = AMT['Rajwadika Medicals'][0]
@@ -163,7 +163,7 @@ F.pay(FRI, SH, 187900, BANK, [('SHT/44120', 187900)])
 dep = 74650 + r_[3]
 F.journal(FRI, 'Cheques to the bank', [(BANK, dep), ('Cheques in Hand', -dep)])
 X['dep'] = dep
-X['s5'] = bill(SAT, 'S5 Annapurnika', 'Annapurnika Pharmacy', {'Vaidumol 650 Tab': 200, 'Corvadil 40 Tab': 40, 'Suprasulin Pen Cart': 12, 'Kalpa Gauze Roll': 60})
+X['s5'] = bill(SAT, 'S5 Annapurnika', 'Annapurnika Pharmacy', {'Vaidumol 650 Tab': 200, 'Vaihridin 40 Tab': 40, 'Suprasulin Pen Cart': 12, 'Kalpa Gauze Roll': 60})
 X['week'] = F.snap(SAT, 'week')
 
 # ---------------------------------------------------------------- hypercare
@@ -187,7 +187,7 @@ v = F._take('Zyntrel 5 Tab', EXPW, z, 'Z77')
 F._post(day('Wed 9 Dec 2026'), 'Expired out', [('Expired Stock', money(v)), ('Stock In Hand', -money(v))])
 F.ops.append(dict(op='issue', d=day('Wed 9 Dec 2026'), lines=[('Zyntrel 5 Tab', z, 'Z77')], account='Expired Stock', wh=EXPW, dim=None))
 X['zval'] = money(v)
-X['s6'] = bill(day('Thu 10 Dec 2026'), 'S6 Palasika', 'Palasika Medicos', {'Glucoren SR 500 Tab': 60, 'Nirvazith 500 Tab': 20})
+X['s6'] = bill(day('Thu 10 Dec 2026'), 'S6 Palasika', 'Palasika Medicos', {'Vaimadhin SR 500 Tab': 60, 'Nirvazith 500 Tab': 20})
 X['end'] = F.snap(day('Fri 11 Dec 2026'), 'end')
 
 # ================================================================ client files
@@ -197,7 +197,7 @@ X['sman'] = {}
 for i, (n, v) in enumerate(RET.items()):
     X['sman'][n] = SM[i % 3]
     dl.append([n, v[0], v[1], P[n]['gstin'], v[3], v[4], v[5], SM[i % 3]])
-dl.append(['RAJWADIKA MEDICAL (OLD)', 'Indore', '452004', P['Rajwadika Medicals']['gstin'], '20B/IND/30112', '31 Mar 2024', 21, 'Mukesh'])
+dl.append(['RAJWADIKA MEDICAL (OLD)', 'Indore', '452004', P['Rajwadika Medicals']['gstin'], '20-21/IND/30112', '31 Mar 2024', 21, 'Mukesh'])
 sp = [['#Marg: companies'], [], ['#Name', 'City', 'State', 'Pin', 'GSTIN', 'Scheme']] + [[n, q['city'], q['state'], q['pin'], q['gstin'], '10+1 on tablets, capsules, bottles' if n in SCHEME else 'none'] for n, q in P.items() if q['kind'] == 'S']
 im = [['#Marg: item list'], [], ['#Item', 'Company', 'HSN', 'GST %', 'Unit', 'Purchase rate', 'Price to shop', 'MRP']] + [[k, v[0], v[1], 12 if k in ('Nirvaclox 625 Tab', 'Nirvazith 500 Tab', 'Ojaferon Syrup 200 ml') else v[2], v[3], v[4], v[5], v[6]] for k, v in IT.items()]
 NEG = 'N4480'

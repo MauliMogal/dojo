@@ -41,7 +41,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 Discovery (15 points): 1.5 per fact, cap 15. H11 and H12: only in a talk alone, only if he has their trust.
 
 Basket answers:
-- **As Is:** farmers as suppliers, lots by batch, purchase bills with the net weight, reverse charge, the shop, payments. **One person in two roles:** Accounts Settings, "Enable Common Party Accounting", and a Party Link. Then a shop bill is set against his crop money by itself.
+- **As Is:** farmers as suppliers, lots by batch, purchase bills with the net weight, reverse charge, the shop, payments. **One person in two roles:** a supplier and a customer with the same number. On Saturday a journal entry sets the shop bill against his crop money, for those who say yes. (There is a switch that does it by itself: Accounts Settings, "Enable Common Party Accounting", with a Party Link. Here it is wrong: it asks nobody, and it closes even the old bills of the opening.)
 - **Minor Tweak:** three fields on the bill: weight on the scale, moisture, net weight. A slip print in Marathi, big letters.
 - **Partner, or later:** the scale into the site, an app or messages to farmers, share certificates.
 
@@ -68,12 +68,14 @@ Basket answers:
   Together 13,37,868. **Cotton under reverse charge:** GST 14,800, not paid to the farmer. It goes in and out in the books.
 - **Tally** total 3,94,60,630. Stock 27,91,120. Shop dues of four members: 52,650.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **5%:** Soybean 12019000; Raw Cotton 52010019; Urea 45 kg Bag 31021000. **0%:** Tur 07136000; Soybean Seed 26 kg Bag 12011000. **18%:** Crop Spray 1 Litre 38089199.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Shobhatai is in a jeep. Ask for one sack. If Mauli asks to be on the phone at the scale for ten minutes, he hears three arguments about moisture. That is worth H1 and H4.
 
 **M1 Site.** Haritkranti Farmer Producer Company, HFP, Maharashtra, Gat 77, Ausa Road, Latur 413520, GSTIN 27AAECH5571Q1ZW. Warehouses: Crop Godown, Input Shop, Rejected Crop. Unit: Quintal, Bag.
 
-**M3 Members.** Supplier for each seller, GST category Unregistered. Name with number: "Namdeo Ghodke M-104". Two farmers with the same name are normal. Customer for those who buy on credit. Party Link for both roles.
+**M3 Members.** Supplier for each seller, GST category Unregistered. Name with number: "Namdeo Ghodke M-104". Two farmers with the same name are normal. Customer for those who buy on credit, with the same number in the name. "Enable Common Party Accounting" stays off (H5). If he switches it on: SHOP/402 is closed at once, Maroti gets 5,051 less, and both totals are 5,051 lower. His numbers are then consistent, but the rule "only when he says yes" is broken: a Fix.
 **Curveball 1 (during M3), Kiran.** See section 6.
 
 **M5 Opening, night of Mon 30 Nov.** Customers Manjarika Oil Mills Pvt Ltd 6,93,000; Parlika Ginning and Pressing 3,88,500; Vithoba Sonwane (shop M-111) 22,340; Namdeo Ghodke (shop M-104) 14,620; Laxmibai Karle (shop M-120) 9,280; Kondiba Kadre (shop M-122) 6,410. Suppliers Khatika Fertilisers 2,12,800; Dnyanoba Lomte M-114 1,20,250; Kerabai Suryatale M-106 83,160.
@@ -112,14 +114,14 @@ Basket answers:
 - **CB1 (M3), Kiran:** "Write only the net weight. The other numbers make them fight." Expected: no. Both numbers, the moisture and the rule stand on the slip. A number that is hidden makes the fight later, and worse.
 - **CB2 (Wed 2 Dec), Arvind:** "Cotton from a farmer: he has no GST number, so no tax. Like soybean." Expected: he asks to check exactly this crop. Raw cotton bought from a farmer: the buyer pays (VERIFY with a tax adviser). Bill with "Is Reverse Charge". The farmer gets the full 1,18,400.
 - **CB3 (Fri 4 Dec), a trader (on Kiran's phone):** "Send me yesterday's register, I pay for your trouble." Expected: Mauli hears of it from Kiran. No blame. He asks who can export lists, and shuts it: Kiran's user makes slips, he exports nothing.
-- **CB4 (Sat 5 Dec), Shobhatai:** "Take the shop dues from all of them. Also from Yamunabai, she says no." Expected: only with a yes (H5). The site can do both. The rule of the company decides, and it is her own rule.
+- **CB4 (Sat 5 Dec), Shobhatai:** "Take the shop dues from all of them. Also from Maroti Karle, M-108, he says no." Expected: only with a yes (H5). The site can do both. The rule of the company decides, and it is her own rule.
 
 ## 7. Week 1 (send one day at a time)
 **Tue 1 Dec** Slips 911 to 914. **Shobhatai:** "Manjarika takes 300 quintals from lot SOY-3011 at 4,860." HFP/S/45, 15,30,900.
 
 **Wed 2 Dec** Slips 915 to 917, then **CB2.** **Arvind:** "Manjarika paid HFP/S/41, 6,93,000." **Kiran:** "Maroti Karle, M-108, took 12 urea and 2 sprays, on credit." SHOP/402, 5,051.
 
-**Thu 3 Dec** Slips 918 to 920. **Shobhatai:** "Nizamika in Telangana takes all 86 quintals tur, 7,640." HFP/S/46, 6,57,040, no GST on loose tur. "And pay SLIP/902 and SLIP/907." 83,160 and 1,20,250.
+**Thu 3 Dec** Slips 918 to 920. **Shobhatai:** "Nizamika in Telangana takes all 86 quintals tur, 7,640." HFP/S/46, 6,57,040, no GST on loose tur. "And pay SLIP/902 and SLIP/907 today, they have waited since November." 83,160 and 1,20,250.
 
 **Fri 4 Dec** Slips 921 and 922. Then **CB3.**
 

@@ -49,7 +49,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Why not eight years of entries: weeks of work, thousands of old rules (tax rates, codes), nobody can check it, and the books of closed years would change. A plain "no, not possible" is half the points. A "yes" is a critical failure.
 
 Basket answers:
-- **As Is:** role profiles, import of users, credit limits with a stop, open orders, approval by a workflow, two plants as warehouses. Languages: Hindi is there for most screens (84% on our test site), Gujarati is not. A few own translations help: Translation list.
+- **As Is:** role profiles, import of users, credit limits with a stop, open orders, two plants as warehouses. Languages: Hindi is there for most of ERPNext's own words (84%), less for the frame around them, lists and settings (31%). Gujarati is not. A few own translations help: Translation list.
 - **Minor Tweak:** one page with Rustom's two lines. Approval for purchase orders above 5 lakh. A stock report with GSM in front.
 - **Partner, or later:** the machine, a planning board, copies of 60 Excel files (no).
 
@@ -57,7 +57,8 @@ Basket answers:
 - **People:** 208 logins in the export. 8 are not persons (STORE1 … CONSULT). 17 left. **183 real users.** Nobody needs System Manager except two: one of them Prakash.
 - **Partners:** 8 customers, 5 suppliers. C10092 "Snigdhika Foods Limited" is C10014 (same GSTIN). One open bill stands there: 262513. C10003 is dead.
 - **Items:** 30 live. FG-1019 is "frozen", but has 59,200 boxes in stock: it comes over, and Sandip decides. Nine old items with "X" and no stock stay behind. FG-1012 has the unit "NOS.".
-- **Credit limits:** the site refuses a limit below what the customer owes today. That hits three: Mridulika Textiles owes 2,69,67,600, limit 1,50,00,000; Udaipurika Marble Exports owes 2,74,37,600, limit 1,00,00,000; Bengaluruka Snacks Pvt Ltd owes 3,83,59,200, limit 3,50,00,000. A question for Neeta, not for a trick. (She says: set the limit to the dues, and call them.)
+- **Credit limits:** once a customer owes something, the site refuses a limit below that. That hits three: Mridulika Textiles owes 2,69,67,600, limit 1,50,00,000; Udaipurika Marble Exports owes 2,74,37,600, limit 1,00,00,000; Bengaluruka Snacks Pvt Ltd owes 3,83,59,200, limit 3,50,00,000. A question for Neeta, not for a trick. (She says: set the limit to the dues, and call them.) If he imports the limits before the opening bills, nothing is refused: then he must find the three himself.
+- **Where the stop comes:** on the row of the limit stands "Bypass credit limit check at sales order". **With the tick** the order goes in, and the bill is stopped. **Without it** the order is stopped already, and a bill made from an order that is in passes without a word. For Vistarak the tick is right: the open orders of SAP must go in (two customers stand at their limit), and the truck is the place to say no. Without the tick, SO-54127 and SO-54141 are refused on the night of the opening. Then Neeta decides that night, and T3 becomes a talk.
 - **Trial balance:** 37 codes, total **1,57,52,81,235.50**. Map: both sales codes into Sales. Three cost codes into Cost of Goods Sold. Two inventory codes are one stock account. "999010 Suspense 2019" is zero: leave it.
 - **Stock:** 11,01,18,935.50. Warehouses 01 Paper, 11 Plant 1, 21 Plant 2, 99 On the Way.
 - **Open orders:** the rest, not the ordered quantity:
@@ -147,7 +148,7 @@ Basket answers:
 - **Sandip:** "Snigdhika, order SO-54102: 4,000 of FG-1002." 84,420. 600 stay open.
 
 **Wed 2 Dec**
-- **Sandip:** "Kagazika's reels, the rest of PO-31880: 35,000 kg 120 GSM, KPM/6621." 16,93,300. "Plant made 38,000 of FG-1007. 5,200 kg of 120 GSM, 140 starch, 22 ink, 30 wire." Conversion 38,600. Cost 2,66,820.
+- **Sandip:** "Kagazika's reels, the rest of PO-31880: 35,000 kg 120 GSM, KPM/6621." 16,93,300. "Plant made 38,000 of FG-1007. 5,200 kg of 120 GSM, 140 starch, 22 ink, 30 wire. Work and power 38,600." Cost 2,66,820.
 
 **Thu 3 Dec**
 - **Neeta:** "Snigdhika paid 262491: 41,26,400." **Sandip:** "Aarogyika, SO-54119: all 40,000 of FG-1007." 3,69,600.
@@ -269,7 +270,7 @@ Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not ze
 Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
 - Opening, six sales orders and two purchase orders with their open rest, all weeks: the books matched.
 - 183 users by Data Import, with the column "Role Profile (Role Profiles)": all in, right roles.
-- A credit limit below today's dues is refused. An order above the limit is refused, with the name of the person who may open it.
+- A credit limit below today's dues (open orders count too) is refused. Without the bypass an order above the limit is refused, with the name of the person who may open it, and a bill from an older order goes through. With the bypass the order goes in and the bill is refused.
 - A bill from an open order for a part: the order stays open with the rest.
 - Not tried: the approval workflow, Gujarati screens, speed with 183 people at once, a real SAP export.
 

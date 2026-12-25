@@ -168,6 +168,10 @@ X['people'] = len(people)
 us = [['#USER_CODE', 'U_NAME', 'Department', 'E_Mail', 'Locked', 'LastLogin', 'SuperUser']]
 sup = {i for i in rnd.sample(range(len(people)), 26)}
 gone = set(rnd.sample([i for i in range(len(people)) if people[i][2] != 'Management'], 17))
+for a, dep in (('Rustom Daruwala', 'Management'), ('Sandip Halpati', 'Management'), ('Alpa Tandel', 'Management'), ('Prakash Rana', 'Management'), ('Neeta Kapadia', 'Accounts')):  # the people of the case are users too
+    if a not in seen:
+        k = next(i for i, p in enumerate(people) if p[1] == dep and i not in gone and p[0] not in ('Rustom Daruwala', 'Sandip Halpati', 'Alpa Tandel', 'Prakash Rana'))
+        people[k] = (a, dep, people[k][2])
 for i, (a, dep, prof) in enumerate(people):
     last = CUT - timedelta(rnd.randint(200, 900) if i in gone else rnd.randint(0, 25))
     us.append([a.split()[0][:4].upper() + f'{i + 1:03d}', a, dep, a.lower().replace(' ', '.') + '@vistarak.example', 'N', ymd(last), 'Y' if i in sup else 'N'])

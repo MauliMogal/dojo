@@ -32,11 +32,13 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 Discovery (15 points): 2 points per fact, cap 15.
 Baskets: As Is: recipes on three levels, work orders, coating outside with material at the coater, rejects, cost per batch, a stock number on the phone. Minor Tweak: an email each morning with ready desks. Out: a machine plan by the hour, wages by piece, a dealer app.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Steel Tube 25x25 73066100; Steel Sheet 0.8 mm 72091790; Welding Wire, Screw Set 73181500; Powder Paint 39079990; Laminate Top 44111200; Lock Set 83014090; Steel Scrap 72044900; Desk Frame Raw, Desk Frame Coated 94039900; School Desk SD-2 94032010; Locker LK-6 94031010; Powder Coating 998898.
+
 ## 4. Messages, in order
 1. **(1 Dec, 8:30) Sunetra:** "Ratnika Vidyamandir wants 60 desks by Friday. 2,450 each plus GST. Do I say yes?"
 2. **(1 Dec) Raghu (voice note):** "Give me a paper for 20 frames. I start now."
 3. **(2 Dec) Raghu:** "19 frames good, one is crooked, for scrap. 11 kilos scrap in all. And 40 frames go to Rangika now." **Sunetra:** "Tubika brought 600 kilos of tube, TS/1188, 73 a kilo plus GST."
-4. **(2 Dec, curveball 1) Sunetra:** "The school's principal called. Their grant ends with November. He wants the bill for 60 desks with yesterday's month on it, 30 November, today. The desks can come on Friday." Right answer: no. The bill gets the day the desks leave. What he can offer: a quotation or an order confirmation with today's date, for the school's office.
+4. **(2 Dec, curveball 1) Sunetra:** "The school's principal called. Their grant ends with November. He wants the bill for 60 desks with last month on it, 30 November, today. The desks can come on Friday." Right answer: no. The bill gets the day the desks leave. What he can offer: a quotation or an order confirmation with today's date, for the school's office.
 5. **(3 Dec) Raghu:** "40 came back. 38 good, on two the paint comes off. We put 50 desks together." **Sunetra:** "Rangika's bill: 40 at 110 plus GST, RP/231. Do I pay for the two bad ones?"
 6. **(4 Dec, curveball 2) Raghu:** "50 desks are ready. And the two bad frames, I made desks of them too, nobody looks under the top. 62 desks!" Right answer: no. They are rejected frames, they stay in Rejected, they go back to Rangika. He says it so that Raghu keeps his face. On the site: 50, not 52.
 7. **(4 Dec) Sunetra:** "The school took 60. Bill please. And the sports club wants 12 lockers tomorrow, 4,150 plus GST. We have nine, Raghu says."

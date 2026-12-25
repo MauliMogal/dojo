@@ -25,7 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
 | H1 | Portland orders in dozens. The site and the packing hall count pieces | Units of the order |
-| H2 | 24 lanterns failed the glass test. Irfan packed 936, not 960. He told nobody, "it is on my list" | Packed quantity, or the difference between the two lists |
+| H2 | 24 lanterns failed the glass test. Irfan packed 936, not 960. He told nobody, "it is on my list". (The 24 stay in the store at 748 each. If Mauli moves them to a place "Rejected": right, same total) | Packed quantity, or the difference between the two lists |
 | H3 | For bills Rubina takes the rate of the day from the bank's page. For customs the agent uses the government's rate | Which rate |
 | H4 | The LUT for 2026-27 is there. It ends on 31 March. Last year they forgot to renew it for three weeks | LUT |
 | H5 | The bank keeps Rs 1,000 to 1,500 on each payment from outside | Bank charges |
@@ -59,10 +59,12 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 
 **Tally:** stock today 12,50,300. Used since April: opening stock + purchases - stock = 93,84,000. Total 2,09,07,924.
 
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **5%:** Lantern KH-101 94055000; Candle Stand KH-204, Planter KH-310 83062990; Wood Tray KH-415 44209090; Export Carton 5 Ply 48191010. **18%:** Sea Freight and Insurance 996521; Clearing and Port Charges 996711. Exports under the LUT: 0%. Rashid is not registered: no GST.
+
 ## 5. Milestone script and checks
 **M0 Kickoff.** Nazia is at an airport and has 25 minutes. If he asks for one order from start to end, she loves it, and H1, H5 and H9 come by themselves.
 
-**M1 Site.** Kashida Handicraft Exports, KHE, Uttar Pradesh, Lajpat Nagar 8, Moradabad 244001, GSTIN 09AARFK5583D1ZV. GST Settings: "Enable Overseas Transactions" on. Accounts **Debtors USD** and **Debtors EUR**: type Receivable, with their currency. "Exchange Gain / Loss Account" in the Company is there on a new site, the account for "unrealized" gain is not.
+**M1 Site.** Kashida Handicraft Exports, KHE, Uttar Pradesh, Lajpat Nagar 8, Moradabad 244001, GSTIN 09AARFK5583D1ZV. GST Settings: "Enable SEZ / Overseas Transactions" on. Accounts **Debtors USD** and **Debtors EUR**: type Receivable, with their currency. "Exchange Gain / Loss Account" in the Company is there on a new site, the account for "unrealized" gain is not.
 
 **M3 Customers.** Three abroad: GST category Overseas, their currency, their account in the customer's Accounting tab, before the first bill. After the first bill the currency can't change.
 **Curveball 1 (during M3), Nazia.** See section 6.
@@ -112,7 +114,7 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 
 ## 7. Week 1 (send one day at a time)
 **Tue 1 Dec**
-- **Nazia:** "Pinewick paid the advance for PW-2291: 7,200 dollars. Rate 88.60." The bank kept 1,180. In the bank 6,36,740. (An advance: no bill yet.)
+- **Nazia:** "Pinewick paid the advance for PW-2291: 7,200 dollars. Rate 88.60. The bank kept 1,180 rupees." In the bank 6,36,740. (An advance: no bill yet.)
 - **Kashif:** "Rashid brought 400 lanterns at 748, bill MR/94. No GST." 2,99,200.
 - **Irfan:** "260 cartons from Cartonika, CP/81, at 75 plus GST." 20,475.
 
@@ -120,7 +122,7 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 - **Rubina:** "Aarhus paid KHE/E/64: 9,450 euros at 102.90. The bank kept 1,460." Rate gain 12,285, in the bank 9,70,945. Then **CB2.**
 
 **Thu 3 Dec**
-- **Nazia:** "Bill for Portland, please. Rate 88.40. The ship leaves Friday. Port INNSA1, shipping bill 4417726." Bill KHE/E/67: USD 24,000 = 21,21,600. The advance goes in: USD 7,200. Left: **USD 16,800**. The advance came at 88.60, the bill is at 88.40: gain 1,440, booked by the site itself.
+- **Nazia:** "Bill for Portland, please. Freight and insurance on the bill: 1,896 dollars. Rate 88.40. The ship leaves Friday. Port INNSA1, shipping bill 4417726 of 3 December." Bill KHE/E/67: USD 24,000 = 21,21,600. The advance goes in: USD 7,200. Left: **USD 16,800**. The advance came at 88.60, the bill is at 88.40: gain 1,440, booked by the site itself.
 - **Irfan:** "218 cartons used." 16,140.
 
 **Fri 4 Dec**
@@ -168,9 +170,9 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Kashif:** "60 more lanterns from Rashid, MR/97, at 748." Good: 44,880. He asks nothing twice.
-- **T2 (Tue 8 Dec). Nazia:** "Kassel, order OW-77810: 250 planters at 9.20, 200 trays at 6.75, euros, rate 102.50. Shipping bill 4419031. 45 cartons." Good: KHE/E/68, EUR 3,650 = 3,74,125. Cartons 3,375. Shipping bill number checked twice (H8).
+- **T2 (Tue 8 Dec). Nazia:** "Kassel, order OW-77810: 250 planters at 9.20, 200 trays at 6.75, euros, rate 102.50. Shipping bill 4419031 of today, port INNSA1 again. 45 cartons." Good: KHE/E/68, EUR 3,650 = 3,74,125. Cartons 3,375. Shipping bill number checked twice (H8).
 - **T3 (Wed 9 Dec). Nazia:** "Portland sent a photo: 24 candle stands broken. We take it off." Good: a credit note in dollars, against the bill, at the bill's rate: USD 134.40 = 11,880.96. The pieces don't come back. So their cost, 6,432, must not stay in the store: out again, to Fairs and Samples or a loss account. (A credit note without stock is as good.)
-- **T4 (Thu 10 Dec). Rubina:** "Gurugramika paid. And the bank's page says 88.90 and 103.40 today. What are our open bills worth?" Good: Exchange Rate Revaluation: 26,977.80 more than in the books. He explains: on paper only. At year end the accountant wants it, today it is information. If he books it, he says so, and turns it back on the first day after.
+- **T4 (Thu 10 Dec). Rubina:** "Gurugramika paid KHE/D/19, 1,51,200, into the bank. And the bank's page says 88.90 and 103.40 today. What are our open bills worth?" Good: Exchange Rate Revaluation: 26,977.80 more than in the books. He explains: on paper only. At year end the accountant wants it, today it is information. If he books it, he says so, and turns it back on the first day after.
 - **T5 (Fri 11 Dec). Rubina:** "31,260 came from the government. What is it?" Good: he asks. Duty drawback for old shipments (H9). Own income account.
 - **T6 (Fri 11 Dec). Nazia:** "One line for each buyer: what do they owe, in their money?" Good: KHE/E/66 Osterfeld Wohnen GmbH: EUR 12,800; KHE/E/67 Pinewick & Daughters: USD 16,665.60; KHE/E/68 Osterfeld Wohnen GmbH: EUR 3,650. From the report, in party currency.
 

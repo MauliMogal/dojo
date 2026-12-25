@@ -25,7 +25,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 ## 3. Hidden facts (release only when asked)
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
-| H1 | A result takes a day. For the inhibitor two days: a sample must stand overnight | Time of the laboratory |
+| H1 | A result takes a day. Sometimes two, when a sample must stand overnight | Time of the laboratory |
 | H2 | About once a month the van leaves before the result. "It is always good." Until June: Dr Naik has not forgotten June | Vans before the result |
 | H3 | In June a bad batch went to three mills. It took four days to find all drums. One mill left | The last bad batch |
 | H4 | The batch number is on the drum, not on the bill | Batch number |
@@ -62,6 +62,8 @@ Basket answers:
 | CI-1226-01 | Inhibitor CI-12 | 2-Dec | 4-Dec | 10.9 | 8.6 | **No: under 12.0** |
 | KS-1226-02 | Softener KS-40 | 4-Dec | 5-Dec | 40.3 | 5.1 | Yes |
 | CI-1226-02 | Inhibitor CI-12 | 9-Dec | 10-Dec | 12.2 | 8.5 | Yes |
+
+**GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Fatty Base F-18 15180039; Amine Blend A-7, Additive P-2, Inhibitor CI-12, Customer Powder SC-9, Blended Powder SC-9B 38249900; Solvent S-3, Recovered Solvent 38140010; HDPE Drum 50 kg 39239090; Softener KS-40 38099190; Blending Charges 998898.
 
 ## 5. Milestone script and checks
 **M0 Kickoff.** Paresh talks about vans. Dr Naik says one sentence: "Ask him about June." If Mauli asks, H2 and H3 open.
@@ -133,9 +135,9 @@ Basket answers:
 - **Mitali:** "Olevarika, OL/7790: 900 kg F-18 at 151 plus GST." 1,60,362.
 
 **Thu 3 Dec**
-- **Paresh (6:00 in the morning):** "Two vans are gone. Ichalika: 500 kg inhibitor at 312. Bhavanika: 220 kg inhibitor at 318, 700 kg softener at 168. The store took 80 and 220 from the new batch, the old one was finished." Bills 1,84,080 and 2,21,321. Then **CB2.**
+- **Paresh (6:00 in the morning):** "Two vans are gone. Ichalika: 500 kg inhibitor at 312. Bhavanika: 220 kg inhibitor at 318, 700 kg softener at 168. Inhibitor: the store took 80 and 220 from the new batch, the old one was finished. Softener: all from KS-1226-01." Bills 1,84,080 and 2,21,321. Then **CB2.**
 - For the bill the 300 kg must first move from Waiting for Lab to Finished Goods. The move shows who skipped the laboratory.
-- If the gate is on: the site refuses the two bills. The goods are gone, so the bills must exist. Way out: Stock Settings, "Action If Quality Inspection Is Not Submitted" to Warn, for these two, then back to Stop. Written down, with Paresh's yes.
+- If the gate is on: the site refuses the two bills. The goods are gone, so the bills must exist. Way out: Stock Settings, "Allow to make Quality Inspection after Purchase / Delivery" on, for these two, then off again. (The box "Action if Quality Inspection is not submitted" doesn't help here: it is about an inspection that exists as a draft.) Written down, with Paresh's yes.
 - **Mitali:** "Udhnavika paid KSC/402, 3,96,480, into the bank."
 
 **Fri 4 Dec**
@@ -187,7 +189,7 @@ Basket answers:
 - **T1 (Mon 7 Dec). Bharatbhai:** "Ichalika's 80 kg are back, all drums closed." Good: return against bill 2, 80 kg, batch CI-1226-01, into **Blocked Batches**, not Finished Goods. Credit note 29,453.
 - **T2 (Tue 8 Dec). Bharatbhai:** "Bhavanika sent 206 of 220." Then **CB4.** Good: return of 206 kg into Blocked Batches, 77,299. 14 kg stay billed until the owners have talked. Blocked now: 476 kg, worth 81,211.43.
 - **T3 (Tue 8 Dec). Dr Naik:** "Where is every kilo of that batch? For my book." Good: made 490. Sold 300, back 286, used by the mill 14. Never left 190. Blocked 476. 476 + 14 = 490. The site shows all of it in one list by batch.
-- **T4 (Wed 9 Dec). Dr Naik:** "We can save it. 60 kg of it into a new batch of 500, with 210 S-3 and 24 P-2. Bharatbhai took 150 kg out, 60 went in, 90 go back tomorrow." Good: production order CI-1226-02 with the old batch as an extra material, 492 kg out, cost 90,816.73. The 90 kg go back to Blocked Batches.
+- **T4 (Wed 9 Dec). Dr Naik:** "We can save it. 60 kg of it into a new batch of 500, with 180 A-7 as on the card, 210 S-3 and 24 P-2. Bharatbhai took 150 kg out, 60 went in, 90 go back tomorrow." Good: production order CI-1226-02 with the old batch as an extra material, 492 kg out, cost 90,816.73. The 90 kg go back to Blocked Batches.
 - **T5 (Thu 10 Dec). Paresh:** "CI-1226-02 is good, she says 12.2. Send Ichalika their 80 kg." Good: he checks the inspection first, then the bill: 29,453.
 - **T6 (Fri 11 Dec). Paresh:** "What did this cost me? One number." Good: honest, with parts. Blocked stock 416 kg worth about 70,974.69, which can be used up slowly, 60 kg a batch. Two vans back. Extra work. And the cloth, which nobody knows yet. Against that: one day of waiting. Then he asks: "Is the gate on now?"
 

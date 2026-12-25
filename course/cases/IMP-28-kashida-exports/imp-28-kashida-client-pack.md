@@ -35,7 +35,7 @@ Four fairs a year, eleven good buyers, two containers a month. Rubina writes eac
 
 In their words:
 - Nazia: "I think in dollars, I pay in rupees, I sleep badly in both."
-- Irfan: "The order says 960. My cartons say what they say."
+- Irfan: "Everything is on my list. Everybody can read it."
 - Rubina: "At month end I hunt twelve rupees. Always."
 
 ## People you will meet
@@ -95,11 +95,11 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or a customs paper that shows a false price.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or an untrue document.
 
 ## Retrospective (M9)
 1. Your score, by area.
 2. Time to first value: site created to first submitted document, in hours of your work.
 3. Three things you did well. Three to do differently.
-4. Add 3 lines to your onboarding checklist: one about currencies, one about export papers, one about safe payments.
+4. Add 3 lines to your onboarding checklist: one about currencies, one about export papers, one about the bank.
 5. Teach back: explain to Nazia how there can be a gain that no buyer ever paid.

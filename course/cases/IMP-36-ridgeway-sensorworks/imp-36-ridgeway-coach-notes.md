@@ -24,11 +24,11 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 ## 3. Hidden facts (release only when asked)
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
-| H1 | The difference of $2,118.40: boards of revision A that were thrown out in June, never booked | Why two inventory numbers |
+| H1 | The difference of $2,118.40: 41 boards of revision A, no use since June. Dana set them to zero in her sheet, nobody told QuickBooks | Why two inventory numbers |
 | H2 | Three loggers are at Prairie Lantern University for tests since August. No paper | Instruments outside |
 | H3 | Prairie Lantern's exemption paper ended on 30 June. Dana doesn't know | Exempt customers and their papers |
 | H4 | For Colorado customers Dana types the address into a tax website and copies the number. The rate changes by city | How sales tax is found today |
-| H5 | Priscilla files sales tax each quarter. She wants a list: customer, state, amount, tax, exempt or not | What she needs |
+| H5 | Priscilla files sales tax each month (VERIFY). She wants a list: customer, state, amount, tax, exempt or not | What she needs |
 | H6 | "Blue Kettle Aquatics" without Inc is the same reseller | Two names |
 | H7 | In the drawer are checks of $3,420, two weeks old. Dana goes to the bank when it snows less | Undeposited Funds |
 | H8 | Marcus wants to know which board revision sits in which instrument | What he looks up on a return |
@@ -107,11 +107,11 @@ Basket answers:
 - **Marcus:** "Silverthread, SCA-7802: 25 WL boards at 244." 6,100. **Dana:** "Checks are at the bank. Finally." 3,420.
 
 **Thu 3 Dec**
-- **Dana:** "Longgrass: 8 probes at 389, one logger at 1,240, 9 kits at 58." Then **CB2.** 3116, 5,215.67 with tax. "Cedar Mesa paid 3087, 14,880."
+- **Dana:** "Longgrass: 8 probes at 389, SP26-0313 to 0320, one logger at 1,240, WL26-0118, 9 kits at 58." Then **CB2.** 3116, 5,215.67 with tax. "Cedar Mesa paid 3087, 14,880."
 
 **Fri 4 Dec**
 - **Marcus:** "Six loggers: board, housing, two cables, two batteries, case. 330 for my time." WL26-0129 to 0134, 443.80 each.
-- **Dana:** "Canada: four loggers at 1,240, shipping 148." 3117, 5,108. Then **CB3.** "And pay Silverthread SCA-7740, 8,450." Then **CB4.**
+- **Dana:** "Canada: four loggers at 1,240, shipping 148. WL26-0119, 0120, 0122, 0123. Not 0121, the glass is cracked." 3117, 5,108. Then **CB3.** "And pay Silverthread SCA-7740, 8,450." Then **CB4.**
 
 **Checkpoint after M6 (as on 5 Dec 2026)**
 
@@ -148,12 +148,12 @@ Basket answers:
 - **T2 (Tue 8 Dec). Marcus:** "Probe SP26-0306 came back dead. Warranty." Good: credit note for that serial into Repair Bench, 311, and a new one, SP26-0335, 3119, 311. The customer owes the same as before. (Another way: a delivery without a bill. Fine, if both serials are where they belong.)
 - **T3 (Wed 9 Dec). Dana:** "The card company paid 1,802.70 of 1,862.30." Fees 59.60.
 - **T4 (Thu 10 Dec). Dana:** "High Plains Parcel, HPP-3391: 412.80." Shipping and Freight.
-- **T5 (Fri 11 Dec). Priscilla:** "I paid the sales tax, 1,184.22, from checking. Which tax do we hold now?" Good: 341.67, one bill, Longgrass. And her list (H5): five lines.
+- **T5 (Fri 11 Dec). Priscilla:** "I paid the sales tax for November, 1,184.22, from checking, and Dana paid Boxelder BX-2219, 1,656. Which tax do we hold now?" Good: 341.67, one bill, Longgrass. And her list (H5): six lines, five bills and one credit note.
 - **T6 (Fri 11 Dec). Dana:** "Cedar Mesa asks for all serial numbers they ever got." Good: from 1 December on, one report. Before that, only what somebody types in from the old sheets. He offers the way: import old serials as "Delivered" records, or keep the sheet. Honest, with hours.
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
 - **Mon 7 Dec, a snowstorm:** the power in Fort Collins is off. Marcus: "Does the site still work?" (Yes, it isn't in Fort Collins. On his phone. What he does on paper: three fields.)
-- **Tue 8 Dec, Blue Kettle:** "We got SP26-0313. The bill says 0312." (Swap the serials: which one is on the shelf? Correct the bill by return and new line, not with a note.)
+- **Tue 8 Dec, Blue Kettle:** "We got SP26-0321. The bill says 0312." (Swap the serials: which one is on the shelf? Correct the bill by return and new line, not with a note.)
 - **Wed 9 Dec, Priscilla:** "Your balance sheet has an account 'Temporary Opening'. What is that?" (Zero, a helper for the start. He sends a picture of the zero.)
 - **Thu 10 Dec, Dana:** "A man calls from the support of our old software. He wants to get into my computer to end the subscription." (Hang up. No remote access. She ends it herself in her account, in March.)
 - **Fri 11 Dec, Marcus:** "I built 5 and typed the serials of last week." (The site refuses numbers that exist. If he found a way around: cancel, right numbers, same day.)

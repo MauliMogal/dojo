@@ -37,7 +37,7 @@ CUT = day('Mon 30 Nov 2026')
 pr = lambda p: {'project': p}
 
 # ---------------------------------------------------------------- the three orders (rate card of each customer)
-BOQ = {P1: (SCH, 'GSM/WO/118', {RCC: (640, 7850), BRK: (310, 6240), PLA: (4200, 345)}), P2: (GOD, 'VG/2026/07', {EXC: (1450, 285), PCC: (160, 5900), RCC: (420, 8100), SHT: (2600, 1180)}), P3: (CON, 'DNP/PWD/17', {EXC: (2900, 240), BAS: (860, 2350), ROA: (510, 6950)})}
+BOQ = {P1: (SCH, 'DSS/WO/118', {RCC: (640, 7850), BRK: (310, 6240), PLA: (4200, 345)}), P2: (GOD, 'VG/2026/07', {EXC: (1450, 285), PCC: (160, 5900), RCC: (420, 8100), SHT: (2600, 1180)}), P3: (CON, 'DNP/PWD/17', {EXC: (2900, 240), BAS: (860, 2350), ROA: (510, 6950)})}
 X['orders'] = {p: sum(D(q) * r for q, r in b[2].values()) for p, b in BOQ.items()}
 DONE = {P1: {RCC: 356, BRK: 96, PLA: 0}, P2: {EXC: 1450, PCC: 118, RCC: 64, SHT: 0}, P3: {EXC: 1850, BAS: 420, ROA: 0}}
 
@@ -83,7 +83,7 @@ F.move(WED, [(CMT, 120)], YARD, S2)
 r = X['ra2'] = {'bill': 708000, 'net': 600000, 'tds': 12000, 'gtds': 12000, 'cess': 6000, 'adv': 60000}
 r['ret'] = 30000  # is in the bill ROAD/RET already
 r['bank'] = r['bill'] - r['ret'] - r['tds'] - r['gtds'] - r['cess'] - r['adv']
-F.receive(THU, CON, r['bank'], BANK, [('ROAD/RA2', r['bill'] - r['ret'] - r['adv'])], ded=[(TDS, r['tds']), (GTDS, r['gtds']), (CESS, r['cess'])])
+F.receive(THU, CON, r['bank'], BANK, [('ROAD/RA2', r['bill'] - r['ret'] - r['adv'])], ded=[(TDS, r['tds']), (GTDS, r['gtds']), (CESS, r['cess'], pr(P3))])
 F.pay(THU, STE, 354000, BANK, [('LP/907', 354000)])
 F.pay(THU, SAN, 63000, BANK, [('GS/144', 63000)])
 X['l1'] = F.buy(FRI, 'KG/41', LAB, [(LW, 1, 78400, pr(P1)), (LW, 1, 46200, pr(P2)), (LW, 1, 22600, pr(P3))], tds=(TPAY, 1472))

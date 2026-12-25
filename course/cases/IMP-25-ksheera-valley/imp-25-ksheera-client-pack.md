@@ -64,7 +64,7 @@ Download these from the case page in the Dojo app, or from the course repo. Each
 
 They are not clean. Find the problems, write them in a cleaning log, and ask the client when you need an answer. Never change a number without asking whose number it is.
 
-**Reconcile against:** each day: litres in, litres used, litres left in the silo. And the total of the milk sheet, before you believe it.
+**Reconcile against:** each day: litres in, litres used, litres left in the silo. And the milk sheet against the bills of the centres.
 
 ## Milestones
 | # | Milestone | You are done when |
@@ -96,7 +96,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or a pouch sold after its last day.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or something sold that nobody should drink.
 
 ## Retrospective (M9)
 1. Your score, by area.

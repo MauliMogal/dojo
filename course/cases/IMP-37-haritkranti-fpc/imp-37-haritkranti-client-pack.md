@@ -20,7 +20,7 @@ You read this file. Don't open `imp-37-haritkranti-coach-notes.md`: it holds the
 - **The suppliers are the owners.** 412 of them. Many can't read a bill, all of them can count.
 - **The scale slip is the purchase.** Weight, moisture, rate. A mistake of one comma is a family's month.
 - **One person, two roles:** he sells soybean here and owes for urea in the shop next door.
-- **Farmers have no GST number.** For most crops that is simple. For one crop here it isn't.
+- **Farmers have no GST number.** Find out what that means, crop by crop.
 
 ## The handoff from sales
 - **Client:** Haritkranti Farmer Producer Company Limited, Ausa Road, Latur. Buys soybean, tur and cotton from its members, stores, sells to mills. Runs a shop for seed and fertiliser. Seven employees. GSTIN 27AAECH5571Q1ZW.
@@ -31,7 +31,7 @@ You read this file. Don't open `imp-37-haritkranti-coach-notes.md`: it holds the
 - **Promised date:** Tuesday 1 December 2026. The soybean season is running.
 
 ## Client brief
-From nine in the morning the tractors stand in a row. Kiran weighs, sticks the moisture meter in, shouts a number, writes a slip. The farmer gets the pink copy. A week later he comes for his money, and Shobhatai looks for the yellow copy. In October two farmers were paid twice and one not at all. He is her uncle.
+From nine in the morning the tractors stand in a row. Kiran weighs, sticks the moisture meter in, shouts a number, writes a slip. The farmer gets the pink copy. A week later he comes for his money, and Shobhatai looks for the yellow copy. In October two farmers were paid twice and one not at all.
 
 In their words:
 - Shobhatai: "When we pay late, they sell to the trader. He pays today, and cheats today."
@@ -88,7 +88,7 @@ Don't read these out like a form.
 - **The money:** when, how, and what is taken off before?
 - **The shop:** who may buy on credit, until when?
 - **Lots:** if the mill says no to a truck, whose soybean was it?
-- **Tax:** for which crop do you pay GST yourselves?
+- **Tax:** what did you file for October, crop by crop?
 - **The members:** how many of the 412 sell to you? How many are alive?
 
 ## Scoring (100 points)

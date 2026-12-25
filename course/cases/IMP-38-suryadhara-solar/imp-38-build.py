@@ -92,7 +92,7 @@ for p, v in F.by('project', CUT, END).items():
 ps = [['#Projects (Ritu\'s sheet)'], [], ['#No', 'Customer', 'Size kW', 'Value without GST', 'Stage', 'Paid so far', 'Subsidy Rs', 'Portal status']] + [
     ['R-118', H1, 5, 285000, 'Running since 30 Sep', 'all but 78000', 78000, 'Paid to customer 27 Nov'], ['R-121', H2, 3, 178000, 'Running since 20 Oct', 'all but 53400', 78000, 'Inspection open'], ['R-124', H3, 5, 292000, 'Material on 1 Dec', 88000, 78000, 'Applied'], ['R-126', H4, 3, 176000, 'Material on 4 Dec', 35200, 78000, 'Applied'],
     ['C-29', WAR, 60, 2640000, 'Running since July. Customer says 52 kW, not 60', 'all but 528000', '', ''], ['C-31', HOT, 50, 2250000, '40% billed. Material on 3 Dec', 'nothing', '', ''], ['C-33', SCH, 40, 1860000, 'Order signed 20 Nov', 558000, '', ''], ['R-124', 'Dr. S. Mathur', 5, 292000, 'same roof, old line', '', '', '']]
-cs = [['#Stages for business customers'], [], ['#Stage', 'Percent'], ['Order', 30], ['Structure on the roof', 10], ['Material on the roof', 54], ['Running, papers signed', 6], [], ['Homes: 20 to 30% before, the rest when it runs. The subsidy comes to the customer, not to us.']]
+cs = [['#Stages for business customers'], [], ['#Stage', 'Percent'], ['Order', 30], ['Drawing signed, structure ordered', 10], ['Material on the roof', 54], ['Running, papers signed', 6], [], ['Homes: 20 to 30% before, the rest when it runs.']]
 st = [['#Stock on 30 November 2026'], [], ['#Item', 'Quantity', 'Unit', 'Rate', 'Value']]
 for o in F.ops:
     if o['op'] == 'open_stock':

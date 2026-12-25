@@ -73,7 +73,7 @@ Profit so far: 40,41,250. Capital of Bhavin: -5,18,090.
 ## 5. Milestone script and checks
 **M0 Kickoff.** Bhavin talks for ten minutes without a stop. If Mauli says back in two lines what he heard, Bhavin goes quiet and gives H12. Good cutover plan: last Tally bill at 6 pm, count till 9, import till 11, check till midnight, and a way back: Tally stays ready on Tuesday morning.
 
-**M1 Site.** Dhanvarsha Agro Inputs, DAI, Gujarat, Plot 12, Gondal Road, Rajkot 360004, GSTIN 24AAQFD4417K1Z9. Fiscal years 2025-26 **and** 2026-27: the February bill needs the old year. Warehouses: Godown, Shop, Expired and Returns. Stock Settings: "Enable Serial and Batch No for Item" is off on a new site. GST Settings: e-Invoicing on, applicable from 1 Dec 2026, e-way bill threshold 50,000 (the limit inside Gujarat: VERIFY), treatment of exempt items "Do Not Generate".
+**M1 Site.** Dhanvarsha Agro Inputs, DAI, Gujarat, Plot 12, Gondal Road, Rajkot 360004, GSTIN 24AAQFD4417K1Z9. Fiscal years 2025-26 **and** 2026-27: the February bill needs the old year. Warehouses: Godown, Shop, Expired and Returns. Stock Settings: "Activate Serial / Batch No for Item" is off on a new site. GST Settings: e-Invoicing on, applicable from 1 Dec 2026, e-way bill threshold 50,000 (the limit inside Gujarat: VERIFY), treatment of exempt items "Do Not Generate".
 
 **M2 Users.** Raju: stock only, no price fields. Bhavin: sells, with a discount limit he sets for himself (nice touch: offer it as protection from himself).
 

@@ -89,17 +89,17 @@ Don't read these out like a form.
 - **The batch number:** who gives it, where is it written, is it on the bill?
 - **Loss:** a card says 1,000 kg. How much comes out?
 - **The solvent that comes back:** used again, sold, thrown away?
-- **Other people's material:** what is in your store that is not yours?
+- **The store:** walk with me from door to door. Whose is each drum?
 - **Rework:** can a bad batch be saved?
 
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or a batch that failed the laboratory sold again.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or bad goods sold with open eyes.
 
 ## Retrospective (M9)
 1. Your score, by area.
 2. Time to first value: site created to first submitted document, in hours of your work.
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about quality checks, one about finding a batch, one about material that belongs to others.
-5. Teach back: explain to Paresh, in one minute, what a van that leaves too early costs.
+5. Teach back: explain to Paresh, in one minute, what this week cost him.

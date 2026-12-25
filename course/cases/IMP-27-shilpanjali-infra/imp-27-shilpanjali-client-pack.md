@@ -95,7 +95,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or work billed twice.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, or a bill for work that nobody did.
 
 ## Retrospective (M9)
 1. Your score, by area.

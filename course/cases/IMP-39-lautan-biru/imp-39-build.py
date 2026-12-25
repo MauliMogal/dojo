@@ -104,7 +104,7 @@ assert not sum(D(v) for _, v in tl)
 X['tb_total'] = sum(D(v) for _, v in tl if v > 0)
 tal = [['#Trial balance from the accountant, 1 January to 30 November 2026 (RM)'], [], ['#Account', 'Debit', 'Credit']] + [[a, v if v > 0 else '', -v if v < 0 else ''] for a, v in tl] + [['#Total', X['tb_total'], X['tb_total']]]
 nm = [['#Name', 'Kind', 'Town', 'Country', 'Tax number (TIN)', 'Currency']] + [[n, 'Customer' if q['kind'] == 'C' else 'Supplier', q['city'], q.get('country', 'Malaysia'), q.get('tax_id', ''), q.get('cur', 'MYR')] for n, q in P.items()] + [['MERRY LION S/FOOD', 'Customer', 'S\'pore', 'Singapore', '', 'SGD']]
-tp = [['#Temperature log, Cold Store 2 (degrees C)'], [], ['#Date', 'Time', 'Reading'], ['6-Dec', '20:00', '-19'], ['7-Dec', '00:00', '-12'], ['7-Dec', '04:00', '-5'], ['7-Dec', '07:30', '-6'], ['7-Dec', '10:00', '-15']]
+tp = [['#Temperature log, Cold Store 2 (degrees C)'], [], ['#Date', 'Time', 'Reading'], ['6-Dec', '20:00', '-19'], ['7-Dec', '00:00', '-12'], ['7-Dec', '04:00', '-5'], ['7-Dec', '07:30', '-6'], ['7-Dec', '10:00', '-15'], ['7-Dec', '12:00', '-19']]
 sheet(os.path.join(OUT, 'Stock and invoices 30 November.xlsx'), {'Stok': st, 'Invoices': iv, 'Trial balance': tal, 'Names': nm})
 sheet(os.path.join(OUT, 'Temperature log.xlsx'), {'Cold Store 2': tp})
 for nm_, r in (('stock', st), ('invoices', iv), ('trial-balance', tal), ('names', nm)):

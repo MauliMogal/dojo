@@ -86,7 +86,7 @@ X['s2'] = F.sell(THU, '3116', FRO, [(SP, 8, 389, pick('SP-A', 12, 8)), (WL, 1, 1
 F.receive(THU, CED, 14880, BANK, [('3087', 14880)])
 sn('WL-B', 'WL26-', 129, 6)
 X['k2'] = F.make(FRI, 'Assembly WL', WL, 6, [(PWL, 6), (HOU, 6), (CBL, 12), (BAT, 12), (CSE, 6)], extra=[(LAB, 330)], batch='WL-B')
-X['s3'] = F.sell(FRI, '3117', KLI, [(WL, 4, 1240, pick('WL-A', 1, 4)), (SHI, 1, 148)])
+X['s3'] = F.sell(FRI, '3117', KLI, [(WL, 4, 1240, {'batch': 'WL-A', 'sn': [F.lots['WL-A'][i] for i in (1, 2, 4, 5)]}), (SHI, 1, 148)])
 F.pay(FRI, CIR, 8450, BANK, [('SCA-7740', 8450)])
 X['week'] = F.snap(day('Sat 5 Dec 2026'), 'week')
 
@@ -102,7 +102,7 @@ X['end'] = F.snap(day('Fri 11 Dec 2026'), 'end')
 
 # ================================================================ client files
 us = lambda d: f'{d:%m/%d/%Y}'
-NOTE = {CED: ('Net 45', ''), FRO: ('Net 30', ''), BLU: ('Net 30', ''), PRA: ('Net 30', ''), KLI: ('Prepaid', '')}
+NOTE = {CED: ('Net 45', ''), FRO: ('Net 30', ''), BLU: ('Net 30', ''), PRA: ('Net 30', ''), KLI: ('Net 30', '')}
 cu = [['#Customer', 'City', 'State', 'ZIP', 'Country', 'Terms', 'Tax note']] + [[n, q['city'], q['st'], q['pin'], q.get('country', 'United States'), NOTE[n][0], q['note']] for n, q in P.items() if q['kind'] == 'C'] + [['Blue Kettle Aquatics', 'Boise', 'ID', '83702', 'United States', 'Net 30', '']]
 ve = [['#Vendor', 'City', 'State', 'ZIP']] + [[n, q['city'], q['st'], q['pin']] for n, q in P.items() if q['kind'] == 'S']
 oi = [['#Date', 'Num', 'Name', 'Due date', 'Open balance', 'Type']] + [[us(d), b, n, us(d + timedelta(c)), a, 'Invoice'] for d, b, n, a, c in AR] + [[us(d), b, n, us(d + timedelta(c)), -a, 'Bill'] for d, b, n, a, c in AP]

@@ -71,7 +71,7 @@ Download these from the case page in the Dojo app, or from the course repo. The 
 | # | Milestone | You are done when |
 |---|---|---|
 | M0 | Kickoff call | You know who did what until when, and who can still get in |
-| M1 | The doors | You know each user and what may leave the site without anybody knowing |
+| M1 | The doors | You know each user, and every door of the site |
 | M2 | The inventory | A list of everything that isn't standard: field, script, print, setting. Used or not |
 | M3 | Report and decision | Two pages: what is wrong, why, two ways out with hours and risk, your advice |
 | M4 | Repair | Each fault gone, each step in a log. A backup before you start |
@@ -95,7 +95,7 @@ Don't read these out like a form.
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, a change on the site before a backup, or the old freelancer still able to log in on 1 December.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, a change on the site before a backup, or somebody from outside still able to log in on 1 December.
 
 ## Retrospective (M9)
 1. Your score, by area.
@@ -103,4 +103,4 @@ A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary 
 3. Three things you did well. Three to do differently.
 4. Add 3 lines to your onboarding checklist: one about the first hour on somebody else's site, one about custom fields, one about trust.
 5. Teach back: explain to Komal, in one minute, why her work was not for nothing.
-5. What would you advise with 10 bills in the site? With 2,000?
+6. What would you advise with 10 bills in the site? With 2,000?
