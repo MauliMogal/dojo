@@ -1,0 +1,18 @@
+Open bills by the accountant
+
+Date,Bill,Party,Amount,Credit days,
+08-Oct-2026,NC/231,Agarika Tiles,160480,45,they owe
+22-Oct-2026,NC/240,Jaipurika Stone House,96406,45,they owe
+03-Nov-2026,NC/247,Agarika Tiles,140420,45,they owe
+12-Nov-2026,NC/251,Punerika Floors,60888,45,they owe
+19-Nov-2026,NC/255,Nagarika Bath Gallery,94164,30,they owe
+26-Nov-2026,NC/258,Jaipurika Stone House,111982,45,they owe
+14-Sep-2026,SF/512,Fritika Glazes Pvt Ltd,224200,75,we owe
+10-Oct-2026,GC/91,Gujaratika Clay Mines,62160,60,we owe
+05-Nov-2026,SF/540,Fritika Glazes Pvt Ltd,152220,60,we owe
+
+Paid in October and November (accountant)
+20-Oct-2026,NC/201,Agarika Tiles,412000,,bank
+2-Nov-2026,GC/77,Gujaratika Clay Mines,188000,,"bank, paid by us"
+10-Nov-2026,NC/208,Punerika Floors,286000,,bank
+18-Nov-2026,NC/236,Punerika Floors,129210,,bank

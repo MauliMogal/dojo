@@ -1,0 +1,100 @@
+--- Trial Balance ---
+"Trial balance from the site, 30 November 2026"
+
+Account,Debit,Credit
+Cost of Goods Sold,11345920.0,
+Creditors,,626580.0
+Debtors,1205736.0,
+Gas Bill,2408000.0,
+Gas Company Deposit,640000.0,
+Input Tax CGST,13090.0,
+Input Tax SGST,13090.0,
+Kiln and Presses,14850000.0,
+Machhuka Bank CC,,3474790.0
+Output Tax CGST,,22950.0
+Output Tax IGST,,45846.0
+Output Tax SGST,,22950.0
+Sales,,671200.0
+Stock In Hand,7725540.0,
+Suspense Hemal,188000.0,
+Temporary Opening,,27175060.0
+Term Loan,,6350000.0
+
+--- Stock ---
+Item,Quantity,Value of one,Value
+Ball Clay,102.0,1461.76,149100.0
+Feldspar,38.0,1900.0,72200.0
+Floor Tile 600x600 Ivory,490.0,14736.0,7220640.0
+Floor Tile 600x600 Slate,80.0,262.0,20960.0
+FT 600 SLATE,220.0,262.0,57640.0
+Glaze Frit,1548.0,85.97,133080.0
+Parking Tile 400x400 Grey,280.0,132.0,36960.0
+Tile Carton,5200.0,9.0,46800.0
+Wall Tile 300x450 White,-80.0,148.0,-11840.0
+
+--- Bills ---
+Name on the site,Paper bill,Date,Customer,Net,GST,Total,Open
+NC/201,,2026-09-30,Agarika Tiles,412000.0,0.0,412000.0,412000.0
+NC/208,,2026-09-30,Punerika Floors,286000.0,0.0,286000.0,286000.0
+NC/208-A,,2026-09-30,Punerika Floor,286000.0,0.0,286000.0,286000.0
+SINV-26-00001,NC/231,2026-10-08,Agarika Tiles,136000.0,24480.0,160480.0,160480.0
+SINV-26-00002,NC/236,2026-10-15,Punerika Floors,109500.0,19710.0,129210.0,0.0
+SINV-26-00003,NC/240,2026-10-22,Jaipurika Stone House,81700.0,0.0,81700.0,81700.0
+SINV-26-00004,NC/247,2026-11-03,Agarika Tiles,119000.0,21420.0,140420.0,140420.0
+SINV-26-00005,NC/251,2026-11-12,Punerika Floors,51600.0,9288.0,60888.0,60888.0
+SINV-26-00006,NC/255,2026-11-19,Nagarika Bath Gallery,79800.0,0.0,79800.0,79800.0
+SINV-26-00007,NC/258,2026-11-26,Jaipurika Stone House,93600.0,16848.0,110448.0,110448.0
+
+--- Payments and journals ---
+Name,Date,Type,Party or account,Amount,Not matched
+ACC-PAY-2026-00001,2026-10-20,Receive,Agarika Tiles,412000.0,412000.0
+ACC-PAY-2026-00002,2026-11-18,Receive,Punerika Floors,129210.0,0.0
+ACC-JV-2026-00001,2026-09-30,Opening Entry,Machhuka Bank CC - NIR / Kiln and Presses - NIR / Gas Company Deposit - NIR / Term Loan - NIR / Temporary Opening - NIR,15490000.0,
+ACC-JV-2026-00003,2026-10-31,Journal Entry,Gas Bill - NIR / Machhuka Bank CC - NIR,1240000.0,
+ACC-JV-2026-00002,2026-11-02,Journal Entry,Suspense Hemal - NIR / Machhuka Bank CC - NIR,188000.0,
+ACC-JV-2026-00004,2026-11-30,Journal Entry,Gas Bill - NIR / Machhuka Bank CC - NIR,1168000.0,
+
+--- Custom fields ---
+Form,Field,Label,Type,Must fill,Made by,Made on
+Customer,custom_area,Area,Data,,hemal@freelance.example,2026-10-01 18:20
+Customer,custom_area_2,Area 2,Data,,hemal@freelance.example,2026-10-01 18:20
+Item,custom_aaa,aaa,Data,,hemal@freelance.example,2026-10-01 18:20
+Item,custom_shade,Shade,Data,,hemal@freelance.example,2026-10-01 18:20
+Item,custom_pcs_per_box,Pcs per Box,Int,,hemal@freelance.example,2026-10-01 18:20
+Item,custom_sqm_per_box,Sqm per Box,Float,,hemal@freelance.example,2026-10-01 18:20
+Payment Entry,custom_hemal_remark,Remark H,Small Text,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_x,x,Data,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_bill_no,Paper Bill No,Data,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_old_ref,Old Ref,Data,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_truck_no,Truck No,Data,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_sqm_total,Sqm Total,Float,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_test_field,Test Field,Check,,hemal@freelance.example,2026-10-01 18:20
+Sales Invoice,custom_truck_no_2,Truck No 2,Data,yes,hemal@freelance.example,2026-11-19 23:41
+
+--- Scripts and more ---
+What,Name,Works on,On,Text,Made by,Made on
+Client Script,SI Script,Sales Invoice,1,"frappe.ui.form.on('Sales Invoice Item', {
+    rate(frm, cdt, cdn) {
+        const r = locals[cdt][cdn];
+        const x = Math.floor(r.rate / 10) * 10;
+        if (r.rate !== x) frappe.model.set_value(cdt, cdn, 'rate', x);
+    }
+});",hemal@freelance.example,2026-11-19 23:52
+Notification,Integration Request,Integration Request,0,mail to ,Administrator,2026-12-25 07:06
+Notification,Error Log,Error Log,0,mail to ,Administrator,2026-12-25 07:06
+Notification,Bill Copy,Sales Invoice,1,mail to hemal.private@mailbox.example,hemal@freelance.example,2026-10-06 21:15
+Print Format,NC Bill,Sales Invoice,1,<h2>Nirmiti Ceramics</h2><p>Bill {{ doc.custom_bill_no }} &nbsp; Truck {{ doc.custom_truck_no }}</p><p>{{ doc.customer }}</p><table>{% for r in doc.items %}<tr><td>{{ r.item_name }}</td><td>{{ r.qty }} boxes</td><td>{{ r.rate }}</td></tr>{% endfor %}</table><p>{{ doc.custom_sqm_total }} sqm</p><h3>{{ doc.grand_total }}</h3>
+Stock Settings,Allow Negative Stock,,1,
+Company,Nirmiti Test,,,"a second company, empty"
+
+--- Users ---
+User,Name,On,System Manager,Last login
+mauli@example.com,Mauli,1,yes,never
+bharat@nirmiti.example,Bharat Detroja,1,yes,2026-10-05 20:14:00
+komal@nirmiti.example,Komal Vaghela,1,yes,2026-11-30 18:02:00
+jignesh@nirmiti.example,Jignesh Bhalodia,1,yes,2026-10-21 09:30:00
+paras@nirmiti.example,Paras Accountant,1,yes,never
+store@nirmiti.example,Store,1,yes,2026-11-12 08:55:00
+hemal@freelance.example,Hemal,1,yes,2026-11-19 23:38:00
+test1@freelance.example,Test One,1,yes,2026-10-14 01:12:00
+

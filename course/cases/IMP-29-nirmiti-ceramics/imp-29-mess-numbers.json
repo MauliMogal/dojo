@@ -1,0 +1,89 @@
+{
+ "tb": {
+  "Cost of Goods Sold": "11345920.0",
+  "Creditors": "-626580.0",
+  "Debtors": "1205736.0",
+  "Gas Bill": "2408000.0",
+  "Gas Company Deposit": "640000.0",
+  "Input Tax CGST": "13090.0",
+  "Input Tax SGST": "13090.0",
+  "Kiln and Presses": "14850000.0",
+  "Machhuka Bank CC": "-3474790.0",
+  "Output Tax CGST": "-22950.0",
+  "Output Tax IGST": "-45846.0",
+  "Output Tax SGST": "-22950.0",
+  "Sales": "-671200.0",
+  "Stock In Hand": "7725540.0",
+  "Suspense Hemal": "188000.0",
+  "Temporary Opening": "-27175060.0",
+  "Term Loan": "-6350000.0"
+ },
+ "total": "38389376.0",
+ "ar": {
+  "Agarika Tiles": "300900.0",
+  "Jaipurika Stone House": "192148.0",
+  "Nagarika Bath Gallery": "79800.0",
+  "Punerika Floor": "286000.0",
+  "Punerika Floors": "346888.0"
+ },
+ "ap": {
+  "Fritika Glazes Pvt Ltd": "-376420.0",
+  "Gujaratika Clay Mines": "-250160.0"
+ },
+ "stock": [
+  [
+   "Ball Clay",
+   102.0,
+   1461.764705882,
+   149100.0
+  ],
+  [
+   "Feldspar",
+   38.0,
+   1900.0,
+   72200.0
+  ],
+  [
+   "Floor Tile 600x600 Ivory",
+   490.0,
+   14736.0,
+   7220640.0
+  ],
+  [
+   "Floor Tile 600x600 Slate",
+   80.0,
+   262.0,
+   20960.0
+  ],
+  [
+   "FT 600 SLATE",
+   220.0,
+   262.0,
+   57640.0
+  ],
+  [
+   "Glaze Frit",
+   1548.0,
+   85.968992248,
+   133080.0
+  ],
+  [
+   "Parking Tile 400x400 Grey",
+   280.0,
+   132.0,
+   36960.0
+  ],
+  [
+   "Tile Carton",
+   5200.0,
+   9.0,
+   46800.0
+  ],
+  [
+   "Wall Tile 300x450 White",
+   -80.0,
+   148.0,
+   -11840.0
+  ]
+ ]
+}

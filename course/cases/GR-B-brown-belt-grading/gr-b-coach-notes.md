@@ -144,12 +144,12 @@ The week: 60 desks and 12 lockers sold, 1,96,800 net, goods cost 1,17,212.14. Le
 - Total **75,06,096**. Receivable: Ratnika Vidyamandir 1,73,460; Panchgangika Sports Club 1,56,704; Shiroli Scrap Merchants 15,836. Payable: Tubika Steels 51,684; Patrika Sheet Metals 48,144; Hardwarika Stores 26,432; Rangika Powder Coaters 14,278.
 - T1: return against the bill, 6 desks into **Rejected**. T5: back to Finished Goods, wire 165 to repair, new bill. A clean other way: no credit note, the desks go back as a repair without a bill. Then both bills of T1 and T5 are missing, and the final dues are the same. Accept it.
 - T3: 35 kg at 71 = 2,485 written off with a reason. He also asks why: scrap not weighed, or cuts too long?
-- T4: the money of the two bad frames is in the 38 good ones: 916.51 instead of about 880. When Rangika brings them back good, they come in at 0 or he splits the cost. Rejects cost money, and that is where one sees it.
+- T4: the money of the two bad frames is in the 38 good ones: 916.51 instead of about 871. When Rangika brings them back good, they come in at 0 or he splits the cost. Rejects cost money, and that is where one sees it.
 - **Message 5, the coater's bill:** ask her what was agreed (H7). Then: pay 40, and write down the 2 that he owes.
 - A few rupees of difference in costs: fine, if he made other lots. A desk must come out between 1,500 and 1,530.
 
 **What a desk costs (T6), five lines:**
-1. Frame, welded: about 780. 2. Coating with rejects: about 135. 3. Top and screws: 578. 4. Putting together: 40. 5. **Together about 1,514.17.** Then the shed: salaries, rent, office, 9,83,500 in eight months. That is Dinkar's extra. Nobody is wrong: Raghu forgot coating and work, Dinkar added the house. At 2,450 a desk brings about 935 for the house and for her.
+1. Frame, welded: about 760. 2. Coating with rejects: about 135. 3. Top and screws: 578. 4. Putting together: 40. 5. **Together about 1,514.17.** Then the shed: salaries, rent, office, 9,83,500 in eight months. That is Dinkar's extra. Nobody is wrong: Raghu forgot coating and work, Dinkar added the house. At 2,450 a desk brings about 935 for the house and for her.
 
 ## 6. Scoring
 | Area | Points | How to score |
