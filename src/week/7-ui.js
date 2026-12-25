@@ -34,7 +34,7 @@ function safeHtml(){const s=X.safe;if(!s||!s.boss&&!s.points.length)return'';if(
   return `<div class="note amber">${icon('triangle-alert')}<div>${s.boss?`<p><b>${esc(w('safeT'))}</b></p><ul class="miss">${s.points.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:`<p>${esc(w('safeTell',{coach:coach()}))}</p>`}</div></div>`}
 function dayCard(d,n){const L=RUN.filter(t=>t.day==d&&S.skip[t.uid]!='dep'),a=L.filter(t=>done(t)&&alone(t)).length;return `<div class="card"><h3>${esc(w('dayDone',{day:dayName(d)}))}</h3><p>${esc(w('dayAlone',{a,n:L.length}))}</p><p class="mut">${esc(w('stop'))}</p></div>`}
 function endCard(){const r=result(),B=S.bill,li=l=>`<ul class="jl">${l.map(j=>`<li>${esc(w('j_'+j))}</li>`).join('')}</ul>`;
-  return `<div class="card end"><h3>${esc(w('end1'))}</h3>${r.more.length?(r.ready.length?`<p>${esc(w('endReady'))}</p>${li(r.ready).replace('jl','jl ok')}`:'')+`<p>${esc(w('endMore'))}</p>${li(r.more).replace('jl','jl re')}`:`<p>${esc(w('endAll'))}</p>`}${B.length>1&&B[B.length-1]<B[0]?`<p>${esc(w('faster',{a:num(B[0],1),b:num(B[B.length-1],1)}))}</p>`:''}</div>`}
+  return `<div class="card end"><h3>${esc(w('end1'))}</h3>${r.more.length?(r.ready.length?`<p>${esc(w('endReady'))}</p>${li(r.ready).replace('jl','jl ok')}`:'')+`<p>${esc(w(r.ready.length?'endMore':'endNone'))}</p>${li(r.more).replace('jl','jl re')}`:`<p>${esc(w('endAll'))}</p>`}${B.length>1&&B[B.length-1]<B[0]?`<p>${esc(w('faster',{a:num(B[0],1),b:num(B[B.length-1],1)}))}</p>`:''}</div>`}
 
 // the lower part: what I see now, and what you can do
 function dockHtml(){const t=T();

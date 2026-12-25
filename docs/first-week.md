@@ -16,7 +16,7 @@ Open Dojo, press **First week**, then **Try it**. It is the same page with a mad
 
 **1. Add a customer in Dojo.** Paste your kickoff notes, without names. Claude picks the jobs and writes the messages so that they sound like this business. You can also choose everything by hand: goods or services, with or without delivery notes, which jobs never happen there, and the language.
 
-**2. Make a practice copy of their site.** On Frappe Cloud: a new empty site, then **Restore Backup on another Site**. Do it after their items, customers and prices are in. Never use the live site: practice bills would be in their books.
+**2. Make a practice copy of their site.** On Frappe Cloud: a new empty site. Then, on their site, take a backup and use **Restore Backup on another Site**. Do it after their items, customers and prices are in. Never use the live site: practice bills would be in their books.
 
 **3. Cut the copy off.** A copy still has the settings of the real site. A practice bill could go to a real customer by email, or become a real e-invoice. On the copy, untick:
 
@@ -33,6 +33,8 @@ The page looks at these three when you open it with a System Manager login, and 
 **6. Invite the champion.** Each person uses the login of their real job. It takes about two hours, in small steps, and it can stop at any point.
 
 **7. Read the result.** The champion presses **Copy the result** and sends it to you. Paste it in Dojo. You get what they can do alone, what to change in the setup, and where they got stuck. Sensei can plan the last call from it.
+
+**8. Drop the copy on go-live day.** Otherwise somebody types a real bill into it by mistake. On Frappe Cloud: the copy, **Actions**, **Drop site**.
 
 ## What happens in the week
 

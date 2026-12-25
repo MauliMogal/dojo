@@ -21,23 +21,30 @@ async function readSite(){
   const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};
   X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',can:boot&&boot.user?boot.user.can_create:null};
   const before=PLAN.start?[['creation','<=',PLAN.start]]:[],lt=async(dt,f,flt)=>{let r=await soft(api.list(dt,f,[...flt,...before]),null);if(r&&!r.length&&before.length)r=await soft(api.list(dt,f,flt),null);return r};
-  const [co,items,cust,supp,wh,acc]=await Promise.all([api.list('Company',['name','abbr','default_currency','country','gstin']).catch(()=>api.list('Company',['name','abbr','default_currency','country'])),
-    lt('Item',['name','item_name','stock_uom','is_stock_item','has_batch_no','has_serial_no','creation'],[['disabled','=',0],['has_variants','=',0],['is_sales_item','=',1],['is_fixed_asset','=',0],['name','!=','Opening Invoice Item']]),
-    lt('Customer',['name','customer_name','customer_type','gstin','is_internal_customer'],[['disabled','=',0]]).then(r=>r||lt('Customer',['name','customer_name','customer_type'],[['disabled','=',0]])),
-    lt('Supplier',['name','supplier_name','gstin'],[['disabled','=',0]]).then(r=>r||lt('Supplier',['name','supplier_name'],[['disabled','=',0]])),
+  X.sell=def.selling_price_list||'Standard Selling';X.buy=def.buying_price_list||'Standard Buying';
+  const IF=['name','item_name','stock_uom','is_stock_item','has_batch_no','has_serial_no','creation'],IW=[['disabled','=',0],['has_variants','=',0],['is_sales_item','=',1],['is_fixed_asset','=',0],['name','!=','Opening Invoice Item']],PW=[['disabled','=',0],['is_frozen','=',0]];
+  const [co,first,cust,supp,wh,acc,bin,price]=await Promise.all([api.list('Company',['name','abbr','default_currency','country','gstin']).catch(()=>api.list('Company',['name','abbr','default_currency','country'])),
+    lt('Item',IF,IW),
+    lt('Customer',['name','customer_name','customer_type','gstin','is_internal_customer'],PW).then(r=>r||lt('Customer',['name','customer_name','customer_type'],PW)),
+    lt('Supplier',['name','supplier_name','gstin'],PW).then(r=>r||lt('Supplier',['name','supplier_name'],PW)),
     soft(api.list('Warehouse',['name','warehouse_name','warehouse_type','company'],[['is_group','=',0],['disabled','=',0]]),[]),
-    soft(api.list('Account',['name','account_name','account_type','root_type','company'],[['is_group','=',0],['disabled','=',0]],{n:900}),[])]);
+    soft(api.list('Account',['name','account_name','account_type','root_type','company'],[['is_group','=',0],['disabled','=',0]],{n:900}),[]),
+    soft(api.list('Bin',['item_code','warehouse','actual_qty'],[['actual_qty','>',0]],{n:900}),[]),soft(api.list('Item Price',['item_code'],[['price_list','=',X.sell],['price_list_rate','>',0]],{n:400}),[])]);
+  // a site can have thousands of items: start with those that have a price and stock. Not every login may read the price list, so stock alone counts too
+  const has=new Set(bin.map(b=>b.item_code)),pr=[...new Set(price.map(p=>p.item_code))],best=(pr.length?[...pr.filter(n=>has.has(n)),...pr.filter(n=>!has.has(n))]:[...has]).slice(0,48),more=best.length&&(first||[]).length>=200?await lt('Item',IF,[...IW,['name','in',best]])||[]:[],
+    rank=i=>{const k=best.indexOf(i.name);return k<0?99:k},items=[...more,...(first||[]).filter(i=>!more.some(m=>m.name==i.name))].sort((a,b)=>rank(a)-rank(b));
   const c=co.find(x=>x.name==def.company)||co[0];if(!c)throw new Error('no company');
   Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',gstin:c.gstin||'',date:(boot&&boot.sysdefaults&&boot.sysdefaults.date_format)||'dd-mm-yyyy'});
-  X.sell=def.selling_price_list||'Standard Selling';X.buy=def.buying_price_list||'Standard Buying';
   // accounts and places
   const A=acc.filter(a=>a.company==c.name);X.root=Object.fromEntries(A.map(a=>[a.name,a.root_type]));X.cash=A.filter(a=>a.account_type=='Cash');X.bank=A.filter(a=>a.account_type=='Bank');
   X.exp=A.find(a=>a.root_type=='Expense'&&/electric|power/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/utilit/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/office|admin|misc/i.test(a.account_name));
   const W=wh.filter(x=>x.company==c.name&&!/transit|progress|finished|reject|scrap|expiry/i.test(x.name)&&!/transit/i.test(x.warehouse_type||''));
-  const bin=await soft(api.list('Bin',['item_code','warehouse','actual_qty'],[['actual_qty','>',0]],{n:900}),[]);X.bin=bin;
+  X.bin=bin;
   const count=x=>bin.filter(b=>b.warehouse==x.name).length;W.sort((a,b)=>count(b)-count(a)||/shop|counter/i.test(a.name)-/shop|counter/i.test(b.name));
   // parties
-  const home=X.gstin.slice(0,2),party=(p,n)=>({id:p.name,name:p[n]||p.name,gstin:p.gstin||'',st:(p.gstin||'').slice(0,2),one:p.customer_type=='Individual'}),C=(cust||[]).filter(p=>!p.is_internal_customer).map(p=>party(p,'customer_name')),cashy=p=>/walk.?in|cash|counter|retail/i.test(p.name);
+  const home=X.gstin.slice(0,2),CF=['name','customer_name','customer_type','gstin','is_internal_customer'];let all=cust||[];
+  if(all.length>=200){const q=(n,...f)=>soft(api.list('Customer',home?CF:CF.filter(x=>x!='gstin'),[...PW,...f],{n}),[]),m=(await Promise.all([...(home?[q(4,['gstin','like',home+'%']),q(4,['gstin','is','set'],['gstin','not like',home+'%'])]:[]),...['walk%','cash%','counter%'].map(t=>q(2,['customer_name','like',t]))])).flat();all=[...m,...all].filter((p,i,L)=>L.findIndex(z=>z.name==p.name)==i)} // many customers: look for one with a GST number, one in another state and the walk-in one
+  const party=(p,n)=>({id:p.name,name:p[n]||p.name,gstin:p.gstin||'',st:(p.gstin||'').slice(0,2),one:p.customer_type=='Individual'}),C=all.filter(p=>!p.is_internal_customer).map(p=>party(p,'customer_name')),cashy=p=>/walk.?in|cash|counter|retail/i.test(p.name);
   X.cust=C;X.supps=(supp||[]).map(p=>party(p,'supplier_name'));
   const near_=p=>!home||!p.st||p.st==home,reg=C.filter(p=>!cashy(p)&&near_(p));
   X.cz=C.find(cashy)||reg.find(p=>p.one)||null;X.cx=reg.find(p=>p.gstin&&p!=X.cz)||reg.find(p=>p!=X.cz)||C.find(p=>p!=X.cz)||null;X.cz=X.cz||reg.find(p=>p!=X.cx)||C.find(p=>p!=X.cx)||X.cx;
@@ -45,9 +52,9 @@ async function readSite(){
   X.s1=X.supps.find(p=>near_(p)&&p.gstin)||X.supps[0]||null;
   X.new={name:NEW.find(n=>!C.some(p=>p.name.toLowerCase()==n.toLowerCase()))||NEW[0],mobile:'90000 00001'};X.new.id=X.new.name;
   // items: goods with a price first, one of them with a bigger pack if there is one
-  const plain=(items||[]).filter(i=>!i.has_serial_no&&!i.has_batch_no),pool=(plain.length>1?plain:(items||[])),goods=pool.filter(i=>i.is_stock_item);X.goods=PLAN.kind!='service'&&goods.length>1;
+  const plain=items.filter(i=>!i.has_serial_no&&!i.has_batch_no),pool=plain.length>1?plain:items,goods=pool.filter(i=>i.is_stock_item);X.goods=PLAN.kind!='service'&&goods.length>1;
   const svc=pool.filter(i=>!i.is_stock_item);let ready=[]; // a service business gets its services. Goods come in only when there are fewer than two
-  for(const L of X.goods?[goods]:[svc,svc.concat(goods)]){ready=[];const c=L.slice(0,14);for(let k=0;k<c.length&&ready.length<8;k+=4)(await Promise.all(c.slice(k,k+4).map(i=>soft(item(i),null)))).forEach(i=>{if(i&&i.price)ready.push(i)});if(ready.length>1)break}
+  for(const L of X.goods?[goods]:[svc,svc.concat(goods)]){ready=[];const c=L.slice(0,48);for(let k=0;k<c.length&&ready.length<(k<12?8:3);k+=6)(await Promise.all(c.slice(k,k+6).map(i=>soft(item(i),null)))).forEach(i=>{if(i&&i.price)ready.push(i)});if(ready.length>1)break}
   const pack=ready.find(i=>i.pack)||ready[0],rest=ready.filter(i=>i!=pack);X.items=ready;X.A=pack;X.B=rest[0]||pack;X.C=rest[1]||X.B;
   // the place the goods really come from: where the form looks first, or where they are
   X.w1=W.find(x=>x.name==(X.A||{}).wh&&(count(x)||!bin.length))||W[0]||null;X.w2=W.find(x=>x!=X.w1)||null;X.whs=W;X.formWh=(X.A||{}).wh||'';
