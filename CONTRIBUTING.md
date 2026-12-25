@@ -52,7 +52,7 @@ Rules:
 
 ## Add or change a skill
 
-Skills live in `project/skill-map.md`. Each row has an ID, a name, prerequisites, a mission and a check. If you add a node, also add it to the level targets in `project/levels.md` and in `targets()` in `app/index.html`.
+Skills live in `project/skill-map.md`. Each row has an ID, a name, prerequisites, a mission and a check. If you add a node, also add it to the level targets in `project/levels.md` and in `targets()` in `src/js`.
 
 ## Writing rules
 
