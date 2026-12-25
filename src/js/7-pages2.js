@@ -1,0 +1,147 @@
+// ---------- Belts: the wall ----------
+function vBelts(){const nb=beltNow(),held=beltHeld(),n=live().length;
+  const row=b=>{const x=beltInfo(b.id),cur=b.id==nb.b.id&&!x.earned;
+    return `<section class="brow ${cur?'cur':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()})">
+      <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>
+      <div class="rail2" aria-hidden="true"></div>
+      <div class="hang"><div class="plates">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
+  return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
+    <div class="wall">${CR.belts.map(row).join('')}</div>
+    <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}
+
+// ---------- Progress ----------
+function vProgress(){const am=areaMarks(),n=live().length,tot=hrs(K.hours),st=dayStreak(),sc=CR.cases.map(c=>caseScore(c.id)).filter(x=>x!=null),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
+  const rows=[...am.rows].sort((a,b)=>a.v-b.v),w=rows[0];
+  const pr=l=>{const v=(K[l]||[]).slice(-10);return v.length?Math.round(v.reduce((a,x)=>a+x.s,0)/v.length*10)/10:null},ka=pr('kata'),ra=pr('randori');
+  return{title:'Progress',html:`<dl class="kpis"><div><dt>Clients live</dt><dd>${n}<small> of ${clients().length}</small></dd></div><div><dt>Average score</dt><dd>${avg??'<small>No score yet</small>'}${avg!=null?'<small> of 100</small>':''}</dd></div><div><dt>Hours</dt><dd>${num(tot)}<small> of ${CR.core_hours}</small></dd></div><div><dt>Practice in a row</dt><dd>${st}<small> ${st==1?'day':'days'}</small></dd></div></dl>
+  <section><h2 class="sech">Your days until ${endDay()}</h2><p class="mut" style="margin:-4px 0 12px">${planLine(tot)}</p>${calendar()}</section>
+  <div class="two even"><section><h2 class="sech">Where you lose marks</h2>${am.n?`<p class="mut" style="margin-bottom:12px">Weakest: <b>${esc(w.a.toLowerCase())}</b>, ${w.v}% of the marks. Train it with ${esc(TRAIN[w.i])}.</p><ul class="areas">${rows.map(x=>`<li><span>${x.a}</span><span class="mut tn">${x.v}%</span><span class="bar"><i style="width:${x.v}%"></i></span></li>`).join('')}</ul><p class="s mut" style="margin-top:12px">From ${plural(am.n,'scored client')}.</p>`:`<div class="empty"><b>This fills with your first score.</b>Sensei scores every client in six areas, from discovery to handover. Here you see which one costs you the most.</div>`}</section>
+  <section><h2 class="sech">Daily practice</h2>${K.kata.length||K.randori.length?`<dl class="nums"><div><dt>Katas done</dt><dd>${K.kata.length}</dd></div>${ka!=null?`<div><dt>Average of the last ${Math.min(10,K.kata.length)}</dt><dd>${ka} of 10</dd></div>`:''}<div><dt>Randoris done</dt><dd>${K.randori.length}</dd></div>${ra!=null?`<div><dt>Average of the last ${Math.min(10,K.randori.length)}</dt><dd>${ra} of 10</dd></div>`:''}</dl>`:`<div class="empty"><b>No kata or randori yet.</b>Both are on Today. Together they take 25 minutes.</div>`}</section></div>
+  <div class="two even"><section><h2 class="sech">Mistakes to revisit</h2>${S.mistakes.length?`<ul class="plain">${S.mistakes.slice(-8).reverse().map(m=>`<li>${tx(m)}</li>`).join('')}</ul>`:`<div class="empty">Sensei notes a mistake here when it is worth a second look.</div>`}</section>
+  <section><h2 class="sech">Session notes</h2>${(S.log||[]).length?`<ul class="plain">${(S.log||[]).slice(-6).reverse().map(l=>`<li><b>${day(l.d)}</b><p class="mut" style="white-space:pre-line">${tx(String(l.t||'').replace(/`/g,''))}</p></li>`).join('')}</ul>`:`<div class="empty">Press “Wrap up” at the end of a session. Its three lines land here.</div>`}</section></div>`}}
+// the plan's hours up to yesterday, spread evenly over each belt's days
+function planLine(tot){const t=plusDays(today(),-1);let h=0;for(const p of plan().phases){const n=daysBetween(p.from,p.to)+1,d=Math.max(0,Math.min(n,daysBetween(p.from,t)+1));h+=p.hours*d/n}h=Math.round(h);const left=daysBetween(today(),plan().end);
+  return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
+// one square a day, a column a week, the belts on top
+function calendar(){const P=plan(),A=P.start,Z=P.end;const m=practiceDays(),s=new Date(A+'T00:00'),off=(s.getDay()+6)%7;let d=plusDays(A,-off);const t=today(),cells=[],weeks=[];
+  while(d<=Z||weeks.length*7>cells.length){if(cells.length%7==0)weeks.push(d);
+    if(d<A||d>Z)cells.push('<i class="no"></i>');
+    else{const o=m.get(d),v=o?o.h>=4?4:o.h>=2?3:o.h>=1?2:1:0,parts=o?[o.h?num(Math.round(o.h*100)/100)+' h':'',o.k?'kata':'',o.r?'randori':'',!o.h&&!o.k&&!o.r?'practice':''].filter(Boolean):[];
+      cells.push(`<i class="v${v} ${d==t?'t':''} ${d>t?'f':''}" data-tip="${day(d,{weekday:'short',day:'numeric',month:'short'})}${parts.length?': '+parts.join(', '):d<t?': no practice':''}"></i>`)}
+    d=plusDays(d,1);if(weeks.length>60)break}
+  const nw=weeks.length,col=x=>Math.floor(daysBetween(weeks[0],x)/7);
+  const bands=P.phases.map(p=>`<span style="grid-column:${col(p.from)+1}/${col(p.to)+2};--belt:var(--belt-${p.belt.toLowerCase()})" data-tip="${p.belt} Belt, ${day(p.from)} to ${day(p.to)}"></span>`);
+  const mon=x=>day(x,{month:'short'}),months=weeks.map((w,i)=>{const e=plusDays(w,6);if(!i)return `<small class="hm" style="grid-column:1">${mon(A)}</small>`;const first=e.slice(0,8)+'01';return e.slice(0,7)!=plusDays(w,-1).slice(0,7)&&first<=Z?`<small style="grid-column:${i+1}">${mon(e)}</small>`:''}).join('');
+  const done=[...m.keys()].filter(x=>x>=A&&x<=Z).length;
+  return `<div class="cal" style="--w:${nw}" role="img" aria-label="${plural(done,'day')} with practice since ${day(A)}"><div class="months">${months}</div><div class="bands">${P.phases.map((p,i)=>`<div class="band">${bands[i]}</div>`).join('')}</div><div class="wd" aria-hidden="true">${['Mon','','Wed','','Fri','','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cells">${cells.join('')}</div></div>
+  <p class="s mut key"><span>${plural(done,'day')} with practice so far</span><span class="ramp" aria-hidden="true">Less <i class="v1"></i><i class="v2"></i><i class="v3"></i><i class="v4"></i> More hours</span></p>`}
+
+// ---------- Stations ----------
+function vStations(){const P=levelProgress(),T=P.T,g=Math.min(S.game,5),e=Math.min(S.game,4),q=F.sq.trim(),f=q?'all':F.stations,all=P.met==P.total&&P.total>0;
+  const has={level:n=>T[n.id]||(n.boss&&EXAMCAP[e].includes(n.id)),all:()=>true,due:n=>{const o=S.nodes[n.id];return o&&o.due&&o.due<=today()},boss:n=>n.boss};
+  const next=pickNode()[0];let shown=0;
+  const groups=ORDER.filter(tr=>TRACKN[tr]).map(tr=>{const l=NODES.filter(n=>n.track==tr&&has[f](n)&&(!q||words(q,n.id,n.title,n.mission,tname(tr),tierOf(n))));if(!l.length)return'';shown+=l.length;
+    const tg=l.filter(n=>T[n.id]),met=tg.filter(n=>lvl(n.id)>=T[n.id]).length,open=q||f=='due'||f=='boss'?true:'s-'+tr in OPEN?OPEN['s-'+tr]:!!(next&&next.track==tr);
+    return `<details class="group" data-g="s-${tr}" data-k="s-${tr}" ${open?'open':''}><summary>${icon('chevron-right','chev')}<b class="tt">${esc(tname(tr))}</b><span class="mut hm">${tr}</span><span class="r tn">${tg.length?(met==tg.length?`<span class="stat green">All ${tg.length} on target</span>`:met+' of '+tg.length+' on target'):l.length}</span></summary>
+      <div class="rows">${l.map(n=>`<button class="row srow" data-do="node" data-id="${esc(n.id)}" data-k="n-${esc(n.id)}"><span class="id">${esc(n.id)}</span><span class="t"><b>${esc(n.boss?'Boss fight: '+bossName(n):n.title)}</b><small>${tx(n.mission)}</small></span><span class="s mut hm">${has.due(n)?'<span class="stat amber">Review due</span>':tierOf(n)=='Core'?'Core':tierOf(n)}</span>${lvBits(n,T)}</button>`).join('')}</div></details>`}).join('');
+  const dn=due().length;
+  return{title:'Stations',acts:dn?`<button class="btn" data-do="review">Review ${dn} due</button>`:'',html:`${libTabs()}
+    <section class="level"><div><h2>L${g} ${LVL[g].n}</h2><p class="mut">${LVL[g].s}.${S.game>4?' You passed every exam. Coach a colleague next.':''}</p></div>
+      <div class="lvp"><span class="bar"><i style="width:${P.total?P.met/P.total*100:0}%"></i></span><p class="s mut">${S.game>4?'':all?'Every station is on target.':P.met+' of '+P.total+' stations on target. The exam opens when all are.'} ${num(S.xp)} XP, ${rank()}.</p></div>
+      ${S.game<=4?`<button class="btn ${all?'solid':''}" data-do="exam" ${all?'':'disabled'}>Take the L${e} exam</button>`:''}</section>
+    <div class="bartool">${find('sFind',F.sq,'Search stations')}${seg('fs',[['level','This level'],['all','All',NODES.length],['due','Reviews due',dn],['boss','Boss fights']],f,'Show stations')}</div>
+    ${groups||`<div class="empty"><b>${q?'No station matches “'+esc(q)+'”.':f=='due'?'No review is due.':'Nothing here yet.'}</b>${q?'Ask Sensei for it. If it is new, he adds a station.':f=='due'?'Reviews start the day after a station reaches level 2.':''}${q?`<button class="btn" data-do="free">Ask Sensei</button>`:''}</div>`}
+    <section style="margin-top:28px"><h2 class="sech">Longer practice</h2><ul class="rows">
+      <li class="row ses two2"><span class="t"><b>A call with Farah</b><small>The owner of Kranti Motors is nervous about cost and change. Keep her calm and move her forward.</small></span><button class="btn sm" data-do="farah">Start</button></li>
+      <li class="row ses two2"><span class="t"><b>The Kranti Motors project</b><small>A whole implementation in four phases, with sign-offs. Best from L3 on.</small></span><button class="btn sm" data-do="implement">Start</button></li>
+      <li class="row ses two2"><span class="t"><b>Ask Sensei anything</b><small>Name a topic. Sensei finds its station, or adds one.</small></span><button class="btn sm" data-do="free">Start</button></li></ul></section>`}}
+const libTabs=()=>`<div class="seg libtabs" role="group" aria-label="Library">${[['stations','Stations'],['tickets','Tickets']].map(([p,t])=>`<button type="button" data-do="go" data-to="${p}" aria-pressed="${R.page==p}">${t}</button>`).join('')}</div>`;
+DO.fs=d=>{F.stations=d.v;F.sq='';paint()};
+DO.exam=()=>openSession('exam');
+DO.farah=()=>openSession('farah');
+DO.implement=()=>openSession('implement');
+DO.node=d=>{const n=BY[d.id];if(!n)return;closePal();const T=levelProgress().T,pre=prereqs(n),cs=CASES.filter(c=>c.node==n.id),o=S.nodes[n.id]||{},l=lvl(n.id),open=!n.boss||pre.every(p=>lvl(p)>=3);
+  dialog(dlgHead(n.boss?bossName(n):n.title,(n.boss?'Boss fight':'Station '+n.id)+' in '+tname(n.track))+`<div class="db"><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[l]}${T[n.id]?l>=T[n.id]?', on target':', target level '+T[n.id]:''}${o.due?(o.due<=today()?', review due':', review on '+day(o.due)):''}</span></div>
+    <dl class="kv2"><div><dt>Do this</dt><dd>${tx(stop(n.mission))}</dd></div><div><dt>You pass when</dt><dd>${tx(stop(n.check))}</dd></div>
+    ${pre.length?`<div><dt>${n.boss?'Opens when these are proven':'Helps to know first'}</dt><dd class="chips">${pre.map(p=>`<button class="chipb ${lvl(p)>=(n.boss?3:1)?'ok':''}" data-do="node" data-id="${esc(p)}">${lvl(p)>=(n.boss?3:1)?icon('check'):''}${esc(BY[p].boss?bossName(BY[p]):BY[p].title)}</button>`).join('')}</dd></div>`:''}</dl></div>
+    <div class="df">${cs.length?`<button class="btn l" data-do="ticket" data-id="${(cs.find(x=>!S.cases[x.id])||cs[0]).id}">See a ticket on this</button>`:''}<button class="btn solid" data-do="learn" data-id="${esc(n.id)}" ${open?'':'disabled'}>${n.boss?open?'Start the boss fight':'Not open yet':l?'Practise this station':'Start this station'}</button></div>`)};
+DO.learn=d=>{const n=BY[d.id];closeDlg();openSession(n.boss?'boss':'lesson',n.id)};
+
+// ---------- Tickets ----------
+function vTickets(){const q=F.tq.trim(),f=q?'all':F.tickets,is={open:c=>unlocked(c),due:ticketDue,done:c=>(S.cases[c.id]||{}).s>=8,all:()=>true},cnt=k=>CASES.filter(is[k]).length;
+  const tracks=ORDER.filter(t=>CASES.some(c=>c.track==t));const l=CASES.filter(c=>is[f](c)&&(!F.track||c.track==F.track)&&(!q||words(q,c.id,c.say,c.prod,c.node,BY[c.node]?BY[c.node].title:'')));
+  const st=c=>{const r=S.cases[c.id];return r?r.due<=today()?`<span class="stat amber">Due, ${r.s} of 10</span>`:`<span class="stat ${r.s>=8?'green':'red'}">${r.s} of 10</span>`:unlocked(c)?'<span class="stat blue">New</span>':'<span class="stat off">Later</span>'};
+  return{title:'Tickets',acts:`<button class="btn hm" data-do="shift">Shift of 5</button><button class="btn solid hm" data-do="tod">Take today’s ticket</button>`,html:`${libTabs()}
+    <p class="lead">${CASES.length} questions customers ask support. Sensei plays the customer, you find the cause. A ticket opens once you know its station.</p>
+    <div class="hd macts"><button class="btn solid lg" data-do="tod">Take today’s ticket</button><button class="btn lg" data-do="shift">Shift of 5</button></div>
+    <div class="bartool">${find('tFind',F.tq,'Search tickets')}${seg('ft',[['open','Open to you',cnt('open')],['due','Due',cnt('due')],['done','Solved',cnt('done')],['all','All',CASES.length]],f,'Show tickets')}<select class="in end" style="width:auto" id="tTrack" data-on="ftrack" aria-label="Topic"><option value="">All topics</option>${tracks.map(t=>`<option value="${t}" ${F.track==t?'selected':''}>${esc(tname(t))}</option>`).join('')}</select></div>
+    ${l.length?`<div class="rows" id="caseList">${l.map(c=>`<button class="row trow" data-do="ticket" data-id="${c.id}" data-k="t-${c.id}"><span class="id">${c.id}</span><span class="t"><b>“${tx(c.say)}”</b><small>${esc(BY[c.node]?BY[c.node].title:c.node)}</small></span><span class="s mut hm" data-tip="Difficulty ${c.diff} of 3">Level ${c.diff}</span>${st(c)}</button>`).join('')}</div>`:`<div class="empty"><b>${q?'No ticket matches “'+esc(q)+'”.':f=='open'?'No ticket is open to you yet.':f=='due'?'No ticket is due.':'You have not solved one yet.'}</b>${f=='open'&&!q?'Do a station first, then its tickets open. Or take today’s ticket: it is always open.':q?F.track?'Try other words, or choose All topics.':'Try other words.':'A solved ticket comes back after a week, so you keep it.'}</div>`}`}}
+DO.ft=d=>{F.tickets=d.v;F.tq='';paint()};
+DO.ftrack=(d,el)=>{F.track=el.value;paint()};
+DO.shift=()=>openSession('shift',5);
+DO.tod=()=>{const c=ticketOfDay();if(c)openSession('ticket',c.id);else toast('No ticket today. Do a station first.')};
+DO.ticket=d=>{const c=BYC[d.id];if(!c)return;closePal();const r=S.cases[c.id],n=BY[c.node],tod=ticketOfDay(),ok=unlocked(c)||tod&&tod.id==c.id;
+  dialog(dlgHead('“'+curl(c.say)+'”','Ticket '+c.id+', '+c.prod)+`<div class="db"><dl class="kv2">${n?`<div><dt>Station</dt><dd class="chips"><button class="chipb ${unlocked(c)?'ok':''}" data-do="node" data-id="${esc(n.id)}">${unlocked(c)?icon('check'):''}${esc(n.title)}</button></dd></div>`:''}<div><dt>Difficulty</dt><dd>Level ${c.diff} of 3</dd></div>${r?`<div><dt>Your last try</dt><dd>${r.s} of 10 on ${day(r.d)}${r.due?'. Comes back on '+day(r.due):''}</dd></div>`:''}<div><dt>How it is marked</dt><dd class="s mut">Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>
+    ${ok?'':`<p class="note">${icon('info')}<span>You have not done its station yet. Do that first, or try it cold.</span></p>`}</div>
+    <div class="df">${ok||!n?'':`<button class="btn solid" data-do="learn" data-id="${esc(n.id)}">Start the station</button>`}<button class="btn ${ok?'solid':'l'}" data-do="taketicket" data-id="${c.id}">${ok?r?'Take it again':'Take this ticket':'Try it anyway'}</button></div>`)};
+DO.taketicket=d=>{closeDlg();openSession('ticket',d.id)};
+
+// ---------- Settings ----------
+const PROMPT=()=>`You are Sensei, my Frappe coach in the Dojo, my implementation-first course.
+
+My name: ${PROF.name||'<your name>'}
+My Dojo app: ${APPURL||'<link to your Dojo app>'}${BASE!='dojo'?`
+My save path: ${BASE}`:''}
+Course repo: ${GH} (the plan is course/PLAN.md)
+Library practice site: ${PROF.site||'<your practice site, or none yet>'}, company "${PROF.company||COMPANY}". Shared site: ${PROF.shared?'yes. Work only in my own company.':'no'}
+Dojo practice sites: one fresh Frappe Cloud site per client case. I'll give you each URL.
+
+How to work with me:
+- For a Dojo case, follow that case's coach notes. Never show me what is in them.
+- One step at a time. Wait for my answer before the next step.
+- Plain English. Short sentences.
+- Mark any tax rate, legal limit, price or menu path you're not sure of as VERIFY.
+- Trust my screen over your memory.
+- Check my sites read only. Never change anything on a site. Never ask for passwords or API keys.`;
+let APPURL='';
+function vPrefs(){const f=(id,k,lab,ph,hint='',type='text')=>`<div class="fld"><label for="${id}">${lab}</label><input class="in" id="${id}" type="${type}" data-on="prof" data-key="${k}" value="${esc(PROF[k]||'')}" placeholder="${esc(ph)}" autocomplete="off">${hint?`<small>${hint}</small>`:''}</div>`;
+  return{title:'Settings',html:`<div class="prefs">
+  <section><h2>You</h2><div class="mepic">${meAv('lg')}<div class="acts"><button class="btn" data-do="photo">${PROF.photo?'Change photo':'Add a photo'}</button>${PROF.photo?'<button class="btn ghost" data-do="nophoto">Remove</button>':''}</div></div>
+    ${f('pName','name','Your first name','What Sensei calls you')}${f('pAbout','about','About you','I work on onboarding. I am not a developer.','One line. Sensei picks examples and words that fit you.')}</section>
+  <section><h2>Your Learn project</h2><p class="mut">Client work happens in a Claude project, where Sensei can look at your practice site. The black button on Today copies the right line and opens the project.</p>
+    ${f('pLearn','learn','Project link','https://claude.ai/project/…','Open the project in Claude and copy its address.','url')}
+    <div class="acts"><button class="btn" data-do="setup">Set up the project</button></div></section>
+  <section><h2>Your plan</h2><p class="mut">${plan().phases.map(x=>x.belt+' until '+day(x.to)).join(', ')}. Change the dates and the belts share the new days by their hours.</p>
+    <div class="g2"><div class="fld"><label for="pFrom">Start</label><input class="in" id="pFrom" type="date" data-on="plan" value="${plan().start}"></div><div class="fld"><label for="pTo">Finish</label><input class="in" id="pTo" type="date" data-on="plan" value="${plan().end}"></div></div>
+    ${plan().own?'<div class="acts"><button class="btn ghost" data-do="noplan">Use the course dates</button></div>':''}</section>
+  <section><h2>Library practice site</h2><p class="mut">The ERPNext site for stations and tickets. Client cases get a fresh site each.</p>
+    ${f('pSite','site','Site','yoursite.frappe.cloud')}${f('pCo','company','Your company on it',COMPANY)}
+    <label class="swl"><input class="switch" type="checkbox" role="switch" id="pShared" data-on="shared" ${PROF.shared?'checked':''}><span>Other people use this site too<small class="mut">Sensei then keeps you inside your own company.</small></span></label></section>
+  <section><h2>Saving</h2><p class="mut">${SYNC.ok?'Your progress is saved in this app. Sensei reads and writes the same file from your Learn chats, so both always match.':esc(SYNC.t)+'.'}</p><div class="acts"><button class="btn" data-do="backup">Copy a backup</button></div></section>
+  ${ME?`<section><h2>Team</h2><label class="swl"><input class="switch" type="checkbox" role="switch" id="pHide" data-on="showme" ${PROF.hide?'':'checked'}><span>Show my name plate to people who can open this app<small class="mut">They see your name, belt, current client and clients live. Never your scores, notes or messages.</small></span></label></section>`:''}
+  <section id="instBox" ${INST?'':'hidden'}><h2>Install</h2><p class="mut">${INST=='installed'?'Dojo is installed on this computer.':'Keep Dojo in your dock, in its own window.'}</p><div class="acts"><button class="btn" data-do="install">${INST=='installed'?'Open the app':'Install Dojo'}</button></div></section>
+  <section><h2>Start over</h2><p class="mut">Clears stations, tickets and XP. Clients, belts and hours stay.</p><div class="acts"><button class="btn red" data-do="wipe">Clear Library progress</button></div>
+    <details class="more"><summary class="s link">Move an old progress.md into this app</summary><div class="fld" style="margin-top:12px"><label for="impTxt">Paste the whole file. Levels only go up.</label><textarea class="in" id="impTxt" rows="5"></textarea></div><div class="acts" style="margin-top:8px"><button class="btn" data-do="import">Import</button></div></details></section>
+  <p class="s mut">Dojo is open source. <a class="link" href="${GH}" target="_blank" rel="noopener">See the course on GitHub</a></p></div>`}}
+DO.prof=(d,el)=>{const v=el.value.trim().slice(0,300),k=d.key;let x=v;if(k=='learn'&&v&&!/^https:\/\//.test(v)){toast('Paste the full address. It starts with https.');return}if(k=='site')x=v.replace(/^https?:\/\//,'').replace(/[\/?#].*$/,'');if(k=='name')x=v.slice(0,40);el.value=x;if((PROF[k]||'')==x)return;PROF[k]=x;saveProfile();toast('Saved.')};
+DO.plan=()=>{const a=$('#pFrom').value,b=$('#pTo').value;if(!a||!b)return;if(daysBetween(a,b)<27){toast('Give yourself at least four weeks.');return}const old=PROF.plan||null;if(a==plan().start&&b==plan().end)return;PROF.plan={from:a,to:b};saveProfile();toast('New dates saved.','Undo',()=>{PROF.plan=old;saveProfile()})};
+DO.noplan=()=>{const old=PROF.plan;PROF.plan=null;saveProfile();toast('Back to the course dates.','Undo',()=>{PROF.plan=old;saveProfile()})};
+DO.shared=(d,el)=>{PROF.shared=el.checked;saveProfile();toast('Saved.')};
+DO.showme=(d,el)=>{PROF.hide=!el.checked;saveProfile();toast(el.checked?'Your plate is on the wall.':'Your plate is off the wall.')};
+DO.backup=async()=>{const t=exportProgress();try{await navigator.clipboard.writeText(t);toast('Backup copied. Paste it in a note.')}catch(e){dialog(dlgHead('Your backup')+`<div class="db"><p class="mut">Copy this text and keep it in a note.</p><textarea class="in" id="expTxt" rows="12" readonly>${esc(t)}</textarea></div>`,'#expTxt')}};
+DO.wipe=()=>dialog(dlgHead('Clear Library progress?')+`<div class="db"><p>${plural(Object.keys(S.nodes).length,'station')}, ${plural(Object.keys(S.cases).length,'ticket')} and ${num(S.xp)} XP go back to zero. Your clients, belts and hours stay.</p></div><div class="df"><button class="btn" data-do="close">Keep it</button><button class="btn solid" data-do="wipeyes">Clear it</button></div>`);
+DO.wipeyes=()=>{closeDlg();const old=copy(S);const r=S.rev;S=blank();S.rev=r;save();toast('Library progress cleared.','Undo',()=>{const rev=S.rev;S=old;S.rev=rev;adoptCustom();save()},12000)};
+DO.import=()=>{const n=importProgress($('#impTxt').value);if(n){save();toast(plural(n,'station')+' imported.')}else toast('No stations found. Paste the whole progress.md.')};
+
+// ---------- pictures ----------
+let assets=null;
+const photoSrc=()=>PROF.photo?'/_blob/'+PROF.photo:'';
+const meAv=(c='')=>PROF.photo?`<img class="av ${c}" src="${esc(photoSrc())}" alt="">`:`<span class="av ${c}">${esc((PROF.name||'You')[0].toUpperCase())}</span>`;
+DO.photo=()=>{if(!assets){toast('Photos work when you open Dojo in Claude, on the web or on your computer.');return}$('#meFile').click()};
+DO.nophoto=()=>{const old=PROF.photo;PROF.photo=null;saveProfile();toast('Photo removed.','Undo',()=>{PROF.photo=old;saveProfile()})};
+$('#meFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;toast('Uploading your photo.');
+  try{const url=URL.createObjectURL(f);const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+    const s=Math.min(im.naturalWidth,im.naturalHeight),cv=document.createElement('canvas');cv.width=cv.height=192;
+    cv.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(url);
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.86));const up=await assets.upload(blob),old=PROF.photo;PROF.photo=up.id;saveProfile();if(old&&old!==up.id)assets.delete(old).catch(()=>{});toast('Photo saved.')}
+  catch(err){toast('That photo did not upload. Try a JPG or PNG under 10 MB.')}};

@@ -3,15 +3,18 @@
 
 Run from the repo root:  python3 scripts/build.py
 
-It does five things:
+It does six things:
 1. Copies the roadmap files from project/ into app/data/, so the app and the
    Claude project always use the same content.
 2. Builds app/data/course.json from course/: the plan, every built case's
    milestones and files, the hypercare tickets, the kata and randori banks.
-3. Builds dist/dojo-app.html: the app as ONE file, with the data inside it.
-   This is the easiest file to turn into a Claude artifact.
-4. Packs the skill into dist/dojo.skill, ready to add to Claude.
-5. Checks the content: no em dashes, unique case IDs, every case and
+   Packs each client's files into dist/files/<ID>.zip.
+3. Joins src/ (app.html, css/, js/, icons/) into app/index.html. Edit src/,
+   never app/index.html.
+4. Builds dist/dojo-app.html: the app as ONE file, with data, font and icon
+   inside it. This is the easiest file to turn into a Claude artifact.
+5. Packs the skill into dist/dojo.skill, ready to add to Claude.
+6. Checks the content: no em dashes, unique case IDs, every case and
    prerequisite points to a real node, 120 or more randori cards.
 Exit code 1 if a check fails.
 """
@@ -27,11 +30,24 @@ PROJECT = ROOT / "project"
 APP = ROOT / "app"
 DIST = ROOT / "dist"
 SKILL = ROOT / "skill" / "dojo"
+SRC = ROOT / "src"
 DATA_FILES = ["skill-map", "levels", "weights", "world-bible", "case-bank"]
 COURSE = ROOT / "course"
 REPO = "https://github.com/MauliMogal/dojo/blob/main/"
 
 problems = []
+
+
+def make_zip(path, files):
+    """A zip that only changes when its content changes: fixed dates, sorted names."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.unlink(missing_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data_ in sorted(files):
+            i = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            i.compress_type = zipfile.ZIP_DEFLATED
+            i.external_attr = 0o644 << 16
+            z.writestr(i, data_)
 
 
 def check_text(path):
@@ -90,6 +106,10 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
             c["checks"] = re.findall(r"M\d", ck.group(1)) if ck else []
             c["files"] = [{"n": f.name, "u": REPO + f.relative_to(ROOT).as_posix().replace(" ", "%20")}
                           for f in sorted((folder / "files").iterdir()) if f.is_file()]
+            if len(c["files"]) > 1:
+                make_zip(DIST / "files" / f"{cid}.zip",
+                         [(f"{cid} {name}/{f.name}", f.read_bytes()) for f in (folder / "files").iterdir() if f.is_file()])
+                c["zip"] = REPO.replace("/blob/", "/raw/") + f"dist/files/{cid}.zip"
             for t in re.finditer(r"^- \*\*(T\d) \(([^)]*)\)\.? ([^*]*?):\*\* (.+?)(?=^- \*\*|^\*\*|^## |\Z)", ntext, re.M | re.S):
                 course["hypercare"].append({"id": f"{cid}-{t.group(1)}", "case": cid, "who": t.group(3), "text": " ".join(t.group(4).split())})
         course["cases"].append(c)
@@ -109,9 +129,27 @@ if len([c for c in course["cases"] if c["type"] != "Grading"]) != 39 or len(cour
     problems.append("PLAN.md: expected 39 cases in 5 belts")
 data["data/course.json"] = json.dumps(course, ensure_ascii=False, separators=(",", ":"))
 (APP / "data" / "course.json").write_text(data["data/course.json"], encoding="utf-8")
+# the address of your own app, for the project instructions it writes. Empty here: each copy has its own.
+own = APP / "data" / "app.json"
+if not own.exists():
+    own.write_text('{"url": ""}\n', encoding="utf-8")
+data["data/app.json"] = '{"url": ""}'
 
-# 3. One-file app: serve data/*.md from inside the page
-html = check_text(APP / "index.html")
+# 3. The page: src/ joined into one readable file
+icons = {}
+for f in sorted((SRC / "icons").glob("*.svg")):
+    svg = re.sub(r"<!--.*?-->", "", f.read_text(encoding="utf-8"), flags=re.S)
+    icons[f.stem] = re.sub(r"\s*\n\s*", "", re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1)).replace(" />", "/>").strip()
+order = lambda f: (int(re.match(r"\d+", f.name).group(0)), f.name)
+css = "\n".join(check_text(f).strip() for f in sorted((SRC / "css").glob("*.css"), key=order))
+js = "\n\n".join(check_text(f).strip() for f in sorted((SRC / "js").glob("*.js"), key=order))
+for name in sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", js)) - set(icons)):
+    problems.append(f"src/icons: {name}.svg is missing")
+js = js.replace("/*ICONS*/{}", "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in icons.items()) + "\n}")
+html = check_text(SRC / "app.html").replace("/*CSS*/", css).replace("/*JS*/", js)
+(APP / "index.html").write_text(html, encoding="utf-8")
+
+# 4. One-file app: serve data/*.md from inside the page
 shim = (
     "<script>/* built by scripts/build.py: data files inside the page */\n"
     "(function(){const D=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";"
@@ -133,25 +171,17 @@ else:
     if pic.exists():  # the one-file app carries the Dojo icon inside it
         import base64
         out = out.replace("dojo.jpg", "data:image/jpeg;base64," + base64.b64encode(pic.read_bytes()).decode())
+        out = out.replace("url(inter.woff2)", "url(data:font/woff2;base64," + base64.b64encode((APP / "inter.woff2").read_bytes()).decode() + ")")
     DIST.mkdir(exist_ok=True)
     (DIST / "dojo-app.html").write_text(out, encoding="utf-8")
 
-# 4. Skill package (folder "dojo" at the top of the zip)
+# 5. Skill package (folder "dojo" at the top of the zip)
 for p in SKILL.rglob("*.md"):
     check_text(p)
 zpath = DIST / "dojo.skill"
-if zpath.exists():
-    zpath.unlink()
-with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in sorted(SKILL.rglob("*")):
-        if p.is_file():
-            # Fixed date, so the file only changes when the skill changes
-            i = zipfile.ZipInfo(p.relative_to(SKILL.parent).as_posix(), (2026, 1, 1, 0, 0, 0))
-            i.compress_type = zipfile.ZIP_DEFLATED
-            i.external_attr = 0o644 << 16
-            z.writestr(i, p.read_bytes())
+make_zip(zpath, [(p.relative_to(SKILL.parent).as_posix(), p.read_bytes()) for p in SKILL.rglob("*") if p.is_file()])
 
-# 5. Content checks
+# 6. Content checks
 skill_map = data["data/skill-map.md"]
 nodes = set(re.findall(r"^\| ((?:[A-Z]+-\d+)|BOSS-[A-Z]+|FINAL BOSS) \|", skill_map, re.M))
 cases = re.findall(r"^### (C\d+) \u00b7 ([A-Z]+-\d+) \u00b7", data["data/case-bank.md"], re.M)

@@ -1,0 +1,149 @@
+// ---------- the session with Sensei ----------
+const KEYS=()=>matchMedia('(hover:hover)').matches;
+function sessId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function openSession(mode,id){closeDlg();closePal();
+  const same=Object.values(LIVE).filter(r=>r.mode==mode&&(['lesson','ticket','boss','kata','randori'].includes(mode)?r.id==id:true)).sort((a,b)=>b.updated-a.updated)[0];
+  if(same){resumeSession(same.sid);return}
+  if(mode=='shift'||mode=='exam'){const n=mode=='exam'?SHIFTN[Math.min(S.game,4)]:id;const ids=[];for(let i=0;i<n;i++){const c=drawCase(null,ids);if(!c)break;ids.push(c.id)}SES={mode,ids,msgs:[]}}
+  else SES={mode,id,msgs:[]};
+  SES.sid=sessId();SES.started=Date.now();showSession();
+  ask(MODES[mode].go,{hiddenUser:true})}
+function resumeSession(sid){const r=LIVE[sid];if(!r)return;
+  if(RUN[sid])SES=RUN[sid];
+  else{SES={sid:r.sid,mode:r.mode,id:r.id,ids:r.ids,started:r.started,msgs:copy(r.msgs||[])};
+    if(['lesson','boss'].includes(SES.mode)&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||!MODES[SES.mode]){SES=null;endLive(sid);toast('That topic is no longer in the Library, so the session is closed.');if(location.hash=='#session')location.replace('#'+lastPage);return}
+    const last=SES.msgs[SES.msgs.length-1];if(last&&last.role=='assistant'&&!last.content){last.content='This reply was cut off. Your answer is still here.';last.err=true}}
+  showSession()}
+function showSession(){img=null;FORM=null;$('#toasts').innerHTML='';store.set('dojo-open',SES.sid);const m=sessMeta(),o=MODES[SES.mode];
+  $('#sess').innerHTML=`<header class="stop"><button class="btn ghost icon" data-do="leave" aria-label="Back to the Dojo">${icon('arrow-left')}</button><div class="st"><h1>${esc(m.title)}</h1><p class="s mut">${esc(m.tag)}</p></div>${o.time?'<span class="s mut tn" id="clock" role="timer" aria-label="Time in this session"></span>':''}<button class="btn ghost icon" data-do="info" aria-label="About this session" aria-expanded="false" id="infoB">${icon('info')}</button><button class="btn" data-do="wrap" id="wrapB">Wrap up</button></header>
+  <div class="sbody"><div class="chat"><div class="feed" id="feed" tabindex="-1"></div>
+    <div class="comp"><div class="opts" id="opts"></div>
+      <div class="ed" id="ed"><textarea id="inp" rows="1" placeholder="Write your answer" aria-label="Your answer"></textarea><p class="shot s" id="imgName" hidden></p><p class="s mut mnote" id="micNote" role="status" hidden></p>
+        <div class="tools"><button class="btn ghost icon sm" data-do="shot" aria-label="Attach a screenshot" data-tip="Attach a screenshot">${icon('paperclip')}</button><button class="btn ghost icon sm" data-do="mic" id="mic" aria-label="Voice typing" data-tip="Voice typing">${icon('mic')}</button>
+          <span class="helps">${o.hint?`<button class="btn ghost sm" data-do="hint">Hint</button>`:''}${o.out?`<button class="btn ghost sm" data-do="stepout" data-tip="Ends the role-play. Sensei grades it.">Step out</button>`:'<button class="btn ghost sm" data-do="idk">I don’t know</button>'}${o.check?'<button class="btn ghost sm" data-do="check" data-tip="Send a screenshot of your site. Sensei checks it.">Check my work</button>':''}</span>
+          <span class="sp"></span><button class="btn solid icon" id="send" data-do="send" aria-label="Send">${icon('arrow-up')}</button></div></div>
+      <div id="after" hidden></div></div></div>
+    <aside class="sinfo" id="sinfo" aria-label="About this session"></aside></div>`;
+  $('#sess').hidden=false;$('#app').inert=true;document.documentElement.classList.add('insess');
+  if(location.hash!='#session'){SCROLL[lastPage]=scrollY;PUSHED=true;location.hash='session'}
+  const dr=store.get('dojo-draft');if(dr&&dr.sid==SES.sid&&dr.t)setDraft(dr.t);
+  paintSess(true);if(KEYS())$('#inp').focus();tick()}
+function leaveSession(){const s=SES;if(!s)return;
+  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);toast('Saved. Pick it up from Today.')}
+  else if(!s.done&&!s.busy)delete LIVE[s.sid];
+  if(dict&&micOn)dict.stop().catch(()=>{});SES=null;store.del('dojo-open');$('#sess').hidden=true;$('#sess').innerHTML='';$('#app').inert=false;document.documentElement.classList.remove('insess')}
+DO.leave=()=>go(lastPage=='session'?'today':lastPage);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&SES&&!e.defaultPrevented&&!$('#dlg').open&&!$('#pal').open){if($('#sess').classList.contains('info')){DO.info();return}DO.leave()}});
+function tick(){clearInterval(tick.t);if(!$('#clock'))return;const t0=Date.now()-(SES.spent||0);const f=()=>{const e=$('#clock');if(!e||!SES){clearInterval(tick.t);return}SES.spent=Date.now()-t0;const s=Math.floor(SES.spent/1000);e.textContent=pad(Math.floor(s/60))+':'+pad(s%60)};f();tick.t=setInterval(f,1000)}
+const setDraft=t=>{const i=$('#inp');if(i){i.value=t;fit(i)}};
+const fit=i=>{i.style.height='auto';i.style.height=Math.min(i.scrollHeight,180)+'px'};
+DO.info=()=>{const on=$('#sess').classList.toggle('info');$('#infoB').setAttribute('aria-expanded',on)};
+DO.wrap=wrapUp;
+DO.hint=()=>ask('Give me a hint, the next rung on the ladder.');
+DO.idk=()=>ask("I don't know.");
+DO.stepout=()=>ask('out');
+DO.retry=()=>retry();
+DO.opt=d=>ask(d.v);
+DO.shot=()=>{$('#file').dataset.auto='';$('#file').click()};
+DO.check=()=>{if(img)DO.send();else{$('#file').dataset.auto='1';$('#file').click()}};
+DO.noshot=()=>{img=null;paintSess()};
+DO.send=()=>{if(!SES)return;if(SES.busy){if(SES.stop)SES.stop.abort();return}const v=$('#inp').value.trim();if(!v&&!img){$('#inp').focus();return}const f=img;img=null;setDraft('');store.del('dojo-draft');if(dictReset)dictReset();ask(v||'Here is my screenshot.',f?{image:f}:{})};
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!SES)return;img=f;if($('#file').dataset.auto){$('#file').dataset.auto='';if(!$('#inp').value)setDraft('Check my work.');DO.send()}else paintSess()};
+$('#sess').addEventListener('keydown',e=>{if(e.target.id=='inp'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!SES.busy)DO.send()}});
+$('#sess').addEventListener('input',e=>{if(e.target.id=='inp'){fit(e.target);store.set('dojo-draft',{sid:SES.sid,t:e.target.value})}});
+$('#sess').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].find(x=>/^image\//.test(x.type));if(f&&SES){e.preventDefault();img=f;paintSess()}});
+
+// plain text from Sensei: bold, code, lists and small tables
+function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');const L=esc(t).split('\n');let out='',i=0;
+  while(i<L.length){const l=L[i];
+    if(/^\s*[-*] /.test(l)){out+='<ul>';while(i<L.length&&/^\s*[-*] /.test(L[i]))out+='<li>'+il(L[i++].replace(/^\s*[-*] /,''))+'</li>';out+='</ul>';continue}
+    if(/^\s*\d{1,2}[.)] /.test(l)){out+=`<ol start="${l.match(/\d+/)[0]}">`;while(i<L.length&&/^\s*\d{1,2}[.)] /.test(L[i]))out+='<li>'+il(L[i++].replace(/^\s*\d{1,2}[.)] /,''))+'</li>';out+='</ol>';continue}
+    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++].trim().slice(1,-1).split('|').map(x=>x.trim()));const h=r.length>1&&r[1].every(x=>/^:?-+:?$/.test(x));const b=h?r.slice(2):r;out+='<div class="tw"><table>'+(h?'<thead><tr>'+r[0].map(x=>'<th>'+il(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+b.map(x=>'<tr>'+x.map(y=>`<td${/^[\d,.₹ -]+$/.test(y)?' class="tn"':''}>`+il(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+    if(l.trim())out+=/^#{1,4} /.test(l)?'<p><b>'+il(l.replace(/^#+ /,''))+'</b></p>':'<p>'+il(l)+'</p>';i++}
+  return out}
+
+function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode];
+  let h=`<p class="how s mut">${esc(m.how)}</p>`;
+  const F0=last&&last.role=='assistant'&&last.content&&!last.err&&!s.busy&&!s.done?formSpec(last,s.msgs.length-1):null;
+  s.msgs.forEach((x,i)=>{if(x.hidden)return;
+    if(x.role=='user')h+=`<div class="msg me" data-k="m${i}">${meAv()}<div class="mb"><b class="who">You</b><div class="txt">${esc(x.content)}${x.img?`<p class="s mut">${icon('image')} Screenshot attached</p>`:''}</div></div></div>`;
+    else{let t=clean(x.content);if(x===last&&F0&&F0.kind!='offer')t=t.split('\n').filter(l=>!/^\s*\d{1,2}[.)]\s+\S/.test(l)).join('\n'); // the form shows the list
+      h+=`<div class="msg ${x.err?'err':''}" data-k="m${i}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${x.err?`<p class="note amber">${icon('triangle-alert')}<span>${esc(t)}</span></p>`:t?md(t):`<p class="think">Thinking<i></i><i></i><i></i></p>`}</div>${x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e)}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:''}</div></div>`}});
+  if(F0)h+=formHtml(F0);
+  morph(f,h);
+  let o=last&&last.role=='assistant'&&!s.done?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
+  if(o){const q=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(q))o=null}
+  if(F0&&F0.kind!='offer')o=null;
+  morph($('#opts'),last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join(''):'');
+  const b=$('#send');b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',s.busy);
+  document.querySelectorAll('#sess [data-do=hint],#sess [data-do=idk],#sess [data-do=stepout],#sess [data-do=check],#wrapB').forEach(x=>{x.disabled=!!s.busy});
+  const n=$('#imgName');n.hidden=!img;if(img)n.innerHTML=`${icon('image')}<span>${esc(img.name||'Screenshot')}</span><button class="link" data-do="noshot">Remove</button>`;
+  $('#ed').hidden=!!s.done;$('#after').hidden=!s.done;$('#wrapB').hidden=!!s.done||!s.msgs.some(x=>x.role=='user'&&!x.hidden);
+  if(s.done){const ev=s.msgs.flatMap(x=>x.ev||[]);$('#after').innerHTML=`<div class="fin"><div><b>Saved to your notes.</b><p class="s mut">${ev.length?esc(ev.slice(-4).join('. '))+'.':'You find the three lines again under Progress.'}</p></div><button class="btn solid" data-do="leave">Close the session</button></div>`}
+  if(near)f.scrollTop=f.scrollHeight;paintInfo()}
+function paintInfo(){const m=sessMeta(),n=m.n,c=m.c,r=m.r;let h='';
+  if(n){const T=levelProgress().T;h=`<h2>${esc(n.boss?bossName(n):n.title)}</h2><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[lvl(n.id)]}</span></div><dl class="kv2"><div><dt>Do this</dt><dd>${esc(stop(n.mission))}</dd></div><div><dt>You pass when</dt><dd>${esc(stop(n.check))}</dd></div></dl>`}
+  else if(c)h=`<h2>Ticket ${esc(c.id)}</h2><dl class="kv2"><div><dt>Product</dt><dd>${esc(c.prod)}</dd></div><div><dt>Station</dt><dd>${esc(BY[c.node]?BY[c.node].title:c.node)}</dd></div><div><dt>How it is marked</dt><dd>Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>`;
+  else if(r)h=`<h2>${esc(r.kind)}</h2><dl class="kv2"><div><dt>You talk to</dt><dd>${esc(r.who)}</dd></div><div><dt>How it is marked</dt><dd>You find the real need 3, honest and clear 3, a next step with a date 2, tone 2.</dd></div></dl>`;
+  else h=`<h2>${esc(m.title)}</h2><p class="mut">${esc(MODES[SES.mode].how)}</p>`;
+  h+=`<h3>Good to know</h3><ul class="plain s"><li>You can leave at any time. The session waits on Today.</li>${MODES[SES.mode].hint?'<li>A hint climbs one step at a time. The full answer comes after two real tries.</li>':''}${MODES[SES.mode].check?'<li>To prove a task, send a screenshot of your site.</li>':''}<li>“Wrap up” ends the session and saves three lines to your notes.</li></ul>`;
+  morph($('#sinfo'),h)}
+
+// ---------- answer forms: one tap or one box for each item in a list ----------
+let FORM=null;
+function listItems(text){const out=[];for(const l of clean(text).split('\n')){const m=l.match(/^\s*(\d{1,2})[.)]\s+(.+?)\s*$/);if(m)out.push({n:m[1],label:m[2].replace(/\*\*/g,'').replace(/`/g,'')})}return out.length>=2?out:[]}
+function formSpec(m,i){const items=listItems(m.content);if(!items.length)return null;
+  const pk=(m.content.match(/\[\[pick ([^\]]+)\]\]/)||[])[1];const key=SES.sid+':'+i+':'+m.content.length;
+  if(FORM&&FORM.key==key)return FORM;
+  if(pk){const ch=pk.split('|').map(x=>x.trim()).filter(Boolean).slice(0,6);if(ch.length>=2)return FORM={key,kind:'pick',items,choices:ch,picks:[],notes:[],open:[],miss:[]}}
+  if(/\[\[fill\]\]/.test(m.content))return FORM={key,kind:'fill',items,fills:[]};
+  return{key,kind:'offer',items}}
+function formHtml(F){if(F.kind=='offer')return `<div class="aopen" data-k="form"><button class="btn sm" data-do="aopen">Answer item by item</button></div>`;
+  let rows='';F.items.forEach((it,i)=>{
+    if(F.kind=='pick')rows+=`<li class="arow ${F.miss[i]?'miss':''}" tabindex="0" data-row="${i}" data-k="a${i}"><span class="lab"><span class="mut tn">${esc(it.n)}</span> ${esc(it.label)}</span><span class="achips">${F.choices.map(c=>`<button type="button" class="chip" aria-pressed="${F.picks[i]==c}" data-do="pick" data-i="${i}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}${F.open[i]?'':`<button type="button" class="btn ghost sm" data-do="anote" data-i="${i}">Add a reason</button>`}</span>${F.open[i]?`<textarea class="in anote" id="an${i}" rows="1" data-in="note" data-i="${i}" placeholder="Reason, if you like" aria-label="Reason for ${esc(it.label)}">${esc(F.notes[i]||'')}</textarea>`:''}</li>`;
+    else rows+=`<li class="arow" data-row="${i}" data-k="a${i}"><label class="lab" for="af${i}"><span class="mut tn">${esc(it.n)}</span> ${esc(it.label)}</label><textarea class="in afill" id="af${i}" rows="1" data-in="fillin" data-i="${i}" placeholder="Your answer">${esc(F.fills[i]||'')}</textarea></li>`});
+  const n=F.items.filter((_,i)=>F.kind=='pick'?F.picks[i]:(F.fills[i]||'').trim()).length;
+  return `<form class="aform" id="aform" data-k="form"><p class="s mut">${F.kind=='pick'?'Tap one for each.'+(KEYS()?` Or press 1 to ${F.choices.length}.`:''):'A few words in each box.'+(KEYS()?' Enter goes to the next one.':'')}</p><ol>${rows}</ol><div class="afoot"><span class="s ${F.warn?'warn':'mut'}" id="acount" role="status">${F.warn||n+' of '+F.items.length+' answered'}</span><button class="btn solid" type="submit">Send answers</button></div></form>`}
+DO.aopen=()=>{const l=SES.msgs[SES.msgs.length-1];FORM=Object.assign(formSpec(l,SES.msgs.length-1),{kind:'fill',fills:[]});paintSess(true);focusRow(0)};
+DO.pick=d=>{if(!FORM)return;const i=+d.i;FORM.picks[i]=d.v;FORM.miss[i]=false;FORM.warn='';paintSess();if(!FORM.open[i])focusRow(i+1)};
+DO.anote=d=>{if(!FORM)return;FORM.open[+d.i]=true;paintSess();const x=$('#an'+d.i);if(x)x.focus()};
+DO.note=(d,el)=>{if(FORM)FORM.notes[+d.i]=el.value;fit(el)};
+DO.fillin=(d,el)=>{if(!FORM)return;FORM.fills[+d.i]=el.value;FORM.warn='';fit(el);const n=FORM.items.filter((_,i)=>(FORM.fills[i]||'').trim()).length,c=$('#acount');if(c){c.textContent=n+' of '+FORM.items.length+' answered';c.className='s mut'}};
+function focusRow(i){const r=document.querySelector(`.arow[data-row="${i}"]`);if(!r){const s=document.querySelector('#aform [type=submit]');if(s)s.focus();return}(r.querySelector('.afill')||r).focus({preventScroll:true});r.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('#sess').addEventListener('submit',e=>{e.preventDefault();const F=FORM;if(!F||SES.busy)return;
+  if(F.kind=='pick'){const miss=F.items.map((_,i)=>i).filter(i=>!F.picks[i]);F.miss=F.items.map((_,i)=>miss.includes(i));if(miss.length){F.warn='Answer every item first. '+miss.length+' left.';paintSess();focusRow(miss[0]);return}}
+  else if(!F.items.some((_,i)=>(F.fills[i]||'').trim())){F.warn='Fill at least one box first.';paintSess();focusRow(0);return}
+  const sep=l=>/[?.!:]$/.test(l)?' ':': ';
+  const lines=F.items.map((it,i)=>F.kind=='pick'?`${it.n}. ${it.label}${sep(it.label)}${F.picks[i]}${(F.notes[i]||'').trim()?' ('+F.notes[i].trim()+')':''}`:`${it.n}. ${it.label}${sep(it.label)}${(F.fills[i]||'').trim()||'(skipped)'}`);
+  FORM=null;ask(lines.join('\n'))});
+$('#sess').addEventListener('keydown',e=>{const F=FORM,x=e.target;if(!F)return;
+  if(x.matches('.afill,.anote')){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();focusRow(+x.dataset.i+1)}return}
+  const r=x.closest('.arow');if(!r||F.kind!='pick')return;const i=+r.dataset.row;
+  if(/^[1-9]$/.test(e.key)&&F.choices[+e.key-1]){e.preventDefault();DO.pick({i,v:F.choices[+e.key-1]})}
+  else if(e.key=='ArrowDown'){e.preventDefault();focusRow(i+1)}else if(e.key=='ArrowUp'){e.preventDefault();focusRow(Math.max(0,i-1))}});
+
+// ---------- voice typing ----------
+let dict=null,micOn=false,dictReset=null,micSay=null;
+const MIC={not_granted:'The mic is blocked for Dojo. Open this app’s Permissions menu and allow dictation. On a Mac, also open System Settings, Privacy and Security, Microphone, and turn on Claude.',
+  dismissed:'You closed the mic question. Press the mic again and choose Allow.',
+  unavailable:'Voice typing is not offered in this window. Open Dojo from Artifacts in the main Claude window. Or use your computer’s own dictation. On a Mac, press the Fn key twice, then speak.',
+  nostart:'The mic did not start. If Claude asked to use it, choose Allow and press the mic again. If nothing asked, this window can’t take voice typing: use your computer’s own dictation.',
+  rate_limited:'The mic is busy right now. Try again in a few seconds.',upstream_error:'The mic or the speech service failed. Check that your mic works, then try again.',
+  time_limit:'Stopped after 60 minutes. Press the mic to go on.',hidden:'Stopped because the window was hidden. Press the mic to go on.'};
+const micNote=m=>{const e=$('#micNote');if(e){e.textContent=m||'';e.hidden=!m}};
+DO.mic=()=>{if(micSay)micSay();else{micNote(matchMedia('(pointer:coarse)').matches?'Tap the mic key on your keyboard to talk. Your words go into the answer box.':MIC.unavailable);$('#inp').focus()}};
+function startMic(d){dict=d;let st='idle',base='',tm=0,wd=0;const inp=()=>$('#inp');
+  const join=(a,b)=>a?(/\s$/.test(a)||/^\s/.test(b)?a+b:a+' '+b):b.replace(/^\s+/,'');
+  const draw=()=>{micOn=st=='listening';const m=$('#mic');if(!m)return;m.classList.toggle('on',micOn);m.setAttribute('aria-pressed',micOn);m.setAttribute('aria-label',micOn?'Stop voice typing':'Voice typing')};
+  dictReset=()=>{base='';micNote('');if(st!='idle')dict.stop().catch(()=>{})};
+  dict.onPartial(({text})=>{if(inp())setDraft(text?join(base,text):base)});
+  dict.onFinal(({text})=>{base=join(base,text);if(inp())setDraft(base)});
+  dict.onState(({state,reason})=>{st=state;draw();clearTimeout(tm);if(state=='listening')clearTimeout(wd);
+    if(state=='starting')tm=setTimeout(()=>{if(st=='starting')micNote('Waiting for the mic. Look for a Claude question that asks to use it, and choose Allow.')},5000);
+    else if(state=='listening')micNote('Listening. Speak, then press the mic to stop.');
+    else if(state=='idle'){if(inp())setDraft(base);micNote(MIC[reason]||'');if(reason=='unavailable')micSay=null}});
+  micSay=()=>{if(st!='idle'){clearTimeout(wd);dict.stop().catch(()=>{});return}
+    base=inp().value;micNote('Starting the mic');
+    dict.start().then(()=>clearTimeout(wd)).catch(e=>{clearTimeout(wd);const c=e&&e.code;if(c=='stopped')return;micNote(MIC[c]||MIC.upstream_error);if(c=='unavailable')micSay=null});
+    clearTimeout(wd);wd=setTimeout(()=>{if(st!='listening'){dict.stop().catch(()=>{});st='idle';draw();micNote(MIC.nostart)}},8000)};
+  $('#sess').addEventListener('input',e=>{if(e.target.id=='inp'&&st=='idle')base=e.target.value})}

@@ -1,6 +1,6 @@
 # Project instructions
 
-Copy everything below the line into your Learn project's instructions. Then fill in the lines in square brackets.
+The Dojo app writes this text for you: open its menu, then **Set up my project**. Without the app, copy everything below the line into your Learn project's instructions. Then fill in the lines in square brackets.
 
 ---
 

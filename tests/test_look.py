@@ -1,0 +1,50 @@
+"""Layout and accessibility: no sideways scroll at eight widths, readable in light and dark, big enough to tap, axe-core.
+Run: python3 tests/test_look.py. For the axe part: npm i axe-core, then AXE=node_modules/axe-core/axe.min.js"""
+import os; from harness import *
+AXE=next((p for p in (os.environ.get('AXE'),'node_modules/axe-core/axe.min.js','/tmp/axe/node_modules/axe-core/axe.min.js') if p and os.path.exists(p)),None)
+PAGES=['today','clients','client-imp-08','client-imp-01','client-gr-y','belts','progress','team','stations','tickets','preferences']
+WIDE="""()=>{const W=document.documentElement.clientWidth;const bad=[];if(document.documentElement.scrollWidth>W+1)bad.push('page '+document.documentElement.scrollWidth+'>'+W);
+ for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility||!e.checkVisibility()||e.closest('.seg,.tw,.helps,[inert]'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>W+1.5&&!e.closest('.skip,.toasts'))bad.push(e.tagName+'.'+e.className+' '+Math.round(r.right));}
+ return bad.slice(0,5)}"""
+SMALL="""()=>[...document.querySelectorAll('body *')].filter(e=>e.checkVisibility()&&!e.closest('[inert]')&&[...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim())&&parseFloat(getComputedStyle(e).fontSize)<11).map(e=>e.className||e.tagName).slice(0,5)"""
+# links in text, plates, ticks and switches are left out: ticks have a 40 px area around them, a switch sits in its label
+TAP="""()=>[...document.querySelectorAll('button,a,input,select,summary,textarea')].filter(e=>e.checkVisibility()&&!e.closest('[inert]')&&!e.matches('.link,.crumbs a,.plate,h2 a,.skip,.ms .tick,.switch')).map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width&&(r.height<24||r.width<24)).map(([e,r])=>(e.className||e.tagName)+' '+Math.round(r.width)+'x'+Math.round(r.height)).filter((x,i,a)=>a.indexOf(x)==i).slice(0,6)"""
+def axe(p,name):
+    if not AXE: return
+    r=p.evaluate("async()=>{const r=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'],rules:{region:{enabled:false}}});return r.violations.map(v=>v.id+' ('+v.impact+'): '+v.nodes.slice(0,2).map(n=>n.target.join(' ')+' '+(n.any[0]?n.any[0].message.slice(0,110):'')).join(' | '))}")
+    ck('axe '+name,not r,r)
+serve(); errs=[]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(); src=open(AXE).read() if AXE else ''
+    def opened(p):
+        yield 'hours',lambda:do(p,'hours')
+        yield 'station',lambda:p.evaluate("document.querySelector('[data-do=node]').click()")
+        yield 'help',lambda:p.evaluate("document.querySelector('[data-do=help]').click()")
+        yield 'search',lambda:p.keyboard.press('Control+k')
+    names={'owner1':'Mauli Mogal','u2':'Asha Kulkarni','u3':'Ritvik Rao'}
+    def store():
+        s=mid(); s.d.update({'team/u2':{'belt':'White','live':7,'now':{'c':'IMP-09','d':6,'n':10},'week':6,'day':'2027-01-05'},'team/u3':{'belt':'','live':2,'now':None,'week':0,'day':''}}); return s
+    for w,h,s in ((320,640,'light'),(360,740,'dark'),(390,844,'light'),(600,900,'light'),(720,900,'light'),(860,900,'dark'),(1024,768,'light'),(1280,800,'light'),(1280,800,'dark'),(1680,1000,'light')):
+        p=page(b,store(),errs,w,h,s,date='2027-01-06T09:30:00',names=names,wait=2300)
+        if src: p.evaluate(src)
+        for v in PAGES:
+            nav(p,v); r=p.evaluate(WIDE); ck(f'{w} {s} {v}: fits',not r,r)
+            t=p.evaluate(SMALL); ck(f'{w} {s} {v}: text size',not t,t) if t else None
+            if w<500: t=p.evaluate(TAP); ck(f'{w} {v}: tap size',not t,t)
+            if w in (390,1280): axe(p,f'{w} {s} {v}')
+        nav(p,'today')
+        for n,f in opened(p):
+            f(); p.wait_for_timeout(260); r=p.evaluate(WIDE); ck(f'{w} {s} dialog {n}: fits',not r,r)
+            if w in (390,1280): axe(p,f'{w} {s} dialog {n}')
+            p.keyboard.press('Escape'); p.wait_for_timeout(60)
+        p.evaluate("window.__replies=['Sort these.\\n1. Customer master with a long name\\n2. Sales Invoice\\n3. Item\\n\\n| Account | Debit | Credit |\\n|---|---|---|\\n| Temporary Opening | 1,20,000 | 0 |\\n[[pick Master|Transaction|Neither of the two]]']"); do(p,'randori'); p.wait_for_function("()=>document.querySelector('#send').getAttribute('aria-label')=='Send'"); p.wait_for_timeout(150); r=p.evaluate(WIDE); ck(f'{w} {s} session: fits',not r,r)
+        if w<500: t=p.evaluate(TAP); ck(f'{w} session: tap size',not t,t)
+        if w in (390,1280): axe(p,f'{w} {s} session')
+        p.context.close()
+    # keyboard only: from the top of the page into a session and back
+    p=page(b,mid(),errs,date='2027-01-06T09:30:00'); p.keyboard.press('Tab'); ck('first Tab: skip link',p.evaluate("document.activeElement.dataset.do")=='skip'); p.keyboard.press('Enter'); ck('skip link jumps to the page',p.evaluate("document.activeElement.id")=='main')
+    p.keyboard.press('Tab'); ck('focus is visible',p.evaluate("getComputedStyle(document.activeElement).outlineStyle")!='none')
+    do(p,'kata'); p.wait_for_timeout(300); ck('the page behind a session is out of reach',p.evaluate("document.querySelector('#app').inert") and p.evaluate("document.activeElement.id")=='inp')
+    b.close()
+if not AXE: print('axe-core not found: accessibility rules were not checked')
+done(errs)

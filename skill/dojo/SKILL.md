@@ -53,6 +53,8 @@ When the learner describes a real one, build a case like it. Follow `references/
 The learner's progress lives in the Dojo app's database. The app and every Learn chat read and write the same document, so they always match.
 - **Where:** the app link is in the project instructions ("My Dojo app: <link>"). The first time in a chat, call `get_artifact` with that link (a tool named like `mcp__claude-artifacts__get_artifact`) to get the app's slug, a UUID.
 - **Two documents:** `dojo/course` for clients, belts, hours, kata and randori. `dojo/state` for the Library (stations, tickets, XP). The old `naval/state` is only a backup: never write to it. If `dojo/state` is missing and `naval/state` exists, copy it once to `dojo/state`.
+- **Save path:** the save path is `dojo`. A colleague who learns in someone else's app has a private place of their own: then the project instructions have a line "My save path: data/users/...". Use that path in place of `dojo` in every document path below, and never touch `dojo/...` or `naval/...`. Those belong to the app's owner.
+- **Your learner:** `dojo/profile` holds what they typed in the app's Settings: `name`, `about`, `plan` (`from` and `to`: their own dates, in place of the dates in PLAN.md; the belts share the days by their hours), `site`, `company` and `shared` for the Library site. Read it. Only the app writes it.
 - **No link yet:** ask for it once. If the learner doesn't use the app, use the fallback (section 14).
 - **Tools:** the artifact database tools (named like `db_get` and `db_write`, for example `mcp__claude-artifacts__db_get`). If they are not loaded, search your tools for "db_get" first.
 - **Read:** at the start of every session, `db_get` with the slug and path. Keep the `version` it returns.

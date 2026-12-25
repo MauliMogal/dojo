@@ -1,0 +1,51 @@
+/* ---------- tokens: the values of Espresso, Frappe's design system (frappe-ui, MIT) ---------- */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --surface-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --surface-gray-1:light-dark(oklch(.979 0 0),oklch(.239 0 0));
+  --surface-gray-2:light-dark(oklch(.964 0 0),oklch(.281 0 0));
+  --surface-gray-3:light-dark(oklch(.946 0 0),oklch(.341 0 0));
+  --surface-gray-4:light-dark(oklch(.913 0 0),oklch(.379 0 0));
+  --surface-gray-5:light-dark(oklch(.83 0 0),oklch(.457 0 0));
+  --surface-gray-8:light-dark(oklch(.439 0 0),oklch(.754 0 0));
+  --surface-gray-9:light-dark(oklch(.341 0 0),oklch(.885 0 0));
+  --surface-gray-10:light-dark(oklch(.205 0 0),oklch(.979 0 0));
+  --surface-sidebar:light-dark(oklch(.979 0 0),oklch(.185 0 0));
+  --surface-raised:light-dark(oklch(1 0 0),oklch(.341 0 0));
+  --surface-dialog:light-dark(oklch(1 0 0),oklch(.26 0 0));
+  --ink-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --ink-gray-4:light-dark(oklch(.683 0 0),oklch(.58 0 0));
+  --ink-gray-5:light-dark(oklch(.52 0 0),oklch(.66 0 0)); /* a step darker than Espresso: small text must pass 4.5 to 1 */
+  --ink-gray-6:light-dark(oklch(.439 0 0),oklch(.72 0 0));
+  --ink-gray-7:light-dark(oklch(.341 0 0),oklch(.8 0 0));
+  --ink-gray-8:light-dark(oklch(.205 0 0),oklch(.885 0 0));
+  --ink-gray-9:light-dark(oklch(.168 0 0),oklch(.979 0 0));
+  --outline-gray-1:light-dark(oklch(.946 0 0),oklch(.26 0 0));
+  --outline-gray-2:light-dark(oklch(.913 0 0),oklch(.341 0 0));
+  --outline-gray-3:light-dark(oklch(.83 0 0),oklch(.42 0 0));
+  --outline-gray-4:light-dark(oklch(.683 0 0),oklch(.5 0 0));
+  --blue-bg:light-dark(oklch(.96 .021 241.3),oklch(.305 .092 256.7));   --blue-ink:light-dark(oklch(.477 .149 253.4),oklch(.777 .112 244.7));   --blue-dot:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --green-bg:light-dark(oklch(.965 .03 156),oklch(.295 .057 157.4));    --green-ink:light-dark(oklch(.425 .101 155.3),oklch(.766 .089 162.2));  --green-dot:light-dark(oklch(.57 .119 158.1),oklch(.607 .116 158.8));
+  --amber-bg:light-dark(oklch(.967 .045 91.7),oklch(.303 .062 60.1));   --amber-ink:light-dark(oklch(.472 .124 46.7),oklch(.763 .137 69.8));    --amber-dot:light-dark(oklch(.659 .142 67.5),oklch(.638 .14 62.5));
+  --red-bg:light-dark(oklch(.947 .026 17.6),oklch(.333 .082 22.5));     --red-ink:light-dark(oklch(.497 .185 27.3),oklch(.8 .12 22));           --red-dot:light-dark(oklch(.595 .208 26.3),oklch(.639 .196 24.6));
+  --violet-bg:light-dark(oklch(.943 .031 297.7),oklch(.318 .121 284.7));--violet-ink:light-dark(oklch(.438 .155 286.4),oklch(.8 .107 294.7));
+  --shadow-sm:0 0 1px light-dark(#00000040,#0000),0 1px 3px light-dark(#00000024,#00000040);
+  --shadow-md:0 0 1px light-dark(#00000033,#ffffff1f),0 6px 8px -4px light-dark(#0000001f,#00000066);
+  --shadow-2xl:0 0 1.5px light-dark(#00000040,#ffffff33),0 0 10px 2px #00000008,0 44px 52px -10px light-dark(#0000001a,#000000a0);
+  --focus:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  /* belts */
+  --belt-white:light-dark(oklch(1 0 0),oklch(.95 0 0));
+  --belt-yellow:light-dark(oklch(.84 .155 90),oklch(.8 .15 90));
+  --belt-green:light-dark(oklch(.57 .119 158.1),oklch(.6 .12 158));
+  --belt-brown:light-dark(oklch(.45 .075 52),oklch(.52 .08 55));
+  --belt-black:light-dark(oklch(.205 0 0),oklch(.12 0 0));
+  /* the name plates: hinoki wood and ink */
+  --wood:light-dark(oklch(.9 .036 82),oklch(.62 .05 74));
+  --wood-2:light-dark(oklch(.865 .046 79),oklch(.57 .052 72));
+  --wood-edge:light-dark(oklch(.77 .056 74),oklch(.45 .045 68));
+  --wood-ink:light-dark(oklch(.27 .03 55),oklch(.17 .02 55));
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
