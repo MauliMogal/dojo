@@ -115,6 +115,7 @@ html = check_text(APP / "index.html")
 shim = (
     "<script>/* built by scripts/build.py: data files inside the page */\n"
     "(function(){const D=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";"
+    "if(!window.claude)window.claude={use:()=>Promise.resolve(null)};"  # opened as a plain file: no database, no coach, still a full course
     "const f=window.fetch.bind(window);"
     "window.fetch=function(u,o){const k=String(u).replace(/^\\.?\\//,'');"
     "if(Object.prototype.hasOwnProperty.call(D,k))"
