@@ -1,0 +1,20 @@
+"Open bills, all three books, 30 November 2026"
+
+Book,Date,Bill,Party,Amount,Days,
+TVH,01-Oct-2026,TVH/R/19,Trivikram Valves Private Limited,53100,15,they owe
+TVH,01-Nov-2026,TVH/R/22,Trivikram Valves Private Limited,53100,15,they owe
+TVH,01-Nov-2026,TVH/R/23,Trivikram Flow Systems Private Limited,21240,15,they owe
+TVV,12-Oct-2026,TV/436,Godavarika Water Works,438960,45,they owe
+TVV,16-Nov-2026,TV/459,Satpudika Engineers,261370,45,they owe
+TVV,21-Oct-2026,TV/441,Trivikram Flow Systems Private Limited,312000,60,they owe
+TVV,09-Nov-2026,TV/455,Trivikram Flow Systems Private Limited,228000,60,they owe
+TVV,28-Nov-2026,TV/468,Trivikram Flow Systems Private Limited,86140,60,they owe
+TVV,06-Nov-2026,DC/2207,Deccanika Castings,584100,45,we owe
+TVV,19-Nov-2026,SR/418,Sealvarika Rubber Works,47200,30,we owe
+TVV,01-Oct-2026,TVH/R/19,Trivikram Ventures Private Limited,53100,15,we owe
+TFS,03-Nov-2026,TF/207,Narmadika Irrigation Ltd,684400,45,they owe
+TFS,14-Nov-2026,TF/215,Malwavika Process Plants,396480,30,they owe
+TFS,05-Nov-2026,PP/3318,Pumpavalika Pumps Ltd,438960,45,we owe
+TFS,21-Oct-2026,TV/441,Trivikram Valves Private Limited,282972,60,we owe
+TFS,09-Nov-2026,TV/455,Trivikram Valves Private Limited,228000,60,we owe
+TFS,01-Nov-2026,TVH/R/23,Trivikram Ventures Private Limited,21240,15,we owe
