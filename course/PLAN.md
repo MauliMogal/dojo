@@ -28,7 +28,7 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
 | 5 | Mon 1 Mar to Wed 31 Mar | Black | About 83 h | Black Belt grading passed |
 
-Core work: about 270 hours. Everything including stretch cases: about 540 hours. Core is a little more than half of the whole course.
+Core work: about 270 hours. Everything including stretch cases: about 552 hours. Core is a little more than half of the whole course.
 
 **Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. White and Yellow also have clients for Frappe CRM and Helpdesk. Green, Brown and Black get theirs next. The column App says which one.
 
@@ -45,7 +45,7 @@ Core work: about 270 hours. Everything including stretch cases: about 540 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 48 cases and 5 gradings
+## The catalogue: 49 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -124,6 +124,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch (built) | 10 | ERPNext |
 | IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch (built) | 10 | ERPNext |
 | IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch (built) | 12 | ERPNext |
+| IMP-49 | Setuvahan Consulting Engineers, Pune | Payroll that changes hands in month seven: two months beside the old vendor, two tax regimes with rent, three states, raises from October, a full and final settlement, to the rupee | Vendor registers, staff list, tax papers | Stretch (built) | 12 | HR |
 | GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading (built) | 10 | ERPNext |
 
 ## Scenario banks

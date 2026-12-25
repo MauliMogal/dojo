@@ -1,6 +1,6 @@
 # The clients
 
-48 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+49 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -85,4 +85,5 @@
 | [IMP-37 Haritkranti Farmer Producer Co., Latur](IMP-37-haritkranti-fpc) | ERPNext | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Stretch | 10 |
 | [IMP-38 Suryadhara Solar EPC, Jaipur](IMP-38-suryadhara-solar) | ERPNext | Projects, installation service, subsidy tracking, disputed receivables | Stretch | 10 |
 | [IMP-39 Lautan Biru Seafood Trading, Penang](IMP-39-lautan-biru) | ERPNext | Multi-currency, batches, cold-chain stock | Stretch | 12 |
+| [IMP-49 Setuvahan Consulting Engineers, Pune](IMP-49-setuvahan-engineers) | HR | Payroll that changes hands in month seven: two months beside the old vendor, two tax regimes with rent, three states, raises from October, a full and final settlement, to the rupee | Stretch | 12 |
 | [GR-K Black Belt grading (final)](GR-K-black-belt-final) | ERPNext | Unseen mixed case, solo, timed, client only | Grading | 10 |

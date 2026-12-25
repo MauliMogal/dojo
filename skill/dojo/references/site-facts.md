@@ -212,7 +212,7 @@ Desk, Automation, **Automation Flow**. The site marks it as "Experimental": try 
 - It stops at the opening stock: it looks for the default warehouse in Stock Settings, and that field moved to the Company. The opening stock also lands on the real today.
 - Opening bills lose their age, the profit and loss stays in Temporary Opening, and Tally's GST ledgers stand beside those of India Compliance.
 
-## Frappe HR: leave, claims, shifts, hiring
+## Frappe HR: leave, claims, shifts, hiring, pay
 **Leave**
 - A Leave Policy Assignment in the middle of the year gives the **full** yearly number for every type that isn't earned leave. Only earned leave is shared by months. For the rest of the first year: import Leave Allocations with the balances.
 - Monthly credits run up to the real today.
@@ -245,6 +245,15 @@ Desk, Automation, **Automation Flow**. The site marks it as "Experimental": try 
 - The vacancy check counts every submitted offer, also a declined one: "There are no vacancies under staffing plan". Cancel the declined one.
 - Onboarding can't begin before the joining date. Import of onboardings: first "Allow Import" in Customize Form.
 - No age check. A submitted interview doesn't change the applicant.
+
+**Pay and income tax (India), tried on 16.60 with 60 slips a month**
+- **Starting in the middle of the tax year:** the Salary Structure Assignment starts on 1 April (or on the joining date) and carries "Taxable Earnings Till Date" and "Tax Deducted Till Date". With a later date the rent exemption counts only the months after it. Both fields can be changed after submission, also by import. A second assignment in the year needs both figures again.
+- Old regime: a slab with "Allow Tax Exemption", Basic and HRA Component on the Company, categories for savings and insurance (a new site has none), an Employee Tax Exemption Declaration with monthly rent and "Rented in Metro City" (half of Basic. VERIFY: also Bengaluru, Hyderabad, Pune, Ahmedabad since April 2026). Professional Tax: tick "Exempted from Income Tax".
+- Professional tax in one formula by `branch`, `gender`, `gross_pay`, and February: `getdate(start_date).month == 2`. The preview on the structure doesn't know the branch, the real slip does.
+- Tax is spread over the months that are left. It never goes below zero.
+- A Payroll Entry with more than 50 slips is cancelled in the background. It takes slips and entries with it.
+- **Late raise:** document Arrear. **A day that was no absence:** Payroll Correction. Both need submitted slips on the site and the tick "Arrear Component" on the components ("No arrear details found"). Payroll Correction adds PF also for people at the PF limit: remove that line.
+- **A last day:** relieving date, slip, Gratuity (the Indian rule is there, add Basic to it: "No applicable Earning components found"), Leave Encashment (amount per day on the assignment), then Full and Final Statement, where you pick the documents yourself.
 
 ## Frappe CRM
 Tried on CRM 16.1 (November 2026, the time of 16.60) and on 16.10 (December). Same on both, unless it says "newer". The number stands in the Desk under Help, About.
