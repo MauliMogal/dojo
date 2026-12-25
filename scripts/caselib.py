@@ -856,13 +856,13 @@ def fx_pay(F, d, name, who, refs, rate, account, charges=()):
 
 
 def landed(F, d, bill, lines, charges, wh=None):
-    """Freight, duty and clearing go into the cost of goods, shared by value. lines: those of the bill (item, qty, value in the firm's money). charges: [(account, amount)]."""
+    """Freight, duty and clearing go into the cost of goods, shared by value. lines: those of the bill (item, qty, value in the firm's money[, batch]). charges: [(account, amount)]."""
     wh, x, tot = wh or F.wh, sum(D(c[1]) for c in charges), sum(D(l[2]) for l in lines)
     out, left = {}, x
     for i, l in enumerate(lines):
         s = left if i == len(lines) - 1 else money(x * D(l[2]) / tot)
         left -= s
-        lot = F.q[l[0], wh, None][-1]
+        lot = F.q[l[0], wh, l[3] if len(l) > 3 else None][-1]
         assert lot[0] == D(l[1]), 'the lot must be untouched'
         lot[1] += s / D(l[1])
         out[l[0]] = lot[1]

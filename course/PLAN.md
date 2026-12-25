@@ -105,7 +105,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-36 | Ridgeway Sensorworks, Colorado | QuickBooks Online plus inventory sheet, US sales tax out of scope | QuickBooks plus Excel | Stretch (built) | 12 |
 | IMP-37 | Haritkranti Farmer Producer Co., Latur | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Procurement registers | Stretch (built) | 10 |
 | IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch (built) | 10 |
-| IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch | 12 |
+| IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch (built) | 12 |
 | GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading | 10 |
 
 ## Scenario banks
