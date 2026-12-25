@@ -465,7 +465,7 @@ const EXAMCAP={1:['CAP-00'],2:['BOSS-ACC','BOSS-SB','BOSS-STK'],3:['CAP-01','CAP
 const SHIFTN={1:5,2:10,3:15,4:20};
 
 let NODES=[],BY={},TRACKN={},CASES=[],BYC={},WB='',LEVTXT='',ready=false;
-let S=blank(),db=null,loaded=false,sample=null,dict=null,mapF='level',caseF='all',unsub=null;
+let S=blank(),db=null,loaded=false,sample=null,dict=null,mapF='level',caseF='all';
 function blank(){return{v:2,rev:0,at:'',game:1,nodes:{},xp:0,days:[],mistakes:[],cases:{},log:[],custom:[],tod:null}}
 const tname=tr=>(TRACKN[tr]||tr).replace(/\s*\(.*\)$/,'');
 
@@ -534,17 +534,18 @@ function pickNode(){
 }
 function weakCore(k){const {T}=levelProgress();return NODES.filter(n=>T[n.id]&&tier(n)=='Core'&&lvl(n.id)<T[n.id]).sort((a,b)=>lvl(a.id)-lvl(b.id)||ORDER.indexOf(a.track)-ORDER.indexOf(b.track)).slice(0,k)}
 const unlocked=c=>lvl(c.node)>=1;
-function drawCase(track,exclude=[]){
+function dayRnd(){let h=2166136261;for(const c of today())h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
+function drawCase(track,exclude=[],rnd=Math.random){
   let pool=CASES.filter(c=>unlocked(c)&&!exclude.includes(c.id)&&(!track||c.track==track));
   if(!pool.length)pool=CASES.filter(c=>c.diff==1&&!exclude.includes(c.id)&&(!track||c.track==track)&&['NXT','FC','SB','ACC'].includes(c.track));
   if(!pool.length)return null;
   const dueC=pool.filter(c=>S.cases[c.id]&&S.cases[c.id].due<=today());if(dueC.length)return dueC[0];
-  if(!track){const tracks=[...new Set(pool.map(c=>c.track))];const tot=tracks.reduce((s,t)=>s+(SHARE[t]||1),0);let x=Math.random()*tot;for(const t of tracks){x-=(SHARE[t]||1);if(x<=0){pool=pool.filter(c=>c.track==t);break}}}
+  if(!track){const tracks=[...new Set(pool.map(c=>c.track))];const tot=tracks.reduce((s,t)=>s+(SHARE[t]||1),0);let x=rnd()*tot;for(const t of tracks){x-=(SHARE[t]||1);if(x<=0){pool=pool.filter(c=>c.track==t);break}}}
   const fresh=pool.filter(c=>!S.cases[c.id]);
-  if(fresh.length)return fresh.sort((a,b)=>a.diff-b.diff)[Math.floor(Math.random()*Math.min(3,fresh.length))];
+  if(fresh.length)return fresh.sort((a,b)=>a.diff-b.diff)[Math.floor(rnd()*Math.min(3,fresh.length))];
   return pool.sort((a,b)=>S.cases[a.id].s-S.cases[b.id].s)[0];
 }
-function ticketOfDay(){if(!S.tod||S.tod.date!=today()||!BYC[S.tod.cid]){const c=drawCase();S.tod=c?{date:today(),cid:c.id}:null}return S.tod?BYC[S.tod.cid]:null}
+function ticketOfDay(){if(!S.tod||S.tod.date!=today()||!BYC[S.tod.cid]){const c=drawCase(null,[],dayRnd());S.tod=c?{date:today(),cid:c.id}:null}return S.tod?BYC[S.tod.cid]:null}
 
 // ---------- stats ----------
 function rank(){let r=RANKS[0][1];for(const [x,n] of RANKS)if(S.xp>=x)r=n;return r}
@@ -589,8 +590,9 @@ function renderMap(){
     <div class="lh cols"><span>ID</span><span>Station</span><span class="hm">Tier</span><span class="hm">Target</span><span>Level</span></div>
     ${ns.map(n=>`<button class="lrow cols" data-node="${esc(n.id)}"><span class="id">${esc(n.id)}</span><span class="t"><b>${esc(n.title)}</b><small>${esc(n.mission)}</small></span><span class="hm">${tierB(n)}</span><span class="hm muted">${T[n.id]?'Level '+T[n.id]:'None'}</span>${segs(n,T)}</button>`).join('')}</details>`;
   }).join('')||'<div class="empty">Loading the map</div>';
-  $('#mapSub').textContent=total+' stations';
+  $('#mapSub').textContent=total+' stations';expandLabel();
 }
+function expandLabel(){const all=[...document.querySelectorAll('#mapList details')];$('#expandAll').textContent=all.length&&all.every(d=>d.open)?'Collapse all':'Expand all'}
 function caseStatus(c){const r=S.cases[c.id];if(!unlocked(c))return'<span class="b">Locked</span>';if(!r)return'<span class="b bl">New</span>';if(r.due<=today())return'<span class="b o">Due</span>';return `<span class="b ${r.s>=8?'g':'r'}">${r.s}/10</span>`}
 function renderTickets(){
   $('#shares').innerHTML=Object.entries(SHARE).filter(([t])=>t!='IMP').map(([t,v])=>`<div class="sh"><span class="muted">${t}</span><i style="width:${v/Math.max(...Object.values(SHARE))*100}%;background:${TC[t]}"></i><span>${v}%</span></div>`).join('');
@@ -626,7 +628,7 @@ function closeModal(){$('#modal').classList.remove('on')}
 // ---------- the Dojo course: clients, belts, kata, randori ----------
 const BC={White:'light-dark(#ffffff,#f3f3f3)',Yellow:'#f2c230',Green:'#30a66d',Brown:'#8a5a34',Black:'#171717'};
 const AREAS=[['Discovery',15],['Requirements and scoping',15],['Configuration',25],['Data and reconciliation',20],['Communication and curveballs',15],['Documentation and handover',10]];
-let CR=null,K=blankCourse(),kUnsub=null,clF='all',caseId=null;
+let CR=null,K=blankCourse(),clF='all',caseId=null;
 function blankCourse(){return{v:1,rev:0,at:'',current:'IMP-01',hours:[],cases:{},belts:{},kata:[],randori:[]}}
 const CC=id=>CR&&CR.cases.find(c=>c.id==id);
 const kc=id=>K.cases[id]||{};
@@ -684,7 +686,7 @@ function renderCase(){const c=CC(caseId);if(!c)return;const r=kc(c.id),st=cstat(
   const chk=m=>{const x=(r.checks||{})[m];return x?`<span class="b ${x.fix?'o':'g'}">${x.pass??0} pass${x.fix?', '+x.fix+' to fix':''}</span>`:(c.checks||[]).includes(m)?'<span class="b">Checkpoint</span>':''};
   $('#csBody').innerHTML=`<div class="box casehead"><div class="muted" style="font-size:12.5px">${esc(c.belt)} Belt · ${esc(c.type)} · about ${c.hours} h${h?' · '+h+' h logged':''}</div><h2>${esc(c.name)}</h2><div>${esc(c.about)}</div>
     <div class="meta">${CSB[st]}${K.current==c.id?'<span class="b v">Current client</span>':''}${sc&&sc.critical?'<span class="b r">Critical failure</span>':''}</div><div class="muted" style="margin-bottom:14px">You learn: ${esc(c.teaches)}.</div>
-    <div class="r">${c.built&&st!='lock'&&st!='done'?`<button class="btn p" data-copyline="${c.id}">${st=='new'?'Copy the start line':'Copy the continue line'}</button>`:''}${K.current!=c.id&&c.built&&c.type!='Grading'?`<button class="btn" data-setcur="${c.id}">Make it my current client</button>`:''}${c.built&&st=='active'?`<button class="btn" data-pause="${c.id}">Pause</button>`:''}<button class="btn" data-logfor="${c.id}">Log hours</button></div></div>
+    <div class="r">${c.built&&st!='lock'&&st!='done'?`<button class="btn p" data-copyline="${c.id}">${st=='new'?'Copy the start line':'Copy the continue line'}</button>`:''}${K.current!=c.id&&c.built&&c.type!='Grading'?`<button class="btn" data-setcur="${c.id}">Make it my current client</button>`:''}${c.built&&st=='active'?`<button class="btn" data-pause="${c.id}">Pause</button>`:''}${c.built&&st=='paused'&&K.current==c.id?`<button class="btn" data-setcur="${c.id}">Pick it up again</button>`:''}<button class="btn" data-logfor="${c.id}">Log hours</button></div></div>
   ${st=='lock'?'<div class="box empty">This grading opens when every core case of the '+esc(c.belt)+' Belt is scored, with an average of 75 or more and no critical failure. Until then the client stays a surprise.</div>':c.built?`<div class="cgrid"><div class="stackc">
     ${ms.length?`<div class="box"><div class="bh"><h3>Milestones</h3><span class="b">${Object.keys(r.ms||{}).length} of ${ms.length}</span></div>${ms.map(m=>{const d=(r.ms||{})[m.id];return `<button class="mrow ${d?'on':''}" data-ms="${m.id}" aria-pressed="${!!d}"><span class="tick"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px;stroke-width:3"><path d="m5 12 5 5 9-11"/></svg></span><span class="mid">${m.id}</span><span><b>${esc(m.t)}</b><small>${d?'Done '+dshort(d):esc(m.done)}</small>${(r.checks||{})[m.id]&&r.checks[m.id].note?`<small>${esc(r.checks[m.id].note)}</small>`:''}</span>${chk(m.id)}</button>`}).join('')}</div>`:''}
     <div class="box"><div class="bh"><h3>Inbox</h3><span class="b ${inb.some(x=>!x.done)?'o':''}">${inb.filter(x=>!x.done).length} open</span></div>${inb.length?inb.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="inb ${x.done?'done':''}"><div class="h"><b>${esc(x.from||'Client')}</b><span class="b ${x.kind=='curveball'?'r':x.kind=='ticket'?'bl':''}">${x.kind=='curveball'?'Curveball':x.kind=='ticket'?'Ticket':'Message'}</span><span class="muted">${esc(x.d||'')}</span></div><p>${esc(x.t)}</p><button class="btn" data-inb="${i}">${x.done?'Reopen':'Mark handled'}</button></div>`).join(''):'<div class="empty">Nothing yet. Client messages, curveballs and tickets land here as the story moves in your chat.</div>'}</div>
@@ -707,20 +709,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.opencase){openCase(d.opencase);return}
   if(d.clf){clF=d.clf;renderClients();return}
   if(d.copyline){copyLine(d.copyline);return}
-  if(d.setcur){K.current=d.setcur;const r=kcw(d.setcur);if(r.status!='done')r.status='active';saveCourse();toast('Current client changed.');return}
-  if(d.pause){kcw(d.pause).status='paused';saveCourse();return}
+  if(d.setcur){K.current=d.setcur;const r=kcw(d.setcur);if(r.status!='done')r.status='active';saveCourse();toast(CC(d.setcur).id+' is your current client.');return}
+  if(d.pause){kcw(d.pause).status='paused';saveCourse();toast('Paused. Your milestones stay.');return}
   if(d.logfor){hoursSheet(d.logfor);return}
   if(d.ms){const r=kcw(caseId);r.ms=r.ms||{};if(r.ms[d.ms])delete r.ms[d.ms];else r.ms[d.ms]=today();if(r.status!='done')r.status='active';markDay();saveCourse();save();return}
   if(d.inb!=null){const x=kcw(caseId).inbox[+d.inb];if(x){x.done=!x.done;saveCourse()}return}
   if(d.kata){openSession('kata',d.kata);return}
   if(d.randori){openSession('randori',d.randori);return}});
-let kT=null;
 function saveCourse(){K.rev=(K.rev||0)+1;K.at=new Date().toISOString();try{localStorage.setItem('dojo-course',JSON.stringify(K))}catch(e){}
-  if(document.activeElement&&$('#csBody').contains(document.activeElement))document.activeElement.blur();renderCourse();
-  if(!db||!loaded)return;clearTimeout(kT);kT=setTimeout(async()=>{try{await db.doc('dojo/course').set(K);setSync('Saved · shared',true)}catch(e){setSync('Save failed',false)}},400)}
+  if(document.activeElement&&$('#csBody').contains(document.activeElement))document.activeElement.blur();renderCourse();DC.push()}
 function adoptCourse(r){K=Object.assign(blankCourse(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem('dojo-course',JSON.stringify(K))}catch(e){}renderCourse()}
-async function loadCourse(){try{const s=await db.doc('dojo/course').get();if(s.exists){const r=s.data();if((r.rev||0)>=(K.rev||0))adoptCourse(r);else saveCourse()}else if(!(s.metadata&&s.metadata.fromCache)&&K.rev)saveCourse();
-  if(!kUnsub)kUnsub=db.doc('dojo/course').onSnapshot(n=>{if(!n.exists)return;const r=n.data();if((r.rev||0)>(K.rev||0))adoptCourse(r)},()=>{})}catch(e){}}
 function courseTags(p){let r;if(!SES)return false;
   if((r=p.match(/^kata score (\d+)$/i))&&SES.mode=='kata'){K.kata=K.kata.filter(x=>x.d!=today()).concat([{d:today(),id:SES.id,s:Math.min(10,+r[1])}]).slice(-200);markDay();saveCourse();return true}
   if((r=p.match(/^randori score (\d+)$/i))&&SES.mode=='randori'){K.randori=K.randori.filter(x=>x.d!=today()).concat([{d:today(),id:SES.id,s:Math.min(10,+r[1])}]).slice(-200);markDay();saveCourse();return true}
@@ -734,14 +732,76 @@ function courseBrief(s){
   const q=[0,1,2,3,4].map(i=>CR.quick[(+v+i)%CR.quick.length]);return `MODE: daily kata, five quick looks. Ask the five questions one at a time. Show only what the client says. The learner names the best first place to look and what they expect to see there. Then give the answer in one or two lines: 1 point for the place, 1 for the reason. Accept a different place if it would really show the cause faster. After five, give the total out of 10 and one line on the weakest answer. Tag [[kata score N]] and [[xp 10]].\nQUESTIONS (answers hidden):\n${q.map((x,i)=>`${i+1}. Client: ${x.q} | Look: ${x.a} | Why: ${x.w}`).join('\n')}`}
 
 // ---------- shared save file ----------
-let saveT=null;
+// The chat and the app write the same two documents, and the store keeps the last writer.
+// So every save reads the newest copy first and merges: b = the last shared copy, l = this device, r = the store.
+const cj=o=>JSON.stringify(o===undefined?null:o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const eq=(a,b)=>cj(a)===cj(b);
+const isO=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
+function merge3(b,l,r,key){
+  if(eq(l,b)||eq(l,r))return r;if(eq(r,b))return l;
+  if(isO(l)&&isO(r)){const B=isO(b)?b:{},o={};
+    for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const inB=k in B,inL=k in l,inR=k in r;
+      if(inL&&inR)o[k]=merge3(B[k],l[k],r[k],k);
+      else if(inR){if(!inB||!eq(r[k],B[k]))o[k]=r[k]}
+      else if(!inB||!eq(l[k],B[k]))o[k]=l[k]}
+    return o}
+  if(Array.isArray(l)&&Array.isArray(r)){const B=Array.isArray(b)?b:[];
+    if(key=='areas')return r;
+    if(key=='inbox'&&l.length>=B.length&&r.length>=B.length){const o=B.map((x,i)=>merge3(x,l[i],r[i]));const ex=r.slice(B.length);return o.concat(ex,l.slice(B.length).filter(x=>!ex.some(y=>eq(x,y))))}
+    const cnt=a=>{const m=new Map();for(const x of a){const c=cj(x);m.set(c,(m.get(c)||0)+1)}return m};
+    const cb=cnt(B),cl=cnt(l);const gone=new Map();for(const [c,n] of cb){const d=n-(cl.get(c)||0);if(d>0)gone.set(c,d)}
+    const out=r.filter(x=>{const c=cj(x),g=gone.get(c)||0;if(g>0){gone.set(c,g-1);return false}return true});
+    const have=cnt(out);const seen=new Map();for(const x of l){const c=cj(x),n=(seen.get(c)||0)+1;seen.set(c,n);if(n>(cb.get(c)||0)&&n>(have.get(c)||0))out.push(x)}
+    if(key=='days')out.sort();
+    if(key=='kata'||key=='randori'){const m=new Map();for(const x of out)m.set(x.d,x);return[...m.values()].sort((x,y)=>x.d<y.d?-1:1)}
+    return out}
+  if(key=='xp'&&typeof b=='number')return Math.max(0,r+l-b);
+  if(key=='xp'||key=='game'||key=='rev'||key=='l')return Math.max(+l||0,+r||0);
+  if(key=='status'&&(l=='done'||r=='done'))return'done';
+  return l}
+function shared(path,key,cur,take){let base=null,first0=null,early=false,run=false,again=false,t=null,live=false,uns=null;
+  const cp=o=>JSON.parse(JSON.stringify(o));
+  const body=o=>{const c=cp(o);delete c.rev;delete c.at;return c};
+  const same=(a,b)=>eq(body(a),body(b));
+  try{base=JSON.parse(localStorage.getItem(key+'-base')||'null')}catch(e){}
+  const keep=r=>{base=cp(r);try{localStorage.setItem(key+'-base',JSON.stringify(base))}catch(e){}};
+  // take in a copy from the store. Returns true when this device still has something the store doesn't.
+  const pull=r=>{const l=cur();let n;
+    const b0=base||(early?first0:null); // early: something was clicked before the store answered
+    if(b0)n=merge3(body(b0),body(l),body(r));
+    else n=(l.rev||0)>(r.rev||0)?merge3(null,body(l),body(r)):body(r);
+    keep(r);const mine=!same(n,r);
+    if(!same(n,l)||(l.rev||0)<(r.rev||0))take(Object.assign(n,{rev:Math.max(l.rev||0,r.rev||0)+(mine?1:0),at:mine?new Date().toISOString():r.at}));
+    return mine};
+  async function write(){
+    if(!db||!live)return;if(run){again=true;return}run=true;setSync('Saving',true);
+    try{do{again=false;
+      const s=await db.doc(path).get();if(s.metadata&&s.metadata.fromCache)throw new Error('offline');
+      if(s.exists)pull(cp(s.data()));
+      const o=cp(cur());if(s.exists&&same(o,s.data()))continue;
+      if(s.exists)o.rev=Math.max(o.rev||0,(s.data().rev||0)+1);
+      await db.doc(path).set(o);keep(o)}while(again);
+      setSync('Saved · shared',true)}
+    catch(e){setSync('Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
+    run=false}
+  return{push(){if(!db){setSync('This device only',false);return}if(!live){early=true;setSync('Not loaded yet. Your change waits here',false);return}setSync('Saving',true);clearTimeout(t);t=setTimeout(write,400)},
+    now(){clearTimeout(t);return write()},
+    get live(){return live},
+    // first read, then listen. ok() runs once, when the store has really answered.
+    start(ok){if(!base)first0=cp(cur());const on=(s,first)=>{const cached=s.metadata&&s.metadata.fromCache;if(s.metadata&&s.metadata.hasPendingWrites)return;
+        if(cached){if(!live&&s.exists&&(s.data().rev||0)>(cur().rev||0))take(cp(s.data()));return}
+        const was=live;live=true;let mine=false;
+        if(s.exists){const r=cp(s.data()),news=!base||!eq(r,base);if(news||!was)mine=pull(r);if(was&&news&&!first&&!mine&&!run)setSync('Updated from chat',true)}
+        else mine=(cur().rev||0)>0;
+        if(!was)ok(s.exists);if(mine)this.push();else if(!was)setSync('Saved · shared',true)};
+      const p=db.doc(path).get().then(s=>on(s,true));
+      if(!uns)uns=db.doc(path).onSnapshot(s=>on(s,false),()=>{uns=null;setSync('Connection lost. Reload to go on',false)});
+      return p}}}
 function setSync(txt,ok){$('#syncTxt').textContent=txt;$('#sync').classList.toggle('ok',!!ok);const b=$('#syncBadge');b.textContent=ok?'Connected':txt;b.className='b '+(ok?'g':'o')}
 function save(){
   S.rev=(S.rev||0)+1;S.at=new Date().toISOString();
   try{localStorage.setItem('dojo-state',JSON.stringify(S))}catch(e){}
-  if(!db||!loaded){setSync(db?'Not loaded yet':'This device only',false);return}
-  setSync('Saving',true);
-  clearTimeout(saveT);saveT=setTimeout(async()=>{try{await db.doc('dojo/state').set(S);setSync('Saved · shared',true)}catch(e){setSync('Save failed',false)}},400);
+  DS.push();
 }
 function adopt(remote){
   S=Object.assign(blank(),JSON.parse(JSON.stringify(remote)));
@@ -749,6 +809,7 @@ function adopt(remote){
   try{localStorage.setItem('dojo-state',JSON.stringify(S))}catch(e){}
   render();
 }
+const DS=shared('dojo/state','dojo-state',()=>S,adopt),DC=shared('dojo/course','dojo-course',()=>K,adoptCourse);
 
 // ---------- the coach ----------
 const RULES=`You are Sensei, the Frappe coach inside Dojo, this learning app. The learner may not be a developer. Your goal: make them a champion of ERPNext v16, Frappe HR, Frappe CRM, Helpdesk, Frappe Cloud and Framework basics, with accounting and GST learned inside ERPNext on real documents. They practise on their own ERPNext practice site, in the company "Kranti Motors (Learn)", an electric scooter maker from the world bible. If the site is shared, they work only in their own company. They never run the Tally Migrator, bulk imports or real payroll on a shared or live site.
@@ -890,13 +951,15 @@ function renderFeed(force){
   const last=SES.msgs[SES.msgs.length-1];let o=last&&last.role=='assistant'?(last.content.match(/\[\[options ([^\]]+)\]\]/)||[])[1]:null;
   if(o){const ask=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(ask))o=null}
   if(F&&F.kind!='offer')o=null;
+  if(last&&last.err&&!busy){$('#opts').innerHTML='<button class="btn p" id="retryB">Try again</button>';return}
   $('#opts').innerHTML=o&&!busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>`<button class="btn" data-opt="${esc(x)}">${esc(x)}</button>`).join(''):'';
 }
 async function ask(text,opt={}){
   if(busy||!SES)return;const ses=SES;
   if(!sample)sample=await claude.use('sample');
   if(!sample){SES.msgs.push({role:'assistant',content:"I can't reach Claude from this view. Open Dojo inside Claude and try again."});renderFeed();return}
-  if(SES!==ses)return;busy=true;
+  if(SES!==ses)return;busy=true;let okay=false;
+  if(ses.msgs.length&&ses.msgs[ses.msgs.length-1].err)ses.msgs.pop(); // the error line is not part of the talk
   ses.msgs.push({role:'user',content:text,hidden:!!opt.hiddenUser,img:!!opt.image});ses.msgs.push({role:'assistant',content:''});renderFeed(true);saveLive(ses);
   const sys=RULES+(PROF.name?'\nThe learner wants to be called '+PROF.name+'.':'')+'\n\n'+stateBrief()+'\n\n'+modeBrief()+'\n\nWORLD BIBLE:\n'+WB;
   const msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
@@ -904,11 +967,13 @@ async function ask(text,opt={}){
   try{
     const o={cache:false,onText:({text})=>{ses.msgs[ses.msgs.length-1].content=text;if(SES===ses)renderFeed()}};
     if(opt.image){let lim=null;try{lim=await sample.limits()}catch(e){}if(lim&&lim.images)o.images=[opt.image];else msgs[msgs.length-1].content+=' (A screenshot could not be attached here. Ask me to paste the report as text.)'}
-    const res=await sample(msgs,o);ses.msgs[ses.msgs.length-1].content=res.text;busy=false;applyTags(res.text);
-  }catch(e){ses.msgs[ses.msgs.length-1].content=e&&e.code=='rate_limited'?'Too many requests. Give it a minute, then send again.':e&&e.code=='not_granted'?'Dojo needs permission to use Claude. Allow it when asked, then send again.':'That did not go through. Send again.';busy=false}
+    const res=await sample(msgs,o);if(!res||!String(res.text||'').trim())throw new Error('empty');ses.msgs[ses.msgs.length-1].content=res.text;busy=false;okay=true;applyTags(res.text);
+  }catch(e){ses.msgs[ses.msgs.length-1].content=e&&e.code=='rate_limited'?'Too many requests. Give it a minute, then try again.':e&&e.code=='not_granted'?'Dojo needs permission to use Claude. Allow it when asked, then try again.':'That did not go through. Your answer is still here.';ses.msgs[ses.msgs.length-1].err=true;busy=false}
   saveLive(ses);
   if(SES===ses)renderFeed();
+  return okay;
 }
+async function retry(){if(busy||!SES)return;const m=SES.msgs;if(m.length<2||!m[m.length-1].err)return;m.pop();const u=m.pop();await ask(u.content,{hiddenUser:u.hidden})}
 function applyTags(text){
   let ch=false;
   for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim();let r;if(courseTags(p)){ch=true;continue}
@@ -928,7 +993,7 @@ function applyTags(text){
 }
 async function wrapUp(){
   if(!SES||busy)return;const ses=SES;
-  await ask('Wrap up this session in at most 3 lines: what I did, one thing to fix, what to start next time.');
+  if(!await ask('Wrap up this session in at most 3 lines: what I did, one thing to fix, what to start next time.')){toast('The wrap-up did not go through. The session stays open.');return}
   const t=clean(ses.msgs[ses.msgs.length-1].content).slice(0,500);if(!t)return;
   S.log=(S.log||[]).concat([{d:today(),t}]).slice(-40);save();
   ses.done=true;endLive(ses.sid);toast('Session wrapped up and saved to your log.');
@@ -959,9 +1024,10 @@ document.addEventListener('click',e=>{
   if(b.dataset.f){mapF=b.dataset.f;for(const k in groupState)delete groupState[k];document.querySelectorAll('#mapTabs .tab').forEach(x=>x.setAttribute('aria-pressed',x==b));renderMap();return}
   if(b.dataset.cf){caseF=b.dataset.cf;renderTickets();return}
   if(b.dataset.opt){if(!busy)ask(b.dataset.opt);return}
+  if(b.id=='retryB'){retry();return}
   if(b.id=='examBtn'){openSession('exam');return}
 });
-document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g)groupState[d.dataset.g]=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g){groupState[d.dataset.g]=d.open;expandLabel()}},true);
 $('#expandAll').onclick=()=>{const all=[...document.querySelectorAll('#mapList details')];const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);$('#expandAll').textContent=open?'Collapse all':'Expand all'};
 $('#startBtn').onclick=()=>{const [n]=pickNode();if(n)openSession('lesson',n.id);else go('progress')};
 $('#drillBtn').onclick=()=>openSession('review');
@@ -984,8 +1050,8 @@ $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return
 $('#aWrap').onclick=wrapUp;
 $('#impBtn').onclick=()=>{const n=importProgress($('#impTxt').value);$('#impMsg').textContent=n?'Imported '+n+' station lines. Levels merged.':'No station lines found. Paste the whole progress.md.';save();render()};
 $('#expBtn').onclick=()=>{const t=exportProgress();const ta=$('#expTxt');ta.value=t;navigator.clipboard.writeText(t).then(()=>{$('#expBtn').textContent='Copied'},()=>{ta.hidden=false;ta.select();$('#expBtn').textContent='Copy from the box below'})};
-$('#resetBtn').onclick=()=>{$('#resetYes').hidden=false};
-$('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidden=true;save();render()};
+$('#resetBtn').onclick=()=>{$('#resetYes').hidden=false;clearTimeout($('#resetBtn').t);$('#resetBtn').t=setTimeout(()=>{$('#resetYes').hidden=true},8000)};
+$('#resetYes').onclick=()=>{const r=S.rev;S=blank();S.rev=r;$('#resetYes').hidden=true;save();render();toast('Library progress wiped. Clients, belts and hours stay.')};
 
 // ---------- ongoing sessions ----------
 let LIVE={},liveT={},liveUnsub=null,PROF={name:'',photo:null},assets=null,NAVIMG=false;
@@ -993,10 +1059,11 @@ const DEFAULT_NAME='';
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
 function ago(ms){const s=Math.max(0,(Date.now()-ms)/1000);if(s<90)return'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<36)return Math.round(h)+' h ago';return Math.round(h/24)+' days ago'}
 function packLive(s){const [t,tag]=sessMeta(s);return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:t,tag:String(tag||''),
-  msgs:s.msgs.slice(-150).map(m=>({role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,img:!!m.img}))}}
+  msgs:s.msgs.slice(-150).map(m=>({role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,img:!!m.img,err:!!m.err}))}}
+function fitLive(rec){while(rec.msgs.length>6&&JSON.stringify(rec).length>180000)rec.msgs.splice(0,Math.ceil(rec.msgs.length/8));return rec}
 function keepLocal(){try{localStorage.setItem('dojo-live',JSON.stringify(LIVE))}catch(e){}}
 function saveLive(s,now){if(!s||s.done||!s.sid)return;
-  const rec=packLive(s);LIVE[s.sid]=rec;keepLocal();if(!$('#sess').classList.contains('on'))renderOngoing();
+  const rec=fitLive(packLive(s));LIVE[s.sid]=rec;keepLocal();if(!$('#sess').classList.contains('on'))renderOngoing();
   if(!db||!loaded)return;clearTimeout(liveT[s.sid]);
   const go=async()=>{try{await db.doc('dojo/live/items/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
   if(now)go();else liveT[s.sid]=setTimeout(go,800)}
@@ -1004,11 +1071,11 @@ function endLive(sid){clearTimeout(liveT[sid]);delete LIVE[sid];keepLocal();rend
 function resumeSession(sid){const r=LIVE[sid];if(!r)return;
   SES={sid:r.sid,mode:r.mode,id:r.id,ids:r.ids,started:r.started,msgs:JSON.parse(JSON.stringify(r.msgs||[]))};
   if(SES.mode=='lesson'&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||SES.mode=='boss'&&!BY[SES.id]){SES=null;toast("That session's station is no longer on the map.");endLive(sid);return}
-  const last=SES.msgs[SES.msgs.length-1];if(last&&last.role=='assistant'&&!last.content)last.content='(This reply was cut off. Send your last answer again.)';
+  const last=SES.msgs[SES.msgs.length-1];if(last&&last.role=='assistant'&&!last.content){last.content='This reply was cut off. Your answer is still here.';last.err=true}
   const [t,tag]=sessMeta();$('#sTitle').textContent=t;$('#sTag').textContent=tag;
   $('#sess').classList.add('on');renderCtx();renderFeed(true);setTimeout(()=>$('#inp').focus(),50)}
 function renderOngoing(){const box=$('#ongBox');if(!box)return;
-  const list=Object.values(LIVE).sort((a,b)=>b.updated-a.updated);box.hidden=!list.length;$('#ongCount').textContent=list.length?list.length+(list.length==1?' open':' open'):'';
+  const list=Object.values(LIVE).sort((a,b)=>b.updated-a.updated);box.hidden=!list.length;$('#ongCount').textContent=list.length?list.length+' open':'';
   $('#ongBody').innerHTML=list.map(r=>{const n=(r.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;
     return `<div class="orow"><span class="t"><b>${esc(r.title||'Session')}</b><small>${esc(r.tag||'')}${r.tag?' · ':''}${n} ${n==1?'answer':'answers'} · ${esc(ago(r.updated||Date.now()))}</small></span><button class="btn p" data-resume="${esc(r.sid)}">Resume</button><button class="btn" data-endlive="${esc(r.sid)}">End</button></div>`}).join('')}
 $('#ongBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1073,21 +1140,15 @@ async function setDock(desk){if(!(desk&&desk.app&&desk.app.dock))return;const im
   db=await claude.use('db');
   if(!db){setSync('This device only',false)}
   else{
-    const tm=setTimeout(()=>{if(!loaded)setSync('Still loading',false)},10000);
-    try{let snap=await db.doc('dojo/state').get();
-      if(!snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){ // one-time copy from the old save. The old documents stay as a backup.
-        const old=await db.doc('naval/state').get();
-        if(old.exists){await db.doc('dojo/state').set(JSON.parse(JSON.stringify(old.data())));const op=await db.doc('naval/profile').get();if(op.exists){const np=await db.doc('dojo/profile').get();if(!np.exists)await db.doc('dojo/profile').set(JSON.parse(JSON.stringify(op.data())))}
-          snap=await db.doc('dojo/state').get()}
-        else if(old.metadata&&old.metadata.fromCache)throw new Error('offline')}
-      clearTimeout(tm);
-      if(snap.exists){const r=snap.data();if((r.rev||0)>=(S.rev||0))adopt(r);loaded=true;if((S.rev||0)>(r.rev||0))save()}
-      else if(!snap.metadata||!snap.metadata.fromCache){loaded=true;if(Object.keys(S.nodes).length)save()}
-      setSync(loaded?'Saved · shared':'Offline copy',loaded);render();
-      loadLive();if(loaded)loadCourse();
-      db.doc('dojo/profile').get().then(p=>{if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());try{localStorage.setItem('dojo-profile',JSON.stringify(PROF))}catch(e){}renderMe()}}).catch(()=>{});
-      unsub=db.doc('dojo/state').onSnapshot(sn=>{if(!sn.exists||busy)return;const r=sn.data();if((r.rev||0)>(S.rev||0)){adopt(r);setSync('Updated from chat',true)}},()=>{});
-    }catch(e){clearTimeout(tm);setSync("Couldn't load",false)}
+    const tm=setTimeout(()=>{if(!loaded)setSync('Still loading. Your changes wait on this device',false)},10000);
+    try{const old=await db.doc('dojo/state').get();
+      if(!old.exists&&!(old.metadata&&old.metadata.fromCache)){ // one-time copy from the old save. The old documents stay as a backup.
+        const o=await db.doc('naval/state').get();
+        if(o.exists&&!(o.metadata&&o.metadata.fromCache)){await db.doc('dojo/state').set(JSON.parse(JSON.stringify(o.data())));const op=await db.doc('naval/profile').get();if(op.exists){const np=await db.doc('dojo/profile').get();if(!np.exists)await db.doc('dojo/profile').set(JSON.parse(JSON.stringify(op.data())))}}}
+    }catch(e){}
+    const prof=()=>db.doc('dojo/profile').get().then(p=>{if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());try{localStorage.setItem('dojo-profile',JSON.stringify(PROF))}catch(e){}renderMe()}}).catch(()=>{});
+    DS.start(()=>{clearTimeout(tm);loaded=true;render();loadLive();prof()}).catch(()=>{if(!loaded)setSync("Can't reach your save file yet",false)});
+    DC.start(()=>{renderCourse()}).catch(()=>{});
   }
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   const deskP=claude.use('desktop');deskP.then(setDock).catch(()=>{});
