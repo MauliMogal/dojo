@@ -1336,8 +1336,8 @@ addEventListener('hashchange',()=>route());
 const NAV=[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['progress','Progress','chart-no-axes-column'],['team','Team','users'],null,['stations','Stations','map-pinned'],['tickets','Tickets','inbox']];
 const navAt=()=>R.page=='client'?'clients':R.page;
 function paintNav(){
-  const cnt={clients:CR?live().length+'/'+clients().length:'',stations:'',tickets:''};
-  if(ready){const P=levelProgress();cnt.stations=P.met+'/'+P.total;const n=CASES.filter(ticketDue).length;cnt.tickets=n?n+' due':'';const m=Object.keys(TEAM).length;cnt.team=m>1?m:''}
+  const cnt={};
+  if(ready&&BOOT=='ready'){if(CR)cnt.clients=live().length+'/'+clients().length;const P=levelProgress();cnt.stations=P.met+'/'+P.total;const n=CASES.filter(ticketDue).length;cnt.tickets=n?n+' due':'';const m=Object.keys(TEAM).length;cnt.team=m>1?m:''}
   const link=([p,t,i])=>`<a class="navi" href="#${p}" ${navAt()==p?'aria-current="page"':''}>${icon(i)}${t}<span class="n">${cnt[p]||''}</span></a>`;
   morph($('#side'),`<button class="brand" data-do="appmenu" aria-haspopup="menu">${LOGO}<span><b>Dojo</b><small>${esc(PROF.name||'Your practice')}</small></span>${icon('chevron-down')}</button>
     <button class="navi" data-do="search">${icon('search')}Search<kbd>${MAC?'⌘':'Ctrl '}K</kbd></button>
@@ -1355,7 +1355,9 @@ function paint(){if(painting){repaint=true;return}painting=true;try{do{repaint=f
 function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
-  const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
+  const nv=NAV.find(x=>x&&x[0]==navAt());
+  // a new device waits for the save file: never show an empty wall that isn't yours
+  const v=BOOT!='ready'&&R.page!='preferences'?{title:nv?nv[1]:'Dojo',html:BOOT=='slow'?SLOW:SKEL}:(PAGES[R.page]||PAGES.today)(R.id,R.tab);
   // a page inside a page shows its way back here, and carries its own title below
   morph($('#top'),`${v.back?`<a class="btn ghost mtop back" href="#${v.back[0]}">${icon('arrow-left')}${esc(v.back[1])}</a><div class="crumbs inpath"><a href="#${v.back[0]}">${esc(v.back[1])}</a><span aria-hidden="true">/</span><span class="here">${esc(v.here)}</span></div>`:`<div class="crumbs"><h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>`}${v.acts||''}
     <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.back?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
@@ -1474,7 +1476,6 @@ function plate(c,how,late=0){const big=how=='big';const s=cstat(c),n=(c.ms||[]).
 
 // ---------- Today ----------
 function vToday(){
-  if(BOOT=='wait')return{title:'Today',html:SKEL};
   if(isNew())return vWelcome();
   const c=heroCase(),s=cstat(c),n=nextMs(c),ms=c.ms||[],r=kc(c.id),b=beltNow(),mail=(r.inbox||[]).filter(x=>!x.done),last=mail[mail.length-1];
   const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori'),d=due(),[nn,why]=pickNode(),tk=ticketOfDay();
@@ -1512,6 +1513,8 @@ function vToday(){
       <button class="lib" data-do="free"><small>Ask Sensei</small><b>Learn any ERPNext or Frappe topic</b></button></section>
   </aside></div>`}}
 const SKEL='<div class="two" aria-hidden="true"><div class="stack"><span class="sk" style="width:28%"></span><span class="sk" style="width:62%;height:26px;margin-top:-20px"></span><span class="sk" style="width:80%;height:120px"></span><span class="sk" style="width:46%"></span></div></div><p class="vh" role="status">Loading your progress</p>';
+const SLOW='<div class="empty"><b>Your save file takes long to answer.</b>Nothing is lost, and the app keeps trying. You can also go on now: what you do is added to your save file later.<div class="acts" style="margin-top:8px"><button class="btn" data-do="reload">Reload</button><button class="btn ghost" data-do="goon">Go on now</button></div></div>';
+DO.goon=()=>{BOOT='ready';paint()};
 DO.kata=d=>openSession('kata',d.id);
 DO.randori=d=>openSession('randori',d.id);
 DO.review=()=>openSession('review');
@@ -1854,6 +1857,7 @@ DO.copyprompt=async()=>{const t=PROMPT();if(await copyText(t))toast('Copied. Pas
 DO.help=()=>dialog(dlgHead('How it works')+`<div class="db" tabindex="0"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site.</p>
   <ol class="loop"><li><span class="av">${icon('house')}</span><p><b>Here you see what is next.</b> <span class="mut">Read the client’s pack, then press the black button.</span></p></li><li><span class="av">${icon('message-circle')}</span><p><b>In a Claude chat you do the work.</b> <span class="mut">Sensei plays the client, coaches you and checks your site. It only reads.</span></p></li><li><span class="av">${icon('belt')}</span><p><b>The result comes back here.</b> <span class="mut">Milestones, messages and the score show up by themselves. A client that is live gets a plate on your wall.</span></p></li></ol>
   <p class="mut">In the chat, just talk. Some words help: “check my site”, “hint”, “log 2 hours”, “kata”, “status”, “help”.</p>
+  <p class="mut fine">${MAC?'⌘':'Ctrl '}K finds any client, topic or button.</p>
   <h3>The words we use</h3>
   <dl class="gloss">${[['Client','A made-up company with a real mess: old files, odd requests, a deadline. Core clients count for the belt. Stretch clients are extra.'],['Milestone','A step of the go-live, with a clear “done when”. After some of them Sensei checks your site, read only.'],['Belt','White, Yellow, Green, Brown, Black. You earn one when every core client is scored, the average is 75 or more, and you pass the grading.'],['Grading','One unseen client, alone, with no hints.'],['Kata','Ten minutes a day. Quick questions, or one support ticket.'],['Randori','Fifteen minutes a day. A client talks, you answer, with nothing prepared.'],['Station','One topic in the Library, such as price lists. It has levels: introduced, practised, proven, mastered.'],['Ticket','A question a customer asks support. You find the cause and write the reply.']].map(([a,b])=>`<div><dt>${a}</dt><dd class="mut">${b}</dd></div>`).join('')}</dl></div>
   <div class="df"><button class="btn l" data-do="setup">Set up my project</button><button class="btn solid" data-do="close">Got it</button></div>`);
@@ -2064,11 +2068,12 @@ async function start(d){d=d||{};
   db=known?await claude.use('db').catch(()=>null):null;
   if(!db){LOCAL=true;BOOT='ready';setSync('Saved in this browser only',false);paint()}
   else{
-    const tm=setTimeout(()=>{if(!loaded){BOOT='ready';setSync('Still loading your save file. Changes wait here',false);paint()}},10000);
+    const late=t=>{if(loaded)return;if(BOOT!='ready')BOOT=isNew()?'slow':'ready';setSync(t,false);paint()};
+    const tm=setTimeout(()=>late('Still loading your save file. Changes wait here'),10000);
     if(BASE=='dojo')await moveOld();
     let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam();seeBelts()}};
-    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>{if(!loaded){BOOT='ready';setSync("Can't reach your save file yet",false);paint()}});
-    DC.start(()=>{told=true;one()}).catch(()=>{BOOT='ready';paint()})}
+    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>late("Can't reach your save file yet"));
+    DC.start(()=>{told=true;one()}).catch(()=>late("Can't reach your save file yet"))}
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   claude.use('dictation').then(x=>{if(x)startMic(x)}).catch(()=>{});
   try{DESK=await claude.use('desktop');if(DESK){setDock(DESK);const st=await(DESK.install&&DESK.install.state());if(st=='available'||st=='installed'&&DESK.install.open){INST=st;paint()}}}catch(e){}

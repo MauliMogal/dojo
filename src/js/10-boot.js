@@ -30,11 +30,12 @@ async function start(d){d=d||{};
   db=known?await claude.use('db').catch(()=>null):null;
   if(!db){LOCAL=true;BOOT='ready';setSync('Saved in this browser only',false);paint()}
   else{
-    const tm=setTimeout(()=>{if(!loaded){BOOT='ready';setSync('Still loading your save file. Changes wait here',false);paint()}},10000);
+    const late=t=>{if(loaded)return;if(BOOT!='ready')BOOT=isNew()?'slow':'ready';setSync(t,false);paint()};
+    const tm=setTimeout(()=>late('Still loading your save file. Changes wait here'),10000);
     if(BASE=='dojo')await moveOld();
     let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam();seeBelts()}};
-    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>{if(!loaded){BOOT='ready';setSync("Can't reach your save file yet",false);paint()}});
-    DC.start(()=>{told=true;one()}).catch(()=>{BOOT='ready';paint()})}
+    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>late("Can't reach your save file yet"));
+    DC.start(()=>{told=true;one()}).catch(()=>late("Can't reach your save file yet"))}
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   claude.use('dictation').then(x=>{if(x)startMic(x)}).catch(()=>{});
   try{DESK=await claude.use('desktop');if(DESK){setDock(DESK);const st=await(DESK.install&&DESK.install.state());if(st=='available'||st=='installed'&&DESK.install.open){INST=st;paint()}}}catch(e){}

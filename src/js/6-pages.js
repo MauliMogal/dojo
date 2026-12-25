@@ -44,7 +44,6 @@ function plate(c,how,late=0){const big=how=='big';const s=cstat(c),n=(c.ms||[]).
 
 // ---------- Today ----------
 function vToday(){
-  if(BOOT=='wait')return{title:'Today',html:SKEL};
   if(isNew())return vWelcome();
   const c=heroCase(),s=cstat(c),n=nextMs(c),ms=c.ms||[],r=kc(c.id),b=beltNow(),mail=(r.inbox||[]).filter(x=>!x.done),last=mail[mail.length-1];
   const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori'),d=due(),[nn,why]=pickNode(),tk=ticketOfDay();
@@ -82,6 +81,8 @@ function vToday(){
       <button class="lib" data-do="free"><small>Ask Sensei</small><b>Learn any ERPNext or Frappe topic</b></button></section>
   </aside></div>`}}
 const SKEL='<div class="two" aria-hidden="true"><div class="stack"><span class="sk" style="width:28%"></span><span class="sk" style="width:62%;height:26px;margin-top:-20px"></span><span class="sk" style="width:80%;height:120px"></span><span class="sk" style="width:46%"></span></div></div><p class="vh" role="status">Loading your progress</p>';
+const SLOW='<div class="empty"><b>Your save file takes long to answer.</b>Nothing is lost, and the app keeps trying. You can also go on now: what you do is added to your save file later.<div class="acts" style="margin-top:8px"><button class="btn" data-do="reload">Reload</button><button class="btn ghost" data-do="goon">Go on now</button></div></div>';
+DO.goon=()=>{BOOT='ready';paint()};
 DO.kata=d=>openSession('kata',d.id);
 DO.randori=d=>openSession('randori',d.id);
 DO.review=()=>openSession('review');

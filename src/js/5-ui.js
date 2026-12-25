@@ -48,8 +48,8 @@ addEventListener('hashchange',()=>route());
 const NAV=[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['progress','Progress','chart-no-axes-column'],['team','Team','users'],null,['stations','Stations','map-pinned'],['tickets','Tickets','inbox']];
 const navAt=()=>R.page=='client'?'clients':R.page;
 function paintNav(){
-  const cnt={clients:CR?live().length+'/'+clients().length:'',stations:'',tickets:''};
-  if(ready){const P=levelProgress();cnt.stations=P.met+'/'+P.total;const n=CASES.filter(ticketDue).length;cnt.tickets=n?n+' due':'';const m=Object.keys(TEAM).length;cnt.team=m>1?m:''}
+  const cnt={};
+  if(ready&&BOOT=='ready'){if(CR)cnt.clients=live().length+'/'+clients().length;const P=levelProgress();cnt.stations=P.met+'/'+P.total;const n=CASES.filter(ticketDue).length;cnt.tickets=n?n+' due':'';const m=Object.keys(TEAM).length;cnt.team=m>1?m:''}
   const link=([p,t,i])=>`<a class="navi" href="#${p}" ${navAt()==p?'aria-current="page"':''}>${icon(i)}${t}<span class="n">${cnt[p]||''}</span></a>`;
   morph($('#side'),`<button class="brand" data-do="appmenu" aria-haspopup="menu">${LOGO}<span><b>Dojo</b><small>${esc(PROF.name||'Your practice')}</small></span>${icon('chevron-down')}</button>
     <button class="navi" data-do="search">${icon('search')}Search<kbd>${MAC?'⌘':'Ctrl '}K</kbd></button>
@@ -67,7 +67,9 @@ function paint(){if(painting){repaint=true;return}painting=true;try{do{repaint=f
 function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
-  const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
+  const nv=NAV.find(x=>x&&x[0]==navAt());
+  // a new device waits for the save file: never show an empty wall that isn't yours
+  const v=BOOT!='ready'&&R.page!='preferences'?{title:nv?nv[1]:'Dojo',html:BOOT=='slow'?SLOW:SKEL}:(PAGES[R.page]||PAGES.today)(R.id,R.tab);
   // a page inside a page shows its way back here, and carries its own title below
   morph($('#top'),`${v.back?`<a class="btn ghost mtop back" href="#${v.back[0]}">${icon('arrow-left')}${esc(v.back[1])}</a><div class="crumbs inpath"><a href="#${v.back[0]}">${esc(v.back[1])}</a><span aria-hidden="true">/</span><span class="here">${esc(v.here)}</span></div>`:`<div class="crumbs"><h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>`}${v.acts||''}
     <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.back?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
