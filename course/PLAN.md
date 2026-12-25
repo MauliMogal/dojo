@@ -26,9 +26,9 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | 2 | Mon 28 Dec to Sun 17 Jan | Yellow | Office week evenings, then at home for the wedding from 2 Jan: about 49 h | Yellow Belt earned by 18 Jan |
 | 3 | Mon 18 Jan to Sun 31 Jan | Green | About 41 h (offsite from 1 Feb) | Green Belt earned |
 | 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
-| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 83 h | Black Belt grading passed |
+| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 91 h | Black Belt grading passed |
 
-Core work: about 270 hours. Everything including stretch cases: about 552 hours. Core is a little more than half of the whole course.
+Core work: about 278 hours. Everything including stretch cases: about 560 hours. Core is a little more than half of the whole course.
 
 **Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. White and Yellow also have clients for Frappe CRM and Helpdesk. Green, Brown and Black get theirs next. The column App says which one.
 
@@ -45,7 +45,7 @@ Core work: about 270 hours. Everything including stretch cases: about 552 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 49 cases and 5 gradings
+## The catalogue: 50 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -125,6 +125,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-38 | Suryadhara Solar EPC, Jaipur | Projects, installation service, subsidy tracking, disputed receivables | Project sheets | Stretch (built) | 10 | ERPNext |
 | IMP-39 | Lautan Biru Seafood Trading, Penang | Multi-currency, batches, cold-chain stock | Excel stock and invoices | Stretch (built) | 12 | ERPNext |
 | IMP-49 | Setuvahan Consulting Engineers, Pune | Payroll that changes hands in month seven: two months beside the old vendor, two tax regimes with rent, three states, raises from October, a full and final settlement, to the rupee | Vendor registers, staff list, tax papers | Stretch (built) | 12 | HR |
+| IMP-50 | Urdhvagati Elevators, Ahmedabad | A CRM that nobody opens: find out why, take away what is in the way, find the deals that are true, move the Monday meeting into it. The owner decides if he renews | An existing messy CRM (built from a script), the Monday Excel, the team's answers | Core (built) | 8 | CRM |
 | GR-K | Black Belt grading (final) | Unseen mixed case, solo, timed, client only | | Grading (built) | 10 | ERPNext |
 
 ## Scenario banks

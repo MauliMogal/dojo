@@ -1,0 +1,176 @@
+Deal on the site,Company,Building,Lifts,Amount,Owner on the site,Asked,Answer
+CRM-DEAL-2026-00001,TEST 1,,1,99999999,Agency,Nimisha Joshi,what is this?
+CRM-DEAL-2026-00002,Test Deal,,1,99999999,Rohan Desai,Nimisha Joshi,what is this?
+CRM-DEAL-2026-00003,abc,,1,99999999,Agency,Nimisha Joshi,what is this?
+CRM-DEAL-2026-00004,Demo Client,,1,99999999,Rohan Desai,Nimisha Joshi,what is this?
+CRM-DEAL-2026-00006,Navkaram Infra,Block C,3,3690000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00007,Vishwakarmam Realty,Tower A,3,4860000,Meera Nair,Hardik Solanki,project stopped
+CRM-DEAL-2026-00009,Raghukulam Hotels,Club House,6,7440000,Meera Nair,Foram Dave,project stopped
+CRM-DEAL-2026-00015,Siddhivanam Realty,Tower A,8,18800000,Tejas Gohel,Tejas Gohel,project stopped
+CRM-DEAL-2026-00020,Vasundharam Hotels Pvt Ltd,Tower A,2,4700000,Hardik Solanki,Hardik Solanki,"lost, other brand"
+CRM-DEAL-2026-00022,Kalpavanam Housing Society,Row 4,8,15280000,Mansi Kapadia,Mansi Kapadia,"built, running"
+CRM-DEAL-2026-00023,SAMARPANAM HOSPITAL LTD,Phase 3,1,1750000,Tejas Gohel,Tejas Gohel,project stopped
+CRM-DEAL-2026-00024,Akshayam Realty,Tower A,2,2980000,Foram Dave,Foram Dave,no answer since months
+CRM-DEAL-2026-00025,Vasundharam Infra Pvt Ltd,Tower B,2,3520000,Mansi Kapadia,Mansi Kapadia,"done, paid"
+CRM-DEAL-2026-00026,Yashodhanam Realty,Annexe,2,3140000,Mansi Kapadia,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00027,Udayavanam Buildcon,Phase 2,2,3320000,Rohan Desai,Viral Chauhan,no answer since months
+CRM-DEAL-2026-00028,Gaganam Infra,Phase 3,3,6270000,Rohan Desai,Kajal Parmar,"lost, price"
+CRM-DEAL-2026-00029,Shilpavanam Hospital,Phase 2,1,2060000,Mansi Kapadia,Mansi Kapadia,"lost, other brand"
+CRM-DEAL-2026-00030,Ekatvam Hospital,Club House,2,2120000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00033,Tejomayam Developers,Annexe,3,6720000,Rohan Desai,Foram Dave,"lost, price"
+CRM-DEAL-2026-00039,Swarnimam Infra,Phase 3,2,4300000,Meera Nair,Viral Chauhan,no answer since months
+CRM-DEAL-2026-00048,Siddhivanam Realty,Phase 3,2,3420000,Mansi Kapadia,Mansi Kapadia,"done, paid"
+CRM-DEAL-2026-00050,Lalitam Hospital,Tower B,2,3980000,Rohan Desai,Viral Chauhan,lost
+CRM-DEAL-2026-00052,Ekatvam Housing Society,Block C,1,1450000,Meera Nair,Foram Dave,no answer since months
+CRM-DEAL-2026-00055,M/s Omkaresham Hospital,Block C,3,3840000,Mansi Kapadia,Mansi Kapadia,no answer since months
+CRM-DEAL-2026-00057,Gaganam Infra,Tower B,6,10020000,Hardik Solanki,Hardik Solanki,"lost, price"
+CRM-DEAL-2026-00061,Lalitam Projects,Tower B,2,2820000,Rohan Desai,Kajal Parmar,lost
+CRM-DEAL-2026-00062,Raghukulam Buildcon,Annexe,4,6400000,Meera Nair,Kajal Parmar,"don't know, was Meera's"
+CRM-DEAL-2026-00066,Shilpavanam Buildcon,Corporate Park,4,8960000,Foram Dave,Foram Dave,"lost, price"
+CRM-DEAL-2026-00069,Arihantam Hospital,Club House,4,8440000,Mansi Kapadia,Mansi Kapadia,no answer since months
+CRM-DEAL-2026-00070,Ekatvam Developers,Phase 3,2,4780000,Jayesh Rathwa,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00071,Anantanam Housing Society Pvt Ltd,Block C,4,7160000,Mansi Kapadia,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00075,Pratishtham Housing Society,Phase 3,3,4740000,Viral Chauhan,Viral Chauhan,"lost, other brand"
+CRM-DEAL-2026-00076,Kesarnandam Developers,Annexe,1,1920000,Hardik Solanki,Hardik Solanki,"done, paid"
+CRM-DEAL-2026-00078,Kesarnandam Realty,Tower B,1,980000,Foram Dave,Foram Dave,"lost, other brand"
+CRM-DEAL-2026-00083,Sopanam Infra,Annexe,2,2920000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00087,Udayavanam Projects,Tower B,1,1380000,Jayesh Rathwa,Jayesh Rathwa,no answer since months
+CRM-DEAL-2026-00088,Anantanam Buildcon,Tower B,1,2210000,Jayesh Rathwa,Jayesh Rathwa,"lost, other brand"
+CRM-DEAL-2026-00092,Malharam Housing Society,Corporate Park,3,3840000,Meera Nair,Foram Dave,lost
+CRM-DEAL-2026-00095,Devalayam Hospital,Club House,2,3720000,Foram Dave,Foram Dave,no answer since months
+CRM-DEAL-2026-00098,Kesarnandam Infra,Tower A,1,1490000,Meera Nair,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00099,Ratnadvipam Realty,Tower B,1,1770000,Meera Nair,Tejas Gohel,lost
+CRM-DEAL-2026-00100,Siddhivanam Hospital,Main Building,3,3090000,Rohan Desai,Foram Dave,no answer since months
+CRM-DEAL-2026-00101,Hemkunjam Infra,Phase 2,2,4740000,Rohan Desai,Kajal Parmar,no answer since months
+CRM-DEAL-2026-00103,Shilpavanam Hospital,Row 4,3,6060000,Mansi Kapadia,Mansi Kapadia,"built, running"
+CRM-DEAL-2026-00105,Chandanam Infra,Block C,6,11820000,Foram Dave,Foram Dave,no answer since months
+CRM-DEAL-2026-00106,Chandanam Projects,Corporate Park,1,1550000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00107,Shantivanam Hotels,Phase 3,1,1640000,Hardik Solanki,Hardik Solanki,"lost, other brand"
+CRM-DEAL-2026-00110,Vishwakarmam Realty,Club House,2,2660000,Viral Chauhan,Viral Chauhan,"lost, price"
+CRM-DEAL-2026-00112,Bhavyam Buildcon,Club House,2,2300000,Mansi Kapadia,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00113,Siddhivanam Hotels,Block C,4,8440000,Jayesh Rathwa,Jayesh Rathwa,"lost, other brand"
+CRM-DEAL-2026-00118,Lalitam Hotels,Row 4,1,2280000,Hardik Solanki,Hardik Solanki,"order, installed"
+CRM-DEAL-2026-00124,Swarnimam Infra,Club House,2,4180000,Hardik Solanki,Hardik Solanki,project stopped
+CRM-DEAL-2026-00126,Parijatam Hospital,Block C,1,1230000,Jayesh Rathwa,Jayesh Rathwa,"order, installed"
+CRM-DEAL-2026-00127,Shreemadam Projects,Row 4,2,2680000,Mansi Kapadia,Mansi Kapadia,"built, running"
+CRM-DEAL-2026-00133,Chandanam Buildcon,Annexe,4,7520000,Mansi Kapadia,Mansi Kapadia,no answer since months
+CRM-DEAL-2026-00136,Vasundharam Realty,Main Building,1,1150000,Foram Dave,Foram Dave,lost
+CRM-DEAL-2026-00139,Shreemadam Projects,Annexe,2,2140000,Meera Nair,Hardik Solanki,"built, running"
+CRM-DEAL-2026-00142,Ekatvam Infra,Club House,2,3200000,Jayesh Rathwa,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00146,"Madhuvanam Buildcon, Gujarat",Tower B,2,3300000,Viral Chauhan,Viral Chauhan,lost
+CRM-DEAL-2026-00149,Manibhadram Housing Society,Main Building,1,990000,Tejas Gohel,Tejas Gohel,"lost, other brand"
+CRM-DEAL-2026-00151,Vasundharam Projects,Tower A,6,9900000,Hardik Solanki,Hardik Solanki,"lost, price"
+CRM-DEAL-2026-00152,Tejomayam Projects,Club House,3,6840000,Tejas Gohel,Tejas Gohel,"lost, other brand"
+CRM-DEAL-2026-00156,Ekatvam Realty,Block C,8,11440000,Hardik Solanki,Hardik Solanki,project stopped
+CRM-DEAL-2026-00157,Gaganam Developers,Tower B,4,8960000,Viral Chauhan,Viral Chauhan,"lost, price"
+CRM-DEAL-2026-00158,Chandanam Realty,Corporate Park,3,5550000,Meera Nair,Jayesh Rathwa,"don't know, was Meera's"
+CRM-DEAL-2026-00163,Siddhivanam Hospital,Block C,4,9560000,Jayesh Rathwa,Jayesh Rathwa,lost
+CRM-DEAL-2026-00165,Sanskrutim Developers,Phase 2,4,8480000,Rohan Desai,Kajal Parmar,no answer since months
+CRM-DEAL-2026-00166,Samarpanam Realty,Row 4,6,6840000,Mansi Kapadia,Mansi Kapadia,project stopped
+CRM-DEAL-2026-00167,Udayavanam Housing Society,Block C,2,3180000,Meera Nair,Hardik Solanki,no answer since months
+CRM-DEAL-2026-00170,Samarpanam Housing Society,Tower A,3,4050000,Tejas Gohel,Tejas Gohel,"order, installed"
+CRM-DEAL-2026-00171,Devalayam Infra,Main Building,3,6720000,Rohan Desai,Hardik Solanki,"order, installed"
+CRM-DEAL-2026-00173,"Chandanam Buildcon, Gujarat",Row 4,2,3480000,Hardik Solanki,Hardik Solanki,"lost, price"
+CRM-DEAL-2026-00178,Anantanam Realty,Tower B,8,10320000,Mansi Kapadia,Mansi Kapadia,lost
+CRM-DEAL-2026-00186,Akshayam Realty,Club House,3,6660000,Rohan Desai,Mansi Kapadia,"don't know, was Rohan's"
+CRM-DEAL-2026-00187,Hemkunjam Realty,Tower A,3,3240000,Jayesh Rathwa,Jayesh Rathwa,"lost, other brand"
+CRM-DEAL-2026-00188,"Parijatam Housing Society, Gujarat",Block C,1,1660000,Viral Chauhan,Viral Chauhan,lost
+CRM-DEAL-2026-00190,Shilpavanam Hotels,Corporate Park,2,3920000,Rohan Desai,Foram Dave,alive
+CRM-DEAL-2026-00193,Yashodhanam Realty,Block C,2,3940000,Rohan Desai,Hardik Solanki,lost
+CRM-DEAL-2026-00194,Devalayam Infra,Annexe,3,5490000,Rohan Desai,Viral Chauhan,project stopped
+CRM-DEAL-2026-00196,Navkaram Buildcon,Main Building,1,2160000,Rohan Desai,Viral Chauhan,"don't know, was Rohan's"
+CRM-DEAL-2026-00199,Sopanam Projects,Annexe,4,5720000,Viral Chauhan,Viral Chauhan,no answer since months
+CRM-DEAL-2026-00200,Kalpavanam Buildcon Pvt Ltd,Annexe,2,4520000,Meera Nair,Foram Dave,project stopped
+CRM-DEAL-2026-00201,Nakshatram Hospital,Tower A,1,1900000,Rohan Desai,Mansi Kapadia,project stopped
+CRM-DEAL-2026-00202,Vasundharam Hotels,Annexe,6,14160000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00203,Vishwakarmam Housing Society,Row 4,1,1200000,Hardik Solanki,Hardik Solanki,no answer since months
+CRM-DEAL-2026-00204,MANIBHADRAM BUILDCON LTD,Corporate Park,1,1350000,Rohan Desai,Hardik Solanki,alive
+CRM-DEAL-2026-00206,Parijatam Realty,Tower A,1,1000000,Rohan Desai,Viral Chauhan,"lost, price"
+CRM-DEAL-2026-00207,Shreemadam Buildcon,Main Building,2,3480000,Meera Nair,Viral Chauhan,"don't know, was Meera's"
+CRM-DEAL-2026-00208,Swarnimam Developers,Corporate Park,8,9120000,Tejas Gohel,Tejas Gohel,"yes, alive"
+CRM-DEAL-2026-00212,Sahajavanam Buildcon,Main Building,2,4240000,Viral Chauhan,Viral Chauhan,"yes, alive"
+CRM-DEAL-2026-00214,Vardhamanam Hotels,Phase 2,2,3360000,Rohan Desai,Tejas Gohel,"lost, other brand"
+CRM-DEAL-2026-00215,Vardhamanam Projects,Row 4,2,3100000,Hardik Solanki,Hardik Solanki,"alive, see Monday sheet"
+CRM-DEAL-2026-00216,Yashodhanam Realty,Club House,2,3560000,Tejas Gohel,Tejas Gohel,"yes, alive"
+CRM-DEAL-2026-00218,Sahajavanam Housing Society,Annexe,6,10800000,Jayesh Rathwa,Jayesh Rathwa,"alive, see Monday sheet"
+CRM-DEAL-2026-00219,Malharam Housing Society,Phase 3,1,1490000,Meera Nair,Kajal Parmar,no answer since months
+CRM-DEAL-2026-00222,SAMARPANAM HOSPITAL LTD,Tower A,2,4200000,Foram Dave,Foram Dave,"yes, alive"
+CRM-DEAL-2026-00226,Bhavyam Housing Society,Annexe,6,10380000,Rohan Desai,Jayesh Rathwa,lost
+CRM-DEAL-2026-00227,Ratnadvipam Realty,Phase 2,1,1390000,Rohan Desai,Mansi Kapadia,"alive, see Monday sheet"
+CRM-DEAL-2026-00228,Devalayam Hotels,Row 4,3,6570000,Viral Chauhan,Viral Chauhan,alive
+CRM-DEAL-2026-00230,Manibhadram Realty,Club House,4,9520000,Hardik Solanki,Hardik Solanki,"order, installed"
+CRM-DEAL-2026-00231,Parijatam Hospital,Main Building,2,3840000,Foram Dave,Foram Dave,alive
+CRM-DEAL-2026-00233,Gaganam Infra,Row 4,1,1500000,Mansi Kapadia,Mansi Kapadia,"built, running"
+CRM-DEAL-2026-00234,Chandanam Infra,Phase 3,2,4360000,Meera Nair,Foram Dave,"don't know, was Meera's"
+CRM-DEAL-2026-00235,Gaganam Hospital Pvt Ltd,Tower A,3,7080000,Rohan Desai,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00236,M/s Parijatam Hotels,Block C,2,3880000,Jayesh Rathwa,Jayesh Rathwa,project stopped
+CRM-DEAL-2026-00237,Ratnadvipam Hotels,Phase 3,3,4500000,Mansi Kapadia,Mansi Kapadia,lost
+CRM-DEAL-2026-00238,Gaganam Projects,Corporate Park,4,4000000,Viral Chauhan,Viral Chauhan,"built, running"
+CRM-DEAL-2026-00242,Indravanam Infra,Main Building,2,3660000,Meera Nair,Viral Chauhan,"built, running"
+CRM-DEAL-2026-00243,Malharam Hotels,Tower A,3,5460000,Tejas Gohel,Tejas Gohel,no answer since months
+CRM-DEAL-2026-00244,Shantivanam Infra,Annexe,3,4290000,Mansi Kapadia,Mansi Kapadia,alive
+CRM-DEAL-2026-00245,Ekatvam Hospital,Main Building,3,3300000,Hardik Solanki,Hardik Solanki,lost
+CRM-DEAL-2026-00248,Arihantam Projects,Main Building,3,5010000,Hardik Solanki,Hardik Solanki,"yes, alive"
+CRM-DEAL-2026-00249,Tribhuvanam Developers,Annexe,3,7140000,Rohan Desai,Kajal Parmar,no answer since months
+CRM-DEAL-2026-00251,Shreemadam Realty,Corporate Park,2,4580000,Jayesh Rathwa,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00252,Swarnimam Infra,Corporate Park,2,4740000,Foram Dave,Foram Dave,lost
+CRM-DEAL-2026-00253,Akshayam Hotels,Tower A,1,2300000,Mansi Kapadia,Mansi Kapadia,"alive, see Monday sheet"
+CRM-DEAL-2026-00254,Sanskrutim Infra,Annexe,8,12320000,Mansi Kapadia,Mansi Kapadia,"yes, alive"
+CRM-DEAL-2026-00255,Anantanam Developers,Main Building,3,3510000,Rohan Desai,Tejas Gohel,project stopped
+CRM-DEAL-2026-00256,Indravanam Infra,Annexe,4,5040000,Tejas Gohel,Tejas Gohel,alive
+CRM-DEAL-2026-00257,Raghukulam Housing Society,Phase 3,2,2780000,Foram Dave,Foram Dave,lost
+CRM-DEAL-2026-00258,Vardhamanam Realty,Phase 2,1,1250000,Jayesh Rathwa,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00259,"Chandanam Buildcon, Gujarat",Tower B,4,3800000,Rohan Desai,Jayesh Rathwa,no idea
+CRM-DEAL-2026-00260,Shilpavanam Projects,Phase 3,1,2010000,Hardik Solanki,Hardik Solanki,"alive, see Monday sheet"
+CRM-DEAL-2026-00261,Shantivanam Infra,Phase 2,3,4620000,Jayesh Rathwa,Jayesh Rathwa,"done, paid"
+CRM-DEAL-2026-00262,Tribhuvanam Developers,Phase 3,1,990000,Meera Nair,Kajal Parmar,lost
+CRM-DEAL-2026-00263,Arihantam Realty,Tower A,3,6360000,Viral Chauhan,Viral Chauhan,"lost, other brand"
+CRM-DEAL-2026-00264,Sanskrutim Hospital,Phase 2,4,5000000,Rohan Desai,Tejas Gohel,project stopped
+CRM-DEAL-2026-00265,Vishwakarmam Projects,Block C,6,9180000,Foram Dave,Foram Dave,lost
+CRM-DEAL-2026-00266,Nakshatram Buildcon,Main Building,4,3960000,Meera Nair,Viral Chauhan,no idea
+CRM-DEAL-2026-00267,Chandanam Hospital,Annexe,1,1190000,Mansi Kapadia,Mansi Kapadia,"yes, alive"
+CRM-DEAL-2026-00268,Chandanam Realty,Annexe,3,6510000,Mansi Kapadia,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00269,Nakshatram Developers,Block C,3,6570000,Hardik Solanki,Hardik Solanki,"lost, other brand"
+CRM-DEAL-2026-00270,Aarohanam Projects,Row 4,1,1560000,Meera Nair,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00271,Vardhamanam Housing Society,Phase 2,4,9400000,Tejas Gohel,Tejas Gohel,"alive, see Monday sheet"
+CRM-DEAL-2026-00272,Shilpavanam Hotels,Phase 3,3,6840000,Tejas Gohel,Tejas Gohel,"alive, see Monday sheet"
+CRM-DEAL-2026-00273,Swarnimam Developers,Tower B,2,4140000,Viral Chauhan,Viral Chauhan,"lost, price"
+CRM-DEAL-2026-00274,Gaganam Housing Society,Main Building,1,1130000,Jayesh Rathwa,Jayesh Rathwa,"lost, price"
+CRM-DEAL-2026-00275,Shantivanam Hotels,Phase 2,4,4200000,Kajal Parmar,Kajal Parmar,"alive, see Monday sheet"
+CRM-DEAL-2026-00276,Sopanam Buildcon,Block C,2,4780000,Tejas Gohel,Tejas Gohel,"alive, see Monday sheet"
+CRM-DEAL-2026-00277,Suvidham Developers,Tower B,1,1830000,Meera Nair,Tejas Gohel,lost
+CRM-DEAL-2026-00278,Navkaram Realty Pvt Ltd,Club House,6,9540000,Jayesh Rathwa,Jayesh Rathwa,"yes, alive"
+CRM-DEAL-2026-00279,Anantanam Projects,Corporate Park,2,4080000,Viral Chauhan,Viral Chauhan,project stopped
+CRM-DEAL-2026-00280,Anantanam Developers,Tower B,6,8820000,Foram Dave,Foram Dave,"lost, price"
+CRM-DEAL-2026-00281,Chandanam Projects,Tower A,3,6570000,Mansi Kapadia,Mansi Kapadia,"lost, price"
+CRM-DEAL-2026-00282,Gaganam Developers,Phase 2,8,9680000,Rohan Desai,Hardik Solanki,"don't know, was Rohan's"
+CRM-DEAL-2026-00283,Manibhadram Realty,Phase 2,2,3700000,Jayesh Rathwa,Jayesh Rathwa,no answer since months
+CRM-DEAL-2026-00284,Parijatam Hospital,Row 4,2,4280000,Meera Nair,Foram Dave,"don't know, was Meera's"
+CRM-DEAL-2026-00285,Shilpavanam Realty,Corporate Park,4,6600000,Viral Chauhan,Viral Chauhan,alive
+CRM-DEAL-2026-00286,Udayavanam Housing Society,Tower A,2,4280000,Tejas Gohel,Tejas Gohel,project stopped
+CRM-DEAL-2026-00287,Vaibhavam Projects,Corporate Park,3,4290000,Jayesh Rathwa,Jayesh Rathwa,"alive, see Monday sheet"
+CRM-DEAL-2026-00288,Samarpanam Hotels,Tower B,2,2220000,Rohan Desai,Hardik Solanki,project stopped
+CRM-DEAL-2026-00289,Indravanam Buildcon,Phase 2,1,1020000,Mansi Kapadia,Mansi Kapadia,"alive, see Monday sheet"
+CRM-DEAL-2026-00290,Siddhivanam Realty,Row 4,1,1410000,Mansi Kapadia,Mansi Kapadia,no answer since months
+CRM-DEAL-2026-00291,Malharam Housing Society,Phase 2,4,6800000,Meera Nair,Mansi Kapadia,"lost, other brand"
+CRM-DEAL-2026-00292,Ratnadvipam Hotels,Tower B,2,2000000,Rohan Desai,Hardik Solanki,"alive, see Monday sheet"
+CRM-DEAL-2026-00293,Anantanam Buildcon,Corporate Park,8,8720000,Jayesh Rathwa,Jayesh Rathwa,alive
+CRM-DEAL-2026-00294,Navkaram Infra,Row 4,3,7050000,Meera Nair,Foram Dave,"lost, other brand"
+CRM-DEAL-2026-00295,Arihantam Housing Society,Main Building,2,3880000,Viral Chauhan,Viral Chauhan,"yes, alive"
+CRM-DEAL-2026-00296,Yashodhanam Hospital,Tower B,6,6900000,Rohan Desai,Foram Dave,no idea
+CRM-DEAL-2026-00297,Hemkunjam Realty,Club House,1,1870000,Kajal Parmar,Kajal Parmar,"yes, alive"
+CRM-DEAL-2026-00298,Kalpavanam Buildcon Pvt Ltd,Phase 2,1,1510000,Viral Chauhan,Viral Chauhan,"yes, alive"
+CRM-DEAL-2026-00299,Vardhamanam Realty,Tower A,8,14960000,Hardik Solanki,Hardik Solanki,"alive, see Monday sheet"
+CRM-DEAL-2026-00300,AAROHANAM PROJECTS LTD,Main Building,2,3160000,Jayesh Rathwa,Jayesh Rathwa,"alive, see Monday sheet"
+CRM-DEAL-2026-00301,Shantivanam Infra,Tower A,3,4950000,Rohan Desai,Foram Dave,"yes, alive"
+CRM-DEAL-2026-00302,Vasundharam Projects,Main Building,3,3510000,Foram Dave,Foram Dave,"yes, alive"
+CRM-DEAL-2026-00303,Devalayam Buildcon,Club House,3,3090000,Hardik Solanki,Hardik Solanki,alive
+CRM-DEAL-2026-00304,Gaganam Housing Society,Tower A,1,1660000,Foram Dave,Foram Dave,"alive, see Monday sheet"
+CRM-DEAL-2026-00305,Navkaram Hospital,Main Building,4,4800000,Rohan Desai,Tejas Gohel,"don't know, was Rohan's"
+CRM-DEAL-2026-00306,Swarnimam Hotels,Block C,3,3210000,Rohan Desai,Jayesh Rathwa,alive
+CRM-DEAL-2026-00307,Devalayam Hospital,Main Building,1,1340000,Viral Chauhan,Viral Chauhan,"alive, see Monday sheet"
+CRM-DEAL-2026-00308,Manibhadram Projects,Corporate Park,1,1350000,Kajal Parmar,Kajal Parmar,"yes, alive"
+CRM-DEAL-2026-00309,Vaibhavam Projects,Tower A,2,2680000,Kajal Parmar,Kajal Parmar,"yes, alive"
+CRM-DEAL-2026-00310,Gaganam Projects,Club House,3,6810000,Kajal Parmar,Kajal Parmar,"alive, see Monday sheet"
+CRM-DEAL-2026-00311,Gaganam Housing Society,Tower B,2,3880000,Kajal Parmar,Kajal Parmar,"yes, alive"
+CRM-DEAL-2026-00312,Akshayam Developers,Block C,3,6060000,Kajal Parmar,Kajal Parmar,"alive, see Monday sheet"
