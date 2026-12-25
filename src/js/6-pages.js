@@ -19,7 +19,7 @@ function plate(c,big){const s=cstat(c),n=(c.ms||[]).length,d=msDone(c),sc=caseSc
   const foot=sc??(s=='done'?x??'':s=='active'||s=='paused'?d+'/'+n:'');
   const first=isGrading(c)?'Grading':c.name.split(' ')[0],rest=(isGrading(c)?' for the '+c.belt+' Belt':c.name.slice(first.length)+(c.about?', '+c.about:''))+`. ${s=='lock'?'Opens when the core clients are done':s=='done'?(sc??x)!=null?'Scored '+(sc??x):'Done':s=='new'?(isGrading(c)?'Open now':'Not started'):CS[s][0]+', '+d+' of '+n+' milestones'}.`;
   const inner=`<span class="nm">${esc(first)}</span><span class="vh">${esc(rest)}</span>${s=='lock'?icon('lock'):foot!==''?`<span class="pt" aria-hidden="true">${esc(foot)}</span>`:''}`;
-  const cls=`plate ${s} ${c.type.toLowerCase()} ${big?'big':''}`,st=`--p:${n?Math.round(d/n*100):0}%`;
+  const cls=`plate ${s} ${c.type.toLowerCase()} ${big?'big':FRESH&&FRESH.includes(c.id)?'fresh':''}`,st=`--p:${n?Math.round(d/n*100):0}%`;
   return big?`<span class="${cls}" style="${st}" aria-hidden="true">${inner}</span>`:`<a class="${cls}" style="${st}" href="${cHref(c)}" data-k="pl-${c.id}" data-tip="${esc(first+rest)}">${inner}</a>`}
 
 // ---------- Today ----------
@@ -30,7 +30,7 @@ function vToday(){
   const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori'),d=due(),[nn,why]=pickNode(),tk=ticketOfDay();
   const next=isGrading(c)?['One unseen client, alone',`No hints. Plan about ${plural(c.hours,'hour')}. You pass with 75 or more.`]:s=='done'?['Do it once more','This client had a critical failure. The belt needs a clean score.']:s=='new'?['Read the client pack, then start the kickoff call',`About ${plural(c.hours,'hour')} in all. You learn ${low1(c.teaches)}.`]:n?[n.t,'Done when: '+low1(stop(n.done))]:['Retrospective and score','Every milestone is done. Ask Sensei to score the client.'];
   const left=daysBetween(today(),b.p.to),bh=beltHours(b),todo=Math.max(0,b.p.hours-bh),pace=left>1&&todo>0&&todo/(left+1)<=8?Math.round(todo/(left+1)*10)/10:0,end=daysBetween(today(),plan().end);
-  const ses=Object.values(LIVE).sort((x,y)=>y.updated-x.updated);
+  const ses=Object.values(LIVE).filter(answered).sort((x,y)=>y.updated-x.updated);
   const prac=(id,on,t,sub,meta,act)=>`<li class="row prac" data-k="pr-${id}"><span class="tick ${on?'on':''}">${icon('check')}</span><span class="t"><b>${tx(t)}</b><small>${tx(sub)}</small></span><span class="s mut tn hm">${esc(meta)}</span>${act}</li>`;
   return{title:'Today',sub:dayLong(today()),acts:`<button class="btn" data-do="hours">Log hours</button>`,html:`
   ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}
@@ -41,7 +41,7 @@ function vToday(){
         <h2 id="nowH"><a href="${cHref(c)}">${esc(clientName(c))}</a></h2>${isGrading(c)?'':`<p class="mut">${esc(c.about)}</p>`}
         ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones</span></div>`:''}
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
-        ${last?`<a class="mail" href="${cHref(c)}"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
+        ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
         <div class="acts">${senseiBtn(c,'lg')}<a class="btn lg" href="${cHref(c)}">Open client</a></div>
         <p class="s mut hint">${senseiHint(c)}</p></div></section>
     ${ses.length?`<section><h2 class="sech">Pick up where you stopped</h2><ul class="rows">${ses.map(x=>{const a=(x.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;return `<li class="row ses" data-k="ls-${esc(x.sid)}"><span class="t"><b>${esc(x.title||'Session')}</b><small>${plural(a,'answer')}, ${esc(ago(x.updated||Date.now()))}</small></span><button class="btn ghost sm" data-do="endlive" data-id="${esc(x.sid)}">End</button><button class="btn sm" data-do="resume" data-id="${esc(x.sid)}">Resume</button></li>`}).join('')}</ul></section>`:''}
@@ -95,31 +95,55 @@ function vClients(){
     ${shown&&!q&&f=='all'?'<p class="s mut foot">Core clients count for the belt. Stretch clients are extra practice. Skip them first when time is short, and never skip the grading.</p>':''}`}}
 
 // ---------- one client ----------
-function vClient(id){const c=CC(id);if(!c)return vClients();
-  const r=kc(c.id),s=cstat(c),ms=c.ms||[],n=nextMs(c),sc=r.score||null,x=isGrading(c)?beltInfo(c.belt):null,inb=(r.inbox||[]),h=hrs(K.hours.filter(y=>y.c==c.id));
-  const path=[['clients','Clients']],title=clientName(c);
-  const menu=`<button class="btn ghost icon" data-do="cmenu" data-id="${c.id}" aria-haspopup="menu" aria-label="More for this client">${icon('ellipsis')}</button>`;
+const PACKS={};
+function loadPack(id){if(PACKS[id])return;PACKS[id]='...';fetch('data/packs/'+id+'.md').then(r=>{if(!r.ok)throw new Error(id);return r.text()}).then(x=>{PACKS[id]=x;paint()}).catch(()=>{PACKS[id]='!';paint()})}
+DO.repack=d=>{delete PACKS[d.id];paint()};
+DO.sect=d=>{const h=$('#'+d.to);if(h)h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+const fileUrl=y=>/\.(xlsx|xls|docx|pdf|zip|xml|gz)$/i.test(y.n)?y.u.replace('/blob/','/raw/'):y.u; // Excel and zip files download, text files open
+function vClient(id,tab){const c=CC(id);if(!c)return vClients();
+  const r=kc(c.id),s=cstat(c),ms=c.ms||[],sc=r.score||null,x=isGrading(c)?beltInfo(c.belt):null,mail=openMail(c.id),h=hrs(K.hours.filter(y=>y.c==c.id));
+  const path=[['clients','Clients']],title=clientName(c),base='client-'+slug(c.id);
   if(s=='lock')return{title,path,html:`<div class="two"><div class="stack"><section class="chead"><h2>${esc(title)}</h2><p class="mut">One unseen client, alone, in about ${plural(c.hours,'hour')}. The client stays a surprise until then.</p></section>
     <section><h2 class="sech">What opens it</h2>${needs(x)}</section></div></div>`};
-  const chk=m=>{const y=(r.checks||{})[m];return y?`<span class="badge ${y.fix?'amber':'green'}">${y.fix?esc(y.fix)+' to fix':'All '+esc(y.pass??0)+' checks pass'}</span>`:(c.checks||[]).includes(m)?`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`:''};
-  const files=[...(c.files||[])];
+  const tabs=[['',isGrading(c)?'Result':'Milestones',ms.length?msDone(c)+' of '+ms.length:''],...(isGrading(c)?[]:[['messages','Messages',mail||'']]),['pack','Client pack','']];
+  const menu=`<button class="btn ghost icon" data-do="cmenu" data-id="${c.id}" aria-haspopup="menu" aria-label="More for this client">${icon('ellipsis')}</button>`;
+  const body=tab=='pack'?cPack(c):tab=='messages'&&!isGrading(c)?cMail(c,r):isGrading(c)?`<p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Read the client pack first. Sensei scores the grading at the end. You pass with 75 or more.'}</p>`:cSteps(c,r,s);
+  const heads=tab=='pack'&&PACKS[c.id]?[...PACKS[c.id].matchAll(/^## (.+)$/gm)].map(m=>m[1]):[];
   return{title,path,acts:`${menu}${s!='done'?senseiBtn(c,'hm'):''}`,html:`<div class="two"><div class="stack">
     <section class="chead"><h2>${esc(title)}</h2><p class="mut">${c.about?esc(c.about)+'. ':''}${isGrading(c)?'One unseen client, alone. No hints.':'You learn '+tx(low1(c.teaches))+'.'}</p>
       <p class="sline">${statHtml(c)}${K.current==c.id&&s=='active'?'<span class="s mut">Your client on Today</span>':''}${sc&&sc.critical?'<span class="badge red">Critical failure</span>':''}</p>
       ${s!='done'?`<div class="hd macts">${senseiBtn(c,'lg wide')}</div><p class="s mut hint">${senseiHint(c)}</p>`:''}</section>
-    ${ms.length?`<section><div class="sech2"><h2 class="sech">Milestones</h2><span class="s mut tn">${msDone(c)} of ${ms.length}</span></div><ol class="ms">${ms.map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
-      return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y&&y.note?`<p class="s fix">${tx(y.note)}</p>`:''}</div>${chk(m.id)}</li>`}).join('')}</ol></section>`:''}
-    ${isGrading(c)?`<section><h2 class="sech">Result</h2><p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Sensei scores it at the end. You pass with 75 or more.'}</p></section>`:`<section><div class="sech2"><h2 class="sech">Messages</h2>${inb.some(y=>!y.done)?`<span class="badge amber">${inb.filter(y=>!y.done).length} open</span>`:''}</div>${inb.length?`<ul class="inbox">${inb.map((y,i)=>[y,i]).sort(([a,i],[b,j])=>!!a.done-!!b.done||(b.d||'').localeCompare(a.d||'')||j-i).map(([y,i])=>`<li class="${y.done?'done':''}" data-k="in-${i}"><span class="av">${esc((y.from||'C')[0])}</span><div><p class="h"><b>${esc(y.from||'Client')}</b>${y.kind=='curveball'?'<span class="badge red">Curveball</span>':y.kind=='ticket'?'<span class="badge blue">Ticket</span>':''}<span class="s mut">${y.d?day(y.d):''}</span></p><p>${tx(y.t)}</p></div><button class="btn sm ${y.done?'ghost':''}" data-do="inb" data-c="${c.id}" data-i="${i}">${y.done?'Reopen':'Mark handled'}</button></li>`).join('')}</ul>`:`<div class="empty"><b>No messages yet.</b>When the story moves in your chat, the client’s messages, surprises and tickets land here.</div>`}</section>`}
+    <section><nav class="tabs" aria-label="${esc(title)}">${tabs.map(([t,l,n])=>`<a href="#${base}${t?'-'+t:''}" ${(tab||'')==t?'aria-current="page"':''}>${l}${n!==''?`<span class="${t=='messages'?'badge amber':'s mut tn'}">${n}</span>`:''}</a>`).join('')}</nav>${body}</section>
   </div>
   <aside class="rail" aria-label="About this client">
-    ${sc?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${esc(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
-    <section><h2 class="sech">Client files</h2>
-      ${c.pack?`<a class="btn wide" href="${esc(c.pack)}" target="_blank" rel="noopener">${icon('book-open')}Read the client pack</a>`:''}
-      ${files.length?`<ul class="files">${files.map(y=>{const bin=/\.(xlsx|xls|docx|pdf|zip|xml|gz)$/i.test(y.n),raw=y.u.replace('/blob/','/raw/');return `<li><a href="${esc(bin?raw:y.u)}" target="_blank" rel="noopener" data-tip="${bin?'Download':'Open on GitHub'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':'file-text')}<span>${esc(y.n)}</span></a></li>`}).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${files.length} files</a>`:''}`:''}</section>
+    ${heads.length?`<section class="hm toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}">${tx(t)}</button></li>`).join('')}</ul></section>`:''}
+    ${sc?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
+    ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2><ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}</section>`:''}
     <section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}">Log hours</button></section>
     <section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="csSite">Practice site address</label><input class="in" id="csSite" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:''}</section>
   </aside></div>`}}
+function cSteps(c,r,s){const n=nextMs(c),chk=m=>{const y=(r.checks||{})[m];return y?`<span class="badge ${y.fix?'amber':'green'}">${y.fix?esc(y.fix)+' to fix':'All '+esc(y.pass??0)+' checks pass'}</span>`:(c.checks||[]).includes(m)?`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`:''};
+  return `<ol class="ms">${(c.ms||[]).map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
+    return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y&&y.note?`<p class="s fix">${tx(y.note)}</p>`:''}</div>${chk(m.id)}</li>`}).join('')}</ol>`}
+function cMail(c,r){const inb=r.inbox||[];
+  return inb.length?`<ul class="inbox">${inb.map((y,i)=>[y,i]).sort(([a,i],[b,j])=>!!a.done-!!b.done||(b.d||'').localeCompare(a.d||'')||j-i).map(([y,i])=>`<li class="${y.done?'done':''}" data-k="in-${i}"><span class="av">${esc((y.from||'C')[0])}</span><div><p class="h"><b>${esc(y.from||'Client')}</b>${y.kind=='curveball'?'<span class="badge red">Curveball</span>':y.kind=='ticket'?'<span class="badge blue">Ticket</span>':''}<span class="s mut">${y.d?day(y.d):''}</span></p><p>${tx(y.t)}</p></div><button class="btn sm ${y.done?'ghost':''}" data-do="inb" data-c="${c.id}" data-i="${i}">${y.done?'Reopen':'Mark handled'}</button></li>`).join('')}</ul>`
+    :`<div class="empty"><b>No messages yet.</b>When the story moves in your chat, the client’s messages, surprises and tickets land here.</div>`}
+function cPack(c){const t=PACKS[c.id];if(!t){loadPack(c.id);return SKEL}if(t=='...')return SKEL;
+  if(t=='!')return `<div class="empty"><b>The client pack did not load.</b><div class="acts"><button class="btn" data-do="repack" data-id="${c.id}">Try again</button><a class="btn ghost" href="${esc(c.pack)}" target="_blank" rel="noopener">Read it on GitHub</a></div></div>`;
+  return `<article class="doc">${packHtml(t,c)}<p class="s mut"><a class="link" href="${esc(c.pack)}" target="_blank" rel="noopener">See this pack on GitHub</a></p></article>`}
+// The client pack is Markdown with headings, lists two deep, tables, bold and code. File names become links.
+function packHtml(t,c){const files=new Map((c.files||[]).map(f=>[f.n,f])),il=s=>tx(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,(m,x)=>{const f=files.get(x.replace(/’/g,"'"));return f?`<a class="link" href="${esc(fileUrl(f))}" target="_blank" rel="noopener">${x}</a>`:'<code>'+x+'</code>'});
+  const L=t.split('\n');let o='',i=0,h=0;
+  while(i<L.length){const l=L[i];
+    if(/^# /.test(l)){i++;continue}
+    if(/^## /.test(l)){o+=`<h2 id="ps${h++}">${il(l.slice(3))}</h2>`;i++;continue}
+    if(/^### /.test(l)){o+='<h3>'+il(l.slice(4))+'</h3>';i++;continue}
+    if(/^\|/.test(l)){const r=[];while(i<L.length&&/^\|/.test(L[i]))r.push(L[i++].trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim()));const b=/^:?-+/.test((r[1]||[])[0]||'')?r.slice(2):r;o+=`<div class="tw"><table class="stackt"><thead><tr>${r[0].map(x=>'<th>'+il(x)+'</th>').join('')}</tr></thead><tbody>${b.map(x=>'<tr>'+x.map((y,k)=>`<td data-l="${tx(r[0][k]||'')}">${il(y)}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;continue}
+    if(/^(- |\d+\. )/.test(l)){const ol=/^\d/.test(l);o+=ol?`<ol start="${l.match(/^\d+/)[0]}">`:'<ul>';while(i<L.length&&(ol?/^(\d+\. |\s+[-\d])/:/^(- |\s+[-\d])/).test(L[i])){let x=il(L[i++].replace(/^(- |\d+\. )/,''));const sub=[];while(i<L.length&&/^\s+(- |\d+\. )/.test(L[i]))sub.push('<li>'+il(L[i++].replace(/^\s+(- |\d+\. )/,''))+'</li>');o+='<li>'+x+(sub.length?'<ul>'+sub.join('')+'</ul>':'')+'</li>'}o+=ol?'</ol>':'</ul>';continue}
+    if(l.trim()){const p=[];while(i<L.length&&L[i].trim()&&!/^(#|\||- |\d+\. )/.test(L[i]))p.push(il(L[i++]));if(h)o+='<p>'+p.join('<br>')+'</p>';else if(!/coach-notes/.test(p[0]))o+='<p class="intro">'+p.join('<br>')+'</p>';continue}
+    i++}
+  return o}
 DO.ms=d=>{const r=kcw(d.c),was=(r.ms||{})[d.id],c=CC(d.c),m=c.ms.find(x=>x.id==d.id);r.ms=r.ms||{};const put=v=>{const q=kcw(d.c);q.ms=q.ms||{};if(v)q.ms[d.id]=v;else delete q.ms[d.id]};put(was?null:today());if(r.status!='done')r.status='active';markDay();saveCourse();save();
   toast(was?m.id+' is open again.':m.id+' done: '+low1(m.t)+'.','Undo',()=>{put(was||null);saveCourse()})};
 DO.inb=d=>{const flip=()=>{const x=(kcw(d.c).inbox||[])[+d.i];if(x){x.done=!x.done;saveCourse()}return x};const x=flip();if(x)toast(x.done?'Handled.':'Open again.','Undo',flip)};
@@ -127,7 +151,7 @@ DO.site=(d,el)=>{const v=el.value.trim().replace(/^https?:\/\//,'').replace(/[\/
 DO.cmenu=(d,b)=>{const c=CC(d.id),s=cstat(c),r=kc(c.id),m=[];
   if(!isGrading(c)&&s!='done'){if(K.current!=c.id||s!='active')m.push({icon:'flag',t:s=='paused'?'Pick it up again':'Make it my client on Today',do(){const p=K.current,q=copy(K.cases[c.id]||null);kcw(c.id).status='active';K.current=c.id;saveCourse();toast(c.name+' is on Today now.','Undo',()=>{K.current=p;if(q)K.cases[c.id]=q;else delete K.cases[c.id];saveCourse()})}});
     if(s=='active')m.push({icon:'pause',t:'Pause this client',do(){kcw(c.id).status='paused';saveCourse();toast('Paused. Your milestones stay.','Undo',()=>{kcw(c.id).status='active';saveCourse()})}})}
-  m.push({icon:'clock',t:'Log hours',do(){DO.hours({id:c.id})}});if(s!='done')m.push({icon:'copy',t:'Copy the line for Sensei',do(){DO.line({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:c.pack});openMenu(b,m)};
+  m.push({icon:'clock',t:'Log hours',do(){DO.hours({id:c.id})}});if(s!='done')m.push({icon:'copy',t:'Copy the line for Sensei',do(){DO.line({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:'#client-'+slug(c.id)+'-pack'});openMenu(b,m)};
 
 // what a belt still needs, as a checklist
 function needs(x){const it=(ok,t)=>`<li class="${ok?'ok':''}"><span class="tick ${ok?'on':''}">${icon('check')}</span>${t}</li>`,prev=x.i>0&&!beltInfo(CR.belts[x.i-1].id).earned?CR.belts[x.i-1].id:null;

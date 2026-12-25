@@ -1,5 +1,8 @@
 // ---------- Belts: the wall ----------
-function vBelts(){const nb=beltNow(),held=beltHeld(),n=live().length;
+// a plate that is new since your last visit swings into place, once
+let FRESH=null;
+function freshPlates(){if(FRESH)return;const done=CR.cases.filter(c=>cstat(c)=='done').map(c=>c.id),old=store.get('dojo-hung');FRESH=Array.isArray(old)?done.filter(x=>!old.includes(x)):[];store.set('dojo-hung',done)}
+function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHeld(),n=live().length;
   const row=b=>{const x=beltInfo(b.id),cur=b.id==nb.b.id&&!x.earned;
     return `<section class="brow ${cur?'cur':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()})">
       <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>

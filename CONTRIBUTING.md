@@ -20,6 +20,14 @@ A case is a folder in `course/cases/`: client pack, coach notes, build script an
 - Before a case counts as done, enter it on an empty test site from the first item to the last ticket. Put what surprised you in `skill/dojo/references/site-facts.md`.
 - New names only. Check the company name on the web first. **Never use a real customer's name, files or numbers.**
 
+## Change the app
+
+1. Read [docs/design.md](docs/design.md) first. It says how the app should look and feel.
+2. Edit the files in `src/`. `app/index.html` is built from them, so never edit it by hand.
+3. Run `python3 scripts/build.py`.
+4. Run the checks: `python3 tests/test_pages.py`, `test_saving.py`, `test_look.py`, `test_packs.py` and `test_file.py`. They need Python with Playwright (`pip install playwright`, then `playwright install chromium`). For the accessibility rules, also run `npm i axe-core`.
+5. Look at it: `python3 tests/shots.py out` takes a picture of every page.
+
 ## Add a ticket
 
 Good tickets come from real problems. Add them to `project/case-bank.md`, under the right section, with the next free ID. Use this format:

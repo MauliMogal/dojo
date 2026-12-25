@@ -51,25 +51,27 @@ Some accounts still show **Customize** instead of Plugins. There, add it under S
 
 ## Step 5: Build your Dojo app (optional, recommended)
 
-The app gives you buttons, a skill map and a ticket list instead of plain chat. It keeps your progress in its own save file, and your Learn chats use the same file.
+The app shows your next step, your clients, your belts and the Library. It keeps your progress in its own save file, and your Learn chats use the same file.
 
 1. Start a chat in Claude. Attach `dist/dojo-app.html`.
 2. Send this:
 
-   > Make this file an artifact called Dojo. Publish the file as it is, with no changes. Give it these capabilities: a database (db), file uploads (assets), AI inside the page (sample, with images), dictation, desktop, and ui with claims "all". Then give me the link.
+   > Make this file an artifact called Dojo. Publish the file as it is, with no changes. Give it these capabilities: a database (db), file uploads (assets), AI inside the page (sample, with images), dictation, desktop, user with the scope "profile", and ui with claims "all". Give the database these rules: `dojo` read owner, write owner. `naval` read owner, write owner. `team` read view, write owner. `team/{self}` write interact. Then give me the link.
 
-3. Open the link Claude gives you. You should see the Today screen, with IMP-01 as your current client.
-4. Copy the link. Put it in your project instructions: `My Dojo app: <your link>`.
-5. In the app, open **Settings**. Add your first name and a photo. Your photo shows next to your answers.
-6. Optional: in Settings, select **Install as app** to use it as a desktop app. On your phone, open it from your artifacts in the Claude app.
+3. Open the link Claude gives you. The app asks for your first name, then shows a short list: **Set up your Dojo**.
+4. Press **Copy the instructions** and paste them into your Learn project, in place of the text from step 4. Add your app's link in the line `My Dojo app:`.
+5. Paste the address of your Learn project into the app. From now on, the black button on Today opens it for you.
+6. Optional: in Settings, press **Install Dojo** to use it as a desktop app. On your phone, open it from your artifacts in the Claude app.
 
 If Claude can't add a database or AI to artifacts on your account, skip the app. Sensei in chat saves to a `progress.md` file instead.
+
+**To learn with colleagues,** share the app with them from its Team page, as Contributors. They open the same link, type their name and get their own save file. The app writes their project instructions, with a line "My save path". They need the dojo skill and a Learn project of their own.
 
 **Done when:** the app opens, and your instructions have its link.
 
 ## Step 6: Start
 
-In the Learn project, start a chat and type **start**. Or press **Start session** in the app.
+In the Learn project, start a chat and type **start**. Or open **Stations** in the app and start one.
 
 The first session asks a few questions and offers a 10-question placement check. Then you start with ERP-01, "What an ERP is".
 
@@ -112,7 +114,7 @@ Sensei plays the client, coaches you and checks your site. It only reads. You do
 
 When this repo changes, download it again and replace the five files in your Learn project. Upload the new `dojo.skill`.
 
-If an update adds a capability (this one added file uploads, for photos), include it when you ask Claude to update the artifact.
+If an update adds a capability, include it when you ask Claude to update the artifact. The newest version needs everything in step 5, also the database rules.
 
 For the app, attach the new `dist/dojo-app.html` in a chat and ask Claude to update your Dojo artifact with it. Your progress stays: it lives in the app's save file, not in the files. If your app is from before the course views, it copies your old save once, by itself, and leaves the old one as a backup.
 
@@ -120,7 +122,8 @@ For the app, attach the new `dist/dojo-app.html` in a chat and ask Claude to upd
 
 - **Sensei doesn't follow the method.** Check that the dojo skill is on, and that you are chatting inside the Learn project.
 - **Chat and app show different progress.** Check the app link in your project instructions. Then type `status` in chat and compare it with the app's Today screen.
-- **The app says "This device only".** The app has no database yet. Ask Claude to add the database (db) capability to your Dojo artifact.
-- **The Mic button doesn't type.** Claude's voice typing works when Dojo is open in the main Claude window or a Chrome tab. In the installed desktop app, use your Mac's dictation instead: press the Fn (globe) key twice. On a phone, use the mic key on your keyboard. The app shows the right tip when you press Mic.
-- **I left a session halfway.** Press Back any time. The session is saved under **Ongoing sessions** on Today, on every device. Resume it, or End it.
+- **The app says "Saved in this browser only".** The app has no database yet. Ask Claude to add the database (db) capability to your Dojo artifact.
+- **A colleague's work is not saved.** They have Viewer access. Give them Contributor access in the app's Share menu.
+- **The Mic button doesn't type.** Claude's voice typing works when Dojo is open in the main Claude window or a Chrome tab. In the installed desktop app, use your Mac's dictation instead: press the Fn (globe) key twice. On a phone, use the mic key on your keyboard. The app shows the right tip when you press the mic.
+- **I left a session halfway.** That is fine. It waits on Today under **Pick up where you stopped**, on every device.
 - **A fact looks wrong.** Trust your screen. Then open an issue so it gets fixed for everyone.

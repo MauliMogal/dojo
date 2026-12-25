@@ -29,7 +29,7 @@ function showSession(){img=null;FORM=null;$('#toasts').innerHTML='';store.set('d
   const dr=store.get('dojo-draft');if(dr&&dr.sid==SES.sid&&dr.t)setDraft(dr.t);
   paintSess(true);if(KEYS())$('#inp').focus();tick()}
 function leaveSession(){const s=SES;if(!s)return;
-  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);toast('Saved. Pick it up from Today.')}
+  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);if(answered(s))toast('Saved. Pick it up from Today.')}
   else if(!s.done&&!s.busy)delete LIVE[s.sid];
   if(dict&&micOn)dict.stop().catch(()=>{});SES=null;store.del('dojo-open');$('#sess').hidden=true;$('#sess').innerHTML='';$('#app').inert=false;document.documentElement.classList.remove('insess')}
 DO.leave=()=>go(lastPage=='session'?'today':lastPage);

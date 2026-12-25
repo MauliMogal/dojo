@@ -83,9 +83,9 @@ const DS=shared(()=>BASE+'/state','dojo-state',()=>S,adopt),DC=shared(()=>BASE+'
 // Sensei changed something in a chat: say what, once. Not on the first load, when everything is new.
 let told=false;
 function tellNews(a,b){
-  for(const [id,r] of Object.entries(b.cases)){const o=a.cases[id]||{},c=CC(id);if(!c)continue;const see=['See it',()=>go('client-'+id.toLowerCase())];
+  for(const [id,r] of Object.entries(b.cases)){const o=a.cases[id]||{},c=CC(id);if(!c)continue;const see=['See it',()=>go('client-'+id.toLowerCase())],read=['Read it',()=>go('client-'+id.toLowerCase()+'-messages')];
     if(r.score&&!o.score){toast(clientName(c)+' is live. '+r.score.total+' out of 100.',...see);return}
-    const n=(r.inbox||[]).length-(o.inbox||[]).length;if(n>0&&(r.inbox||[]).length){const m=r.inbox[r.inbox.length-1];if(!m.done){toast((m.from||'Your client')+' sent you a message.',...see);return}}
+    const n=(r.inbox||[]).length-(o.inbox||[]).length;if(n>0&&(r.inbox||[]).length){const m=r.inbox[r.inbox.length-1];if(!m.done){toast((m.from||'Your client')+' sent you a message.',...read);return}}
     const m=Object.keys(r.ms||{}).find(x=>!(o.ms||{})[x]);if(m){const ms=(c.ms||[]).find(x=>x.id==m);if(ms){toast('Milestone done: '+ms.t+'.',...see);return}}}
   for(const [id,r] of Object.entries(b.belts))if(r.grading=='passed'&&(a.belts[id]||{}).grading!='passed'){toast('You earned the '+id+' Belt.','See the wall',()=>go('belts'));return}}
 
@@ -101,6 +101,7 @@ function saveLive(s,now){if(!s||s.done||!s.sid)return;
   const put=async()=>{try{await db.doc(BASE+'/live/items/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
   if(now)put();else liveT[s.sid]=setTimeout(put,800)}
 function endLive(sid){clearTimeout(liveT[sid]);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
+const answered=r=>(r.msgs||[]).some(m=>m.role=='user'&&!m.hidden);
 function mergeLive(docs,full){let ch=false;const seen=new Set();
   for(const r of docs){if(!r||!r.sid)continue;seen.add(r.sid);if(SES&&SES.sid==r.sid)continue;const l=LIVE[r.sid];if(!l||(r.updated||0)>(l.updated||0)){LIVE[r.sid]=r;ch=true}}
   if(full)for(const sid of Object.keys(LIVE))if(!seen.has(sid)&&!(SES&&SES.sid==sid)&&LIVE[sid].synced){delete LIVE[sid];ch=true}
@@ -111,6 +112,7 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
     const remote=new Set(docs.map(r=>r&&r.sid));
     mergeLive(docs,!fromCache);
     if(!fromCache)for(const r of Object.values(LIVE))if(!remote.has(r.sid)&&!r.synced){db.doc(at+'/'+r.sid).set(r).then(()=>{if(LIVE[r.sid])LIVE[r.sid].synced=true;keepLive()}).catch(()=>{})}
+    for(const r of Object.values(LIVE))if(!answered(r)&&!(SES&&SES.sid==r.sid)&&Date.now()-(r.updated||0)>1728e5)endLive(r.sid); // opened, never answered, two days old
     if(!liveUnsub)liveUnsub=db.collection(at).onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 

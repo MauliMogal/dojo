@@ -2,9 +2,9 @@
 Run: python3 tests/test_look.py. For the axe part: npm i axe-core, then AXE=node_modules/axe-core/axe.min.js"""
 import os; from harness import *
 AXE=next((p for p in (os.environ.get('AXE'),'node_modules/axe-core/axe.min.js','/tmp/axe/node_modules/axe-core/axe.min.js') if p and os.path.exists(p)),None)
-PAGES=['today','clients','client-imp-08','client-imp-01','client-gr-y','belts','progress','team','stations','tickets','preferences']
+PAGES=['today','clients','client-imp-08','client-imp-08-messages','client-imp-08-pack','client-imp-01','client-gr-y','belts','progress','team','stations','tickets','preferences']
 WIDE="""()=>{const W=document.documentElement.clientWidth;const bad=[];if(document.documentElement.scrollWidth>W+1)bad.push('page '+document.documentElement.scrollWidth+'>'+W);
- for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility||!e.checkVisibility()||e.closest('.seg,.tw,.helps,[inert]'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>W+1.5&&!e.closest('.skip,.toasts'))bad.push(e.tagName+'.'+e.className+' '+Math.round(r.right));}
+ for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility||!e.checkVisibility()||e.closest('.seg,.tw,.tabs,.helps,[inert]'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>W+1.5&&!e.closest('.skip,.toasts'))bad.push(e.tagName+'.'+e.className+' '+Math.round(r.right));}
  return bad.slice(0,5)}"""
 SMALL="""()=>[...document.querySelectorAll('body *')].filter(e=>e.checkVisibility()&&!e.closest('[inert]')&&[...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim())&&parseFloat(getComputedStyle(e).fontSize)<11).map(e=>e.className||e.tagName).slice(0,5)"""
 # links in text, plates, ticks and switches are left out: ticks have a 40 px area around them, a switch sits in its label
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         p=page(b,store(),errs,w,h,s,date='2027-01-06T09:30:00',names=names,wait=2300)
         if src: p.evaluate(src)
         for v in PAGES:
-            nav(p,v); r=p.evaluate(WIDE); ck(f'{w} {s} {v}: fits',not r,r)
+            nav(p,v); p.wait_for_timeout(250 if 'pack' in v else 0); r=p.evaluate(WIDE); ck(f'{w} {s} {v}: fits',not r,r)
             t=p.evaluate(SMALL); ck(f'{w} {s} {v}: text size',not t,t) if t else None
             if w<500: t=p.evaluate(TAP); ck(f'{w} {v}: tap size',not t,t)
             if w in (390,1280): axe(p,f'{w} {s} {v}')

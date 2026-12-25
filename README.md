@@ -4,7 +4,9 @@ An implementation-first course for Frappe onboarding, with Claude as your coach.
 
 You don't read chapters. You take fictional clients live on real ERPNext sites on Frappe Cloud. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a pharmacy on Marg, a factory with job work. Your coach, **Sensei**, plays the client, guides you step by step and checks your site.
 
-![The Dojo app: Today view](docs/screenshot.png)
+![The Dojo app. Today: your client, the next step, and one black button](docs/img/today.webp)
+
+<sub>Pictures with a made-up learner.</sub>
 
 ## Why I built this
 
@@ -29,6 +31,32 @@ Every case runs the same way: kickoff call, requirements in three baskets (as is
 
 The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.md). The research behind it is in [course/RESEARCH.md](course/RESEARCH.md).
 
+## The app
+
+You open Dojo in the morning and it answers one question: what do I do now?
+
+- **Today** shows your client, the next milestone and one black button. The button copies the line for Sensei and opens your Learn project in Claude. Below it: your daily kata and randori.
+- **A client** has its milestones, its messages and its client pack on one page, with every file it sent you in one download.
+- **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate.
+- **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover.
+- **The Library** has 161 stations and 125 tickets, for the gaps you feel in your client work.
+
+It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing are from Frappe's own design system. It works on a phone, in light and dark, and with a keyboard. The design rules are in [docs/design.md](docs/design.md).
+
+![Belts: a plate for every client you take live](docs/img/belts.webp)
+
+| The client pack, inside the app | A session with Sensei |
+|---|---|
+| ![A client pack](docs/img/client.webp) | ![A session](docs/img/session.webp) |
+
+![On a phone](docs/img/phone.webp)
+
+### Learn with your team
+
+Share your copy of the app with colleagues, as Contributors. Everyone gets a private save file and their own dates. On the Team page your name plates hang side by side, under the belt each of you holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
+
+![Team: who holds which belt](docs/img/team.webp)
+
 ## What is built
 
 | Part | Status |
@@ -40,7 +68,7 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library. Every button and screen is tested, also with a lost connection, two devices at once and a failed answer |
+| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 580 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Sharing with real colleagues is not proven yet |
 | dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
 
 <details>
@@ -150,10 +178,12 @@ Full steps are in **[SETUP.md](SETUP.md)**. In short:
 | [`course/`](course) | The plan, the research, the build prompt, the cases, the kata and the randori bank |
 | [`project/`](project) | The Library files for your Claude project, plus the instructions to paste |
 | [`skill/dojo/`](skill/dojo) | The dojo skill: how Sensei teaches, checks and saves |
-| [`app/`](app) | The Dojo app source: `index.html`, the icon and the data it reads |
-| [`dist/`](dist) | Ready files: `dojo.skill` and the one-file app `dojo-app.html` |
-| [`docs/`](docs) | How the course and the Library work, in detail |
-| [`scripts/`](scripts) | `build.py` rebuilds `dist/` and checks the content; `draw_icon.py` draws the icon |
+| [`src/`](src) | The Dojo app source: page, styles, code and icons |
+| [`app/`](app) | The built app: `index.html`, the font, the icon and the data it reads |
+| [`dist/`](dist) | Ready files: `dojo.skill`, the one-file app `dojo-app.html` and one zip of files per client |
+| [`tests/`](tests) | The checks for the app. `python3 tests/test_pages.py` and friends, with Playwright |
+| [`docs/`](docs) | How the course and the Library work, and the design notes |
+| [`scripts/`](scripts) | `build.py` rebuilds `app/` and `dist/` and checks the content; `draw_icon.py` draws the icon |
 
 ## Help make it better
 
@@ -161,7 +191,7 @@ Found a wrong fact? Have a real onboarding story that would make a good case (no
 
 ## Credits
 
-Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The Library tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies.
+Built by [Mauli Mogal](https://github.com/MauliMogal) with Claude. The Library tickets are based on Frappe's public knowledge base at [support.frappe.io/help](https://support.frappe.io/help). ERPNext, Frappe HR, Frappe CRM, Helpdesk and Frappe Cloud are open source products by Frappe Technologies. The app uses design values from [frappe-ui](https://github.com/frappe/frappe-ui) (MIT), icons from [Lucide](https://lucide.dev) (ISC) and the typeface [Inter](https://rsms.me/inter) (SIL Open Font License).
 
 ## License
 

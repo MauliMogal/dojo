@@ -100,6 +100,9 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
                 continue
             ptext, ntext = check_text(pack), check_text(notes)
             c["built"] = True
+            (APP / "data" / "packs").mkdir(exist_ok=True)
+            (APP / "data" / "packs" / f"{cid}.md").write_text(ptext, encoding="utf-8")
+            data[f"data/packs/{cid}.md"] = ptext
             c["pack"] = REPO + pack.relative_to(ROOT).as_posix().replace(" ", "%20")
             c["ms"] = [{"id": a, "t": b, "done": d} for a, b, d in (r[:3] for r in rows(ptext, r"M\d"))]
             ck = re.search(r"Checkpoints: the coach checks your site after (.+?)\.", ptext)

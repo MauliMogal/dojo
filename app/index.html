@@ -62,7 +62,8 @@
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;scrollbar-color:var(--outline-gray-3) transparent}
+*{scrollbar-width:thin}
 body{margin:0;background:var(--surface-base);color:var(--ink-gray-8);font:420 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:.012em;font-optical-sizing:auto;font-feature-settings:"cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure,fieldset{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
@@ -236,22 +237,23 @@ select.in{appearance:none;padding-right:30px;background-image:url("data:image/sv
 @keyframes spin{to{rotate:360deg}}
 
 /* dialogs: a window on a desk, a sheet on a phone */
-dialog{width:min(520px,calc(100vw - 32px));max-width:none;max-height:min(86dvh,760px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--surface-dialog);color:inherit;box-shadow:var(--shadow-2xl);overflow:auto;overscroll-behavior:contain}
+dialog{width:min(520px,calc(100vw - 32px));max-width:none;max-height:min(86dvh,760px);margin:auto;padding:0;border:0;border-radius:16px;background:var(--surface-dialog);color:inherit;box-shadow:var(--shadow-2xl);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0006}
 dialog[open]{animation:pop .18s var(--ease)}
 @keyframes pop{from{opacity:0;scale:.97}}
-.dh{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px 24px;background:var(--surface-dialog)}
+.dh{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px 24px}
 .dh h2{flex:1;font-size:18px;line-height:1.35;letter-spacing:.005em}
 .dh h2 small{display:block;font-size:13px;font-weight:420;color:var(--ink-gray-6);margin-bottom:2px}
-.db{display:grid;gap:16px;padding:0 24px 24px}
-.df{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 24px 20px;background:var(--surface-dialog)}
+.db{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:16px;align-content:start;padding:2px 24px 24px}
+.df{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 24px 20px}
 .df .l{margin-right:auto}
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;align-items:baseline}
 .kv dt{font-size:13px;color:var(--ink-gray-6)}
 @media(max-width:640px){
   dialog:not(.pal){width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:90dvh;padding-bottom:env(safe-area-inset-bottom)}
   dialog:not(.pal)[open]{animation:rise .26s var(--ease)}
-  dialog:not(.pal)::before{content:"";position:sticky;top:0;display:block;width:36px;height:4px;margin:8px auto -12px;border-radius:9px;background:var(--surface-gray-5);z-index:3}
+  dialog:not(.pal)::before{content:"";flex:none;width:36px;height:4px;margin:8px auto -12px;border-radius:9px;background:var(--surface-gray-5)}
   @keyframes rise{from{translate:0 40%;opacity:.4}}
   .df .btn{flex:1 0 auto}.df .l{margin-right:0}
 }
@@ -279,7 +281,7 @@ dialog[open]{animation:pop .18s var(--ease)}
 .sech{font-size:14px;font-weight:600;margin-bottom:8px}
 .sech2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .sech2 .sech{margin:0}
-.stack{display:grid;gap:32px;align-content:start;min-width:0}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-content:start;min-width:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
 .two.even{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
 .rail{display:grid;gap:28px;padding-left:28px;border-left:1px solid var(--outline-gray-1)}
@@ -344,6 +346,8 @@ dialog[open]{animation:pop .18s var(--ease)}
 @media(hover:hover){a.plate:hover{rotate:1.5deg}}
 a.plate{transition:rotate .25s var(--ease)}
 a.plate:focus-visible{outline-offset:3px}
+.plate.fresh{animation:hang 1.2s var(--ease) .3s both}
+@keyframes hang{0%{translate:0 -36px;opacity:0}30%{translate:0 0;opacity:1;rotate:8deg}50%{rotate:-5deg}70%{rotate:2.5deg}85%{rotate:-1deg}100%{rotate:0deg}}
 
 /* the wall */
 .wall{display:grid;gap:12px}
@@ -375,6 +379,28 @@ a.plate:focus-visible{outline-offset:3px}
 .chead h2{font-size:20px;line-height:1.3;letter-spacing:.002em}
 .chead>p{max-width:72ch;margin-top:4px}
 .sline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px!important}
+.tabs{display:flex;gap:20px;margin-bottom:18px;border-bottom:1px solid var(--outline-gray-1);overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:7px;padding:0 0 10px;color:var(--ink-gray-6);white-space:nowrap}
+.tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink-gray-8);color:var(--ink-gray-8);font-weight:500}
+.tabs a:focus-visible{outline-offset:-2px}
+.toc ul{display:grid;gap:2px;width:calc(100% + 16px);margin:-4px -8px 0}
+.toc button{width:100%;padding:4px 8px;border:0;border-radius:6px;background:none;text-align:left;font-size:13px;line-height:1.4;color:var(--ink-gray-6)}
+@media(hover:hover){.tabs a:hover{color:var(--ink-gray-8)}.toc button:hover{background:var(--surface-gray-2);color:var(--ink-gray-8)}}
+.doc{max-width:70ch;font-size:15px;line-height:1.6}
+.doc>*+*{margin-top:12px}
+.doc h2{margin-top:32px;font-size:18px;scroll-margin-top:64px}
+.doc h3{margin-top:20px;font-size:15px}
+.doc .intro{font-size:14px;color:var(--ink-gray-6)}
+.doc h2+*,.doc h3+*{margin-top:8px}
+.doc ul,.doc ol{padding-left:22px}
+.doc ul{list-style:disc}.doc ol{list-style:decimal}
+.doc li+li{margin-top:5px}
+.doc li ul{margin-top:5px}
+.doc li::marker{color:var(--ink-gray-5)}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.doc th,.doc td{padding:7px 16px 7px 0;border-bottom:1px solid var(--outline-gray-1);text-align:left;vertical-align:top;font-weight:420}
+.doc th{font-size:13px;color:var(--ink-gray-6)}
+.doc td:first-child{font-weight:500}
 .ms li{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:start;padding-bottom:18px}
 .ms li::before{content:"";position:absolute;left:9.25px;top:24px;bottom:3px;width:1.5px;background:var(--outline-gray-2)}
 .ms li:last-child{padding-bottom:0}
@@ -447,7 +473,8 @@ a.plate:focus-visible{outline-offset:3px}
 .gs b{font-size:14px;font-weight:500}
 .gs small{font-size:13px}
 .gs .acts{margin-top:8px}
-.hd2{display:none}
+.hd2,.noshare{display:none}
+claude-share[hidden]+.noshare{display:block}
 
 /* settings, first run, help */
 .prefs{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;max-width:560px}
@@ -542,6 +569,10 @@ a.plate:focus-visible{outline-offset:3px}
   .ms li>.badge,.ms li>.chk{grid-column:2;margin-top:-8px;justify-self:start}
   .inbox li{grid-template-columns:28px minmax(0,1fr)}
   .inbox .btn{grid-column:2;justify-self:start}
+  .stackt thead{display:none}
+  .stackt tr{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--outline-gray-1)}
+  .doc .stackt td{padding:0;border:0}
+  .stackt td:not(:first-child){color:var(--ink-gray-7)}
   .cells i{aspect-ratio:1}
   .cells,.months,.band{gap:3px}
   .cal{grid-template-columns:minmax(0,1fr)}.cal>*{grid-column:1}.cal .wd{display:none}
@@ -980,9 +1011,9 @@ const DS=shared(()=>BASE+'/state','dojo-state',()=>S,adopt),DC=shared(()=>BASE+'
 // Sensei changed something in a chat: say what, once. Not on the first load, when everything is new.
 let told=false;
 function tellNews(a,b){
-  for(const [id,r] of Object.entries(b.cases)){const o=a.cases[id]||{},c=CC(id);if(!c)continue;const see=['See it',()=>go('client-'+id.toLowerCase())];
+  for(const [id,r] of Object.entries(b.cases)){const o=a.cases[id]||{},c=CC(id);if(!c)continue;const see=['See it',()=>go('client-'+id.toLowerCase())],read=['Read it',()=>go('client-'+id.toLowerCase()+'-messages')];
     if(r.score&&!o.score){toast(clientName(c)+' is live. '+r.score.total+' out of 100.',...see);return}
-    const n=(r.inbox||[]).length-(o.inbox||[]).length;if(n>0&&(r.inbox||[]).length){const m=r.inbox[r.inbox.length-1];if(!m.done){toast((m.from||'Your client')+' sent you a message.',...see);return}}
+    const n=(r.inbox||[]).length-(o.inbox||[]).length;if(n>0&&(r.inbox||[]).length){const m=r.inbox[r.inbox.length-1];if(!m.done){toast((m.from||'Your client')+' sent you a message.',...read);return}}
     const m=Object.keys(r.ms||{}).find(x=>!(o.ms||{})[x]);if(m){const ms=(c.ms||[]).find(x=>x.id==m);if(ms){toast('Milestone done: '+ms.t+'.',...see);return}}}
   for(const [id,r] of Object.entries(b.belts))if(r.grading=='passed'&&(a.belts[id]||{}).grading!='passed'){toast('You earned the '+id+' Belt.','See the wall',()=>go('belts'));return}}
 
@@ -998,6 +1029,7 @@ function saveLive(s,now){if(!s||s.done||!s.sid)return;
   const put=async()=>{try{await db.doc(BASE+'/live/items/'+s.sid).set(LIVE[s.sid]||rec)}catch(e){}};
   if(now)put();else liveT[s.sid]=setTimeout(put,800)}
 function endLive(sid){clearTimeout(liveT[sid]);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
+const answered=r=>(r.msgs||[]).some(m=>m.role=='user'&&!m.hidden);
 function mergeLive(docs,full){let ch=false;const seen=new Set();
   for(const r of docs){if(!r||!r.sid)continue;seen.add(r.sid);if(SES&&SES.sid==r.sid)continue;const l=LIVE[r.sid];if(!l||(r.updated||0)>(l.updated||0)){LIVE[r.sid]=r;ch=true}}
   if(full)for(const sid of Object.keys(LIVE))if(!seen.has(sid)&&!(SES&&SES.sid==sid)&&LIVE[sid].synced){delete LIVE[sid];ch=true}
@@ -1008,6 +1040,7 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
     const remote=new Set(docs.map(r=>r&&r.sid));
     mergeLive(docs,!fromCache);
     if(!fromCache)for(const r of Object.values(LIVE))if(!remote.has(r.sid)&&!r.synced){db.doc(at+'/'+r.sid).set(r).then(()=>{if(LIVE[r.sid])LIVE[r.sid].synced=true;keepLive()}).catch(()=>{})}
+    for(const r of Object.values(LIVE))if(!answered(r)&&!(SES&&SES.sid==r.sid)&&Date.now()-(r.updated||0)>1728e5)endLive(r.sid); // opened, never answered, two days old
     if(!liveUnsub)liveUnsub=db.collection(at).onSnapshot(q=>{mergeLive((q.docs||[]).map(d=>d.data()),!(q.metadata&&q.metadata.fromCache))},()=>{});
   }catch(e){}}
 
@@ -1196,20 +1229,22 @@ function kids(a,b){
 }
 
 // ---------- pages and addresses ----------
-let R={page:'today',id:null},lastPage='today',PUSHED=false;const SCROLL={};
+let R={page:'today',h:'today'},lastPage='today',PUSHED=false;const SCROLL={};
 const slug=id=>id.toLowerCase();
 const go=h=>{if(location.hash.slice(1)==h){route();return}PUSHED=true;location.hash=h};
 function readHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
-  const c=h.match(/^client-(.+)$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase()};
+  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
   if(h=='session')return{page:'session'};
-  return{page:PAGES[h]?h:'today',id:null}}
+  return PAGES[h]&&h!='client'?{page:h,h}:{page:'today',h:'today'}}
+// between tabs of one client, keep the tabs where they are
+const tabsTop=()=>{const t=$('.tabs');return t?t.getBoundingClientRect().top+scrollY-56:0};
 function route(first){
   const from=location.hash;const n=readHash();
   if(n.page=='session'){if(!SES){const sid=store.get('dojo-open');if(sid&&LIVE[sid])resumeSession(sid);else{location.replace('#'+lastPage);return}}return}
   if(SES)leaveSession();
-  const moved=n.page!=R.page||n.id!=R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
-  R=n;lastPage=n.id?n.page+'-'+slug(n.id):n.page;paint();
-  if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?0:SCROLL[lastPage]||0);if(!first)$('#main').focus({preventScroll:true})}
+  const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
+  R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
+  if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
   PUSHED=false}
 addEventListener('hashchange',()=>route());
 
@@ -1233,7 +1268,7 @@ const LOGO='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width
 function paint(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
-  const v=(PAGES[R.page]||PAGES.today)(R.id);
+  const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
   morph($('#top'),`${v.path?`<a class="btn ghost mtop back" href="#${v.path[0][0]}">${icon('arrow-left')}${esc(v.path[0][1])}</a>`:''}<div class="crumbs ${v.path?'inpath':''}">${(v.path||[]).map(([h,t])=>`<a class="hm" href="#${h}">${esc(t)}</a><span class="hm" aria-hidden="true">/</span>`).join('')}<h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>${v.acts||''}
     <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.path?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
   morph($('#page'),v.html)}
@@ -1312,7 +1347,7 @@ function plate(c,big){const s=cstat(c),n=(c.ms||[]).length,d=msDone(c),sc=caseSc
   const foot=sc??(s=='done'?x??'':s=='active'||s=='paused'?d+'/'+n:'');
   const first=isGrading(c)?'Grading':c.name.split(' ')[0],rest=(isGrading(c)?' for the '+c.belt+' Belt':c.name.slice(first.length)+(c.about?', '+c.about:''))+`. ${s=='lock'?'Opens when the core clients are done':s=='done'?(sc??x)!=null?'Scored '+(sc??x):'Done':s=='new'?(isGrading(c)?'Open now':'Not started'):CS[s][0]+', '+d+' of '+n+' milestones'}.`;
   const inner=`<span class="nm">${esc(first)}</span><span class="vh">${esc(rest)}</span>${s=='lock'?icon('lock'):foot!==''?`<span class="pt" aria-hidden="true">${esc(foot)}</span>`:''}`;
-  const cls=`plate ${s} ${c.type.toLowerCase()} ${big?'big':''}`,st=`--p:${n?Math.round(d/n*100):0}%`;
+  const cls=`plate ${s} ${c.type.toLowerCase()} ${big?'big':FRESH&&FRESH.includes(c.id)?'fresh':''}`,st=`--p:${n?Math.round(d/n*100):0}%`;
   return big?`<span class="${cls}" style="${st}" aria-hidden="true">${inner}</span>`:`<a class="${cls}" style="${st}" href="${cHref(c)}" data-k="pl-${c.id}" data-tip="${esc(first+rest)}">${inner}</a>`}
 
 // ---------- Today ----------
@@ -1323,7 +1358,7 @@ function vToday(){
   const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori'),d=due(),[nn,why]=pickNode(),tk=ticketOfDay();
   const next=isGrading(c)?['One unseen client, alone',`No hints. Plan about ${plural(c.hours,'hour')}. You pass with 75 or more.`]:s=='done'?['Do it once more','This client had a critical failure. The belt needs a clean score.']:s=='new'?['Read the client pack, then start the kickoff call',`About ${plural(c.hours,'hour')} in all. You learn ${low1(c.teaches)}.`]:n?[n.t,'Done when: '+low1(stop(n.done))]:['Retrospective and score','Every milestone is done. Ask Sensei to score the client.'];
   const left=daysBetween(today(),b.p.to),bh=beltHours(b),todo=Math.max(0,b.p.hours-bh),pace=left>1&&todo>0&&todo/(left+1)<=8?Math.round(todo/(left+1)*10)/10:0,end=daysBetween(today(),plan().end);
-  const ses=Object.values(LIVE).sort((x,y)=>y.updated-x.updated);
+  const ses=Object.values(LIVE).filter(answered).sort((x,y)=>y.updated-x.updated);
   const prac=(id,on,t,sub,meta,act)=>`<li class="row prac" data-k="pr-${id}"><span class="tick ${on?'on':''}">${icon('check')}</span><span class="t"><b>${tx(t)}</b><small>${tx(sub)}</small></span><span class="s mut tn hm">${esc(meta)}</span>${act}</li>`;
   return{title:'Today',sub:dayLong(today()),acts:`<button class="btn" data-do="hours">Log hours</button>`,html:`
   ${LOCAL?`<p class="note" style="margin-bottom:16px">${icon('info')}<span>This copy of Dojo keeps your progress in this browser only, and Sensei can’t answer here. Open Dojo in Claude to practise.</span></p>`:''}
@@ -1334,7 +1369,7 @@ function vToday(){
         <h2 id="nowH"><a href="${cHref(c)}">${esc(clientName(c))}</a></h2>${isGrading(c)?'':`<p class="mut">${esc(c.about)}</p>`}
         ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones</span></div>`:''}
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
-        ${last?`<a class="mail" href="${cHref(c)}"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
+        ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
         <div class="acts">${senseiBtn(c,'lg')}<a class="btn lg" href="${cHref(c)}">Open client</a></div>
         <p class="s mut hint">${senseiHint(c)}</p></div></section>
     ${ses.length?`<section><h2 class="sech">Pick up where you stopped</h2><ul class="rows">${ses.map(x=>{const a=(x.msgs||[]).filter(m=>!m.hidden&&m.role=='user').length;return `<li class="row ses" data-k="ls-${esc(x.sid)}"><span class="t"><b>${esc(x.title||'Session')}</b><small>${plural(a,'answer')}, ${esc(ago(x.updated||Date.now()))}</small></span><button class="btn ghost sm" data-do="endlive" data-id="${esc(x.sid)}">End</button><button class="btn sm" data-do="resume" data-id="${esc(x.sid)}">Resume</button></li>`}).join('')}</ul></section>`:''}
@@ -1388,31 +1423,55 @@ function vClients(){
     ${shown&&!q&&f=='all'?'<p class="s mut foot">Core clients count for the belt. Stretch clients are extra practice. Skip them first when time is short, and never skip the grading.</p>':''}`}}
 
 // ---------- one client ----------
-function vClient(id){const c=CC(id);if(!c)return vClients();
-  const r=kc(c.id),s=cstat(c),ms=c.ms||[],n=nextMs(c),sc=r.score||null,x=isGrading(c)?beltInfo(c.belt):null,inb=(r.inbox||[]),h=hrs(K.hours.filter(y=>y.c==c.id));
-  const path=[['clients','Clients']],title=clientName(c);
-  const menu=`<button class="btn ghost icon" data-do="cmenu" data-id="${c.id}" aria-haspopup="menu" aria-label="More for this client">${icon('ellipsis')}</button>`;
+const PACKS={};
+function loadPack(id){if(PACKS[id])return;PACKS[id]='...';fetch('data/packs/'+id+'.md').then(r=>{if(!r.ok)throw new Error(id);return r.text()}).then(x=>{PACKS[id]=x;paint()}).catch(()=>{PACKS[id]='!';paint()})}
+DO.repack=d=>{delete PACKS[d.id];paint()};
+DO.sect=d=>{const h=$('#'+d.to);if(h)h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+const fileUrl=y=>/\.(xlsx|xls|docx|pdf|zip|xml|gz)$/i.test(y.n)?y.u.replace('/blob/','/raw/'):y.u; // Excel and zip files download, text files open
+function vClient(id,tab){const c=CC(id);if(!c)return vClients();
+  const r=kc(c.id),s=cstat(c),ms=c.ms||[],sc=r.score||null,x=isGrading(c)?beltInfo(c.belt):null,mail=openMail(c.id),h=hrs(K.hours.filter(y=>y.c==c.id));
+  const path=[['clients','Clients']],title=clientName(c),base='client-'+slug(c.id);
   if(s=='lock')return{title,path,html:`<div class="two"><div class="stack"><section class="chead"><h2>${esc(title)}</h2><p class="mut">One unseen client, alone, in about ${plural(c.hours,'hour')}. The client stays a surprise until then.</p></section>
     <section><h2 class="sech">What opens it</h2>${needs(x)}</section></div></div>`};
-  const chk=m=>{const y=(r.checks||{})[m];return y?`<span class="badge ${y.fix?'amber':'green'}">${y.fix?esc(y.fix)+' to fix':'All '+esc(y.pass??0)+' checks pass'}</span>`:(c.checks||[]).includes(m)?`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`:''};
-  const files=[...(c.files||[])];
+  const tabs=[['',isGrading(c)?'Result':'Milestones',ms.length?msDone(c)+' of '+ms.length:''],...(isGrading(c)?[]:[['messages','Messages',mail||'']]),['pack','Client pack','']];
+  const menu=`<button class="btn ghost icon" data-do="cmenu" data-id="${c.id}" aria-haspopup="menu" aria-label="More for this client">${icon('ellipsis')}</button>`;
+  const body=tab=='pack'?cPack(c):tab=='messages'&&!isGrading(c)?cMail(c,r):isGrading(c)?`<p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Read the client pack first. Sensei scores the grading at the end. You pass with 75 or more.'}</p>`:cSteps(c,r,s);
+  const heads=tab=='pack'&&PACKS[c.id]?[...PACKS[c.id].matchAll(/^## (.+)$/gm)].map(m=>m[1]):[];
   return{title,path,acts:`${menu}${s!='done'?senseiBtn(c,'hm'):''}`,html:`<div class="two"><div class="stack">
     <section class="chead"><h2>${esc(title)}</h2><p class="mut">${c.about?esc(c.about)+'. ':''}${isGrading(c)?'One unseen client, alone. No hints.':'You learn '+tx(low1(c.teaches))+'.'}</p>
       <p class="sline">${statHtml(c)}${K.current==c.id&&s=='active'?'<span class="s mut">Your client on Today</span>':''}${sc&&sc.critical?'<span class="badge red">Critical failure</span>':''}</p>
       ${s!='done'?`<div class="hd macts">${senseiBtn(c,'lg wide')}</div><p class="s mut hint">${senseiHint(c)}</p>`:''}</section>
-    ${ms.length?`<section><div class="sech2"><h2 class="sech">Milestones</h2><span class="s mut tn">${msDone(c)} of ${ms.length}</span></div><ol class="ms">${ms.map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
-      return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y&&y.note?`<p class="s fix">${tx(y.note)}</p>`:''}</div>${chk(m.id)}</li>`}).join('')}</ol></section>`:''}
-    ${isGrading(c)?`<section><h2 class="sech">Result</h2><p class="${x.rec.grading?'':'mut'}">${x.rec.grading?(x.earned?'Passed':'Not passed yet')+(x.rec.score!=null?' with '+esc(x.rec.score)+' of 100':'')+(x.rec.d?' on '+day(x.rec.d):'')+'.':'Sensei scores it at the end. You pass with 75 or more.'}</p></section>`:`<section><div class="sech2"><h2 class="sech">Messages</h2>${inb.some(y=>!y.done)?`<span class="badge amber">${inb.filter(y=>!y.done).length} open</span>`:''}</div>${inb.length?`<ul class="inbox">${inb.map((y,i)=>[y,i]).sort(([a,i],[b,j])=>!!a.done-!!b.done||(b.d||'').localeCompare(a.d||'')||j-i).map(([y,i])=>`<li class="${y.done?'done':''}" data-k="in-${i}"><span class="av">${esc((y.from||'C')[0])}</span><div><p class="h"><b>${esc(y.from||'Client')}</b>${y.kind=='curveball'?'<span class="badge red">Curveball</span>':y.kind=='ticket'?'<span class="badge blue">Ticket</span>':''}<span class="s mut">${y.d?day(y.d):''}</span></p><p>${tx(y.t)}</p></div><button class="btn sm ${y.done?'ghost':''}" data-do="inb" data-c="${c.id}" data-i="${i}">${y.done?'Reopen':'Mark handled'}</button></li>`).join('')}</ul>`:`<div class="empty"><b>No messages yet.</b>When the story moves in your chat, the client’s messages, surprises and tickets land here.</div>`}</section>`}
+    <section><nav class="tabs" aria-label="${esc(title)}">${tabs.map(([t,l,n])=>`<a href="#${base}${t?'-'+t:''}" ${(tab||'')==t?'aria-current="page"':''}>${l}${n!==''?`<span class="${t=='messages'?'badge amber':'s mut tn'}">${n}</span>`:''}</a>`).join('')}</nav>${body}</section>
   </div>
   <aside class="rail" aria-label="About this client">
-    ${sc?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${esc(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
-    <section><h2 class="sech">Client files</h2>
-      ${c.pack?`<a class="btn wide" href="${esc(c.pack)}" target="_blank" rel="noopener">${icon('book-open')}Read the client pack</a>`:''}
-      ${files.length?`<ul class="files">${files.map(y=>{const bin=/\.(xlsx|xls|docx|pdf|zip|xml|gz)$/i.test(y.n),raw=y.u.replace('/blob/','/raw/');return `<li><a href="${esc(bin?raw:y.u)}" target="_blank" rel="noopener" data-tip="${bin?'Download':'Open on GitHub'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':'file-text')}<span>${esc(y.n)}</span></a></li>`}).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${files.length} files</a>`:''}`:''}</section>
+    ${heads.length?`<section class="hm toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}">${tx(t)}</button></li>`).join('')}</ul></section>`:''}
+    ${sc?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
+    ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2><ul class="files">${c.files.map(y=>`<li><a href="${esc(fileUrl(y))}" target="_blank" rel="noopener" data-tip="${fileUrl(y)==y.u?'Open on GitHub':'Download'}">${icon(/\.(xlsx?|csv)$/i.test(y.n)?'file-spreadsheet':/^mail/i.test(y.n)?'mail':/\.(png|jpe?g)$/i.test(y.n)?'image':'file-text')}<span>${esc(y.n)}</span></a></li>`).join('')}</ul>${c.zip?`<a class="btn wide" href="${esc(c.zip)}" target="_blank" rel="noopener">${icon('download')}Download all ${c.files.length} files</a>`:''}</section>`:''}
     <section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}">Log hours</button></section>
     <section><h2 class="sech">Practice site</h2><div class="fld"><label class="vh" for="csSite">Practice site address</label><input class="in" id="csSite" data-on="site" data-c="${c.id}" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="yoursite.frappe.cloud" value="${esc(r.site||'')}"><small>One fresh site for each client. Never write a password here.</small></div>${r.site?`<a class="btn sm" href="https://${esc(r.site)}" target="_blank" rel="noopener">${icon('external-link')}Open site</a>`:''}</section>
   </aside></div>`}}
+function cSteps(c,r,s){const n=nextMs(c),chk=m=>{const y=(r.checks||{})[m];return y?`<span class="badge ${y.fix?'amber':'green'}">${y.fix?esc(y.fix)+' to fix':'All '+esc(y.pass??0)+' checks pass'}</span>`:(c.checks||[]).includes(m)?`<span class="s mut chk" data-tip="Sensei checks your site after this milestone, read only.">${icon('eye')}Site check</span>`:''};
+  return `<ol class="ms">${(c.ms||[]).map(m=>{const d=(r.ms||{})[m.id],now=n&&n.id==m.id&&s!='new',y=(r.checks||{})[m.id];
+    return `<li class="${d?'on':now?'now':''}" data-k="ms-${m.id}"><button class="tick ${d?'on':now?'now':''}" role="checkbox" aria-checked="${!!d}" aria-label="${esc(m.id+' '+m.t)}" data-do="ms" data-c="${c.id}" data-id="${m.id}">${icon('check')}</button><div class="t"><b><span class="mut tn">${m.id}</span> ${esc(m.t)}</b><p class="s mut">${d?'Done '+day(d):(now?'Next. Done when: ':'')+tx(now?low1(m.done):m.done)}</p>${y&&y.note?`<p class="s fix">${tx(y.note)}</p>`:''}</div>${chk(m.id)}</li>`}).join('')}</ol>`}
+function cMail(c,r){const inb=r.inbox||[];
+  return inb.length?`<ul class="inbox">${inb.map((y,i)=>[y,i]).sort(([a,i],[b,j])=>!!a.done-!!b.done||(b.d||'').localeCompare(a.d||'')||j-i).map(([y,i])=>`<li class="${y.done?'done':''}" data-k="in-${i}"><span class="av">${esc((y.from||'C')[0])}</span><div><p class="h"><b>${esc(y.from||'Client')}</b>${y.kind=='curveball'?'<span class="badge red">Curveball</span>':y.kind=='ticket'?'<span class="badge blue">Ticket</span>':''}<span class="s mut">${y.d?day(y.d):''}</span></p><p>${tx(y.t)}</p></div><button class="btn sm ${y.done?'ghost':''}" data-do="inb" data-c="${c.id}" data-i="${i}">${y.done?'Reopen':'Mark handled'}</button></li>`).join('')}</ul>`
+    :`<div class="empty"><b>No messages yet.</b>When the story moves in your chat, the client’s messages, surprises and tickets land here.</div>`}
+function cPack(c){const t=PACKS[c.id];if(!t){loadPack(c.id);return SKEL}if(t=='...')return SKEL;
+  if(t=='!')return `<div class="empty"><b>The client pack did not load.</b><div class="acts"><button class="btn" data-do="repack" data-id="${c.id}">Try again</button><a class="btn ghost" href="${esc(c.pack)}" target="_blank" rel="noopener">Read it on GitHub</a></div></div>`;
+  return `<article class="doc">${packHtml(t,c)}<p class="s mut"><a class="link" href="${esc(c.pack)}" target="_blank" rel="noopener">See this pack on GitHub</a></p></article>`}
+// The client pack is Markdown with headings, lists two deep, tables, bold and code. File names become links.
+function packHtml(t,c){const files=new Map((c.files||[]).map(f=>[f.n,f])),il=s=>tx(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,(m,x)=>{const f=files.get(x.replace(/’/g,"'"));return f?`<a class="link" href="${esc(fileUrl(f))}" target="_blank" rel="noopener">${x}</a>`:'<code>'+x+'</code>'});
+  const L=t.split('\n');let o='',i=0,h=0;
+  while(i<L.length){const l=L[i];
+    if(/^# /.test(l)){i++;continue}
+    if(/^## /.test(l)){o+=`<h2 id="ps${h++}">${il(l.slice(3))}</h2>`;i++;continue}
+    if(/^### /.test(l)){o+='<h3>'+il(l.slice(4))+'</h3>';i++;continue}
+    if(/^\|/.test(l)){const r=[];while(i<L.length&&/^\|/.test(L[i]))r.push(L[i++].trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim()));const b=/^:?-+/.test((r[1]||[])[0]||'')?r.slice(2):r;o+=`<div class="tw"><table class="stackt"><thead><tr>${r[0].map(x=>'<th>'+il(x)+'</th>').join('')}</tr></thead><tbody>${b.map(x=>'<tr>'+x.map((y,k)=>`<td data-l="${tx(r[0][k]||'')}">${il(y)}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`;continue}
+    if(/^(- |\d+\. )/.test(l)){const ol=/^\d/.test(l);o+=ol?`<ol start="${l.match(/^\d+/)[0]}">`:'<ul>';while(i<L.length&&(ol?/^(\d+\. |\s+[-\d])/:/^(- |\s+[-\d])/).test(L[i])){let x=il(L[i++].replace(/^(- |\d+\. )/,''));const sub=[];while(i<L.length&&/^\s+(- |\d+\. )/.test(L[i]))sub.push('<li>'+il(L[i++].replace(/^\s+(- |\d+\. )/,''))+'</li>');o+='<li>'+x+(sub.length?'<ul>'+sub.join('')+'</ul>':'')+'</li>'}o+=ol?'</ol>':'</ul>';continue}
+    if(l.trim()){const p=[];while(i<L.length&&L[i].trim()&&!/^(#|\||- |\d+\. )/.test(L[i]))p.push(il(L[i++]));if(h)o+='<p>'+p.join('<br>')+'</p>';else if(!/coach-notes/.test(p[0]))o+='<p class="intro">'+p.join('<br>')+'</p>';continue}
+    i++}
+  return o}
 DO.ms=d=>{const r=kcw(d.c),was=(r.ms||{})[d.id],c=CC(d.c),m=c.ms.find(x=>x.id==d.id);r.ms=r.ms||{};const put=v=>{const q=kcw(d.c);q.ms=q.ms||{};if(v)q.ms[d.id]=v;else delete q.ms[d.id]};put(was?null:today());if(r.status!='done')r.status='active';markDay();saveCourse();save();
   toast(was?m.id+' is open again.':m.id+' done: '+low1(m.t)+'.','Undo',()=>{put(was||null);saveCourse()})};
 DO.inb=d=>{const flip=()=>{const x=(kcw(d.c).inbox||[])[+d.i];if(x){x.done=!x.done;saveCourse()}return x};const x=flip();if(x)toast(x.done?'Handled.':'Open again.','Undo',flip)};
@@ -1420,14 +1479,17 @@ DO.site=(d,el)=>{const v=el.value.trim().replace(/^https?:\/\//,'').replace(/[\/
 DO.cmenu=(d,b)=>{const c=CC(d.id),s=cstat(c),r=kc(c.id),m=[];
   if(!isGrading(c)&&s!='done'){if(K.current!=c.id||s!='active')m.push({icon:'flag',t:s=='paused'?'Pick it up again':'Make it my client on Today',do(){const p=K.current,q=copy(K.cases[c.id]||null);kcw(c.id).status='active';K.current=c.id;saveCourse();toast(c.name+' is on Today now.','Undo',()=>{K.current=p;if(q)K.cases[c.id]=q;else delete K.cases[c.id];saveCourse()})}});
     if(s=='active')m.push({icon:'pause',t:'Pause this client',do(){kcw(c.id).status='paused';saveCourse();toast('Paused. Your milestones stay.','Undo',()=>{kcw(c.id).status='active';saveCourse()})}})}
-  m.push({icon:'clock',t:'Log hours',do(){DO.hours({id:c.id})}});if(s!='done')m.push({icon:'copy',t:'Copy the line for Sensei',do(){DO.line({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:c.pack});openMenu(b,m)};
+  m.push({icon:'clock',t:'Log hours',do(){DO.hours({id:c.id})}});if(s!='done')m.push({icon:'copy',t:'Copy the line for Sensei',do(){DO.line({id:c.id})}});if(c.pack)m.push({icon:'book-open',t:'Read the client pack',href:'#client-'+slug(c.id)+'-pack'});openMenu(b,m)};
 
 // what a belt still needs, as a checklist
 function needs(x){const it=(ok,t)=>`<li class="${ok?'ok':''}"><span class="tick ${ok?'on':''}">${icon('check')}</span>${t}</li>`,prev=x.i>0&&!beltInfo(CR.belts[x.i-1].id).earned?CR.belts[x.i-1].id:null;
   return `<ul class="needs">${prev?it(false,'Earn the '+prev+' Belt first'):''}${it(x.done==x.core.length,x.done+' of '+x.core.length+' core clients scored')}${it(x.avg!=null&&x.avg>=75,x.avg==null?'An average of 75 or more':'Average '+x.avg+(x.avg>=75?'':', needs 75'))}${x.crit.length?it(false,'Critical failure in '+x.crit.map(id=>esc(CC(id).name)).join(', ')+': do it again'):it(x.done==x.core.length,'No critical failure')}${it(x.earned,x.earned?'Grading passed'+(x.rec.score!=null?' with '+esc(x.rec.score):''):x.rec.grading=='failed'?'Pass the grading, on the next try':'Pass the grading')}</ul>`}
 
 // ---------- Belts: the wall ----------
-function vBelts(){const nb=beltNow(),held=beltHeld(),n=live().length;
+// a plate that is new since your last visit swings into place, once
+let FRESH=null;
+function freshPlates(){if(FRESH)return;const done=CR.cases.filter(c=>cstat(c)=='done').map(c=>c.id),old=store.get('dojo-hung');FRESH=Array.isArray(old)?done.filter(x=>!old.includes(x)):[];store.set('dojo-hung',done)}
+function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHeld(),n=live().length;
   const row=b=>{const x=beltInfo(b.id),cur=b.id==nb.b.id&&!x.earned;
     return `<section class="brow ${cur?'cur':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()})">
       <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>
@@ -1593,11 +1655,11 @@ function vTeam(){if(!teamOn())return vToday();
   const rank=x=>CR.belts.findIndex(b=>b.id==x.belt);l.sort((a,b)=>rank(b)-rank(a)||b.live-a.live||a.n.localeCompare(b.n));
   const rows=[...CR.belts].reverse().map(b=>[b.id,b.id+' Belt']).concat([['','No belt yet']]);
   const pl=x=>`<span class="plate ${x.id==ME?'done mine':'done'}" data-k="tp-${esc(x.id)}" data-tip="${esc(x.n)}, ${plural(x.live,'client')} live"><span class="nm">${esc(x.n.split(' ')[0])}</span><span class="pt">${x.live}</span></span>`;
-  const share=t=>`<claude-share hidden><button class="btn solid">${t}</button></claude-share>`;
+  const share=t=>`<claude-share hidden><button class="btn solid">${t}</button></claude-share>`; // Claude shows it when you may share
   return{title:'Team',acts:l.length>1?share('Invite a colleague'):'',html:l.length<2?`<div class="hello" style="margin-top:0"><h2>Practise together</h2>
       <p class="mut">Share Dojo with a colleague and their name plate hangs next to yours. Everyone gets a private save file. You see each other’s belt, current client and clients live, never the scores or the notes.</p>
       <div class="plates row1" aria-hidden="true"><span class="plate done mine"><span class="nm">${esc((PROF.name||'You').split(' ')[0])}</span><span class="pt">${live().length}</span></span>${[1,2,3].map(()=>'<span class="plate new"></span>').join('')}</div>
-      <div>${share('Share Dojo')}</div><p class="s mut">Give people Contributor access. As a Viewer they can look, but the app can’t save their work.</p></div>`
+      <div>${share('Share Dojo')}<p class="noshare mut">To share it, open Dojo from Artifacts in Claude. The Share button shows up here.</p></div><p class="s mut">Give people Contributor access. As a Viewer they can look, but the app can’t save their work.</p></div>`
     :`<p class="lead"><b>${plural(l.length,'person','people')} practise here.</b> A plate moves up when its owner earns the next belt. The number is clients live.</p>
       <div class="wall tw2">${rows.map(([b,t])=>{const m=l.filter(x=>x.belt==b);return `<section class="brow ${m.length?'':'bare'}" data-k="tr-${b}" style="--belt:${b?`var(--belt-${b.toLowerCase()})`:'var(--surface-gray-4)'}" aria-label="${t}"><div class="bh"><h2>${t}</h2><span class="r s mut">${m.length||''}</span></div><div class="rail2" aria-hidden="true"></div>${m.length?`<div class="hang"><div class="plates">${m.map(pl).join('')}</div></div>`:''}</section>`}).join('')}</div>
       <section style="margin-top:28px"><h2 class="sech">Who is where</h2><div class="rows">${l.map(x=>`<div class="row mrow" data-k="tm-${esc(x.id)}"><span class="av">${esc(x.n[0].toUpperCase())}</span><span class="t"><b>${esc(x.n)}${x.id==ME&&x.n!='You'?' <span class="mut">(you)</span>':''}</b><small>${x.now?esc(CC(x.now.c).name)+', '+(+x.now.d||0)+' of '+(+x.now.n||0)+' milestones':'Between clients'}</small></span><span class="s hm">${x.belt?beltMark(x.belt):''}</span><span class="s mut tn">${plural(x.live,'client')} live</span><span class="s mut tn hm" data-tip="Days with practice in the last seven">${x.week} of 7 days</span></div>`).join('')}</div></section>`}}
@@ -1629,7 +1691,7 @@ DO.setup=()=>{const st=steps(),li=(i,body)=>`<li class="${st[i][1]?'ok':''}"><sp
 DO.setupgo=()=>{closeDlg();go(steps().every(x=>x[1])?'today':'client-'+slug(heroCase().id))};
 DO.skillok=()=>{PROF.su={...(PROF.su||{}),skill:!(PROF.su||{}).skill};saveProfile();DO.setup()};
 DO.copyprompt=async()=>{const t=PROMPT();try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in your project’s instructions.')}catch(e){dialog(dlgHead('Project instructions')+`<div class="db"><p class="mut">Copy this into your project’s instructions.</p><textarea class="in" id="prTxt" rows="14" readonly>${esc(t)}</textarea></div>`,'#prTxt')}};
-DO.help=()=>dialog(dlgHead('How it works')+`<div class="db"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site. The client’s story, the site checks and the score come from Sensei, in your Learn project in Claude. This app shows what to do next and keeps the record.</p>
+DO.help=()=>dialog(dlgHead('How it works')+`<div class="db" tabindex="0"><p>You learn by taking made-up clients live, each on its own Frappe Cloud site. The client’s story, the site checks and the score come from Sensei, in your Learn project in Claude. This app shows what to do next and keeps the record.</p>
   <dl class="gloss">${[['Client','A made-up company with a real mess: old files, odd requests, a deadline. Core clients count for the belt. Stretch clients are extra.'],['Milestone','A step of the go-live, with a clear “done when”. After some of them Sensei checks your site, read only.'],['Belt','White, Yellow, Green, Brown, Black. You earn one when every core client is scored, the average is 75 or more, and you pass the grading.'],['Grading','One unseen client, alone, with no hints.'],['Kata','Ten minutes a day. Quick questions, or one support ticket.'],['Randori','Fifteen minutes a day. A client talks, you answer, with nothing prepared.'],['Station','One topic in the Library, such as price lists. It has levels: introduced, practised, proven, mastered.'],['Ticket','A question a customer asks support. You find the cause and write the reply.']].map(([a,b])=>`<div><dt>${a}</dt><dd class="mut">${b}</dd></div>`).join('')}</dl></div>
   <div class="df"><button class="btn l" data-do="setup">Set up my project</button><button class="btn solid" data-do="close">Got it</button></div>`);
 DO.appmenu=(d,b)=>openMenu(b,[{icon:'settings-2',t:'Settings',href:'#preferences'},...(teamOn()?[{icon:'users',t:'Team',href:'#team'}]:[]),{icon:'list-checks',t:'Set up my project',do:DO.setup},{icon:'circle-help',t:'How it works',do:DO.help},{icon:'sparkles',t:'Ask Sensei anything',do:DO.free},'-',{icon:'copy',t:'Copy a backup',do:DO.backup}]);
@@ -1688,7 +1750,7 @@ function showSession(){img=null;FORM=null;$('#toasts').innerHTML='';store.set('d
   const dr=store.get('dojo-draft');if(dr&&dr.sid==SES.sid&&dr.t)setDraft(dr.t);
   paintSess(true);if(KEYS())$('#inp').focus();tick()}
 function leaveSession(){const s=SES;if(!s)return;
-  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);toast('Saved. Pick it up from Today.')}
+  if(!s.done&&s.msgs.some(m=>m.role=='user'&&!m.hidden||m.role=='assistant'&&m.content)){saveLive(s,true);if(answered(s))toast('Saved. Pick it up from Today.')}
   else if(!s.done&&!s.busy)delete LIVE[s.sid];
   if(dict&&micOn)dict.stop().catch(()=>{});SES=null;store.del('dojo-open');$('#sess').hidden=true;$('#sess').innerHTML='';$('#app').inert=false;document.documentElement.classList.remove('insess')}
 DO.leave=()=>go(lastPage=='session'?'today':lastPage);

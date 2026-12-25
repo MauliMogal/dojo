@@ -23,20 +23,22 @@ function kids(a,b){
 }
 
 // ---------- pages and addresses ----------
-let R={page:'today',id:null},lastPage='today',PUSHED=false;const SCROLL={};
+let R={page:'today',h:'today'},lastPage='today',PUSHED=false;const SCROLL={};
 const slug=id=>id.toLowerCase();
 const go=h=>{if(location.hash.slice(1)==h){route();return}PUSHED=true;location.hash=h};
 function readHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
-  const c=h.match(/^client-(.+)$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase()};
+  const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
   if(h=='session')return{page:'session'};
-  return{page:PAGES[h]?h:'today',id:null}}
+  return PAGES[h]&&h!='client'?{page:h,h}:{page:'today',h:'today'}}
+// between tabs of one client, keep the tabs where they are
+const tabsTop=()=>{const t=$('.tabs');return t?t.getBoundingClientRect().top+scrollY-56:0};
 function route(first){
   const from=location.hash;const n=readHash();
   if(n.page=='session'){if(!SES){const sid=store.get('dojo-open');if(sid&&LIVE[sid])resumeSession(sid);else{location.replace('#'+lastPage);return}}return}
   if(SES)leaveSession();
-  const moved=n.page!=R.page||n.id!=R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
-  R=n;lastPage=n.id?n.page+'-'+slug(n.id):n.page;paint();
-  if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?0:SCROLL[lastPage]||0);if(!first)$('#main').focus({preventScroll:true})}
+  const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
+  R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
+  if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
   PUSHED=false}
 addEventListener('hashchange',()=>route());
 
@@ -60,7 +62,7 @@ const LOGO='<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width
 function paint(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
-  const v=(PAGES[R.page]||PAGES.today)(R.id);
+  const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
   morph($('#top'),`${v.path?`<a class="btn ghost mtop back" href="#${v.path[0][0]}">${icon('arrow-left')}${esc(v.path[0][1])}</a>`:''}<div class="crumbs ${v.path?'inpath':''}">${(v.path||[]).map(([h,t])=>`<a class="hm" href="#${h}">${esc(t)}</a><span class="hm" aria-hidden="true">/</span>`).join('')}<h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>${v.acts||''}
     <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.path?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
   morph($('#page'),v.html)}

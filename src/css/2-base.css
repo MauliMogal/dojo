@@ -1,7 +1,8 @@
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;scrollbar-color:var(--outline-gray-3) transparent}
+*{scrollbar-width:thin}
 body{margin:0;background:var(--surface-base);color:var(--ink-gray-8);font:420 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:.012em;font-optical-sizing:auto;font-feature-settings:"cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure,fieldset{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
