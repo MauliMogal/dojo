@@ -1,0 +1,18 @@
+From: Sunetra Mohite, Karveerika Steel Furniture, Kolhapur
+Date: Monday 30 November 2026, 7.55 pm
+Subject: Our data, and an order I am afraid of
+
+Hello,
+
+Here is everything in one Excel file: parties, dues, Raghu's parts list, today's count, and Tally from Dinkar.
+
+About us. We make school desks and steel lockers. 22 people, one shed. GSTIN 27AAIFK9043P1ZM, Shed 9, Shiroli MIDC, Kolhapur 416122. We weld the frames, Rangika coats them outside (one day), we put the desks together. Lockers we make and paint here.
+
+Tomorrow a school will give us an order for 60 desks. They want them on Friday. In October I said yes to such an order and we were nine days late. I want to know the answer before I say yes.
+
+My second wish: I want to know what one desk costs. Raghu says 1,300. Dinkar says 1,700. I sell at 2,450 plus GST.
+
+We start with ERPNext tomorrow. No other system from then on.
+
+Regards,
+Sunetra
