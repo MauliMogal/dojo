@@ -120,7 +120,7 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
 
 // ---------- you: name, photo, your Learn project, your practice site ----------
 let PROF={name:'',photo:null};
-function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
+function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>VIEWONLY||toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
 async function loadProfile(){try{const p=await db.doc(BASE+'/profile').get();if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());store.set('dojo-profile',PROF);paint()}}catch(e){}}
 
 // ---------- backup and restore ----------

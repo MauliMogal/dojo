@@ -104,11 +104,13 @@ a.plate:focus-visible{outline-offset:3px}
   .wall .plate .pt{font-size:12px}
   .wall .plates{gap:10px}
 }
-.brow.bare{padding-bottom:14px}
-.brow.bare .bh h2{font-weight:500;color:var(--ink-gray-6)}
-.tw2{gap:8px}
-.tw2 .plates{flex-wrap:wrap;row-gap:14px}
-.tw2 .plate{flex-shrink:0}
+/* the team hangs on one long rail, a stretch of it for each belt */
+.tw2{display:flex;flex-wrap:wrap;gap:28px 6px;padding:14px 16px 20px;border-radius:12px;background:var(--surface-gray-1)}
+.tg{flex:0 1 auto;min-width:104px;max-width:100%}
+.tg .bh{align-items:center;gap:6px;height:20px;margin-bottom:8px}
+.tg .bh h2{font-size:13px;font-weight:500;white-space:nowrap}
+.tg .plates{flex-wrap:wrap;row-gap:14px;padding:0 10px;margin-top:-7px}
+.tg .plate{flex-shrink:0}
 .mrow{grid-template-columns:28px minmax(0,1fr) 34px 100px 76px}
 
 /* clients */

@@ -2,6 +2,8 @@
 
 There are two parts. The **course** is where you spend most of your time: real implementations for fictional clients. The **Library** is for drills and lookups.
 
+You move between two places. The **Dojo app** shows what is next and keeps the record. In a **Claude chat** you do the work with Sensei. The black button in the app takes you to the chat. Milestones, messages and scores come back to the app by themselves.
+
 # The course
 
 ## A case, start to finish
@@ -139,9 +141,9 @@ When Sensei asks about several items at once, you don't copy the list.
 
 - **Tap form:** when each item takes one of a few choices (like Master or Transaction), tap a choice per item. On a keyboard, press 1 or 2 and it moves to the next item. Add a reason only if you want to.
 - **Box form:** when each item needs words, you get one box per item. Enter moves to the next box.
-- Any list without a form gets an **Answer each item** button that opens the box form.
+- Any list without a form gets an **Answer item by item** button that opens the box form.
 
-Tap options under a message appear only when tapping one is a full answer.
+Choices under a question appear only when tapping one is a full answer.
 
 ## The hint ladder
 
@@ -158,15 +160,17 @@ Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant He
 
 ## The save file
 
-The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). When your project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress. Before each save the app reads the newest copy and joins the two, so a phone, a laptop and a chat can work on the same day without losing anything.
+The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). A colleague who learns in your copy of the app gets the same two documents in a private place of their own. When the project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress. Before each save the app reads the newest copy and joins the two, so a phone, a laptop and a chat can work on the same day without losing anything.
 
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
+**A backup.** In Settings, **Copy a backup** gives you one text with everything in it: a part you can read, and one line for the app. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
+
 No app? Sensei saves to `progress.md` in your project instead.
 
-Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits under **Ongoing sessions** on Today. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
+Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits on Today, under **Pick up where you stopped**. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
 
-**Dojo's icon:** `app/dojo.jpg` is a light, hand-drawn pencil D on paper, drawn by `scripts/draw_icon.py`. Sensei's avatar and the desktop app icon use it, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
+**Dojo's icon:** `app/dojo.jpg` is a light, hand-drawn pencil D on paper, drawn by `scripts/draw_icon.py`. The desktop app uses it as its icon in the dock, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
 
 ## A good daily rhythm
 

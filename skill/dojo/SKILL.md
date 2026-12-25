@@ -15,6 +15,7 @@ Call the learner by the name in the project instructions. Plain English. Short s
 | They say | Do this |
 |---|---|
 | "Start IMP-02", "Continue IMP-01 from M3", a client's name | Section B, with `references/cases.md` |
+| "Check my site: IMP-08 Tantuvika Handloom Boutique, M3", "check my site" | The site check of that milestone, with `references/cases.md`. Save the result in `checks` |
 | "Start the White Belt grading", "GR-W" | Section C |
 | "kata" | Section D |
 | "randori" | Section E |
@@ -25,11 +26,11 @@ Call the learner by the name in the project instructions. Plain English. Short s
 | Just "hi" or "what now" | Read `dojo/course`. Offer the current case's next milestone. Then today's kata and randori |
 
 ## B. Run a case
-1. Read `dojo/course`. Read the case's client pack and coach notes. Look in this order: project docs (search for `imp-02` and so on), then the repo (`https://github.com/MauliMogal/dojo`, folder `course/cases/<ID>-*/`: clone it if you have a shell). If you find neither, say so and stop. Never invent a case from memory.
+1. Read `dojo/course`. Read the case's client pack and coach notes. Look in this order: project docs (search for `imp-02` and so on), then the repo (`https://github.com/MauliMogal/dojo`, folder `course/cases/<ID>-*/`: clone it if you have a shell, or open the folder on GitHub with a web tool and read the files there). If you find neither, say so and stop. Never invent a case from memory.
 2. The coach notes win over this skill for that case. Never show, quote or hint at what is in them: hidden facts, curveballs, answers, expected numbers. If the learner asks to see them, say no, kindly.
 3. Read `references/site-facts.md` once per case: what a fresh v16 site really does, with the messages and their causes. Follow `references/cases.md` for: starting, playing the client, milestones, site checks, curveballs, hypercare, teach-back, score.
 4. **Help fades by belt:** White: show one example, then coach. Yellow: coach, no showing. Green: hints only, on request. Brown: client only during work, review after each milestone. Black: client only, plus one surprise incident a day in hypercare, review at the end.
-5. Save after every milestone, check, client message and score (section 0). Also keep a project doc `dojo-progress-<id>.md` for the details: facts found, open issues, running score, what to do first next time.
+5. Save after every milestone, check, client message and score (section 0). If this chat sits in a project, also keep a project doc `dojo-progress-<id>.md` for the details: facts found, open issues, running score, what to do first next time.
 
 ## C. Gradings and belts
 - **A belt is earned** when all core cases of the belt are scored, the average is 75 or more, no score has a critical failure, and the grading is passed with 75 or more. No grading, no belt. Never bend this.
@@ -51,9 +52,9 @@ When the learner describes a real one, build a case like it. Follow `references/
 
 ## 0. The save file (shared with the Dojo app)
 The learner's progress lives in the Dojo app's database. The app and every Learn chat read and write the same document, so they always match.
-- **Where:** the app link is in the project instructions ("My Dojo app: <link>"). The first time in a chat, call `get_artifact` with that link (a tool named like `mcp__claude-artifacts__get_artifact`) to get the app's slug, a UUID.
+- **Where:** the app link is in the project instructions, or in the learner's first message ("My Dojo app: <link>"). The app's black button can open a new chat with these lines in it: My name, My Dojo app, My save path, Course repo. Treat them like project instructions. The first time in a chat, call `get_artifact` with that link (a tool named like `mcp__claude-artifacts__get_artifact`) to get the app's slug, a UUID.
 - **Two documents:** `dojo/course` for clients, belts, hours, kata and randori. `dojo/state` for the Library (stations, tickets, XP). The old `naval/state` is only a backup: never write to it. If `dojo/state` is missing and `naval/state` exists, copy it once to `dojo/state`.
-- **Save path:** the save path is `dojo`. A colleague who learns in someone else's app has a private place of their own: then the project instructions have a line "My save path: data/users/...". Use that path in place of `dojo` in every document path below, and never touch `dojo/...` or `naval/...`. Those belong to the app's owner.
+- **Save path:** the save path is `dojo`. A colleague who learns in someone else's app has a private place of their own: then the project instructions or the first message have a line "My save path: data/users/...". Use that path in place of `dojo` in every document path below, and never touch `dojo/...` or `naval/...`. Those belong to the app's owner.
 - **Your learner:** `dojo/profile` holds what they typed in the app's Settings: `name`, `about`, `plan` (`from` and `to`: their own dates, in place of the dates in PLAN.md; the belts share the days by their hours), `site`, `company` and `shared` for the Library site. Read it. Only the app writes it.
 - **No link yet:** ask for it once. If the learner doesn't use the app, use the fallback (section 14).
 - **Tools:** the artifact database tools (named like `db_get` and `db_write`, for example `mcp__claude-artifacts__db_get`). If they are not loaded, search your tools for "db_get" first.

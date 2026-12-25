@@ -8,7 +8,7 @@ Download the repo. On GitHub, select **Code**, then **Download ZIP**, and unzip 
 
 - `project/skill-map.md`, `project/levels.md`, `project/weights.md`, `project/world-bible.md`, `project/case-bank.md`
 - `project/INSTRUCTIONS.md`
-- `dist/dojo.skill`
+- `dist/dojo.skill` (or `dist/dojo-skill.zip`, the same file)
 - `dist/dojo-app.html` (only for the app)
 
 ## Step 1: Get a practice site
@@ -34,7 +34,7 @@ Don't add `INSTRUCTIONS.md` as a file. You paste it in step 4.
 ## Step 3: Add the dojo skill
 
 1. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
-2. Select **Add**, then **Upload plugin**, and pick `dojo.skill`. It is a normal skill ZIP file. If the upload wants a `.zip` ending, rename a copy to `dojo.zip`.
+2. Select **Add**, then **Upload plugin**, and pick `dojo.skill`. If the upload wants a `.zip` ending, take `dojo-skill.zip`. It is the same file.
 3. Make sure the skill is turned on.
 
 Some accounts still show **Customize** instead of Plugins. There, add it under Skills. On Team and Enterprise plans, your organization must allow skills.
@@ -65,7 +65,15 @@ The app shows your next step, your clients, your belts and the Library. It keeps
 
 If Claude can't add a database or AI to artifacts on your account, skip the app. Sensei in chat saves to a `progress.md` file instead.
 
-**To learn with colleagues,** share the app with them from its Team page, as Contributors. They open the same link, type their name and get their own save file. The app writes their project instructions, with a line "My save path". They need the dojo skill and a Learn project of their own.
+**To learn with colleagues:**
+
+1. Open **Team** in the app and press **Share Dojo**. Give people Contributor access. As a Viewer they can look, but nothing they do is saved.
+2. Press **Copy an invite** and send it to them.
+3. They open the link and type their name. They get a private save file and their own dates. The app shows them the rest: the dojo skill, and a Learn project of their own. Their project instructions have one more line, "My save path". The app writes it.
+
+They can start before they have a project: the black button then opens a new chat with everything Sensei needs in the first message. On a Team or Enterprise plan you can also share the skill with them in Claude, so they skip that step.
+
+One warning: people you share the app with can also open its data files. Don't put anything in `project/` that they may not see.
 
 **Done when:** the app opens, and your instructions have its link.
 

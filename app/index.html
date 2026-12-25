@@ -386,11 +386,13 @@ a.plate:focus-visible{outline-offset:3px}
   .wall .plate .pt{font-size:12px}
   .wall .plates{gap:10px}
 }
-.brow.bare{padding-bottom:14px}
-.brow.bare .bh h2{font-weight:500;color:var(--ink-gray-6)}
-.tw2{gap:8px}
-.tw2 .plates{flex-wrap:wrap;row-gap:14px}
-.tw2 .plate{flex-shrink:0}
+/* the team hangs on one long rail, a stretch of it for each belt */
+.tw2{display:flex;flex-wrap:wrap;gap:28px 6px;padding:14px 16px 20px;border-radius:12px;background:var(--surface-gray-1)}
+.tg{flex:0 1 auto;min-width:104px;max-width:100%}
+.tg .bh{align-items:center;gap:6px;height:20px;margin-bottom:8px}
+.tg .bh h2{font-size:13px;font-weight:500;white-space:nowrap}
+.tg .plates{flex-wrap:wrap;row-gap:14px;padding:0 10px;margin-top:-7px}
+.tg .plate{flex-shrink:0}
 .mrow{grid-template-columns:28px minmax(0,1fr) 34px 100px 76px}
 
 /* clients */
@@ -1092,7 +1094,7 @@ async function loadLive(){if(!db)return;const at=BASE+'/live/items';
 
 // ---------- you: name, photo, your Learn project, your practice site ----------
 let PROF={name:'',photo:null};
-function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
+function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>VIEWONLY||toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
 async function loadProfile(){try{const p=await db.doc(BASE+'/profile').get();if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());store.set('dojo-profile',PROF);paint()}}catch(e){}}
 
 // ---------- backup and restore ----------
@@ -1635,7 +1637,7 @@ function vStations(){const P=levelProgress(),T=P.T,g=Math.min(S.game,5),e=Math.m
   const groups=ORDER.filter(tr=>TRACKN[tr]).map(tr=>{const l=NODES.filter(n=>n.track==tr&&has[f](n)&&(!q||words(q,n.id,n.title,n.mission,tname(tr),tierOf(n))));if(!l.length)return'';shown+=l.length;
     const tg=l.filter(n=>T[n.id]),met=tg.filter(n=>lvl(n.id)>=T[n.id]).length,open=q||f=='due'||f=='boss'?true:'s-'+tr in OPEN?OPEN['s-'+tr]:!!(next&&next.track==tr);
     return `<details class="group" data-g="s-${tr}" data-k="s-${tr}" ${open?'open':''}><summary>${icon('chevron-right','chev')}<b class="tt">${esc(tname(tr))}</b><span class="mut hm">${tr}</span><span class="r tn">${tg.length?(met==tg.length?`<span class="stat green">All ${tg.length} on target</span>`:met+' of '+tg.length+' on target'):l.length}</span></summary>
-      <div class="rows">${l.map(n=>`<button class="row srow" data-do="node" data-id="${esc(n.id)}" data-k="n-${esc(n.id)}"><span class="id">${esc(n.id)}</span><span class="t"><b>${esc(n.boss?'Boss fight: '+bossName(n):n.title)}</b><small>${tx(n.mission)}</small></span><span class="s mut hm">${has.due(n)?'<span class="stat amber">Review due</span>':lvl(n.id)?LNAME[lvl(n.id)]:''}</span>${lvBits(n,T)}</button>`).join('')}</div></details>`}).join('');
+      <div class="rows">${l.map(n=>`<button class="row srow" data-do="node" data-id="${esc(n.id)}" data-k="n-${esc(n.id)}"><span class="id">${esc(n.id)}</span><span class="t"><b>${esc(n.boss?'Boss fight: '+bossName(n):n.title)}</b><small>${tx(n.mission)}</small></span><span class="s mut hm">${has.due(n)?'<span class="stat amber">Review due</span>':n===next?'<span class="stat blue">Next</span>':lvl(n.id)?LNAME[lvl(n.id)]:''}</span>${lvBits(n,T)}</button>`).join('')}</div></details>`}).join('');
   const dn=due().length;
   return{title:'Stations',acts:dn?`<button class="btn" data-do="review">Do ${plural(dn,'review')}</button>`:'',html:`${libTabs()}
     <section class="level"><div><h2>L${g} ${LVL[g].n}</h2><p class="mut">${LVL[g].s}.${S.game>4?' You passed every exam. Coach a colleague next.':''}</p></div>
@@ -1652,7 +1654,7 @@ DO.fs=d=>{F.stations=d.v;F.sq='';paint()};
 DO.exam=()=>openSession('exam');
 DO.farah=()=>openSession('farah');
 DO.implement=()=>openSession('implement');
-const TIERS={Core:'Core topic: customers ask about it every week. Learn it until you can do it alone.',Important:'Important topic: learn it well enough to do it with your notes open.',Aware:'Good to know: what it is, and who to call.',Later:'For later: a five-minute tour is enough.'};
+const TIERS={Core:'Core topic: almost every go-live needs it. Learn it until you can do it alone.',Important:'Important topic: many customers need it. Learn it well enough to do it with your notes open.',Aware:'Good to know: rare in projects. Know what it is, and who to call.',Later:'For later: a five-minute tour is enough.'};
 DO.node=d=>{const n=BY[d.id];if(!n)return;closePal();const T=levelProgress().T,pre=prereqs(n),cs=CASES.filter(c=>c.node==n.id),o=S.nodes[n.id]||{},l=lvl(n.id),open=!n.boss||pre.every(p=>lvl(p)>=3);
   dialog(dlgHead(n.boss?bossName(n):n.title,(n.boss?'Boss fight':'Station '+n.id)+' in '+tname(n.track))+`<div class="db"><div class="lvline">${lvBits(n,T)}<span class="s mut">${LNAME[l]}${T[n.id]?l>=T[n.id]?', on target':', target level '+T[n.id]:''}${o.due?(o.due<=today()?', review due':', review on '+day(o.due)):''}</span></div>
     ${TIERS[tierOf(n)]?`<p class="s mut">${TIERS[tierOf(n)]}</p>`:''}
@@ -1662,6 +1664,7 @@ DO.node=d=>{const n=BY[d.id];if(!n)return;closePal();const T=levelProgress().T,p
 DO.learn=d=>{const n=BY[d.id];closeDlg();openSession(n.boss?'boss':'lesson',n.id)};
 
 // ---------- Tickets ----------
+const HARD={1:'Easy',2:'Medium',3:'Hard'};
 function vTickets(){const q=F.tq.trim(),is={open:c=>unlocked(c),due:ticketDue,done:c=>(S.cases[c.id]||{}).s>=8,all:()=>true},cnt=k=>CASES.filter(is[k]).length,f=q?'all':F.tickets||(cnt('open')?'open':'all');
   const tracks=ORDER.filter(t=>CASES.some(c=>c.track==t));const l=CASES.filter(c=>is[f](c)&&(!F.track||c.track==F.track)&&(!q||words(q,c.id,c.say,c.prod,c.node,BY[c.node]?BY[c.node].title:'')));
   const st=c=>{const r=S.cases[c.id];return r?r.due<=today()?`<span class="stat amber">Due, ${r.s} of 10</span>`:`<span class="stat ${r.s>=8?'green':'red'}">${r.s} of 10</span>`:unlocked(c)?'<span></span>':'<span class="stat off">Later</span>'};
@@ -1669,13 +1672,13 @@ function vTickets(){const q=F.tq.trim(),is={open:c=>unlocked(c),due:ticketDue,do
     <p class="lead">${CASES.length} questions customers ask support. Sensei plays the customer, you find the cause. A ticket opens once you know its station.</p>
     <div class="hd macts"><button class="btn solid lg" data-do="tod">Take today’s ticket</button><button class="btn lg" data-do="shift">Shift of 5</button></div>
     <div class="bartool">${find('tFind',F.tq,'Search tickets')}${seg('ft',[['open','Open to you',cnt('open')],['due','Due',cnt('due')],['done','Solved',cnt('done')],['all','All',CASES.length]],f,'Show tickets')}<select class="in end" style="width:auto" id="tTrack" data-on="ftrack" aria-label="Topic"><option value="">All topics</option>${tracks.map(t=>`<option value="${t}" ${F.track==t?'selected':''}>${esc(tname(t))}</option>`).join('')}</select></div>
-    ${l.length?`<div class="rows" id="caseList">${l.map(c=>`<button class="row trow" data-do="ticket" data-id="${c.id}" data-k="t-${c.id}"><span class="id">${c.id}</span><span class="t"><b>“${tx(c.say)}”</b><small>${esc(BY[c.node]?BY[c.node].title:c.node)}</small></span><span class="s mut hm" data-tip="Difficulty ${c.diff} of 3">Level ${c.diff}</span>${st(c)}</button>`).join('')}</div>`:`<div class="empty"><b>${q?'No ticket matches “'+esc(q)+'”.':f=='open'?'No ticket is open to you yet.':f=='due'?'No ticket is due.':'You have not solved one yet.'}</b>${f=='open'&&!q?'Do a station first, then its tickets open. Or take today’s ticket: it is always open.':q?F.track?'Try other words, or choose All topics.':'Try other words.':'A solved ticket comes back after a week, so you keep it.'}</div>`}`}}
+    ${l.length?`<div class="rows" id="caseList">${l.map(c=>`<button class="row trow" data-do="ticket" data-id="${c.id}" data-k="t-${c.id}"><span class="id">${c.id}</span><span class="t"><b>“${tx(c.say)}”</b><small>${esc(BY[c.node]?BY[c.node].title:c.node)}</small></span><span class="s mut hm">${HARD[c.diff]}</span>${st(c)}</button>`).join('')}</div>`:`<div class="empty"><b>${q?'No ticket matches “'+esc(q)+'”.':f=='open'?'No ticket is open to you yet.':f=='due'?'No ticket is due.':'You have not solved one yet.'}</b>${f=='open'&&!q?'Do a station first, then its tickets open. Or take today’s ticket: it is always open.':q?F.track?'Try other words, or choose All topics.':'Try other words.':'A solved ticket comes back after a week, so you keep it.'}</div>`}`}}
 DO.ft=d=>{F.tickets=d.v;F.tq='';paint()};
 DO.ftrack=(d,el)=>{F.track=el.value;paint()};
 DO.shift=()=>openSession('shift',5);
 DO.tod=()=>{const c=ticketOfDay();if(c)openSession('ticket',c.id);else toast('No ticket today. Do a station first.')};
 DO.ticket=d=>{const c=BYC[d.id];if(!c)return;closePal();const r=S.cases[c.id],n=BY[c.node],tod=ticketOfDay(),ok=unlocked(c)||tod&&tod.id==c.id;
-  dialog(dlgHead('“'+curl(c.say)+'”','Ticket '+c.id+', '+c.prod)+`<div class="db"><dl class="kv2">${n?`<div><dt>Station</dt><dd class="chips"><button class="chipb ${unlocked(c)?'ok':''}" data-do="node" data-id="${esc(n.id)}">${unlocked(c)?icon('check'):''}${esc(n.title)}</button></dd></div>`:''}<div><dt>Difficulty</dt><dd>Level ${c.diff} of 3</dd></div>${r?`<div><dt>Your last try</dt><dd>${r.s} of 10 on ${day(r.d)}${r.due?'. Comes back on '+day(r.due):''}</dd></div>`:''}<div><dt>How it is marked</dt><dd class="s mut">Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>
+  dialog(dlgHead('“'+curl(c.say)+'”','Ticket '+c.id+', '+c.prod)+`<div class="db"><dl class="kv2">${n?`<div><dt>Station</dt><dd class="chips"><button class="chipb ${unlocked(c)?'ok':''}" data-do="node" data-id="${esc(n.id)}">${unlocked(c)?icon('check'):''}${esc(n.title)}</button></dd></div>`:''}<div><dt>Difficulty</dt><dd>${HARD[c.diff]}</dd></div>${r?`<div><dt>Your last try</dt><dd>${r.s} of 10 on ${day(r.d)}${r.due?'. Comes back on '+day(r.due):''}</dd></div>`:''}<div><dt>How it is marked</dt><dd class="s mut">Your questions 2, the cause 3, the fix 2, the check 1, the reply 1, who to call 1.</dd></div></dl>
     ${ok?'':`<p class="note">${icon('info')}<span>You have not done its station yet. Do that first, or try it cold.</span></p>`}</div>
     <div class="df">${ok||!n?'':`<button class="btn solid" data-do="learn" data-id="${esc(n.id)}">Start the station</button>`}<button class="btn ${ok?'solid':'l'}" data-do="taketicket" data-id="${c.id}">${ok?r?'Take it again':'Take this ticket':'Try it anyway'}</button></div>`)};
 DO.taketicket=d=>{closeDlg();openSession('ticket',d.id)};
@@ -1766,8 +1769,8 @@ function vTeam(){if(!teamOn())return vToday();
       <p class="mut">Share Dojo with a colleague and their name plate hangs next to yours. Everyone gets a private save file. You see each other’s belt, current client and clients live, never the scores or the notes.</p>
       <div class="plates row1" aria-hidden="true"><span class="plate done mine"><span class="nm">${esc((PROF.name||'You').split(' ')[0])}</span><span class="pt">${live().length}</span></span>${[1,2,3].map(()=>'<span class="plate new"></span>').join('')}</div>
       <div class="acts">${share('Share Dojo')}<p class="noshare mut">To share it, open Dojo from Artifacts in Claude. The Share button shows up here.</p>${invite}</div><p class="s mut">Give people Contributor access. As a Viewer they can look, but the app can’t save their work.</p></div>`
-    :`<p class="lead"><b>${plural(l.length,'person','people')} practise here.</b> A plate moves up when its owner earns the next belt. The number is clients live.</p>
-      <div class="wall tw2">${rows.map(([b,t])=>{const m=l.filter(x=>x.belt==b);return `<section class="brow won ${m.length?'':'bare'}" data-k="tr-${b}" style="--belt:${b?`var(--belt-${b.toLowerCase()})`:'var(--surface-gray-4)'}" aria-label="${t}"><div class="bh"><h2>${t}</h2><span class="r s mut">${m.length||''}</span></div><div class="rail2" aria-hidden="true"></div>${m.length?`<div class="hang"><div class="plates">${m.map(pl).join('')}</div></div>`:''}</section>`}).join('')}</div>
+    :`<p class="lead"><b>${plural(l.length,'person','people')} practise here.</b> A plate moves to the next belt when its owner earns it. The number is clients live.</p>
+      <div class="wall"><div class="tw2">${rows.map(([b,t])=>{const m=l.filter(x=>x.belt==b);return `<section class="tg" data-k="tr-${b}" style="--belt:${b?`var(--belt-${b.toLowerCase()})`:'var(--surface-gray-4)'}" aria-label="${t}"><div class="bh"><h2>${t}</h2><span class="s mut tn">${m.length||''}</span></div><div class="rail2" aria-hidden="true"></div><div class="plates">${m.map(pl).join('')}</div></section>`}).join('')}</div></div>
       <section style="margin-top:28px"><h2 class="sech">Who is where</h2><div class="rows">${l.map(x=>`<div class="row mrow" data-k="tm-${esc(x.id)}"><span class="av">${esc(x.n[0].toUpperCase())}</span><span class="t"><b>${esc(x.n)}</b><small>${x.id==ME&&x.n!='You'?'You. ':''}${x.now?esc(CC(x.now.c).name)+', '+(+x.now.d||0)+' of '+(+x.now.n||0)+' milestones':'Between clients'}</small></span><span class="s hm">${x.belt?beltMark(x.belt):''}</span><span class="s mut tn">${plural(x.live,'client')} live</span><span class="s mut tn hm" data-tip="Days with practice in the last seven">${x.week} of 7 days</span></div>`).join('')}</div></section>`}}
 DO.invite=async()=>{const l=`I practise customer go-lives in Dojo: made-up clients, real ERPNext sites, and a coach that plays the customer. Open this link and type your name. Your plate hangs next to mine.\n${APPURL}`;
   if(await copyText(l))toast('Copied. Share the app with them first, then send this.');else dialog(dlgHead('Copy this invite')+`<div class="db"><textarea class="in" id="invTxt" rows="5" readonly>${esc(l)}</textarea></div>`,'#invTxt')};

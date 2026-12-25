@@ -35,9 +35,9 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 
 You open Dojo in the morning and it answers one question: what do I do now?
 
-- **Today** shows your client, the next milestone and one black button. The button copies the line for Sensei and opens your Learn project in Claude. Below it: your daily kata and randori.
-- **A client** has its milestones, its messages and its client pack on one page, with every file it sent you in one download.
-- **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate.
+- **Today** shows your client, the next milestone and one black button. The button takes you to a Claude chat with the right line for Sensei. When you come back, one tap logs your hours. Below it: your daily kata and randori.
+- **A client** has its milestones, its messages and its client pack on one page, with every file it sent you in one download. What Sensei found on your site stands there until you fix it.
+- **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate, and a belt gets its colour when you earn it.
 - **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover.
 - **The Library** has 161 stations and 125 tickets, for the gaps you feel in your client work.
 
@@ -53,7 +53,7 @@ It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing 
 
 ### Learn with your team
 
-Share your copy of the app with colleagues, as Contributors. Everyone gets a private save file and their own dates. On the Team page your name plates hang side by side, under the belt each of you holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
+Share your copy of the app with colleagues, as Contributors. They open the link, type their name and start. Everyone gets a private save file and their own dates. On the Team page your name plates hang on one long rail, each under the belt its owner holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
 
 ![Team: who holds which belt](docs/img/team.webp)
 
@@ -68,7 +68,7 @@ Share your copy of the app with colleagues, as Contributors. Everyone gets a pri
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 580 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Sharing with real colleagues is not proven yet |
+| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 680 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Then tried in Claude's own artifact viewer, as the owner and as a colleague: a colleague saves in a place of their own and cannot read yours. A real colleague has not used it yet |
 | dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
 
 <details>
