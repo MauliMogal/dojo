@@ -185,7 +185,8 @@ DIST.mkdir(exist_ok=True)
 for kit, (file, app_name, beside) in WEEKS.items():
     if not (W / kit / "3-jobs.js").exists():
         continue
-    parts = [W / "words.js", W / kit / "1-words.js", W / "site.js", W / "frame.js", W / f"{beside}.js"] + [W / kit / f for f in ("2-site.js", "3-jobs.js", "4-judge.js")] + [W / f for f in ("state.js", "ui.js", "start.js")]
+    texts = [W / "words.js", W / f"{beside}-words.js", W / kit / "1-words.js"]  # shared by all, shared by apps with the same kind of screen, the app's own
+    parts = texts + [W / "site.js", W / "frame.js", W / f"{beside}.js"] + [W / kit / f for f in ("2-site.js", "3-jobs.js", "4-judge.js")] + [W / f for f in ("state.js", "ui.js", "start.js")]
     wjs = "\n\n".join(check_text(f).strip() for f in parts)
     used = sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", wjs)) | {"check", "repeat", "minus", "circle"})
     for name in used:
@@ -206,7 +207,7 @@ for kit, (file, app_name, beside) in WEEKS.items():
     if hosts:
         problems.append(f"{file}.html: it must not call another site. Found " + ", ".join(sorted(hosts)))
     # every text that the code asks for must exist, and the other way round
-    words = {**dict(WORD.findall((W / "words.js").read_text(encoding="utf-8"))), **dict(WORD.findall((W / kit / "1-words.js").read_text(encoding="utf-8")))}
+    words = {k: v for f in texts for k, v in WORD.findall(f.read_text(encoding="utf-8"))}
     if len(words) < 150:
         problems.append(f"src/week/{kit}/1-words.js: only {len(words)} texts found")
     asked = set(re.findall(r"\b(?:w|lab|own)\('(\w+)'(?=[,)])", wjs))

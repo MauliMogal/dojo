@@ -14,7 +14,7 @@ const WORDS={
   day0:'Monday',day1:'Tuesday',day2:'Wednesday',day3:'Thursday',day4:'Friday',d0:'Mon',d1:'Tue',d2:'Wed',d3:'Thu',d4:'Fri',day5:'One more round',d5:'More',day5t:'The jobs that needed help',
   owner:'The owner',helper:'Your helper',chWa:'WhatsApp',chPhone:'phone',chMail:'email',chOffice:'in the office',
   // what the page says about the work
-  waiting:'Waiting for your {doc}',draftOk:'I see your {doc}. It looks right. Now press `Submit`.',draftBad:'I see your {doc}. Look again before you submit it:',wrong:'I see {name}. Something is not right yet:',mend:'A submitted document can’t be changed. Press `Cancel`, then `Amend`. Correct it, save it and submit it again.',mend2:'Cancel it, amend it, correct it.',mendNew:'Correct it and save it.',right:'Right.',rightAlone:'Right at the first go.',rightHelp:'Right. You did it with help this time.',minutes:'{n} min',
+  waiting:'Waiting for your {doc}',draftOk:'I see your {doc}. It looks right. Now press `Submit`.',draftBad:'I see your {doc}. Look again before you submit it:',half:'I see {name}. One thing is still open:',wrong:'I see {name}. Something is not right yet:',mend:'A submitted document can’t be changed. Press `Cancel`, then `Amend`. Correct it, save it and submit it again.',mend2:'Cancel it, amend it, correct it.',mendNew:'Correct it and save it.',right:'Right.',rightAlone:'Right at the first go.',rightHelp:'Right. You did it with help this time.',minutes:'{n} min',
   how:'Show me how',howHide:'Hide the steps',stuck:'I am stuck',openIt:'Open it for me',stepsHelp:'The next field has a blue frame in {app}.',answer:'Your answer',check:'Check',notYet:'Not yet. I count something else. Look again, or press “Show me how”.',choose:'Choose one:',
   stuck1:'What did you try, and what happened?',stuck2:'In your own words. It helps the next person too.',stuckSend:'Ask {coach} on WhatsApp',stuckKeep:'Keep it and go on',stuckSkip:'Skip this job',skipped:'Skipped.',skipDep:'Left out, because it needs a job that you skipped.',cancel:'Back',siteSays:'{app} shows a message.',
   dayDone:'{day} is done.',dayAlone:'{a} of {n} jobs alone.',end1:'That was your first week.',endReady:'You can do these alone:',endMore:'Practise these once more:',endNone:'A good start. Now try these alone:',endAll:'You can do every job alone. You are ready.',endAgain:'Practise them now',copyRes:'Copy the result',sendRes:'Send it to {coach}',copied:'Copied.',copyFail:'Copy it from here:',
@@ -23,10 +23,16 @@ const WORDS={
   // what can be wrong, and messages of the app in plain words
   x_party:'It is for {got}. The message came from {want}.',x_none:'empty',x_is:'`{f}` should be {want}. You have {got}.',x_no:'`{f}` is empty. It should be {want}.',e_empty:'A field is still empty. The message names it. Fill it and save again.',e_fine:'This is only for your information. Close the box and go on.',e_linked:'Another document hangs on this one, for example a payment. Cancel that one first.',e_dup:'This number is there already. Look if you entered it before.',e_perm:'Your login may not do this. That belongs to the setup. Tell {coach}.',
   // the steps
-  s_new:'Open `{menu}`, then `{doc}`. Press `Add {doc}`.',s_open:'Open {name}.',s_acct:'`{label}`: {v}',s_saveP:'Press `Save`.',s_submit:'Press `Submit`, then `Yes`.',s_cancel:'Press `Cancel`, then `Yes`.',s_amend:'Press `Amend`.',s_press:'Press `{v}`.',s_menu:'Press `{btn}`, then `{item}`.',s_rep:'Press Ctrl+K (Cmd+K on a Mac) and type {v}. Open the report.',
+  s_open:'Open {name}.',s_acct:'`{label}`: {v}',s_press:'Press `{v}`.',s_menu:'Press `{btn}`, then `{item}`.',
 };
 // the customer's own words first, then the text for this kind of business (_s) or place (_x), then the standard one
 const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'&&WORDS[k+'_s']?k+'_s':'',x=!s&&X.india===false&&WORDS[k+'_x']?k+'_x':'';return String(W[x]||W[k]||W[s]||WORDS[x]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??(x=='app'?KIT.app:m))};
+
+// ---------- words that Frappe CRM and Helpdesk share: their screens work the same way ----------
+Object.assign(WORDS,{
+  mendNew:'Correct it there.',e_empty:'A field is still empty. The one with the red star needs something.',
+  p_new:'Open `{menu}` on the left. Press `Create`.',p_said:'`{label}`: write down what they said.',p_side:'On the right, `{label}`: {v}.',p_status:'Press the status at the top, `{btn}`, then `{item}`.',p_count:'Press `Filter`, then {v} The number stands at the bottom right.',p_today:'`Created On`, `Timespan`, `Today`.',
+});
 
 // ---------- the words of the week in Frappe CRM ----------
 Object.assign(WORDS,{
@@ -65,14 +71,14 @@ Object.assign(WORDS,{
   x_ref:'It does not hang on {want}. Open {want}. In the tab `Activity`, press `New`, then `{item}`.',x_hour:'The time should be {want}. You have {got}.',x_nobody:'Nobody has this task, so nobody is reminded. Set `Assigned To` to yourself.',x_note:'Write down what matters: how many people, two shops, and when they need it.',
   x_conv:'It does not come from the lead {want}. Open that lead and press `Convert to Deal`. The notes and the number come along.',x_reason:'The reason should be the price, for example {want}. You have {got}.',x_noreason:'The reason is missing. Without it nobody learns from this deal.',x_type:'`Status` should be {want}. You have {got}.',
 
-  mendNew:'Correct it there.',mendTask:'Open `Tasks` on the left. Correct it there and press `Update`.',mendNote:'Open `Notes` on the left. Correct it there and press `Update`.',
+  mendTask:'Open `Tasks` on the left. Correct it there and press `Update`.',mendNote:'Open `Notes` on the left. Correct it there and press `Update`.',
 
   // messages of the site, in plain words
   e_forecast:'The CRM wants an amount and a date for every deal. Ask the customer, or put in your best guess.',
 
   // the steps
-  c_new:'Open `{menu}` on the left. Press `Create`.',c_add:'In the tab `Activity`, press `New`, then `{item}`.',c_said:'`{label}`: write down what they said.',c_due:'`{label}`: {v}. Choose the day, then the time below it.',c_side:'On the right, `{label}`: {v}. Press Enter.',c_status:'Press the status at the top, `{btn}`, then `{item}`.',c_owner:'Press the name at the top, then choose {who}.',c_old:'Switch on `Choose Existing Organization`, so that you don’t type the same company twice.',c_done:'Open the task “{v}”.',
-  c_count:'Press `Filter`, then `Add Filter`. {v} The number stands at the bottom right.',c_today:'`Created On`, today.',c_open:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}, and `Closed Date` in this month.',
+  c_add:'In the tab `Activity`, press `New`, then `{item}`.',c_due:'`{label}`: {v}. Choose the day, then the time below it.',c_owner:'Press the name at the top, then choose {who}.',c_old:'Switch on `Choose Existing Organization`, so that you don’t type the same company twice.',c_done:'Open the task “{v}”.',
+  c_open:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}. Then `Closed Date`, `Timespan`, `This Month`.',
 });
 
 // ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
@@ -114,37 +120,42 @@ function frameOn(f,el){const doc=f.document;
   if(desk.on){desk.on.classList.add('fw-next');const r=desk.on.getBoundingClientRect(),h=f.innerHeight;if(r.top<60||r.top>h-120)desk.on.scrollIntoView({block:'center',behavior:'smooth'})}}
 
 // ---------- Frappe CRM or Helpdesk beside the messages: the same site in a frame. There is no form to ask, so the page looks at the screen ----------
-const vis=e=>e.getClientRects().length>0,textOf=e=>(e.getAttribute('aria-label')||e.innerText||e.title||'').replace(/\s+/g,' ').trim().replace(/^[A-Z] (?=[A-Z])/,''); // without the letter of a round picture
+const vis=e=>e.getClientRects().length>0&&(!e.checkVisibility||e.checkVisibility({visibilityProperty:true,checkVisibilityCSS:true,opacityProperty:true,checkOpacity:true})),textOf=e=>(e.getAttribute('aria-label')||e.innerText||e.title||'').replace(/\s+/g,' ').trim().replace(/^[A-Z] (?=[A-Z])/,'').replace(/ \((Ctrl|Cmd|⌘)[^)]*\)$/i,''); // without the letter of a round picture and the keys for it
 const desk={el:null,
   win(){try{const f=desk.el&&desk.el.contentWindow;return f&&f.site_name&&f.document.body?f:null}catch(e){return null}},
   boot(){const f=desk.win();return f?{sysdefaults:{...(f.sysdefaults||{}),time_zone:(f.timezone||{}).system,date_format:f.date_format||(f.sysdefaults||{}).date_format}}:null},
   async wait(ms=15000){const t=Date.now();while(!desk.boot()&&Date.now()-t<ms)await new Promise(r=>setTimeout(r,250));return desk.boot()},
   // the record that is open: /crm/leads/CRM-LEAD-2026-00004 has the name CRM-LEAD-2026-00004
   path(){const f=desk.win();return f?f.location.pathname.split('/').filter(Boolean).slice(1).map(decodeURIComponent):[]},
-  name(){const p=desk.path();return p.length>1&&!['view','new'].includes(p[1])?p[1]:''},
+  name(){const p=desk.path();return p.length>1&&!p.some(x=>x=='view'||x=='new')?p[p.length-1]:''},
   form:()=>null,quick:()=>false,
   open(o){const f=desk.win(),u=o.path||KIT.path(o.dt,o.name);if(f)f.location.assign(u);else window.open(u,'site')},
   // the open window if there is one, else the page. A calendar or a list that hangs on a field is no window
   top(){const d=desk.win().document;return[...d.querySelectorAll('[role=dialog]')].filter(e=>vis(e)&&!e.closest('[data-reka-popper-content-wrapper],[data-radix-popper-content-wrapper]')).pop()||d.body},
   // the field that belongs to a label
-  box(label){const want=label.toLowerCase(),T=desk.top(),L=[...T.querySelectorAll('label,span,div,p')].filter(e=>e.textContent.length<want.length+6&&e.textContent.replace(/[\s*:]+$/,'').trim().toLowerCase()==want&&vis(e)&&!e.closest('button,a,[role=option],[role=menuitem],[role=tab]')).pop();
-    for(let e=L,i=0;e&&i<6&&e!=T;i++,e=e.parentElement){const c=[...e.querySelectorAll('input,textarea,button,[contenteditable=true]')].filter(vis);if(c.length)return c.find(x=>x.isContentEditable)||c[0]}return null},
-  // what stands in a field of the open window, and if there is one with this field
-  dlg:()=>desk.top()!=desk.win().document.body,
+  box(label){const want=label.toLowerCase(),T=desk.top(),L=[...T.querySelectorAll('label,span,div,p')].filter(e=>e.textContent.length<want.length+20&&e.textContent.replace(/\s*[*:].*$/,'').trim().toLowerCase()==want&&vis(e)&&!e.closest('button,a,[role=option],[role=menuitem],[role=tab]')).pop();
+    for(let e=L,i=0;e&&i<6&&e!=T;i++,e=e.parentElement){const c=[...e.querySelectorAll('input,textarea,button,[contenteditable=true]')].filter(vis);if(c.length)return c.find(x=>x.isContentEditable)||c[0]}
+    return[...T.querySelectorAll('input,textarea')].find(e=>vis(e)&&(e.placeholder||'').toLowerCase()==want)||null},
+  // what stands in a field of the open window (or of a page for something new), if there is one with this field, and how much is written in a text box
+  dlg:()=>desk.top()!=desk.win().document.body||desk.path().includes('new'),
+  ed(){try{return[...desk.win().document.querySelectorAll('[contenteditable=true]')].filter(vis).sort((a,b)=>b.innerText.trim().length-a.innerText.trim().length)[0]||null}catch(e){return null}},
   val(label){try{const c=desk.dlg()&&desk.box(label);return c?String(c.value||c.innerText||'').replace(/\s+/g,' ').trim():''}catch(e){return''}},
   has(label){try{return desk.dlg()&&!!desk.box(label)}catch(e){return false}},
   // the button, or the line in an open menu, that has this text. The whole text goes before a part of it. Newer versions show some buttons as an icon with a name
-  btn(t,first){const x=t.replace(/[.*+?^()|[\]\\/]/g,'\\$&'),d=desk.win().document,find=L=>{const V=L.filter(vis),M=V.filter(b=>new RegExp('^'+x+'$','i').test(textOf(b))),N=M.length?M:V.filter(b=>new RegExp('^'+x+'($|[ (.…])','i').test(textOf(b)));return first?N[0]:N[N.length-1]};
+  btn(t,first){for(const one of t.split('|')){const b=desk.btn1(one,first);if(b)return b}return null},
+  btn1(t,first){const x=t.replace(/[.*+?^()|[\]\\/]/g,'\\$&'),d=desk.win().document,find=L=>{const V=L.filter(vis),M=V.filter(b=>new RegExp('^'+x+'$','i').test(textOf(b))),N=M.length?M:V.filter(b=>new RegExp('^'+x+'($|[ (.…])','i').test(textOf(b)));return first?N[0]:N[N.length-1]};
     return find([...d.querySelectorAll('[role=menu],[role=listbox]')].filter(vis).flatMap(m=>[...m.querySelectorAll('[role=menuitem],[role=option],button')]))||find([...desk.top().querySelectorAll('button,[role=button],[role=tab],a')])||null},
   // a blue frame around the next field or button. It changes how the screen looks, never what is in it
-  mark(st){const f=desk.win();if(!f)return;let el=null;try{if(st&&st.item)el=desk.menu()&&desk.btn(st.item);if(st&&!el&&st.tab&&!desk.dlg())el=[...f.document.querySelectorAll('[role=tab]')].find(t=>vis(t)&&textOf(t)==st.tab&&t.getAttribute('aria-selected')!='true');if(st&&!el&&st.row)el=[...desk.top().querySelectorAll('*')].find(e=>!e.children.length&&vis(e)&&e.textContent.trim()==st.row);if(st&&!el&&st.lab)el=desk.box(st.lab);if(st&&!el&&st.btn)el=desk.btn(st.btn,st.first)}catch(e){}frameOn(f,el)},
+  mark(st){const f=desk.win();if(!f)return;let el=null;try{if(st&&st.item)el=desk.menu()&&desk.btn(st.item);if(st&&!el&&st.tab&&!desk.dlg())el=[...f.document.querySelectorAll('[role=tab]')].find(t=>vis(t)&&textOf(t)==st.tab&&t.getAttribute('aria-selected')!='true');if(st&&!el&&st.row)el=[...desk.top().querySelectorAll('*')].find(e=>!e.children.length&&vis(e)&&e.textContent.trim()==st.row);if(st&&!el&&st.ed)el=desk.ed();if(st&&!el&&st.lab)el=desk.box(st.lab);if(st&&!el&&st.btn)el=desk.btn(st.btn,st.first)}catch(e){}frameOn(f,el)},
   menu(){return[...desk.win().document.querySelectorAll('[role=menu],[role=listbox]')].some(vis)},
   // the short message that slides in, or the red line in a window
   says(){const f=desk.win();if(!f)return'';try{return[...f.document.querySelectorAll('[role=alert],[role=status],[data-sonner-toast],[data-slot=toast]')].filter(vis).map(e=>e.innerText.trim()).filter(Boolean)[0]||''}catch(e){return''}},
   // look again right after something was saved
   listen(fn){const f=desk.win();if(!f||f.__fw)return;f.__fw=true;const o=f.fetch;f.fetch=function(u,x){const p=o.apply(this,arguments);if(x&&/^(post|put)$/i.test(x.method||''))p.then(()=>setTimeout(fn,350),()=>{});return p}}};
 
-// steps: t the text, lab the field, btn or item the button that gets a frame (first: the first of two with this name), tab the tab it is on, row the line in a list, ok when it is ticked (d is the record as it is saved, o the name of the open one)
+// the status of a record as it is now, for the step that changes it
+const statusNow=r=>((D[r.doctype]||new Map()).get(r.name)||r).status;
+// steps: t the text, lab the field, btn or item the button that gets a frame (first: the first of two with this name), tab the tab it is on, row the line in a list, ed the text box, ok when it is ticked (d is the record as it is saved, o the name of the open one)
 const stGo=(k,v,path,ok)=>({t:w(k,v),open:{path},ok:ok||((d,o)=>!!d||desk.path().join('/')==path.split('/').slice(2).join('/'))});
 const stRec=(dt,name,shown)=>({t:w('s_open',{name:shown||name}),open:{dt,name},ok:(d,o)=>o==name});
 const stFld=(label,v,key,more={})=>({t:w('s_acct',{label,v}),lab:label,ok:d=>d?key?same(d[key],v):true:same(desk.val(label),v),...more});
@@ -191,11 +202,11 @@ function hold(p){const now={set:X.set,who:X.who?[X.who.id,X.who.name]:null,old:X
 // ---------- the week in Frappe CRM: who writes what, what must be in the CRM after it, and the steps to get there ----------
 const from=(p,ch)=>({n:full(p),ch:w(ch),k:'c'}),own=(k,ch)=>({n:w(k),ch:w(ch),k:'o'});
 const weekday=(n)=>{for(let i=n;;i++){const d=plusDays(i),k=new Date(d+'T12:00').getDay();if(k&&k<6)return d}},shownOf=r=>r.doctype=='CRM Deal'?r.organization||r.name:r.lead_name||r.name;
-const newOne=(menu,path,field)=>({t:w('c_new',{menu}),open:{path},btn:'Create',ok:d=>!!d||desk.has(field)});
+const newOne=(menu,path,field)=>({t:w('p_new',{menu}),open:{path},btn:'Create',ok:d=>!!d||desk.has(field)});
 const leadSteps=p=>[newOne('Leads','/crm/leads','First Name'),stFld('First Name',p[0],'first_name'),stFld('Last Name',p[1],'last_name'),...(p[5]&&p.mail?[stFld('Email',p[5],'email')]:[]),stFld('Mobile No.',p[3],'mobile_no',{ok:d=>digits(d?d.mobile_no:desk.val('Mobile No.'))==digits(p[3])}),...(p[2]?[stFld('Organization',p[2],'organization')]:[]),stBtn('Create')];
 const inRec=(r,item,field)=>[stRec(r.doctype,r.name,shownOf(r)),{t:w('c_add',{item}),tab:'Activity',btn:'New',item,ok:d=>!!d||desk.has(field)}];
 const taskSteps=(r,day,title)=>[...inRec(r,'Task','Due Date'),stFld('Title',title,'title',{ok:d=>!!(d?d.title:desk.val('Title'))}),{t:w('c_due',{label:'Due Date',v:dayText(day)+', 11:00'}),lab:'Due Date',ok:d=>d?String(d.due_date||'').startsWith(day+' 11'):/11:00/.test(desk.val('Due Date'))},stFld('Assigned To',X.name,'assigned_to',{ok:d=>d?!!d.assigned_to:!!desk.val('Assigned To')&&desk.val('Assigned To')!='Assigned To'}),stBtn('Create')];
-const statusSteps=(r,to,more=[])=>[stRec(r.doctype,r.name,shownOf(r)),{t:w('c_status',{btn:r.status,item:to}),btn:r.status,item:to,first:1,ok:d=>d.status==to||desk.has('Lost Reason')},...more];
+const statusSteps=(r,to,more=[])=>[stRec(r.doctype,r.name,shownOf(r)),{get t(){return w('p_status',{btn:statusNow(r),item:to})},get btn(){return statusNow(r)},item:to,first:1,ok:d=>d.status==to||desk.has('Lost Reason')},...more];
 const why=r=>[{t:w('s_acct',{label:'Lost Reason',v:r}),lab:'Lost Reason',ok:()=>desk.val('Lost Reason')==r},{t:w('s_press',{v:'Save'}),btn:'Save',ok:()=>false}];
 
 const budget=()=>({amt:120000,date:weekday(24)});
@@ -203,15 +214,15 @@ const WEEK=[
   {id:'lead1',day:0,job:'lead',dt:()=>'CRM Lead',go:()=>{const p=X.P[0];return{who:from(p,'chWa'),open:w('lead_open',{name:full(p),org:p[2],mobile:p[3]}),want:{lead:p},how:leadSteps(p)}}},
   {id:'lead2',day:0,job:'lead',dt:()=>'CRM Lead',go:()=>{const p=Object.assign(X.P[1].slice(),{mail:1});return{who:from(p,'chMail'),open:w('leadm_open',{name:full(p),org:p[2],mobile:p[3],mail:p[5]}),want:{lead:p,mail:p[5]},how:leadSteps(p)}}},
   {id:'task1',day:0,job:'ctask',mend:'mendTask',after:['lead1'],dt:()=>'CRM Task',go:(c,memo)=>{const d=memo.d=memo.d||weekday(1);return{who:from(X.P[0],'chPhone'),open:w('task_open',{date:dayText(d)}),want:{ref:c.lead1.name,shown:shownOf(c.lead1),item:'Task',day:d},how:taskSteps(c.lead1,d,'Call '+full(X.P[0]))}}},
-  {id:'note1',day:0,job:'cnote',mend:'mendNote',after:['lead1'],dt:()=>'FCRM Note',go:c=>({who:from(X.P[0],'chWa'),open:w('note_open',{n:12}),want:{ref:c.lead1.name,shown:shownOf(c.lead1),item:'Note',text:'12'},how:[...inRec(c.lead1,'Note','Content'),stFld('Title','12 people, two shops','title',{ok:d=>!!(d?d.title:desk.val('Title'))}),{t:w('c_said',{label:'Content'}),lab:'Content',ok:d=>!!(d?d.content:desk.val('Content'))},stBtn('Create')]})},
-  {id:'cask1',day:0,job:'cask',ask:'num',dt:()=>'CRM Lead',go:()=>({who:own('owner','chPhone'),open:w('cask1_open'),want:{sum:'leads'},how:[{t:w('s_open',{name:'`Leads`'}),open:{path:'/crm/leads'}},{t:w('c_count',{v:w('c_today')})}]})},
+  {id:'note1',day:0,job:'cnote',mend:'mendNote',after:['lead1'],dt:()=>'FCRM Note',go:c=>({who:from(X.P[0],'chWa'),open:w('note_open',{n:12}),want:{ref:c.lead1.name,shown:shownOf(c.lead1),item:'Note',text:'12'},how:[...inRec(c.lead1,'Note','Content'),stFld('Title','12 people, two shops','title',{ok:d=>!!(d?d.title:desk.val('Title'))}),{t:w('p_said',{label:'Content'}),lab:'Content',ok:d=>!!(d?d.content:desk.val('Content'))},stBtn('Create')]})},
+  {id:'cask1',day:0,job:'cask',ask:'num',dt:()=>'CRM Lead',go:()=>({who:own('owner','chPhone'),open:w('cask1_open'),want:{sum:'leads'},how:[{t:w('s_open',{name:'`Leads`'}),open:{path:'/crm/leads'}},{t:w('p_count',{v:w('p_today')})}]})},
 
-  {id:'cnum1',day:1,job:'cnum',on:1,after:['lead2'],dt:()=>'CRM Lead',what:'change',go:c=>{const p=X.P[1];return{who:from(p,'chWa'),open:w('cnum_open',{mobile:p[4]}),want:{on:c.lead2.name,look:['mobile_no'],mob:p[4]},how:[stRec('CRM Lead',c.lead2.name,shownOf(c.lead2)),{t:w('c_side',{label:'Mobile No.',v:p[4]}),lab:'Mobile No.',ok:d=>digits(d.mobile_no)==digits(p[4])}]}}},
+  {id:'cnum1',day:1,job:'cnum',on:1,after:['lead2'],dt:()=>'CRM Lead',what:'change',go:c=>{const p=X.P[1];return{who:from(p,'chWa'),open:w('cnum_open',{mobile:p[4]}),want:{on:c.lead2.name,look:['mobile_no'],mob:p[4]},how:[stRec('CRM Lead',c.lead2.name,shownOf(c.lead2)),{t:w('p_side',{label:'Mobile No.',v:p[4]}),lab:'Mobile No.',ok:d=>digits(d.mobile_no)==digits(p[4])}]}}},
   {id:'lead3',day:1,job:'lead',dt:()=>'CRM Lead',go:()=>{const p=X.P[2];return{who:from(p,'chPhone'),open:w('leadp_open',{name:full(p),mobile:p[3]}),want:{lead:p},how:leadSteps(p)}}},
   {id:'give1',day:1,job:'give',on:1,after:['lead2'],dt:()=>'CRM Lead',what:'change',off:()=>X.who?'':'lo_who',go:c=>({who:own('owner','chOffice'),open:w('give_open',{who:X.who.name,org:c.lead2.organization||shownOf(c.lead2)}),want:{on:c.lead2.name,look:['lead_owner','_assign'],give:X.who.id,shown:X.who.name,lost:1},how:[stRec('CRM Lead',c.lead2.name,shownOf(c.lead2)),{t:w('c_owner',{who:X.who.name}),btn:X.names[X.me]||X.name,item:X.who.name,first:1,ok:d=>d.lead_owner==X.who.id}]})},
   {id:'conv1',day:1,job:'conv',after:['lead1'],dt:()=>'CRM Deal',go:(c,memo)=>{const b=memo.b=memo.b||budget(),l=c.lead1;return{who:from(X.P[0],'chPhone'),open:X.must?w('convf_open',{amt:money(b.amt),date:dayText(b.date)}):w('conv_open'),want:{conv:l.name,shown:shownOf(l),...(X.must?{amt:b.amt,day:b.date}:{})},how:[stRec('CRM Lead',l.name,shownOf(l)),stBtn('Convert to Deal',d=>!!d||desk.has('Status')&&!!desk.btn('Convert$')),...(X.must?[{t:w('s_acct',{label:'Expected Deal Value',v:num(b.amt)}),lab:'Expected Deal Value',ok:d=>d?near(d.expected_deal_value,b.amt):near(desk.val('Expected Deal Value').replace(/[^\d.]/g,''),b.amt)},{t:w('s_acct',{label:'Expected Closure Date',v:dayText(b.date)}),lab:'Expected Closure Date',ok:d=>d?d.expected_closure_date==b.date:!!desk.val('Expected Closure Date')}]:[]),{t:w('s_press',{v:'Convert'}),btn:'Convert$',ok:d=>!!d}]}}},
 
-  {id:'amt1',day:2,job:'amt',on:1,after:['conv1'],dt:()=>'CRM Deal',what:'change',when:()=>!X.must,off:()=>X.amt?'':'lo_amt',go:c=>{const L=X.amt=='deal_value'?'Deal Value':'Expected Deal Value';return{who:own('owner','chPhone'),open:w('amt_open',{org:shownOf(c.conv1),amt:money(120000)}),want:{on:c.conv1.name,look:['deal_value','expected_deal_value'],amt:120000},how:[stRec('CRM Deal',c.conv1.name,shownOf(c.conv1)),{t:w('c_side',{label:L,v:num(120000)}),lab:L,ok:d=>near(d[X.amt],120000)}]}}},
+  {id:'amt1',day:2,job:'amt',on:1,after:['conv1'],dt:()=>'CRM Deal',what:'change',when:()=>!X.must,off:()=>X.amt?'':'lo_amt',go:c=>{const L=X.amt=='deal_value'?'Deal Value':'Expected Deal Value';return{who:own('owner','chPhone'),open:w('amt_open',{org:shownOf(c.conv1),amt:money(120000)}),want:{on:c.conv1.name,look:['deal_value','expected_deal_value'],amt:120000},how:[stRec('CRM Deal',c.conv1.name,shownOf(c.conv1)),{t:w('p_side',{label:L,v:num(120000)}),lab:L,ok:d=>near(d[X.amt],120000)}]}}},
   {id:'stage1',day:2,job:'stage',on:1,after:['conv1'],dt:()=>'CRM Deal',what:'change',go:c=>({who:own('owner','chOffice'),open:w('stage_open',{org:shownOf(c.conv1),stage:X.stage}),want:{on:c.conv1.name,look:['status'],status:[X.stage]},how:statusSteps(c.conv1,X.stage)})},
   {id:'deal1',day:2,job:'deal',dt:()=>'CRM Deal',off:()=>X.old?'':'lo_old',go:(c,memo)=>{const b=memo.b=memo.b||{amt:85000,date:weekday(17)},o=X.old;return{who:{n:o.name,ch:w('chPhone'),k:'c'},open:X.must?w('dealf_open',{amt:money(b.amt),date:dayText(b.date)}):w('deal_open'),want:{deal:o.org,...(X.must?{amt:b.amt,day:b.date}:{})},
     how:[newOne('Deals','/crm/deals','Deal Owner'),{t:w('c_old'),lab:'Choose Existing Organization',ok:d=>!!d||desk.has('Organization')},stFld('Organization',o.org,'organization'),...(X.must?[stFld('Expected Deal Value',num(b.amt),'expected_deal_value',{ok:d=>near(d?d.expected_deal_value:desk.val('Expected Deal Value').replace(/[^\d.]/g,''),b.amt)}),{t:w('s_acct',{label:'Expected Closure Date',v:dayText(b.date)}),lab:'Expected Closure Date',ok:d=>d?d.expected_closure_date==b.date:!!desk.val('Expected Closure Date')}]:[]),stBtn('Create')]}}},
@@ -222,10 +233,10 @@ const WEEK=[
   {id:'junk1',day:3,job:'junk',on:1,after:['lead3'],dt:()=>'CRM Lead',what:'change',off:()=>X.closed?'':'lo_off',go:c=>({who:own('owner','chOffice'),open:w('junk_open',{name:shownOf(c.lead3)}),want:{on:c.lead3.name,look:['status'],status:Object.keys(X.kind).filter(s=>X.kind[s]=='Lost'),best:X.closed,reason:1},how:statusSteps(c.lead3,X.closed,why((X.why.find(r=>/fit/i.test(r))||X.why[0]||'Other')))})},
   {id:'tdone1',day:3,job:'tdone',on:1,after:['task1'],dt:()=>'CRM Task',what:'change',go:c=>({who:own('owner','chPhone'),open:w('tdone_open',{org:X.P[0][2]}),want:{on:c.task1.name,look:['status'],status:['Done']},how:[{t:w('s_open',{name:'`Tasks`'}),open:{path:'/crm/tasks'},ok:()=>desk.path()[0]=='tasks'},{t:w('c_done',{v:c.task1.title}),row:c.task1.title,ok:()=>desk.has('Due Date')},{t:w('s_acct',{label:'Status',v:'Done'}),lab:'Status',ok:()=>desk.val('Status')=='Done'},{t:w('s_press',{v:'Update'}),btn:'Update',ok:()=>false}]})},
 
-  {id:'cask2',day:4,job:'cask',ask:'num',dt:()=>'CRM Deal',go:()=>({who:own('owner','chPhone'),open:w('cask2_open'),want:{sum:'open'},how:[{t:w('s_open',{name:'`Deals`'}),open:{path:'/crm/deals'}},{t:w('c_count',{v:w('c_open')})}]})},
+  {id:'cask2',day:4,job:'cask',ask:'num',dt:()=>'CRM Deal',go:()=>({who:own('owner','chPhone'),open:w('cask2_open'),want:{sum:'open'},how:[{t:w('s_open',{name:'`Deals`'}),open:{path:'/crm/deals'}},{t:w('p_count',{v:w('c_open')})}]})},
   {id:'cask3',day:4,job:'cask',ask:'pick',dt:()=>'CRM Deal',go:async()=>{if(!X.amt)return{gone:'lo_amt'};const v=d=>+d[X.amt]||+d.expected_deal_value||+d.deal_value||0,L=(await openDeals()).filter(v).sort((a,b)=>v(b)-v(a));if(L.length<2||v(L[0])==v(L[1]))return{gone:'lo_off'};const o=L.slice(0,4).map(d=>d.name).sort();
     return{who:own('owner','chPhone'),open:w('cask3_open'),want:{pick:[L[0].name],opts:o,label:Object.fromEntries(L.map(d=>[d.name,shownOf({...d,doctype:'CRM Deal'})]))},how:[{t:w('s_open',{name:'`Deals`'}),open:{path:'/crm/deals'}},{t:w('c_big')}]}}},
-  {id:'cask4',day:4,job:'cask',ask:'num',dt:()=>'CRM Deal',go:()=>({who:own('owner','chPhone'),open:w('cask4_open'),want:{sum:'won'},how:[{t:w('s_open',{name:'`Deals`'}),open:{path:'/crm/deals'}},{t:w('c_count',{v:w('c_won',{v:X.won})})}]})},
+  {id:'cask4',day:4,job:'cask',ask:'num',dt:()=>'CRM Deal',go:()=>({who:own('owner','chPhone'),open:w('cask4_open'),want:{sum:'won'},how:[{t:w('s_open',{name:'`Deals`'}),open:{path:'/crm/deals'}},{t:w('p_count',{v:w('c_won',{v:X.won})})}]})},
 ];
 const openDeals=async()=>(await api.list('CRM Deal',['name','organization','status','deal_value','expected_deal_value'],[],{n:2000})).filter(d=>!['Won','Lost'].includes(X.kindD[d.status]));
 // the right answers to a number question. A login counts what it may see
@@ -250,7 +261,7 @@ const like=(d,x)=>(x.lead&&(same(d.first_name,x.lead[0])||digits(d.mobile_no)==d
 const SAYS=[[/expected (?:deal value|closure date).* (?:required|mandatory)/i,'forecast'],[/not permitted|no permission|insufficient permission/i,'perm',1],[/duplicate|already exists/i,'dup'],[/mandatory|required/i,'empty']];
 
 // ---------- where the person is. The site holds the documents, the browser holds the rest ----------
-let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null;
+let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null,past=false; // past: the page is looking for jobs that were done before
 const key=()=>'first-week:'+(KIT.id=='erp'?'':KIT.id+':')+(PLAN.start||'open')+':'+(X.co||'')+':'+X.me,mem={};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const keep=()=>store.set(key(),S);
@@ -295,18 +306,20 @@ function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_)
   if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
   if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
   L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
-  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:miss.length?'wrong':'right',doc:d,miss}}
+  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
 // what else was made since this message came, for mistakes like a second ticket instead of a comment
 const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
 
 // after a reload, or on another computer: find the jobs that are done already
-async function replay(){let after=S.start,maybe=[];await pull(RUN.flatMap(typesOf));let i=0;
+async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
   for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
     if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
     if(t.ask){maybe.push(t);continue}
     const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
     if(x.want.on)await soft(see(t.dt(),x.want.on),null);
-    const l=look(t,x,after);if(l.state!='right')break;maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
+    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+  past=false;
   S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
 
 async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
@@ -350,7 +363,7 @@ const btn=(d,t,c='',a='')=>`<button type="button" class="btn ${c}" data-do="${d}
 const initials=n=>{const p=n.replace(/^(the|your|m\/s)\s+/i,'').split(/\s+/);return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()};
 const tint=n=>'t'+([...n].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
 const dayName=d=>w('day'+d),mins=t=>S.t0[t.uid]&&S.t1[t.uid]?Math.max(1,Math.round((S.t1[t.uid]-S.t0[t.uid])/6e4)):0;
-const noun=dt=>w('n_'+dt.replace(/ /g,''));
+const big=s=>s.charAt(0).toUpperCase()+s.slice(1),noun=dt=>w('n_'+dt.replace(/ /g,''));
 
 function frame(){root.innerHTML=`<style>:host{
   color-scheme:light dark;
@@ -475,7 +488,7 @@ function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t
 function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
 function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
   if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
-  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?nameOf(d):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?big(nameOf(d)):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
 function talk(){let h='',day=-1;if(S.i<0)return welcome();
   RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
     if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
@@ -503,13 +516,14 @@ function dockHtml(){const t=T();
     else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
     else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
     else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
+    else if(l.state=='half')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('half',{name:nameOf(l.doc)}))}</p>${pts()}</div></div>`;
     else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:nameOf(l.doc)}))}</p>${pts()}${l.quiet?'':`<p class="mut">${fmt(w(isSaved(t.dt())||(t.x&&t.x.want||{}).draft?t.mend||'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p>`}</div></div>`}
   if(ui.guide)h+=guideHtml(t);
   if(PLAN.demo&&!wide())h+=DEMO.mini(t);
   return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
-function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&!LOOK.quiet&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
   H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
-function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row||H[at].ed)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
 
 function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
   return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}

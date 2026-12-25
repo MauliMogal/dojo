@@ -1,5 +1,5 @@
 // ---------- where the person is. The site holds the documents, the browser holds the rest ----------
-let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null;
+let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null,past=false; // past: the page is looking for jobs that were done before
 const key=()=>'first-week:'+(KIT.id=='erp'?'':KIT.id+':')+(PLAN.start||'open')+':'+(X.co||'')+':'+X.me,mem={};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const keep=()=>store.set(key(),S);
@@ -44,18 +44,20 @@ function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_)
   if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
   if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
   L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
-  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:miss.length?'wrong':'right',doc:d,miss}}
+  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
 // what else was made since this message came, for mistakes like a second ticket instead of a comment
 const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
 
 // after a reload, or on another computer: find the jobs that are done already
-async function replay(){let after=S.start,maybe=[];await pull(RUN.flatMap(typesOf));let i=0;
+async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
   for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
     if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
     if(t.ask){maybe.push(t);continue}
     const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
     if(x.want.on)await soft(see(t.dt(),x.want.on),null);
-    const l=look(t,x,after);if(l.state!='right')break;maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
+    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+  past=false;
   S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
 
 async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}

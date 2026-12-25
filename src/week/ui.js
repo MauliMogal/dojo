@@ -10,7 +10,7 @@ const btn=(d,t,c='',a='')=>`<button type="button" class="btn ${c}" data-do="${d}
 const initials=n=>{const p=n.replace(/^(the|your|m\/s)\s+/i,'').split(/\s+/);return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()};
 const tint=n=>'t'+([...n].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
 const dayName=d=>w('day'+d),mins=t=>S.t0[t.uid]&&S.t1[t.uid]?Math.max(1,Math.round((S.t1[t.uid]-S.t0[t.uid])/6e4)):0;
-const noun=dt=>w('n_'+dt.replace(/ /g,''));
+const big=s=>s.charAt(0).toUpperCase()+s.slice(1),noun=dt=>w('n_'+dt.replace(/ /g,''));
 
 function frame(){root.innerHTML=`<style>/*CSS*/</style><div class="fw" id="fw"><section class="side" aria-label="${esc(w('title'))}"><header class="top" id="top"></header><div class="feed" id="feed" tabindex="0" role="region" aria-label="${esc(w('tabTalk'))}"></div><footer class="dock" id="dock"></footer><p class="sr" role="status" aria-live="polite" id="live"></p></section><button type="button" class="tab" data-do="hide" id="tab" hidden></button><div class="desk" id="desk"></div></div>`;
   document.body.append(host);document.documentElement.style.overflow='hidden';document.title=w('title')}
@@ -23,7 +23,7 @@ function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t
 function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
 function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
   if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
-  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?nameOf(d):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?big(nameOf(d)):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
 function talk(){let h='',day=-1;if(S.i<0)return welcome();
   RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
     if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
@@ -51,13 +51,14 @@ function dockHtml(){const t=T();
     else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
     else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
     else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
+    else if(l.state=='half')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('half',{name:nameOf(l.doc)}))}</p>${pts()}</div></div>`;
     else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:nameOf(l.doc)}))}</p>${pts()}${l.quiet?'':`<p class="mut">${fmt(w(isSaved(t.dt())||(t.x&&t.x.want||{}).draft?t.mend||'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p>`}</div></div>`}
   if(ui.guide)h+=guideHtml(t);
   if(PLAN.demo&&!wide())h+=DEMO.mini(t);
   return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
-function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&!LOOK.quiet&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
   H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
-function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row||H[at].ed)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
 
 function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
   return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}

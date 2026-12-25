@@ -1,0 +1,583 @@
+<!-- First week: a rehearsal for the people who will work with Helpdesk on this site. It only reads, it never changes anything.
+     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->
+<script>
+{
+const PLAN=/*PLAN*/{}/*END*/;
+// ---------- words that every app shares. Each app adds its own. Dojo can replace any of them, with the customer's own story or with another language ----------
+// {app} is the name of the app: ERPNext, Frappe HR, Frappe CRM or Helpdesk
+const WORDS={
+  title:'Your first week',practice:'Practice copy',tabTalk:'Messages',tabJobs:'Jobs',tabTeam:'Team',hide:'Hide the messages',show:'Show the messages',openErp:'Open {app}',
+  hello1:'Hello {name}. This is a rehearsal of your first week on {app}.',hello2:'People write to you here, as they will when it is real. You do the work in {app}. I look at what you save and tell you if it is right.',hello3:'This is a practice copy, so you can’t break anything. I only read. I never change anything.',hello4:'{n} small jobs, about {h} in all. Stop whenever you like. Your place is kept.',hour1:'1 hour',hours:'{n} hours',mins:'{n} minutes',start:'Start with {day}',begin:'Go on with {day}',stop:'Or stop here. Your place is kept.',
+  login1:'Log in first',login2:'This page works with your own login for {app}.',loginBtn:'Log in',notStaff:'This page is for people who work in {app}. Your login has no access to it. Ask {coach}.',few1:'The site is not ready for practice yet',fewAgain:'Look again',loadFail:'The page could not read the site. Check your internet, then try again.',again:'Try again',
+  // a copy of a real site can still send things out, or fetch them. The page looks, as far as the login may
+  safeT:'Before the others start:',safe_gst:'This copy can make real e-invoices and e-waybills. Open `GST Settings` and untick `Enable API Features`.',safe_mail:'Emails can still go out, from {list}. Open each `Email Account` and untick `Enable Outgoing`.',safe_in:'This copy still picks up mail for {list}. The real site would miss it. Open each `Email Account` and untick `Enable Incoming`.',safe_hook:'Data still goes to other systems, through {n} of your webhooks. Open `Webhook` and untick `Enabled` on each.',safeOk:'I looked at this copy: no mail goes out or comes in, and no webhook is on.',safeTell:'Wait. This copy can still make real e-invoices. Tell {coach} before you start.',
+  day0:'Monday',day1:'Tuesday',day2:'Wednesday',day3:'Thursday',day4:'Friday',d0:'Mon',d1:'Tue',d2:'Wed',d3:'Thu',d4:'Fri',day5:'One more round',d5:'More',day5t:'The jobs that needed help',
+  owner:'The owner',helper:'Your helper',chWa:'WhatsApp',chPhone:'phone',chMail:'email',chOffice:'in the office',
+  // what the page says about the work
+  waiting:'Waiting for your {doc}',draftOk:'I see your {doc}. It looks right. Now press `Submit`.',draftBad:'I see your {doc}. Look again before you submit it:',half:'I see {name}. One thing is still open:',wrong:'I see {name}. Something is not right yet:',mend:'A submitted document can’t be changed. Press `Cancel`, then `Amend`. Correct it, save it and submit it again.',mend2:'Cancel it, amend it, correct it.',mendNew:'Correct it and save it.',right:'Right.',rightAlone:'Right at the first go.',rightHelp:'Right. You did it with help this time.',minutes:'{n} min',
+  how:'Show me how',howHide:'Hide the steps',stuck:'I am stuck',openIt:'Open it for me',stepsHelp:'The next field has a blue frame in {app}.',answer:'Your answer',check:'Check',notYet:'Not yet. I count something else. Look again, or press “Show me how”.',choose:'Choose one:',
+  stuck1:'What did you try, and what happened?',stuck2:'In your own words. It helps the next person too.',stuckSend:'Ask {coach} on WhatsApp',stuckKeep:'Keep it and go on',stuckSkip:'Skip this job',skipped:'Skipped.',skipDep:'Left out, because it needs a job that you skipped.',cancel:'Back',siteSays:'{app} shows a message.',
+  dayDone:'{day} is done.',dayAlone:'{a} of {n} jobs alone.',end1:'That was your first week.',endReady:'You can do these alone:',endMore:'Practise these once more:',endNone:'A good start. Now try these alone:',endAll:'You can do every job alone. You are ready.',endAgain:'Practise them now',copyRes:'Copy the result',sendRes:'Send it to {coach}',copied:'Copied.',copyFail:'Copy it from here:',
+  jobAlone:'alone',jobHelp:'with help',jobSkip:'skipped',jobTodo:'to do',leftOut:'Not in your week',lo_perm:'Your login can’t make these documents:',lo_off:'Not needed at your place:',uses:'What this week uses',restart:'Start the week again',restartQ:'Everything you made stays in {app}. Only this list starts again.',restartY:'Start again',teamT:'Everyone who practised on this site',teamNone:'Nobody else has practised yet. Send them this page’s address. Each person uses their own login.',
+  shareWa:'I am stuck in my first week on {app}, at: {job}. {text}',resHead:'First week on {app}: {name}',resLine:'{done} of {n} jobs done. {alone} alone, {help} with help, {skip} skipped.',resHelp:'With help: {list}',resSkip:'Skipped: {list}',resStuck:'Stuck: {list}',
+  // what can be wrong, and messages of the app in plain words
+  x_party:'It is for {got}. The message came from {want}.',x_none:'empty',x_is:'`{f}` should be {want}. You have {got}.',x_no:'`{f}` is empty. It should be {want}.',e_empty:'A field is still empty. The message names it. Fill it and save again.',e_fine:'This is only for your information. Close the box and go on.',e_linked:'Another document hangs on this one, for example a payment. Cancel that one first.',e_dup:'This number is there already. Look if you entered it before.',e_perm:'Your login may not do this. That belongs to the setup. Tell {coach}.',
+  // the steps
+  s_open:'Open {name}.',s_acct:'`{label}`: {v}',s_press:'Press `{v}`.',s_menu:'Press `{btn}`, then `{item}`.',
+};
+// the customer's own words first, then the text for this kind of business (_s) or place (_x), then the standard one
+const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'&&WORDS[k+'_s']?k+'_s':'',x=!s&&X.india===false&&WORDS[k+'_x']?k+'_x':'';return String(W[x]||W[k]||W[s]||WORDS[x]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??(x=='app'?KIT.app:m))};
+
+// ---------- words that Frappe CRM and Helpdesk share: their screens work the same way ----------
+Object.assign(WORDS,{
+  mendNew:'Correct it there.',e_empty:'A field is still empty. The one with the red star needs something.',
+  p_new:'Open `{menu}` on the left. Press `Create`.',p_said:'`{label}`: write down what they said.',p_side:'On the right, `{label}`: {v}.',p_status:'Press the status at the top, `{btn}`, then `{item}`.',p_count:'Press `Filter`, then {v} The number stands at the bottom right.',p_today:'`Created On`, `Timespan`, `Today`.',
+});
+
+// ---------- the words of the week in Helpdesk ----------
+Object.assign(WORDS,{
+  few2:'The week needs this first:',fewCust:'Two customers, best with a person for each',fewAgent:'You, as an agent. Without that you can’t take a ticket',
+  usesT:'The customers, colleagues and teams are your own. What they say is made up.',
+  day0t:'The first calls',day1t:'Questions and colleagues',day2t:'The same case twice',day3t:'Solved, or not',day4t:'The owner asks',
+
+  // the messages: the page writes the people, teams and types in the places with curly brackets
+  tick_open:'{name} here, from {org}. The machine does not start since this morning. The red light is on.',tick_title:'Machine does not start, red light',
+  prio_open:'Nobody can work here. Is our case marked as urgent?',
+  take_open:'Who looks after {org}? Please put your own name on the ticket.',
+  reply_open:'Did you get my message? What happens now?',
+  hask1_open:'How many tickets are open right now?',
+  tick2_open:'{name} here, from {org}. How often should the machine be cleaned? We find nothing in the papers.',tick2_title:'How often to clean the machine',
+  type_open:'At {org} nothing is broken. Please set the type of their ticket to “{type}”, so that we can count them later.',
+  inner_open:'{org} has not paid the last bill. Tell the others on the ticket about the machine. The customer must not read it.',
+  team_open:'The team “{team}” takes care of this one. Please give them the ticket of {org}.',
+  tick3_open:'{org} sent a mail to me, not to you: “The machine still does not start.” Please make a ticket from it. We tidy up after that.',tick3_title:'Machine still does not start',
+  merge_open:'Now {org} has two tickets for one machine. Please merge the new one into the old one.',
+  wait_open:'I can send you a photo of the red light tonight, not before.',
+  solve_open:'It runs again. Your man was here at nine. Thank you!',
+  again_open:'I thanked you too early. It stopped again, with the same red light.',
+  art_open:'This is the third one this month. What helps: pull the plug, wait one minute, plug it in again. Please write it down for everybody, with a title that people find.',art_title:'The red light is on: what helps',
+  reply2_open:'What can we do ourselves when it happens again?',
+  hask2_open:'How many tickets did we get today?',hask3_open:'Which customer has the most open tickets?',
+
+  // the jobs, for the list at the end
+  j_tick:'Enter a new ticket',j_prio:'Mark a ticket as urgent',j_take:'Put your name on a ticket',j_reply:'Answer a customer',j_hask:'Find a number in Helpdesk',j_type:'Set the type of a ticket',j_inner:'Write a comment only for colleagues',j_team:'Give a ticket to another team',j_merge:'Merge two tickets',j_wait:'Let a ticket wait for the customer',j_solve:'Solve a ticket',j_again:'Open a ticket again',j_article:'Write down what helps, for everybody',
+  n_HDTicket:'ticket',n_Communication:'reply',n_Comment:'comment',n_HDArticle:'article',n_change:'change',t_Communication:'your reply on #{n}',t_Comment:'your comment on #{n}',
+  safe_reply:'A reply on a ticket still goes out as a real email. Open `HD Settings` and tick `Skip e-mail workflow`.',
+  lo_mail:'This copy can’t send a reply. In `HD Settings`, `Skip e-mail workflow` is off:',lo_team:'There is no second team yet:',lo_type:'There are no ticket types yet:',
+  faster:'Your first ticket took {a} min. Your last one took {b} min.',resBill:'A ticket took {a} min at first, {b} min at the end.',
+
+  // what can be wrong
+  x_title:'The subject says too little. Write what it is about, for example “{want}”. Press it at the top to change it.',x_title2:'The title says too little. Write what it is about, for example “{want}”.',x_short:'It is nearly empty. Write one full sentence.',x_out:'That went to the customer. For colleagues only, press `Comment`.',x_in:'That is a comment. The customer does not see it. Send it as `Reply` or `Email`.',x_again:'You made a new ticket. It is the same case. Open {want} again, so that the whole story stays in one place.',x_draft:'It is still a draft, so nobody finds it. Press `Publish`.',x_state:'The status should be {want}. You have {got}.',x_into:'It went into {got}. It belongs to {want}.',x_mine:'Your name is not on it yet.',
+
+  // messages of the site, in plain words
+  e_mail:'This copy can’t send mail. That belongs to the setup. Tell {coach}: `HD Settings`, `Skip e-mail workflow`.',
+
+  // the steps
+  h_reply:'At the bottom, press `Reply` (or `Send a reply`). If the box shows `Email` and `Comment`, choose `Email`.',h_write:'Write to them what happens now.',h_help:'Write to them what helps: pull the plug, wait one minute, plug it in again.',h_comment:'At the bottom, press `Comment`, the speech bubble. If the box shows `Email` and `Comment`, choose `Comment`.',h_inner:'Write what your colleagues should know.',h_more:'Press the three dots at the top, then `Merge Ticket`.',h_pick:'`Select Ticket`: {v}. Press `Merge`.',h_wait:'Press the status at the top, `{btn}`, then `{item}`. The clock for this ticket stops until they answer.',
+  h_kb:'Open `Knowledge Base` on the left. Press `Create`, then `Article`.',h_text:'Below it, write what helps.',h_publish:'Press `Publish`. Choose who may read it. Press `Publish` again.',h_open:'`Status Category`, {v}.',h_group:'Press `Group`, then `Customer`. Look only at the open tickets.',
+});
+
+// ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
+const enc=encodeURIComponent,num=(n,d=2)=>(+n||0).toLocaleString(X.cur=='INR'?'en-IN':'en-US',{maximumFractionDigits:d}),near=(a,b,t=1)=>Math.abs((+a||0)-(+b||0))<=t;
+async function GET(u){const r=await fetch(u,{headers:{Accept:'application/json'},credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return r.json()}
+let api={
+  user:async()=>(await GET('/api/method/frappe.auth.get_logged_user')).message,
+  list:async(dt,fields,filters=[],o={})=>(await GET('/api/resource/'+enc(dt)+'?'+new URLSearchParams({fields:JSON.stringify(fields),filters:JSON.stringify(filters),order_by:o.order||'creation asc',limit_page_length:o.n||200}))).data||[],
+  doc:async(dt,name)=>(await GET('/api/resource/'+enc(dt)+'/'+enc(name))).data,
+  ask:async(path,args)=>(await GET('/api/method/'+path+'?'+new URLSearchParams(args))).message, // a question that the site's own forms ask too
+};
+const soft=(p,d)=>p.catch(()=>d);
+const cookie=k=>{const m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+const money=n=>{try{return new Intl.NumberFormat(X.cur=='INR'?'en-IN':'en-US',{style:'currency',currency:X.cur||'INR',currencyDisplay:'narrowSymbol',...(KIT.round?{maximumFractionDigits:0}:{})}).format(+n||0)}catch(e){return num(n)}};
+const same=(a,b)=>String(a||'').replace(/\W/g,'').toLowerCase()==String(b||'').replace(/\W/g,'').toLowerCase();
+
+// X holds what the week uses: things and people of the site itself. KIT says what is different from app to app
+let X={cur:'INR'};
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dmy=s=>{const [y,m,d]=String(s).slice(0,10).split('-');return X.date=='mm-dd-yyyy'?`${m}-${d}-${y}`:X.date=='yyyy-mm-dd'?`${y}-${m}-${d}`:`${d}-${m}-${y}`};
+const plusDays=(n,from)=>{const d=from?new Date(from+'T12:00'):new Date();d.setDate(d.getDate()+n);return today(d)};
+const dayText=(s,o)=>new Date(s+'T12:00').toLocaleDateString(PLAN.lang&&PLAN.lang!='en'?PLAN.lang:'en-GB',o||{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+// who is there, and a list that keeps to things from before the week when there are enough of them
+async function readMe(){const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
+  const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',date:def.date_format||'dd-mm-yyyy',can:boot&&boot.user?boot.user.can_create:null,wr:boot&&boot.user?boot.user.can_write:null};return def}
+const before=()=>PLAN.start?[['creation','<=',PLAN.start]]:[];
+const older=async(dt,f,flt)=>{const b=before();let r=await soft(api.list(dt,f,[...flt,...b]),null);if(r&&!r.length&&b.length)r=await soft(api.list(dt,f,flt),null);return r};
+// what could still leave this copy, or come in: real e-invoices, emails, webhooks. A login sees only what its roles allow
+async function safety(){const b=desk.boot(),R=X.roles||b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[],names=L=>L.slice(0,4).map(m=>m.name).join(', ');
+  const [g,out,inn,hook,own]=await Promise.all([get(X.india&&may('System Manager','Accounts Manager','Accounts User'),()=>api.doc('GST Settings','GST Settings')),get(boss,()=>api.list('Email Account',['name'],[['enable_outgoing','=',1]])),get(boss,()=>api.list('Email Account',['name'],[['enable_incoming','=',1]])),get(boss,()=>api.list('Webhook',['name'],[['enabled','=',1]])),KIT.safety?soft(KIT.safety(may),[]):[]]);
+  if(g&&+g.enable_api&&!+g.sandbox_mode&&(+g.enable_e_invoice||+g.enable_e_waybill))P.push(w('safe_gst'));
+  if(out&&out.length)P.push(w('safe_mail',{list:names(out)}));if(inn&&inn.length)P.push(w('safe_in',{list:names(inn)}));if(hook&&hook.length)P.push(w('safe_hook',{n:hook.length}));
+  return{boss:!!hook,points:P.concat(own)}}
+
+// a blue frame around one element in the app beside the messages
+function frameOn(f,el){const doc=f.document;
+  if(!doc.getElementById('fw-style')){const s=doc.createElement('style');s.id='fw-style';s.textContent='.fw-next{outline:2px solid #0289f7!important;outline-offset:4px;border-radius:8px;transition:outline-color .2s}';doc.head.append(s)}
+  if(desk.on===el)return;if(desk.on)desk.on.classList.remove('fw-next');desk.on=el&&el.getClientRects().length?el:null;
+  if(desk.on){desk.on.classList.add('fw-next');const r=desk.on.getBoundingClientRect(),h=f.innerHeight;if(r.top<60||r.top>h-120)desk.on.scrollIntoView({block:'center',behavior:'smooth'})}}
+
+// ---------- Frappe CRM or Helpdesk beside the messages: the same site in a frame. There is no form to ask, so the page looks at the screen ----------
+const vis=e=>e.getClientRects().length>0&&(!e.checkVisibility||e.checkVisibility({visibilityProperty:true,checkVisibilityCSS:true,opacityProperty:true,checkOpacity:true})),textOf=e=>(e.getAttribute('aria-label')||e.innerText||e.title||'').replace(/\s+/g,' ').trim().replace(/^[A-Z] (?=[A-Z])/,'').replace(/ \((Ctrl|Cmd|⌘)[^)]*\)$/i,''); // without the letter of a round picture and the keys for it
+const desk={el:null,
+  win(){try{const f=desk.el&&desk.el.contentWindow;return f&&f.site_name&&f.document.body?f:null}catch(e){return null}},
+  boot(){const f=desk.win();return f?{sysdefaults:{...(f.sysdefaults||{}),time_zone:(f.timezone||{}).system,date_format:f.date_format||(f.sysdefaults||{}).date_format}}:null},
+  async wait(ms=15000){const t=Date.now();while(!desk.boot()&&Date.now()-t<ms)await new Promise(r=>setTimeout(r,250));return desk.boot()},
+  // the record that is open: /crm/leads/CRM-LEAD-2026-00004 has the name CRM-LEAD-2026-00004
+  path(){const f=desk.win();return f?f.location.pathname.split('/').filter(Boolean).slice(1).map(decodeURIComponent):[]},
+  name(){const p=desk.path();return p.length>1&&!p.some(x=>x=='view'||x=='new')?p[p.length-1]:''},
+  form:()=>null,quick:()=>false,
+  open(o){const f=desk.win(),u=o.path||KIT.path(o.dt,o.name);if(f)f.location.assign(u);else window.open(u,'site')},
+  // the open window if there is one, else the page. A calendar or a list that hangs on a field is no window
+  top(){const d=desk.win().document;return[...d.querySelectorAll('[role=dialog]')].filter(e=>vis(e)&&!e.closest('[data-reka-popper-content-wrapper],[data-radix-popper-content-wrapper]')).pop()||d.body},
+  // the field that belongs to a label
+  box(label){const want=label.toLowerCase(),T=desk.top(),L=[...T.querySelectorAll('label,span,div,p')].filter(e=>e.textContent.length<want.length+20&&e.textContent.replace(/\s*[*:].*$/,'').trim().toLowerCase()==want&&vis(e)&&!e.closest('button,a,[role=option],[role=menuitem],[role=tab]')).pop();
+    for(let e=L,i=0;e&&i<6&&e!=T;i++,e=e.parentElement){const c=[...e.querySelectorAll('input,textarea,button,[contenteditable=true]')].filter(vis);if(c.length)return c.find(x=>x.isContentEditable)||c[0]}
+    return[...T.querySelectorAll('input,textarea')].find(e=>vis(e)&&(e.placeholder||'').toLowerCase()==want)||null},
+  // what stands in a field of the open window (or of a page for something new), if there is one with this field, and how much is written in a text box
+  dlg:()=>desk.top()!=desk.win().document.body||desk.path().includes('new'),
+  ed(){try{return[...desk.win().document.querySelectorAll('[contenteditable=true]')].filter(vis).sort((a,b)=>b.innerText.trim().length-a.innerText.trim().length)[0]||null}catch(e){return null}},
+  val(label){try{const c=desk.dlg()&&desk.box(label);return c?String(c.value||c.innerText||'').replace(/\s+/g,' ').trim():''}catch(e){return''}},
+  has(label){try{return desk.dlg()&&!!desk.box(label)}catch(e){return false}},
+  // the button, or the line in an open menu, that has this text. The whole text goes before a part of it. Newer versions show some buttons as an icon with a name
+  btn(t,first){for(const one of t.split('|')){const b=desk.btn1(one,first);if(b)return b}return null},
+  btn1(t,first){const x=t.replace(/[.*+?^()|[\]\\/]/g,'\\$&'),d=desk.win().document,find=L=>{const V=L.filter(vis),M=V.filter(b=>new RegExp('^'+x+'$','i').test(textOf(b))),N=M.length?M:V.filter(b=>new RegExp('^'+x+'($|[ (.…])','i').test(textOf(b)));return first?N[0]:N[N.length-1]};
+    return find([...d.querySelectorAll('[role=menu],[role=listbox]')].filter(vis).flatMap(m=>[...m.querySelectorAll('[role=menuitem],[role=option],button')]))||find([...desk.top().querySelectorAll('button,[role=button],[role=tab],a')])||null},
+  // a blue frame around the next field or button. It changes how the screen looks, never what is in it
+  mark(st){const f=desk.win();if(!f)return;let el=null;try{if(st&&st.item)el=desk.menu()&&desk.btn(st.item);if(st&&!el&&st.tab&&!desk.dlg())el=[...f.document.querySelectorAll('[role=tab]')].find(t=>vis(t)&&textOf(t)==st.tab&&t.getAttribute('aria-selected')!='true');if(st&&!el&&st.row)el=[...desk.top().querySelectorAll('*')].find(e=>!e.children.length&&vis(e)&&e.textContent.trim()==st.row);if(st&&!el&&st.ed)el=desk.ed();if(st&&!el&&st.lab)el=desk.box(st.lab);if(st&&!el&&st.btn)el=desk.btn(st.btn,st.first)}catch(e){}frameOn(f,el)},
+  menu(){return[...desk.win().document.querySelectorAll('[role=menu],[role=listbox]')].some(vis)},
+  // the short message that slides in, or the red line in a window
+  says(){const f=desk.win();if(!f)return'';try{return[...f.document.querySelectorAll('[role=alert],[role=status],[data-sonner-toast],[data-slot=toast]')].filter(vis).map(e=>e.innerText.trim()).filter(Boolean)[0]||''}catch(e){return''}},
+  // look again right after something was saved
+  listen(fn){const f=desk.win();if(!f||f.__fw)return;f.__fw=true;const o=f.fetch;f.fetch=function(u,x){const p=o.apply(this,arguments);if(x&&/^(post|put)$/i.test(x.method||''))p.then(()=>setTimeout(fn,350),()=>{});return p}}};
+
+// the status of a record as it is now, for the step that changes it
+const statusNow=r=>((D[r.doctype]||new Map()).get(r.name)||r).status;
+// steps: t the text, lab the field, btn or item the button that gets a frame (first: the first of two with this name), tab the tab it is on, row the line in a list, ed the text box, ok when it is ticked (d is the record as it is saved, o the name of the open one)
+const stGo=(k,v,path,ok)=>({t:w(k,v),open:{path},ok:ok||((d,o)=>!!d||desk.path().join('/')==path.split('/').slice(2).join('/'))});
+const stRec=(dt,name,shown)=>({t:w('s_open',{name:shown||name}),open:{dt,name},ok:(d,o)=>o==name});
+const stFld=(label,v,key,more={})=>({t:w('s_acct',{label,v}),lab:label,ok:d=>d?key?same(d[key],v):true:same(desk.val(label),v),...more});
+const stBtn=(v,ok,more={})=>({t:w('s_press',{v}),btn:v,ok:ok||(d=>!!d),...more});
+const stMenu=(btn,item,ok,k='s_menu')=>({t:w(k,{btn,item}),btn,item,ok:ok||(d=>!!d)});
+
+// ---------- Helpdesk: the site's own customers, colleagues, teams, types and statuses. What the customers say is made up ----------
+const KIT={id:'hd',app:'Helpdesk',home:'/helpdesk',spa:true,speed:'tick',round:true,
+  nameOf:d=>d.doctype=='HD Ticket'?'#'+d.name+' '+(d.subject||''):d.doctype=='HD Article'?d.title:w('t_'+d.doctype,{n:d.reference_name}),
+  uses:()=>[...X.c.map(c=>({name:c.org})),X.team,X.type,X.urgent,X.wait,X.solved],
+  path:(dt,n)=>dt=='HD Article'?'/helpdesk/kb'+(n?'/articles/'+enc(n):''):'/helpdesk/tickets'+(n?'/'+enc(n):''),
+  // what the page reads of each record, in one request
+  fields:{'HD Ticket':['subject','customer','status','status_category','priority','ticket_type','agent_group','_assign','is_merged','merged_with'],Communication:['reference_name','content','sent_or_received'],Comment:['reference_name','content','comment_type'],'HD Article':['title','status','content']},
+  only:{Communication:[['reference_doctype','=','HD Ticket'],['sent_or_received','=','Sent']],Comment:[['reference_doctype','=','HD Ticket'],['comment_type','=','Comment']]},
+  safety:async may=>may('System Manager')&&!X.skip&&X.mail?[w('safe_reply')]:[],
+  // two tickets merged the other way round are fine too: from now on the other one is the case
+  early(t,x){if(!x.into)return null;const a=(D['HD Ticket']||new Map()).get(x.into);return a&&+a.is_merged&&a.merged_with==x.on?{state:'right',doc:D['HD Ticket'].get(x.on)||{name:x.on},miss:[],swap:1}:null},
+  after(t,d){const x=t.x&&t.x.want;if(x&&x.into){const a=(D['HD Ticket']||new Map()).get(x.into);if(a&&+a.is_merged&&a.merged_with==x.on){const r=RUN.find(r=>S.doc[r.uid]==x.into);if(r){S.doc[r.uid]=x.on}}}},
+  // one more round comes with the customers the other way round
+  other:()=>({...X,c:X.c.slice().reverse()})};
+const plain=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim(),inList=(j,u)=>{try{return JSON.parse(j||'[]').includes(u)}catch(e){return false}};
+async function readSite(){
+  await readMe();const all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
+  const [st,pr,ty,teams,agents,me,cfg,mail,cust]=await Promise.all([api.list('HD Ticket Status',['name','category','enabled','order']),all('HD Ticket Priority',['name','level']),all('HD Ticket Type',['name','is_system','disabled']),all('HD Team',['name','disabled']),all('HD Agent',['name','agent_name','is_active']),soft(api.ask('helpdesk.api.auth.get_user',{}),{}),soft(api.ask('helpdesk.api.config.get_config',{}),{}),all('Email Account',['name'],[['enable_outgoing','=',1]]),older('HD Customer',['name'],[])]);
+  const L=st.filter(s=>+s.enabled!=0).sort((a,b)=>a.order-b.order),of=c=>L.filter(s=>s.category==c),one=s=>s?{name:s.name}:null;
+  X.open=of('Open').map(s=>s.name);X.wait=one(of('Paused')[0]);X.solved=one(of('Resolved').find(s=>/solv/i.test(s.name))||of('Resolved')[0]);X.cat=Object.fromEntries(L.map(s=>[s.name,s.category]));
+  X.urgent=one(pr.find(p=>p.level=='Urgent')||pr.find(p=>/urgent/i.test(p.name))||pr.find(p=>/high/i.test(p.name)));
+  const T=ty.filter(t=>!+t.disabled&&!+t.is_system);X.type=one(T.find(t=>/quest|quer|enquir|request/i.test(t.name))||T[0]);
+  const mine=(me&&me.user_teams)||[];const TM=teams.filter(t=>!+t.disabled),not=TM.filter(t=>!mine.includes(t.name));X.team=TM.length>1?one(not.find(t=>/expert|service|product|techn|repair/i.test(t.name))||not[0]||TM[1]):null;
+  X.skip=cfg&&+cfg.skip_email_workflow?1:0;X.mail=mail.length;X.roles=me&&me.is_admin?['System Manager']:[];X.agent=agents.some(a=>a.name==X.me&&+a.is_active!=0)||!!(me&&me.is_agent);X.names=Object.fromEntries(agents.map(a=>[a.name,a.agent_name||a.name]));
+  // two customers, if possible with a person
+  const C=[];for(const c of (cust||[]).slice(0,12)){const d=await soft(api.doc('HD Customer',c.name),null),p=d&&(d.contacts||[]).map(r=>r.contact_name||r.contact).find(Boolean);let n='';if(p){const k=(await all('Contact',['name','full_name','first_name','last_name'],[['name','=',p]],1))[0];n=k?k.full_name||[k.first_name,k.last_name].filter(Boolean).join(' '):p}C.push({org:c.name,name:n});if(C.filter(c=>c.name).length>1)break}
+  C.sort((a,b)=>(b.name?1:0)-(a.name?1:0));
+  C.forEach((c,i)=>c.name=c.name||['Meera Joshi','Arjun Pillai','Rukmini Das'][i%3]); // a customer without a person gets a made-up one
+  X.c=C.slice(0,2);X.need=[...(X.c.length>1?[]:['fewCust']),...(X.agent?[]:['fewAgent'])];return X}
+// the picks stay the same for the whole week
+function hold(p){const now={c:X.c.map(c=>[c.org,c.name]),team:X.team&&X.team.name,type:X.type&&X.type.name};if(!p)return now;X.c=p.c.map(([org,name])=>({org,name}));if(p.team)X.team={name:p.team};if(p.type)X.type={name:p.type};return p}
+
+// ---------- the week in Helpdesk: who writes what, what must be there after it, and the steps to get there ----------
+const cu=(i,ch)=>({n:X.c[i].name||X.c[i].org,ch:w(ch),k:'c'}),own=(k,ch)=>({n:w(k),ch:w(ch),k:'o'}),TK='HD Ticket',no=t=>'#'+t.name;
+const tickSteps=(i,title)=>[{t:w('p_new',{menu:'Tickets'}),open:{path:'/helpdesk/tickets'},btn:'Create$',ok:d=>!!d||desk.has('Subject')},stFld('Subject',w(title),'',{ok:d=>(d?d.subject:desk.val('Subject')||'').length>9}),{t:w('p_said',{label:'Description'}),lab:'Description',ok:d=>!!d||desk.val('Description').length>9},stBtn('Create ticket'),
+  {t:w('p_side',{label:'Customer',v:X.c[i].org}),lab:'Customer',ok:d=>!!d&&d.customer==X.c[i].org}];
+const newTick=(id,day,i,ch,open,title,more={})=>({id,day,job:'tick',dt:()=>TK,go:()=>({who:ch=='own'?own('owner','chOffice'):cu(i,ch),open:w(open,{name:X.c[i].name||X.c[i].org,org:X.c[i].org}),want:{cust:X.c[i].org,title:w(title)},how:tickSteps(i,title)}),...more});
+// a field on the right side of a ticket
+const side=(t,label,v,ok)=>[stRec(TK,t.name,no(t)),{t:w('p_side',{label,v}),lab:label,ok}];
+const state=(t,to,k='p_status')=>[stRec(TK,t.name,no(t)),{get t(){return w(k,{btn:statusNow(t),item:to})},get btn(){return statusNow(t)},item:to,first:1,ok:d=>d.status==to}];
+// the newest version has one box for both, and it remembers what you used last. So look which button is there: Send, or Comment
+const mailBox=()=>!!desk.ed()&&!!desk.btn('Send$'),noteBox=()=>!!desk.ed()&&!desk.btn('Send$');
+const say=(t,k)=>[stRec(TK,t.name,no(t)),{t:w('h_reply'),btn:'Email$|Send a reply|Reply$',ok:d=>!!d||mailBox()},{t:w(k),ed:1,ok:d=>!!d||!!desk.ed()&&desk.ed().innerText.trim().length>9},stBtn('Send$',null,{t:w('s_press',{v:'Send'})})];
+const fresh=x=>x.now&&!past?{gone:'dep'}:x; // nothing to do: it stands like that already
+const change=(id,day,job,after,go,more={})=>({id,day,job,on:1,after,what:'change',dt:()=>TK,go,...more});
+
+const WEEK=[
+  newTick('tick1',0,0,'chPhone','tick_open','tick_title'),
+  change('prio1',0,'prio',['tick1'],c=>fresh({now:c.tick1.priority==X.urgent.name,who:cu(0,'chWa'),open:w('prio_open'),want:{on:c.tick1.name,look:['priority'],prio:X.urgent.name},how:side(c.tick1,'Priority',X.urgent.name,d=>d.priority==X.urgent.name)}),{off:()=>X.urgent?'':'lo_off'}),
+  change('take1',0,'take',['tick1'],c=>fresh({now:inList(c.tick1._assign,X.me),who:own('owner','chOffice'),open:w('take_open',{org:X.c[0].org}),want:{on:c.tick1.name,look:['_assign'],take:1},how:side(c.tick1,'Assignee',X.names[X.me]||X.name,d=>inList(d._assign,X.me))})),
+  {id:'reply1',day:0,job:'reply',after:['tick1'],dt:()=>'Communication',also:()=>['Comment'],off:()=>X.skip||X.mail?'':'lo_mail',oops:(x,L)=>{const d=L.find(d=>d.comment_type&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_in')],quiet:1}},go:c=>({who:cu(0,'chMail'),open:w('reply_open'),want:{ref:c.tick1.name,shown:no(c.tick1)},how:say(c.tick1,'h_write')})},
+  {id:'hask1',day:0,job:'hask',ask:'num',dt:()=>TK,go:()=>({who:own('owner','chPhone'),open:w('hask1_open'),want:{sum:'open'},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('p_count',{v:w('h_open',{v:'`Equals`, `Open`'})})}]})},
+
+  newTick('tick2',1,1,'chMail','tick2_open','tick2_title'),
+  change('type1',1,'type',['tick2'],c=>fresh({now:c.tick2.ticket_type==X.type.name,who:own('owner','chOffice'),open:w('type_open',{org:X.c[1].org,type:X.type.name}),want:{on:c.tick2.name,look:['ticket_type'],type:X.type.name},how:side(c.tick2,'Ticket Type',X.type.name,d=>d.ticket_type==X.type.name)}),{off:()=>X.type?'':'lo_type'}),
+  {id:'inner1',day:1,job:'inner',after:['tick1'],dt:()=>'Comment',also:()=>['Communication'],oops:(x,L)=>{const d=L.find(d=>d.sent_or_received&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_out')],quiet:1}},go:c=>({who:own('owner','chPhone'),open:w('inner_open',{org:X.c[0].org}),want:{ref:c.tick1.name,shown:no(c.tick1)},
+    how:[stRec(TK,c.tick1.name,no(c.tick1)),{t:w('h_comment'),btn:'Comment$|Send a reply',ok:d=>!!d||noteBox()},{t:w('h_inner'),ed:1,ok:d=>!!d||!!desk.ed()&&desk.ed().innerText.trim().length>9},stBtn('Comment$',null,{t:w('s_press',{v:'Comment'})})]})},
+  change('team1',1,'team',['tick2'],c=>fresh({now:c.tick2.agent_group==X.team.name,who:own('owner','chWa'),open:w('team_open',{org:X.c[1].org,team:X.team.name}),want:{on:c.tick2.name,look:['agent_group'],team:X.team.name,lost:1},how:side(c.tick2,'Team',X.team.name,d=>d.agent_group==X.team.name)}),{off:()=>X.team?'':'lo_team'}),
+
+  newTick('tick3',2,0,'own','tick3_open','tick3_title'),
+  change('merge1',2,'merge',['tick1','tick3'],c=>({who:own('owner','chOffice'),open:w('merge_open',{org:X.c[0].org}),want:{on:c.tick3.name,into:c.tick1.name,look:['is_merged']},how:[stRec(TK,c.tick3.name,no(c.tick3)),stMenu('More actions','Merge Ticket',()=>desk.has('Select Ticket')||!!desk.btn('Select Ticket'),'h_more'),{t:w('h_pick',{v:no(c.tick1)}),btn:'Select Ticket',ok:d=>+d.is_merged}]}),{also:()=>[TK]}),
+  change('wait1',2,'wait',['tick1'],c=>fresh({now:X.cat[c.tick1.status]=='Paused',who:cu(0,'chPhone'),open:w('wait_open'),want:{on:c.tick1.name,look:['status'],state:'Paused',best:X.wait.name},how:state(c.tick1,X.wait.name,'h_wait')}),{off:()=>X.wait?'':'lo_off'}),
+
+  change('solve1',3,'solve',['tick1'],c=>fresh({now:X.cat[c.tick1.status]=='Resolved',who:cu(0,'chWa'),open:w('solve_open'),want:{on:c.tick1.name,look:['status'],state:'Resolved',best:X.solved.name},how:state(c.tick1,X.solved.name)}),{off:()=>X.solved?'':'lo_off'}),
+  change('again1',3,'again',['tick1','solve1'],c=>fresh({now:X.cat[c.tick1.status]!='Resolved',who:cu(0,'chPhone'),open:w('again_open'),want:{on:c.tick1.name,look:['status'],state:'Open',best:X.open[0]},how:state(c.tick1,X.open[0])}),{may:['solve1'],also:()=>[TK],oops:(x,L)=>{const d=L.find(d=>d.doctype==TK&&d.name!=x.on);return d&&{doc:d,miss:[w('x_again',{want:'#'+x.on})],quiet:1}}}),
+  {id:'art1',day:3,job:'article',dt:()=>'HD Article',go:()=>({who:own('owner','chOffice'),open:w('art_open'),want:{art:1},how:[{t:w('h_kb'),open:{path:'/helpdesk/kb'},btn:'Create$',item:'Article',ok:d=>!!d||desk.path()[0]=='articles'},stFld('Title',w('art_title'),'',{ok:d=>(d?d.title:desk.val('Title')).length>7}),{t:w('h_text'),ed:1,ok:d=>!!d||!!desk.ed()&&desk.ed().innerText.trim().length>14},stBtn('Create$',null,{t:w('s_press',{v:'Create'})}),stBtn('Publish',d=>!!d&&d.status=='Published',{t:w('h_publish')})]})},
+  {id:'reply2',day:3,job:'reply',after:['tick1'],dt:()=>'Communication',also:()=>['Comment'],off:()=>X.skip||X.mail?'':'lo_mail',oops:(x,L)=>{const d=L.find(d=>d.comment_type&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_in')],quiet:1}},go:c=>({who:cu(0,'chMail'),open:w('reply2_open'),want:{ref:c.tick1.name,shown:no(c.tick1)},how:say(c.tick1,'h_help')})},
+
+  {id:'hask2',day:4,job:'hask',ask:'num',dt:()=>TK,go:()=>({who:own('owner','chPhone'),open:w('hask2_open'),want:{sum:'today'},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('p_count',{v:w('p_today')})}]})},
+  {id:'hask3',day:4,job:'hask',ask:'pick',dt:()=>TK,go:async()=>{const N={};(await openTicks()).forEach(t=>{if(t.customer)N[t.customer]=(N[t.customer]||0)+1});const L=Object.keys(N).sort((a,b)=>N[b]-N[a]);if(L.length<2||N[L[0]]==N[L[1]])return{gone:'dep'};
+    return{who:own('owner','chPhone'),open:w('hask3_open'),want:{pick:[L[0]],opts:L.slice(0,4).sort()},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('h_group')}]}}},
+];
+const openTicks=()=>api.list(TK,['name','customer','status_category'],[['status_category','=','Open']],{n:5000});
+// the right answers to a number question. A login counts what it may see
+async function sums(k){if(k=='open')return[(await openTicks()).length];const L=await api.list(TK,['name','is_merged'],[['creation','>=',siteTime(Date.now()).slice(0,10)+' 00:00:00']],{n:5000});return[L.length,L.filter(t=>!+t.is_merged).length]}
+
+// ---------- Helpdesk: is it right? Returns the points that are wrong, in plain words. An empty list means right ----------
+const must=(m,f,got,want)=>{if(got!=want)m.push(got==null||got===''?w('x_no',{f,want}):w('x_is',{f,want,got}))};
+function judge(d,x){const m=[];
+  if(x.cust){const s=String(d.subject||'').trim();if(s.length<10||s.split(/\s+/).length<2)m.push(w('x_title',{want:x.title}));must(m,'Customer',d.customer,x.cust)}
+  if(x.ref&&d.reference_name!=x.ref)m.push(w('x_into',{got:'#'+d.reference_name,want:'#'+x.ref}));if(x.ref&&plain(d.content).length<10)m.push(w('x_short'));
+  if(x.art){if(String(d.title||'').trim().length<8)m.push(w('x_title2',{want:w('art_title')}));if(plain(d.content).length<15)m.push(w('x_short'));if(d.status!='Published')m.push(w('x_draft'))}
+  if(x.prio)must(m,'Priority',d.priority,x.prio);if(x.type)must(m,'Ticket Type',d.ticket_type,x.type);if(x.team)must(m,'Team',d.agent_group,x.team);if(x.take&&!inList(d._assign,X.me))m.push(w('x_mine'));
+  if(x.state&&(d.status_category||X.cat[d.status])!=x.state)m.push(w('x_state',{want:x.best,got:d.status}));
+  if(x.into){if(!+d.is_merged)m.push(w('x_into',{got:w('x_none'),want:'#'+x.into}));else if(d.merged_with!=x.into)m.push(w('x_into',{got:'#'+d.merged_with,want:'#'+x.into}))}
+  m.half=m.length==1&&(!!x.cust&&!d.customer||!!x.art&&d.status!='Published');return m} // the site asks for these two only after the first save
+// how much a record looks like an answer to this message
+const like=(d,x)=>(x.cust&&d.customer==x.cust?2:0)+(x.ref&&d.reference_name==x.ref?4:0)+(x.ref&&/has been merged with/.test(d.content||'')?-8:0)+(x.art&&d.status=='Published'?1:0);
+// messages of Helpdesk, in plain words
+const SAYS=[[/could not send the reply|unable to send e?-?mail|outgoing email account/i,'mail'],[/not permitted|no permission|insufficient permission/i,'perm',1],[/duplicate|already exists/i,'dup'],[/mandatory|required|can(?:no|')t be empty/i,'empty']];
+
+// ---------- where the person is. The site holds the documents, the browser holds the rest ----------
+let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null,past=false; // past: the page is looking for jobs that were done before
+const key=()=>'first-week:'+(KIT.id=='erp'?'':KIT.id+':')+(PLAN.start||'open')+':'+(X.co||'')+':'+X.me,mem={};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const keep=()=>store.set(key(),S);
+const tz=()=>{const b=desk.boot();return(b&&b.sysdefaults&&b.sysdefaults.time_zone)||Intl.DateTimeFormat().resolvedOptions().timeZone};
+const siteTime=d=>{try{return new Date(d).toLocaleString('sv-SE',{timeZone:tz()}).replace('T',' ')}catch(e){return new Date(d).toLocaleString('sv-SE')}};
+const blank=()=>({v:1,start:siteTime(PLAN.start||Date.now()-60000),day0:today(),i:-1,round:0,t0:{},t1:{},help:{},hint:{},wrong:{},skip:{},ans:{},doc:{},had:{},view:{},memo:{},stuck:[],says:{},bill:[]});
+const needs=t=>(t.after||[]).filter(a=>!(t.may||[]).includes(a)),T=()=>RUN[S.i]||null,
+  done=t=>t.uid in S.doc||t.uid in S.skip||t.uid in S.ans,alone=t=>!S.help[t.uid]&&!S.wrong[t.uid]&&!S.hint[t.uid]&&!(t.uid in S.skip);
+
+// which jobs belong in this person's week. A job that changes a document needs the right to write, the others the right to make one
+async function plan(){const seen={},can=async t=>{const dt=t.dt(),L=t.on?X.wr:X.can;if(L&&!t.ask)return L.includes(dt);if(!(dt in seen))seen[dt]=await api.list(dt,['name'],[],{n:1}).then(()=>true,e=>e.status!=403);return seen[dt]};
+  S.pick=hold(S.pick);RUN=[];LEFT=[];const out=new Set();
+  for(const t of WEEK){if(t.when&&!t.when())continue;let why=(PLAN.off||[]).some(o=>o==t.job||o==t.id)?'lo_off':!(await can(t))?'lo_perm':t.off&&t.off()||'';if(!why&&needs(t).some(a=>out.has(a)))why='dep';if(why){out.add(t.id);LEFT.push({job:t.job,id:t.id,why});continue}RUN.push({...t,uid:t.id,round:0})}
+  LEFT=LEFT.filter((l,i)=>!RUN.some(t=>t.job==l.job)&&LEFT.findIndex(k=>k.job==l.job)==i&&l.why!='dep');
+  if(S.round)addRound()}
+// one more round: the jobs that needed help, with the jobs they build on, with other things and people
+function addRound(){const ids=new Set();const take=id=>{const t=WEEK.find(x=>x.id==id);if(!t||ids.has(id))return;(t.after||[]).forEach(take);ids.add(id)};(S.again||[]).forEach(take);for(const t of WEEK)if(ids.has(t.id)&&RUN.some(r=>r.id==t.id))RUN.push({...t,uid:t.id+'#1',round:1,day:5})}
+const ctx=t=>{const c={};for(const r of RUN)if(r.round<=t.round&&S.doc[r.uid]&&C1[S.doc[r.uid]])c[r.id]=C1[S.doc[r.uid]];return c};
+async function build(t){if(t.x)return t.x;const keepX=X;if(t.round)X=KIT.other();
+  try{const x=await t.go(ctx(t),S.memo[t.uid]=S.memo[t.uid]||{});if(x.gone){return t.x=x}x.view={who:x.who,open:x.open,close:x.close||'',lines:(x.lines||[]).map(r=>r.item?[num(r.q)+' '+r.uom,r.item.name,x.priced?num(r.rate):'']:r)};return t.x=x}finally{X=keepX}}
+
+// the person's own documents of this week. Some apps give all that is needed in the list, others need the document itself
+const hold1=(dt,r)=>{r.doctype=r.doctype||dt;(D[dt]=D[dt]||new Map()).set(r.name,r);C1[r.name]=r;return r},FIELDS=KIT.fields||{};
+async function pull(dts){for(const dt of new Set(dts)){if(dt=='Bin')continue;const M=D[dt]=D[dt]||new Map(),F=FIELDS[dt],mine=[['owner','=',X.me],['creation','>=',S.start],...((KIT.only||{})[dt]||[])],L=await api.list(dt,F?['name','owner','creation','modified',...F]:['name','modified','docstatus'],mine),names=new Set(L.map(r=>r.name));
+    for(const [n,r] of [...M])if(!names.has(n)&&!r.seen)M.delete(n);
+    if(F){L.forEach(r=>hold1(dt,r));continue}
+    const need=L.filter(r=>{const c=M.get(r.name);return!c||c.modified!=r.modified||c.docstatus!=r.docstatus});
+    for(let k=0;k<need.length;k+=6)(await Promise.all(need.slice(k,k+6).map(r=>api.doc(dt,r.name)))).forEach(d=>hold1(dt,d))}}
+// one document that a message is about, also when somebody else made it
+async function see(dt,n){let r=null;const F=FIELDS[dt];if(F)r=(await api.list(dt,['name','owner','creation','modified',...F],[['name','=',n]]))[0]||null;else try{r=await api.doc(dt,n)}catch(e){if(e.status!=403&&e.status!=404)throw e}
+  if(r){r.seen=1;hold1(dt,r)}else if(D[dt])D[dt].delete(n);return r}
+const typesOf=t=>[...(t.ask||t.on?[]:[t.dt(),...(t.alt?[t.alt]:[])]),...(t.also?t.also():[])],fetchFor=async t=>{await pull(typesOf(t));const x=t.x&&t.x.want;if(x&&x.on)await see(t.dt(),x.on)};
+const SAVED=new Set(KIT.saved||[]),isSaved=dt=>KIT.spa||SAVED.has(dt); // no submit
+const signOf=(d,x)=>JSON.stringify((x.look||[]).map(k=>d&&d[k]||'')),nameOf=d=>KIT.nameOf&&KIT.nameOf(d)||d.name;
+// what stands on the site for this message: nothing yet, a draft, something wrong, or the right thing
+function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_);if(e)return e;
+  if(x_.on){const d=(D[dt]||new Map()).get(x_.on);if(!d)return x_.lost&&(S.memo[t.uid]||{}).sign?{state:'right',doc:{name:x_.on,creation:S.start},miss:[]}:{state:'wait'};const miss=judge(d,x_);if(!miss.length)return{state:'right',doc:d,miss};
+    const oops=!replay&&t.oops&&t.oops(x_,newOnes(t));if(oops)return{state:'wrong',...oops};
+    return{state:!replay&&(S.memo[t.uid]||{}).sign!=signOf(d,x_)?'wrong':'wait',doc:d,miss}}
+  const used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]);
+  let L=[dt,...(t.alt?[t.alt]:[])].flatMap(k=>[...(D[k]||new Map()).values()]).filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
+  L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
+  if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
+// what else was made since this message came, for mistakes like a second ticket instead of a comment
+const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
+
+// after a reload, or on another computer: find the jobs that are done already
+async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
+    if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
+    if(t.ask){maybe.push(t);continue}
+    const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
+    if(x.want.on)await soft(see(t.dt(),x.want.on),null);
+    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
+    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
+  past=false;
+  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+
+async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
+  if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();await soft(fetchFor(t),0);const dts=typesOf(t);S.had[t.uid]=dts.flatMap(dt=>[...(D[dt]||new Map()).values()]).filter(d=>d.docstatus!=2||t.redo).map(d=>d.name).filter(n=>n!=x.want.old);
+    if(x.want.on)S.memo[t.uid].sign=signOf((D[t.dt()]||new Map()).get(x.want.on),x.want)}
+  keep()}
+async function next(){reset();S.i++;while(T()&&(done(T())||needs(T()).some(a=>!ctx(T())[a]))){if(!done(T()))S.skip[T().uid]='dep';S.i++}keep();const t=T(),was=RUN[S.i-1];if(t&&was&&t.day!=was.day&&S.open!=t.day){S.pause=t.day;keep();return paint()}await show();paint();tick()}
+function finish(t,d){S.doc[t.uid]=d.name;C1[d.name]=d;S.t1[t.uid]=Date.now();if(KIT.after)KIT.after(t,d);if(t.job==KIT.speed&&S.t0[t.uid])S.bill.push(Math.round((S.t1[t.uid]-S.t0[t.uid])/6000)/10);keep();LOOK=null;desk.mark(null);paint();setTimeout(()=>{next()},ui.quick?0:1300)}
+
+// look at the site: every few seconds, and right after a save
+let again=false;
+async function tick(){const t=S&&T();if(!t||t.ask||S.pause!=null||!t.x||done(t))return;if(looking){again=true;return}looking=true;
+  try{await fetchFor(t);off=false;const l=look(t,t.x);LOOK=l;if(l.state=='wrong'&&!S.wrong[t.uid]){S.wrong[t.uid]=1;keep()}if(l.state=='draft'&&l.miss.length&&!S.hint[t.uid]){S.hint[t.uid]=1;keep()}if(l.state=='right'&&!done(t))finish(t,l.doc)}catch(e){off=true}
+  looking=false;paint();if(again){again=false;tick()}}
+// what the app says in a message box, in plain words
+let said='';
+function hear(){const t=S&&T(),m=desk.says();if(m==said)return;said=m;if(!m){ui.says='';return paint()}
+  const s=SAYS.find(x=>x[0].test(m));if(!s){ui.says='';return}if(s[1]!='fine'){S.says[s[1]]=(S.says[s[1]]||0)+1;keep()}
+  ui.says=KIT.hear&&t&&t.x&&t.x.want&&KIT.hear(s[1],t.x.want)||w('e_'+s[1],{coach:coach()});paint()}
+const coach=()=>(PLAN.coach&&PLAN.coach.name)||'your Frappe contact';
+
+// the result, in words for a person and in a code for Dojo. The code holds no names of people, customers or items
+function result(){const R=RUN.filter(t=>done(t)),by={};for(const t of RUN){const b=by[t.job]=by[t.job]||{n:0,alone:0,help:0,skip:0,todo:0};b.n++;if(!done(t))b.todo++;else if(t.uid in S.skip){if(S.skip[t.uid]!='dep')b.skip++;else b.n--}else if(alone(t))b.alone++;else b.help++}
+  const last={};R.forEach(t=>{if(!(t.uid in S.skip))last[t.job]=alone(t)?'alone':'help';else if(S.skip[t.uid]!='dep'&&!last[t.job])last[t.job]='skip'});
+  const jobs=Object.keys(by).filter(j=>by[j].n>0),ready=jobs.filter(j=>last[j]=='alone'),more=jobs.filter(j=>last[j]&&last[j]!='alone');
+  return{by,last,jobs,ready,more,done:R.filter(t=>S.skip[t.uid]!='dep').length,n:RUN.filter(t=>S.skip[t.uid]!='dep').length,alone:R.filter(t=>alone(t)).length,help:R.filter(t=>!alone(t)&&!(t.uid in S.skip)).length,skip:R.filter(t=>t.uid in S.skip&&S.skip[t.uid]!='dep').length}}
+function resultText(){const r=result(),nm=l=>l.map(j=>w('j_'+j)).join(', '),B=S.bill,L=[w('resHead',{name:X.name}),w('resLine',r)],h=r.more.filter(j=>r.last[j]=='help'),k=r.more.filter(j=>r.last[j]=='skip');
+  if(h.length)L.push(w('resHelp',{list:nm(h)}));if(k.length)L.push(w('resSkip',{list:nm(k)}));if(B.length>1)L.push(w('resBill',{a:num(B[0],1),b:num(B[B.length-1],1)}));if(S.stuck.length)L.push(w('resStuck',{list:S.stuck.map(x=>w('j_'+x.job)+': '+x.t).join('; ')}));
+  const code={v:1,kit:KIT.id,room:PLAN.id||'',jobs:Object.fromEntries(r.jobs.map(j=>[j,[r.by[j].alone,r.by[j].help,r.by[j].skip,r.by[j].todo,r.last[j]||'']])),bill:B.slice(0,12),says:S.says,stuck:S.stuck.map(x=>[x.job,x.t.slice(0,300)]),left:LEFT.map(l=>[l.job,l.why]),done:r.done,n:r.n,alone:r.alone,day:today()};
+  return L.join('\n')+'\n\nFW1:'+btoa(unescape(encodeURIComponent(JSON.stringify(code))))}
+
+// ---------- the screen ----------
+const ICON={"check": "<path d=\"M20 6 9 17l-5-5\"/>", "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "cloud-off": "<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "minus": "<path d=\"M5 12h14\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>"};
+const icon=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const ui={tab:'talk',guide:false,stuck:false,says:'',val:{},quick:false,bad:'',copied:false,team:null,ask:false};
+const host=document.createElement('div');host.id='first-week';host.lang=PLAN.lang||'en';const root=host.attachShadow({mode:'open'});
+const $=s=>root.querySelector(s),wide=()=>innerWidth>=1000;
+const btn=(d,t,c='',a='')=>`<button type="button" class="btn ${c}" data-do="${d}" ${a}>${t}</button>`;
+const initials=n=>{const p=n.replace(/^(the|your|m\/s)\s+/i,'').split(/\s+/);return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()};
+const tint=n=>'t'+([...n].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
+const dayName=d=>w('day'+d),mins=t=>S.t0[t.uid]&&S.t1[t.uid]?Math.max(1,Math.round((S.t1[t.uid]-S.t0[t.uid])/6e4)):0;
+const big=s=>s.charAt(0).toUpperCase()+s.slice(1),noun=dt=>w('n_'+dt.replace(/ /g,''));
+
+function frame(){root.innerHTML=`<style>:host{
+  color-scheme:light dark;
+  --surface-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --surface-gray-1:light-dark(oklch(.979 0 0),oklch(.239 0 0));
+  --surface-gray-2:light-dark(oklch(.964 0 0),oklch(.281 0 0));
+  --surface-gray-3:light-dark(oklch(.946 0 0),oklch(.341 0 0));
+  --surface-gray-4:light-dark(oklch(.913 0 0),oklch(.379 0 0));
+  --surface-gray-5:light-dark(oklch(.83 0 0),oklch(.457 0 0));
+  --surface-gray-8:light-dark(oklch(.439 0 0),oklch(.754 0 0));
+  --surface-gray-9:light-dark(oklch(.341 0 0),oklch(.885 0 0));
+  --surface-gray-10:light-dark(oklch(.205 0 0),oklch(.979 0 0));
+  --surface-sidebar:light-dark(oklch(.979 0 0),oklch(.185 0 0));
+  --surface-raised:light-dark(oklch(1 0 0),oklch(.341 0 0));
+  --surface-dialog:light-dark(oklch(1 0 0),oklch(.26 0 0));
+  --ink-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --ink-gray-4:light-dark(oklch(.683 0 0),oklch(.58 0 0));
+  --ink-gray-5:light-dark(oklch(.52 0 0),oklch(.66 0 0)); /* a step darker than Espresso: small text must pass 4.5 to 1 */
+  --ink-gray-6:light-dark(oklch(.439 0 0),oklch(.72 0 0));
+  --ink-gray-7:light-dark(oklch(.341 0 0),oklch(.8 0 0));
+  --ink-gray-8:light-dark(oklch(.205 0 0),oklch(.885 0 0));
+  --ink-gray-9:light-dark(oklch(.168 0 0),oklch(.979 0 0));
+  --outline-gray-1:light-dark(oklch(.946 0 0),oklch(.26 0 0));
+  --outline-gray-2:light-dark(oklch(.913 0 0),oklch(.341 0 0));
+  --outline-gray-3:light-dark(oklch(.83 0 0),oklch(.42 0 0));
+  --outline-gray-4:light-dark(oklch(.683 0 0),oklch(.5 0 0));
+  --blue-bg:light-dark(oklch(.96 .021 241.3),oklch(.305 .092 256.7));   --blue-ink:light-dark(oklch(.477 .149 253.4),oklch(.777 .112 244.7));   --blue-dot:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --green-bg:light-dark(oklch(.965 .03 156),oklch(.295 .057 157.4));    --green-ink:light-dark(oklch(.425 .101 155.3),oklch(.766 .089 162.2));  --green-dot:light-dark(oklch(.57 .119 158.1),oklch(.607 .116 158.8));
+  --amber-bg:light-dark(oklch(.967 .045 91.7),oklch(.303 .062 60.1));   --amber-ink:light-dark(oklch(.472 .124 46.7),oklch(.763 .137 69.8));    --amber-dot:light-dark(oklch(.659 .142 67.5),oklch(.638 .14 62.5));
+  --red-bg:light-dark(oklch(.947 .026 17.6),oklch(.333 .082 22.5));     --red-ink:light-dark(oklch(.497 .185 27.3),oklch(.8 .12 22));           --red-dot:light-dark(oklch(.595 .208 26.3),oklch(.639 .196 24.6));
+  --shadow-sm:0 0 1px light-dark(#00000040,#0000),0 1px 3px light-dark(#00000024,#00000040);
+  --shadow-md:0 0 1px light-dark(#00000033,#ffffff1f),0 6px 8px -4px light-dark(#0000001f,#00000066);
+  --shadow-2xl:0 0 1.5px light-dark(#00000040,#ffffff33),0 0 10px 2px #00000008,0 44px 52px -10px light-dark(#0000001a,#000000a0);
+  --focus:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+:host{all:initial;color-scheme:light dark;position:fixed;inset:0;z-index:99999;display:block;font:420 15px/1.55 InterVariable,Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--ink-gray-8);background:var(--surface-base);-webkit-font-smoothing:antialiased}
+.fw{display:flex;height:100%}
+.side{display:flex;flex-direction:column;width:400px;flex:none;min-width:0;background:var(--surface-base);border-right:1px solid var(--outline-gray-2)}
+.desk{flex:1;min-width:0;background:var(--surface-gray-1)}
+.desk iframe{display:block;width:100%;height:100%;border:0}
+.solo .side{width:100%;max-width:640px;margin:0 auto;border:0}.solo .desk{display:none}
+.shut .side{display:none}
+.tab{position:fixed;left:0;bottom:96px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border:0;border-radius:0 10px 10px 0;background:var(--surface-gray-10);color:var(--ink-base);font:500 14px/1 inherit;font-family:inherit;box-shadow:var(--shadow-md);cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:15px;font-weight:600;line-height:28px;white-space:nowrap}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.feed:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--ink-gray-6)}.s{font-size:13px}
+code{font:inherit;font-weight:600;color:var(--ink-gray-9)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 10px;border:0;border-radius:8px;background:var(--surface-gray-2);color:var(--ink-gray-8);font-size:14px;font-weight:500;line-height:1.3;text-align:center;transition:background .15s}
+.btn.solid{background:var(--surface-gray-10);color:var(--ink-base)}.btn.ghost{background:none;color:var(--ink-gray-7)}.btn.outline{background:var(--surface-base);box-shadow:inset 0 0 0 1px var(--outline-gray-2)}
+.btn:disabled{color:var(--ink-gray-4);background:var(--surface-gray-2);cursor:default}
+.btn.lg{min-height:40px;padding:0 14px;border-radius:10px;font-size:15px}.btn.wide{width:100%}.btn.icon{width:32px;padding:0;margin-left:-4px}.btn.sm{min-height:28px;font-size:13px}
+@media (hover:hover){.btn:hover{background:var(--surface-gray-3)}.btn.solid:hover{background:var(--surface-gray-9)}.tabs button:hover{color:var(--ink-gray-9)}}
+.lk{padding:0;border:0;background:none;color:inherit;font-size:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--outline-gray-3);text-underline-offset:3px;text-align:left}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.top{padding:10px 16px 12px;border-bottom:1px solid var(--outline-gray-1)}
+.r1{display:flex;align-items:center;gap:10px}.r1 h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface-gray-2)}
+.tabs button{height:24px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink-gray-6);font-size:13px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--surface-raised);color:var(--ink-gray-9);box-shadow:var(--shadow-sm)}
+.days{display:flex;gap:6px;margin-top:10px}
+.days li{flex:1;font-size:12px;font-weight:500;color:var(--ink-gray-5)}
+.days li.now{color:var(--ink-gray-9)}
+.days i{display:block;height:4px;margin-top:4px;border-radius:9px;background:linear-gradient(var(--ink-gray-9),var(--ink-gray-9)) no-repeat 0/calc(var(--n)*100%) 100% var(--surface-gray-3);transition:background-size .5s}
+.days li.full i{background-image:linear-gradient(var(--green-dot),var(--green-dot))}
+
+.feed{flex:1;overflow:auto;padding:4px 16px 20px;overscroll-behavior:contain}
+.feed h2{margin:22px 0 14px;font-size:14px;font-weight:600}.feed h2 small{margin-left:4px;font-size:13px;font-weight:420;color:var(--ink-gray-6)}
+.hello{display:grid;gap:12px;padding-top:20px}.hello h3{font-size:17px;font-weight:600}.hello>p:first-child{font-size:17px;line-height:1.45;font-weight:500;color:var(--ink-gray-9)}
+.msg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-bottom:20px}
+.msg.cur{animation:in .35s var(--ease)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:600;flex:none}
+.t0{background:var(--blue-bg);color:var(--blue-ink)}.t1{background:var(--amber-bg);color:var(--amber-ink)}.t2{background:var(--green-bg);color:var(--green-ink)}.t3{background:var(--red-bg);color:var(--red-ink)}
+.who{font-size:13px;line-height:28px;overflow-wrap:anywhere}.who b{font-weight:600}.who small{font-size:12px;color:var(--ink-gray-6)}
+.bub{width:fit-content;max-width:100%;padding:9px 13px;border-radius:4px 14px 14px 14px;background:var(--surface-gray-2);overflow-wrap:anywhere}
+.bub>*+*{margin-top:6px}
+.bub table{border-collapse:collapse;font-weight:500}.bub td{padding:2px 0;vertical-align:top}.bub .q{padding-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.bub .r{padding-left:14px;text-align:right;font-variant-numeric:tabular-nums}
+.res{display:flex;gap:6px;margin-top:8px;font-size:14px;line-height:20px}.res .ic{margin-top:2px}.res.ok .ic{color:var(--green-dot);stroke-width:2.2}.res small{margin-left:2px;color:var(--ink-gray-6);font-size:13px}.res b{font-weight:600}
+.card{margin-top:20px;padding:16px;border-radius:12px;background:var(--surface-gray-1);display:grid;gap:8px}.card h3{font-size:17px;font-weight:600}
+.jl{display:grid;gap:2px;padding-left:20px;list-style:disc}.jl li::marker{color:var(--outline-gray-4)}.jl.ok li::marker{color:var(--green-dot)}.jl.re li::marker{color:var(--amber-dot)}
+
+.dock{padding:12px 16px 16px;border-top:1px solid var(--outline-gray-1);display:grid;gap:12px;max-height:62%;overflow:auto}
+.dock.empty{display:none}
+.st.ok .ic{color:var(--green-dot);stroke-width:2.2}.note b{font-weight:600}.note .miss{margin-top:4px}
+.st{display:flex;gap:8px;font-size:14px;line-height:21px}.st .ic{margin-top:2px;color:var(--amber-dot)}.st>div{display:grid;gap:6px}
+.pulse{flex:none;width:8px;height:8px;margin:6px 4px 0;border-radius:50%;background:var(--outline-gray-4);animation:pulse 2s infinite}.st.ok .pulse{background:var(--green-dot)}
+.miss{display:grid;gap:4px;padding-left:18px;list-style:disc}.miss li::marker{color:var(--amber-dot)}
+.note{display:flex;gap:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:21px}.note.amber{background:var(--amber-bg);color:var(--ink-gray-8)}.note .ic{margin-top:2px;color:var(--amber-ink)}.note .mut{color:var(--amber-ink)}
+.steps{display:grid;gap:8px;font-size:14px;line-height:21px}
+.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-style:normal;font-weight:500}
+.steps .now i{background:#0276d6;color:#fff}.steps .ic{width:20px;height:20px;padding:2px;color:var(--green-dot);stroke-width:2.2}.steps li.ok{color:var(--ink-gray-6)}
+.fl{font-size:14px;font-weight:500}
+input,textarea{width:100%;min-width:0;padding:7px 10px;border:1px solid var(--outline-gray-2);border-radius:8px;background:var(--surface-base);color:var(--ink-gray-9);font:inherit;font-size:15px}
+textarea{resize:vertical}
+.ansf{display:flex;gap:8px}.ansf input{height:36px}.ansf .btn{min-height:36px}
+.opts{display:grid;gap:6px}.opts .btn{justify-content:flex-start;min-height:36px;text-align:left}
+.jobs{display:grid}.jobs li{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 0;border-bottom:1px solid var(--outline-gray-1);font-size:14px;line-height:20px}.jobs li>span:not(.av){flex:1;min-width:0}.jobs small{font-size:13px;color:var(--ink-gray-6)}.jobs small.bl{display:block}
+.jobs .ic{color:var(--ink-gray-4)}.jobs .ok .ic{color:var(--green-dot);stroke-width:2.2}.jobs .re .ic{color:var(--amber-dot)}
+.lo{margin-top:8px;color:var(--ink-gray-6)}.lo b{font-weight:500;color:var(--ink-gray-8)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}.uses li{padding:2px 8px;border-radius:7px;background:var(--surface-gray-2);font-size:13px}
+.typing{display:flex;gap:4px;padding:14px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--outline-gray-3);animation:pulse 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{50%{opacity:.35}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:999px){.desk{display:none}.side{width:100%;max-width:640px;margin:0 auto;border:0}.btn{min-height:40px;padding:0 14px}.btn.sm{min-height:36px}.tabs button{height:32px}.ansf input,.ansf .btn{min-height:44px}input,textarea{font-size:16px}.lk{padding:4px 0}}</style><div class="fw" id="fw"><section class="side" aria-label="${esc(w('title'))}"><header class="top" id="top"></header><div class="feed" id="feed" tabindex="0" role="region" aria-label="${esc(w('tabTalk'))}"></div><footer class="dock" id="dock"></footer><p class="sr" role="status" aria-live="polite" id="live"></p></section><button type="button" class="tab" data-do="hide" id="tab" hidden></button><div class="desk" id="desk"></div></div>`;
+  document.body.append(host);document.documentElement.style.overflow='hidden';document.title=w('title')}
+const put=(el,h)=>{if(!el||el.__h===h)return false;const a=root.activeElement,id=a&&el.contains(a)?a.id:'',c=id&&a.selectionStart,dd=!id&&a&&el.contains(a)?a.dataset.do+(a.dataset.v||''):'';el.__h=h;el.innerHTML=h;for(const k in ui.val){const i=el.querySelector('#'+k);if(i)i.value=ui.val[k]}
+  if(id&&$('#'+id)){$('#'+id).focus();try{$('#'+id).setSelectionRange(c,c)}catch(e){}}else if(dd){const b=[...el.querySelectorAll('[data-do]')].find(b=>b.dataset.do+(b.dataset.v||'')==dd);if(b)b.focus()}return true};
+
+function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t=>t.day))]:[],tabs=[['talk','tabTalk'],['jobs','tabJobs'],['team','tabTeam']];
+  return `<div class="r1"><h1>${esc(w('title'))}</h1>${has?`<div class="tabs" role="group">${tabs.map(([v,k])=>`<button type="button" data-do="tab" data-v="${v}" aria-pressed="${ui.tab==v}">${esc(w(k))}</button>`).join('')}</div>`:`<span class="badge">${esc(w('practice'))}</span>`}${wide()&&desk.el?btn('hide',icon('panel-left-close'),'ghost icon',`aria-label="${esc(w('hide'))}" title="${esc(w('hide'))}"`):S&&has&&!PLAN.demo?btn('erp',icon('external-link')+esc(w('openErp')),'sm'):''}</div>${has?`<ol class="days">${days.map(d=>{const L=RUN.filter(t=>t.day==d&&!(S.skip[t.uid]=='dep')),n=L.filter(done).length,now=(S.pause??(T()||{}).day)==d;return `<li class="${n==L.length?'full':''} ${now?'now':''}"><span>${esc(w('d'+d))}</span><i style="--n:${L.length?n/L.length:1}"></i><b class="sr">${n} / ${L.length}</b></li>`}).join('')}</ol>`:''}`}
+
+function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
+function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
+  if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&KIT.worth?KIT.worth(d):0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(d?big(nameOf(d)):S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+function talk(){let h='',day=-1;if(S.i<0)return welcome();
+  RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
+    if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
+    h+=v?bubble(v,cur)+(done(t)?outcome(t):'')+'</div></div>':cur?`<p class="typing"><i></i><i></i><i></i></p>`:''});
+  if(S.pause!=null&&T())h+=dayCard(RUN[S.i-1].day,T().day);else if(!T()&&S.i>=RUN.length)h+=endCard();return h}
+function welcome(){const m=RUN.length*5,h=Math.round(m/30)/2,time=m<50?w('mins',{n:Math.ceil(m/10)*10}):h==1?w('hour1'):w('hours',{n:num(h,1)});return `<div class="hello">${[1,2,3].map(n=>`<p>${fmt(w('hello'+n,{name:X.name.split(' ')[0]}))}</p>`).join('')}<p class="mut">${esc(w('hello4',{n:RUN.length,h:time}))}</p>${safeHtml()}</div>`}
+function safeHtml(){const s=X.safe;if(!s||!s.boss&&!s.points.length)return'';if(!s.points.length)return `<p class="st ok">${icon('check')}<span>${esc(w('safeOk'))}</span></p>`;
+  return `<div class="note amber">${icon('triangle-alert')}<div>${s.boss?`<p><b>${esc(w('safeT'))}</b></p><ul class="miss">${s.points.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:`<p>${esc(w('safeTell',{coach:coach()}))}</p>`}</div></div>`}
+function dayCard(d,n){const L=RUN.filter(t=>t.day==d&&S.skip[t.uid]!='dep'),a=L.filter(t=>done(t)&&alone(t)).length;return `<div class="card"><h3>${esc(w('dayDone',{day:dayName(d)}))}</h3><p>${esc(w('dayAlone',{a,n:L.length}))}</p><p class="mut">${esc(w('stop'))}</p></div>`}
+function endCard(){const r=result(),B=S.bill,li=l=>`<ul class="jl">${l.map(j=>`<li>${esc(w('j_'+j))}</li>`).join('')}</ul>`;
+  return `<div class="card end"><h3>${esc(w('end1'))}</h3>${r.more.length?(r.ready.length?`<p>${esc(w('endReady'))}</p>${li(r.ready).replace('jl','jl ok')}`:'')+`<p>${esc(w(r.ready.length?'endMore':'endNone'))}</p>${li(r.more).replace('jl','jl re')}`:`<p>${esc(w('endAll'))}</p>`}${B.length>1&&B[B.length-1]<B[0]?`<p>${esc(w('faster',{a:num(B[0],1),b:num(B[B.length-1],1)}))}</p>`:''}</div>`}
+
+// the lower part: what I see now, and what you can do
+function dockHtml(){const t=T();
+  if(S.i<0)return `<div class="row">${btn('begin',esc(w('start',{day:dayName(RUN[0].day)})),'solid lg wide')}</div>`;
+  if(S.pause!=null&&t)return `<div class="row">${btn('go',esc(w('begin',{day:dayName(t.day)})),'solid lg wide')}</div>`;
+  if(!t){const r=result(),wa=(PLAN.coach||{}).wa;return `<div class="row">${r.more.length&&!S.round?btn('again',icon('repeat')+esc(w('endAgain')),'solid'):''}${wa?btn('send',esc(w('sendRes',{coach:coach()})),r.more.length&&!S.round?'':'solid'):''}${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')),wa||r.more.length&&!S.round?'':'solid')}</div>${ui.raw?`<label class="fl" for="raw">${esc(w('copyFail'))}</label><textarea id="raw" rows="5" readonly>${esc(resultText())}</textarea>`:''}`}
+  if(done(t)||!t.x&&!S.view[t.uid])return '';
+  if(ui.stuck){const wa=(PLAN.coach||{}).wa;return `<label class="fl" for="stk">${esc(w('stuck1'))}</label><p class="mut s">${esc(w('stuck2'))}</p><textarea id="stk" rows="3" maxlength="400"></textarea><div class="row">${wa?btn('stuckwa',esc(w('stuckSend',{coach:coach()})),'solid'):btn('stuckkeep',esc(w('stuckKeep')),'solid')}${btn('skip',esc(w('stuckSkip')))}${btn('unstuck',esc(w('cancel')),'ghost')}</div>`}
+  let h='';
+  if(ui.says)h+=`<div class="note amber">${icon('triangle-alert')}<div><p class="mut s">${esc(w('siteSays'))}</p><p>${fmt(ui.says)}</p></div></div>`;
+  if(t.ask){const x=t.x||{};h+=t.ask=='pick'?`<p class="fl">${esc(w('choose'))}</p><div class="opts">${((x.want||{}).opts||[]).map(o=>btn('pick',esc(((x.want||{}).label||{})[o]||o),'outline',`data-v="${esc(o)}"`)).join('')}</div>`:`<form class="ansf" data-form="ans"><label class="sr" for="ans">${esc(w('answer'))}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${esc(w('answer'))}">${btn('ans',esc(w('check')),'solid')}</form>`;if(ui.bad)h+=`<p class="st re">${icon('circle-help')}<span>${esc(ui.bad)}</span></p>`}
+  else{const l=LOOK&&LOOK.state!='wait'?LOOK:null,n=noun(t.what||t.dt()),pts=()=>`<ul class="miss">${l.miss.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`;
+    if(off)h+=`<p class="st re">${icon('cloud-off')}<span>${esc(w('loadFail'))}</span></p>`;
+    else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
+    else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
+    else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
+    else if(l.state=='half')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('half',{name:nameOf(l.doc)}))}</p>${pts()}</div></div>`;
+    else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:nameOf(l.doc)}))}</p>${pts()}${l.quiet?'':`<p class="mut">${fmt(w(isSaved(t.dt())||(t.x&&t.x.want||{}).draft?t.mend||'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p>`}</div></div>`}
+  if(ui.guide)h+=guideHtml(t);
+  if(PLAN.demo&&!wide())h+=DEMO.mini(t);
+  return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
+function stepsNow(t){const H=(t.x&&t.x.how)||[],dt=t.dt(),f=t.ask?null:desk.form(dt),on=t.x&&t.x.want&&t.x.want.on,live=f?f.doc:LOOK&&!LOOK.quiet&&LOOK.doc||on&&(D[dt]||new Map()).get(on)||null,o=desk.name(),q=!t.ask&&desk.quick(dt);let d=null;const ok=H.map(s=>{try{d=q?desk.quickDoc():live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+  H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel||H[at].lab||H[at].btn||H[at].row||H[at].ed)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+
+function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
+  return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}
+  <h2>${esc(w('uses'))}</h2><p class="mut">${esc(w('usesT'))}</p><ul class="uses">${KIT.uses().filter(Boolean).map(x=>x.name).filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  ${ui.ask?`<p>${esc(w('restartQ'))}</p><div class="row">${btn('restart',esc(w('restartY')),'solid')}${btn('norestart',esc(w('cancel')),'ghost')}</div>`:`<div class="row">${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')))}${btn('askrestart',esc(w('restart')),'ghost')}</div>`}`}
+function teamHtml(){const L=ui.team;if(!L)return `<p class="typing"><i></i><i></i><i></i></p>`;return `<h2>${esc(w('teamT'))}</h2>${L.length?`<ul class="jobs">${L.map(p=>`<li><span class="av ${tint(p.n)}" aria-hidden="true">${esc(initials(p.n))}</span><span>${esc(p.n)}<small class="bl">${esc(p.t)}</small></span></li>`).join('')}</ul>`:''}${L.length<2?`<p class="mut">${esc(w('teamNone'))}</p>`:''}`}
+// who made what since the week began: counts only, from the lists this person may read
+async function team(){const m={};for(const dt of new Set(RUN.filter(t=>!t.ask).map(t=>t.dt()))){const L=await soft(api.list(dt,['owner'],[['creation','>=',S.start],['docstatus','!=',2]],{n:500}),[]);L.forEach(r=>{const p=m[r.owner]=m[r.owner]||{};p[dt]=(p[dt]||0)+1})}
+  const U=await soft(api.list('User',['name','full_name'],[['name','in',Object.keys(m).concat('-')]]),[]);ui.team=Object.entries(m).map(([u,c])=>({n:(U.find(x=>x.name==u)||{}).full_name||u.split('@')[0],t:Object.entries(c).map(([dt,n])=>`${noun(dt)}: ${n}`).join(', '),k:Object.values(c).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.k-a.k);paint()}
+
+let lastLive='';
+function paint(){if(!S)return;put($('#top'),topBar());const f=$('#feed'),low=f.scrollHeight-f.scrollTop-f.clientHeight<140,ch=put(f,ui.tab=='talk'?talk():ui.tab=='jobs'?jobsHtml():teamHtml());
+  let dk=false;$('#dock').hidden=ui.tab!='talk';if(ui.tab=='talk')dk=put($('#dock'),dockHtml());else $('#dock').__h=null;$('#dock').classList.toggle('empty',!$('#dock').innerHTML);
+  if((ch||dk)&&ui.tab=='talk'&&(low||ui.jump)){f.scrollTop=f.scrollHeight;ui.jump=false}
+  const say=ui.tab=='talk'&&($('#dock .st')||{}).textContent||'';if(say!=lastLive){lastLive=say;$('#live').textContent=say}
+  if(PLAN.demo)put($('#desk'),wide()?DEMO.pane():'');
+  const t=T();desk.mark(ui.guide&&t&&!done(t)&&ui.tab=='talk'&&!ui.stuck?(z=>z.H[z.at])(stepsNow(t)):null)}
+
+const DO={
+  tab:v=>{ui.tab=v;ui.jump=v=='talk';ui.ask=false;if(v=='team'){ui.team=null;team()}paint();if(v!='talk')$('#feed').scrollTop=0},
+  hide:()=>{const c=$('#fw').classList.toggle('shut');$('#tab').hidden=!c;put($('#tab'),icon('message-circle')+`<span>${esc(w('tabTalk'))}</span>`);$('#tab').setAttribute('aria-label',w('show'));if(c)$('#tab').focus()},
+  erp:()=>window.open(KIT.home,'site'),
+  begin:async()=>{S.i=-1;S.open=RUN[0].day;S.begun=Date.now();ui.jump=true;await next()},
+  go:async()=>{S.open=S.pause;delete S.pause;ui.jump=true;keep();paint();await show();paint();tick()},
+  guide:()=>{ui.guide=!ui.guide;if(ui.guide){S.help[T().uid]=1;keep()}paint()},
+  open:v=>{const s=T().x.how[+v];desk.open(s.open)},doc:u=>{const t=RUN.find(x=>x.uid==u);desk.open({dt:(C1[S.doc[u]]||{}).doctype||t.dt(),name:S.doc[u]})},
+  stuck:()=>{ui.stuck=true;paint();$('#stk')&&$('#stk').focus()},unstuck:()=>{ui.stuck=false;paint()},
+  stuckkeep:()=>{note();ui.stuck=false;paint()},stuckwa:()=>{const x=note();ui.stuck=false;window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(w('shareWa',{job:w('j_'+T().job),text:x})),'_blank','noopener');paint()},
+  skip:()=>{const t=T();note();S.skip[t.uid]='own';ui.stuck=false;reset();keep();next()},
+  ans:()=>answer($('#ans').value),pick:v=>answer(v),
+  again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
+  copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
+  askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
+};
+const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};
+function note(){const x=($('#stk')||{}).value||'';if(x.trim())S.stuck.push({job:T().job,t:x.trim().slice(0,400)});S.help[T().uid]=1;delete ui.val.stk;keep();return x.trim()}
+async function answer(v){const t=T(),x=t.x.want;if(t.ask=='pick'){if(![].concat(x.pick).includes(v)){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=(x.label||{})[v]||v}
+  else{const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));if(!isFinite(n))return;let L=[];try{L=await sums(x.sum,x)}catch(e){off=true;return paint()}if(!L.some(z=>near(z,n,Math.max(1,Math.abs(z)*.0005))&&(z>1||n==z))){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=num(n)}
+  S.t1[t.uid]=Date.now();reset();keep();paint();setTimeout(next,ui.quick?0:900)}
+async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){ui.raw=true;paint();const a=$('#raw');if(a){a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}}}if(ok){ui.copied=true;paint();setTimeout(()=>{ui.copied=false;paint()},2500)}}
+
+root.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const f=DO[b.dataset.do];if(f)f(b.dataset.v)});
+root.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.form=='ans')DO.ans()});
+root.addEventListener('input',e=>{if(e.target.id)ui.val[e.target.id]=e.target.value});
+root.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ans'){e.preventDefault();DO.ans()}if(e.key=='Escape'&&ui.stuck)DO.unstuck()});
+
+// a full-screen word when the week can't begin
+function block(h,p,b=''){root.querySelector('#top').innerHTML=`<div class="r1"><h1>${esc(w('title'))}</h1></div>`;put($('#feed'),`<div class="hello"><h3>${esc(h)}</h3>${p}</div>`);$('#dock').__h=null;put($('#dock'),b?`<div class="row">${b}</div>`:'');$('#dock').classList.toggle('empty',!b)}
+
+async function boot(){frame();put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);let me='';
+  try{me=await api.user()}catch(e){if(e.status!=403&&e.status!=401)return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  if(!me||me=='Guest')return block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide'));
+  if(cookie('system_user')=='no')return block(w('login1'),`<p>${esc(w('notStaff',{coach:coach()}))}</p>`);
+  if(wide()&&!PLAN.demo){$('#desk').innerHTML=`<iframe src="${KIT.home}" title="${KIT.app}"></iframe>`;desk.el=$('#desk iframe');await desk.wait()}
+  if(!PLAN.demo&&!desk.boot())desk.el=null;$('#fw').classList.toggle('solo',!desk.el&&!PLAN.demo);
+  try{await readSite()}catch(e){return e.guest?block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide')):block(w(e.status==403?'login1':'loadFail'),e.status==403?`<p>${esc(w('notStaff',{coach:coach()}))}</p>`:'',btn('retry',esc(w('again')),'solid'))}
+  if(X.need.length)return block(w('few1'),`<p>${esc(w('few2'))}</p><ul class="jl">${X.need.map(k=>`<li>${esc(w(k))}</li>`).join('')}</ul>`,btn('retry',esc(w('fewAgain')),'solid'));
+  X.safe=PLAN.demo?null:await soft(safety(),null);S=store.get(key())||blank();
+  try{await plan();const n=S.begun;if(n)await pull(RUN.flatMap(typesOf));await replay();if(!S.begun)S.i=-1;else if(S.pause==null)await show()}catch(e){return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  ui.jump=true;paint();tick();
+  setInterval(()=>{if(!document.hidden)tick()},4000);setInterval(()=>{if(desk.el){desk.listen(tick);hear();const f=desk.win();if(f)host.style.colorScheme=f.document.documentElement.getAttribute('data-theme')=='dark'?'dark':'light'}if(ui.guide&&S&&T()&&!ui.stuck)paint()},700);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',()=>tick());addEventListener('resize',()=>paint())}
+
+boot();
+}
+</script>

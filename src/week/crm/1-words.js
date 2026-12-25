@@ -35,12 +35,12 @@ Object.assign(WORDS,{
   x_ref:'It does not hang on {want}. Open {want}. In the tab `Activity`, press `New`, then `{item}`.',x_hour:'The time should be {want}. You have {got}.',x_nobody:'Nobody has this task, so nobody is reminded. Set `Assigned To` to yourself.',x_note:'Write down what matters: how many people, two shops, and when they need it.',
   x_conv:'It does not come from the lead {want}. Open that lead and press `Convert to Deal`. The notes and the number come along.',x_reason:'The reason should be the price, for example {want}. You have {got}.',x_noreason:'The reason is missing. Without it nobody learns from this deal.',x_type:'`Status` should be {want}. You have {got}.',
 
-  mendNew:'Correct it there.',mendTask:'Open `Tasks` on the left. Correct it there and press `Update`.',mendNote:'Open `Notes` on the left. Correct it there and press `Update`.',
+  mendTask:'Open `Tasks` on the left. Correct it there and press `Update`.',mendNote:'Open `Notes` on the left. Correct it there and press `Update`.',
 
   // messages of the site, in plain words
   e_forecast:'The CRM wants an amount and a date for every deal. Ask the customer, or put in your best guess.',
 
   // the steps
-  c_new:'Open `{menu}` on the left. Press `Create`.',c_add:'In the tab `Activity`, press `New`, then `{item}`.',c_said:'`{label}`: write down what they said.',c_due:'`{label}`: {v}. Choose the day, then the time below it.',c_side:'On the right, `{label}`: {v}. Press Enter.',c_status:'Press the status at the top, `{btn}`, then `{item}`.',c_owner:'Press the name at the top, then choose {who}.',c_old:'Switch on `Choose Existing Organization`, so that you don’t type the same company twice.',c_done:'Open the task “{v}”.',
-  c_count:'Press `Filter`, then `Add Filter`. {v} The number stands at the bottom right.',c_today:'`Created On`, today.',c_open:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}, and `Closed Date` in this month.',
+  c_add:'In the tab `Activity`, press `New`, then `{item}`.',c_due:'`{label}`: {v}. Choose the day, then the time below it.',c_owner:'Press the name at the top, then choose {who}.',c_old:'Switch on `Choose Existing Organization`, so that you don’t type the same company twice.',c_done:'Open the task “{v}”.',
+  c_open:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}. Then `Closed Date`, `Timespan`, `This Month`.',
 });

@@ -10,21 +10,21 @@ const DEMO=(()=>{const TB=DK.lists,list=dt=>TB[dt]=TB[dt]||[],fit=(r,[f,o,v])=>{
   const report=v=>{const[h,r,t]=DK.reports[v]();return table(h,r,t?`<tfoot><tr>${t.map((c,i)=>`<td class="${h[i][1]||''}">${esc(c)}</td>`).join('')}</tr></tfoot>`:'')};
   // a paper as [key, label, value] and the rows of its table. A change to an old paper fills in only what is new
   const parts=d=>({head:[],rows:[],k:'items',...DK.parts(d)}),fresh=(p,old)=>old?p.f.filter(([k])=>String(p.d[k]??'')!=String(old[k]??'')):p.f;
-  const steps=(d,old)=>{const p=parts(d);p.d=d;return{p,F:fresh(p,old),R:old?0:p.rows.length}},size=(d,old)=>{const s=steps(d,old);return s.F.length+s.R};
+  const steps=(d,old)=>{const p=parts(d);p.d=d;if(!old)p.f=p.f.filter(f=>!f[3]);return{p,F:fresh(p,old),R:old?0:p.rows.length}},size=(d,old)=>{const s=steps(d,old);return s.F.length+s.R};
   // the paper as far as it is filled: "Show me how" ticks its steps from this
   function live(){if(!P||!P.d)return null;const{p,F}=steps(P.d,P.old),d={...P.d,docstatus:P.st=='done'&&!isSaved(P.d.doctype)?1:P.d.docstatus||0,__islocal:P.st=='new'?1:0,__unsaved:P.st=='edit'?1:0};
     F.slice(P.n).forEach(([k])=>{d[k]=P.old?P.old[k]:null;(DK.twin||{})[k]&&(d[DK.twin[k]]=d[k])});if(!P.old&&d[p.k])d[p.k]=d[p.k].slice(0,Math.max(0,P.n-p.f.length));return d}
   // in Frappe CRM and Helpdesk: is a window open, and which record is on the screen
   const winOn=()=>!!(KIT.spa&&P&&P.d&&P.st=='new'&&DK.window(P.d)),back=()=>!P||!P.d?null:!KIT.spa||P.old?P.d:DK.under(P.d,list,winOn());
-  Object.assign(desk,{win:()=>null,mark(){},listen(){},says:()=>'',quick:()=>false,btn:()=>true,has:l=>!!(P&&P.d&&(winOn()||P.old)&&parts(P.d).f.some(x=>x[1]==l)),val:l=>{const d=live(),p=d&&parts(d).f.find(x=>x[1]==l);return p&&p[2]!=null?String(p[2]):''},
+  Object.assign(desk,{win:()=>null,mark(){},listen(){},says:()=>'',quick:()=>false,btn:t=>winOn()&&(t!='Send$'||DK.send(P.d)=='Send')||null,ed:()=>winOn()?{innerText:P.n>=size(P.d)?String(P.d.content||P.d.description||''):''}:null,has:l=>!!(P&&P.d&&(winOn()||P.old)&&parts(P.d).f.some(x=>x[1]==l)),val:l=>{if(KIT.spa&&!winOn()&&!(P&&P.old))return'';const d=live(),p=d&&parts(d).f.find(x=>x[1]==l);return p&&p[2]!=null?String(p[2]):''},
     path:()=>{const b=back();return(P&&P.home||b&&KIT.path(b.doctype,b.name)||'').split('/').filter(Boolean).slice(1)},
     name:()=>{const b=back();return b&&(P.st!='new'||winOn())?b.name:''},form:dt=>P&&P.d&&P.d.doctype==dt&&T()&&!done(T())&&(P.st!='done'||P.t==T().uid)&&!KIT.spa?{doc:live()}:null,
     open(o){if(busy)return;P=o.report?{r:o.report}:o.list?{r:o.list}:o.path?{home:o.path}:o.name?{d:list(o.dt).find(r=>r.name==o.name)||{doctype:o.dt,name:o.name},n:99,st:'done'}:{d:{doctype:o.dt},n:0,st:'new'};paint()}});
   const slow=()=>wide()&&!ui.quick&&!matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,slow()?ms:20));
   // the person does the job, well or with one mistake
-  async function act(t,bad){if(busy||!t||!t.x||done(t))return;if(t.ask)return desk.open(t.x.how[0].open);busy=true;const dt=t.dt(),L=list(dt),x=t.x.want,on=x.on,was=on||(LOOK&&LOOK.doc&&LOOK.state!='right'?LOOK.doc.name:''),base=L.find(r=>r.name==was),old=on||KIT.spa&&base?copy(base||{}):null,now=siteTime(Date.now()),
-      d=old?{...old,...DK.paper(t,bad,{list,now,name:was}),modified:now+Math.random()}:{owner:DK.me,creation:now,modified:now+Math.random(),docstatus:0,doctype:dt,...DK.paper(t,bad,{list,now,name:was})};
-    if(!d.name)d.name=(DK.prefix[dt]||'')+String(count[dt]=(count[dt]||0)+1).padStart(5,'0');d.doctype=dt;
+  async function act(t,bad){if(busy||!t||!t.x||done(t))return;if(t.ask)return desk.open(t.x.how[0].open);busy=true;const other=bad&&DK.wrong&&DK.wrong(t)||{},dt=other.dt||t.dt(),L=list(dt),x=t.x.want,on=other.dt?'':x.on,seen=LOOK&&LOOK.doc&&LOOK.state!='right'?LOOK.doc.name:'',was=on||(other.dt?'':!KIT.spa||L.some(r=>r.name==seen)?seen:''),base=L.find(r=>r.name==was),old=on||KIT.spa&&base?copy(base||{}):null,now=siteTime(Date.now()),
+      d=old?{...old,...DK.paper(t,bad,{list,now,name:was}),...other.d,modified:now+Math.random()}:{owner:DK.me,creation:now,modified:now+Math.random(),docstatus:0,doctype:dt,...DK.paper(t,bad,{list,now,name:was}),...other.d};
+    if(!d.name){const n=count[dt]=(count[dt]||0)+1;d.name=DK.number&&DK.number(dt,n)||(DK.prefix[dt]||'')+String(n).padStart(5,'0')}d.doctype=dt;
     const all=size(d,old);P={d,old,n:was&&!old?all:0,st:old?'edit':'new',t:t.uid};paint();while(P.n<all){await wait(260);P.n++;paint()}await wait(300);
     if(was)L.splice(0,L.length,...L.filter(r=>r.name!=was));L.push(d);P.st='draft';const keepIt=isSaved(dt)||x.draft;
     if(!bad&&!keepIt){await tick();await wait(900);d.docstatus=1;d.modified+='s'}
@@ -65,9 +65,9 @@ const DEMO=(()=>{const TB=DK.lists,list=dt=>TB[dt]=TB[dt]||[],fit=(r,[f,o,v])=>{
     if(page){const shown=P.old?{...P.old}:page;if(P.old)steps(d,P.old).F.slice(0,P.n).forEach(([k])=>shown[k]=d[k]);const g=DK.record(shown,list);
       h=`<header><span class="mu">${esc(g.list)} /</span><b>${esc(g.title)}</b><span class="sp"></span>${g.buttons.filter(b=>b[0]).map(b=>`<span class="pb ${b[1]||''} ${hit(b[0])}">${esc(b[0])}</span>`).join('')}</header><div class="ap"><div><ul class="ev">${g.story.map(e=>`<li class="${e.k||''}">${e.who?`<small>${esc(e.who)}</small>`:''}${esc(e.t)}</li>`).join('')}</ul>${g.foot?`<p class="ft">${g.foot.map(b=>`<span class="pb ${hit(b)}">${esc(b)}</span>`).join('')}</p>`:''}</div><div class="rt"><dl class="fl2">${g.f.map(([k,l,v])=>`<dt>${esc(l)}</dt><dd class="${v?'':'no'} ${hit(l)}">${esc(v||'…')}</dd>`).join('')}</dl></div></div>`}
     else{const n=DK.home(P&&P.home||P&&P.d&&KIT.path(P.d.doctype)||DK.start,list);h=`<header><b>${esc(n.title)}</b><span class="sp"></span><span class="pb k ${hit('Create')}">Create</span></header>${n.rows.length?`<div class="pw" style="margin-top:16px">${table(n.head,n.rows)}</div>`:''}<p class="p0">${idle()}</p>`}
-    if(win){const p=parts(win),go=DK.send(win);h+=`<div class="dg"><div><h4>${esc(DK.window(win))}</h4><div class="pf">${p.f.map((x,i)=>field(x,i<P.n,st?st.lab||st.f:'')).join('')}</div><div class="row"><span class="pb k ${P.n>=p.f.length?hit(go):''}">${esc(go)}</span></div></div></div>`}
+    if(win){const p=steps(win).p,go=DK.send(win);h+=`<div class="dg"><div><h4>${esc(DK.window(win))}</h4><div class="pf">${p.f.map((x,i)=>field(x,i<P.n,st?st.lab||st.f:'')).join('')}</div><div class="row"><span class="pb k ${P.n>=p.f.length?hit(go):''}">${esc(go)}</span></div></div></div>`}
     return h}
-  const can=t=>t&&t.x&&!done(t)&&S.pause==null&&!busy,bad=()=>!!(LOOK&&LOOK.miss&&LOOK.miss.length&&(LOOK.state=='draft'||LOOK.state=='wrong'));
+  const can=t=>t&&t.x&&!done(t)&&S.pause==null&&!busy,bad=()=>!!(LOOK&&LOOK.miss&&LOOK.miss.length&&LOOK.state!='right'&&LOOK.state!='wait');
   const buttons=(t,c)=>btn('demoOk',t&&t.ask?t.x&&t.x.how[0].open.report?'Open the report':'Open the list':bad()?'Correct it':'Do it right','solid',c?'':'disabled')+btn('demoBad','Make a mistake','outline',c&&!t.ask&&!bad()&&!(DK.easy||[]).includes(t.job)?'':'disabled');
   return{act,mini:t=>t.ask&&t.x?`<style>${CSS}.pt{max-height:220px}</style>${(o=>{if(!o.path)return report(o.report||o.list);const n=DK.home(o.path,list);return table(n.head,n.rows)})(t.x.how[0].open)}`:`<div class="row">${buttons(t,can(t))}</div>`,
     pane(){const t=S&&T(),c=can(t),now=P&&(P.r||P.d&&P.d.doctype)||DK.first,at=KIT.spa?DK.where(P,back()):now,M=DK.menu,m=Object.keys(M).find(k=>M[k].includes(at))||Object.keys(M)[0];
