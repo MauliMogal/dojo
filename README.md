@@ -86,7 +86,7 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
 | Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 1,000 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on First week, on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
-| **First week**, for real customers | Built, and played from Monday to Friday on a private 16.60 site: for goods, for services, and with delivery notes. No real champion has played it yet |
+| **First week**, for real customers | Built, and played from Monday to Friday on private 16.60 sites: for goods, for services, with delivery notes, and for a trader in Dubai. No real champion has played it yet |
 | dojo skill | Done, and optional: for people who want to work in a normal Claude chat |
 
 <details>

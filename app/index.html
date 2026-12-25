@@ -666,8 +666,8 @@ claude-share[hidden]+.noshare{display:block}
 
 @media (max-width:1000px){.winto{grid-template-columns:minmax(0,1fr);gap:24px}.winto figure{max-width:640px}}
 @media (max-width:720px){.wjobs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wrows .row{grid-template-columns:minmax(0,1fr) 44px}.wrows .row .wbar{display:none}.wrows .row>.btn{grid-column:2}.ck{padding:8px 0}.wbars li{grid-template-columns:minmax(0,1fr) 60px 46px}.wres .row{grid-template-columns:minmax(0,1fr) 44px}.wres .row .mut{grid-row:2;grid-column:1/-1}.wtb .mut{display:none}.wtb .btn{margin-left:auto}}
-.wform .seg button{white-space:normal}
-@media (max-width:460px){.wform .seg{width:100%}.wform .seg button{flex:1 1 auto}.wjobs{grid-template-columns:minmax(0,1fr)}.wlang .in{width:100%}}
+.wform .seg button{white-space:normal;justify-content:center}
+@media (max-width:460px){.wform .seg{width:100%}.wform .seg button{flex:1 1 auto;height:auto;min-height:36px;padding:4px 8px;line-height:1.25}.wjobs{grid-template-columns:minmax(0,1fr)}.wlang .in{width:100%}}
 /* ---------- the session with Sensei ---------- */
 .insess{overflow:hidden}
 .sess{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--surface-base)}
@@ -2216,7 +2216,7 @@ ${n.slice(0,12000)}`);
     r.words=okWords(Object.fromEntries(keys.map(k=>[k,(o.words||{})[k]])),W,260);r.why=String(o.why||'').replace(/\s*\u2014\s*/g,', ').slice(0,400);if(!r.name&&o.name)r.name=String(o.name).slice(0,60);if(r.tr)delete r.tr;
     putWeek(r,true);const m=Object.keys(r.words).length;toast(m?m+' messages now sound like this business.':'The settings are done. The messages stay as they were.',m?'See them':'',()=>{const x=$('.wwords');if(x){x.open=true;x.scrollIntoView({block:'start'})}})}catch(e){wkFail(e)}WKASK='';paint()};
 DO.wktr=async d=>{const r=WK[d.id],lang=r.lang;if(WKASK||!lang||lang=='English')return;WKASK=r.id;paint();
-  try{const W=(await weekData()).words.words,src={...W,...(r.words||{})},svc=r.kind=='service',keys=Object.keys(W).filter(k=>/_s$/.test(k)&&W[k.slice(0,-2)]?svc&&!(r.words||{})[k.slice(0,-2)]:!(svc&&W[k+'_s']&&!(r.words||{})[k])),out={},parts=[];for(let i=0;i<keys.length;i+=48)parts.push(keys.slice(i,i+48));
+  try{const W=(await weekData()).words.words,src={...W,...(r.words||{})},svc=r.kind=='service',own=r.words||{},keys=Object.keys(W).filter(k=>{const b=k.slice(0,-2);return /_x$/.test(k)&&W[b]?!own[b]:/_s$/.test(k)&&W[b]?svc&&!own[b]:!(svc&&W[k+'_s']&&!own[k])}),out={},parts=[];for(let i=0;i<keys.length;i+=48)parts.push(keys.slice(i,i+48));
     const one=async p=>Object.assign(out,okWords(await wkClaude(`Translate the texts of a practice page for a shop's staff from English into ${lang}. Everyday words that a shop assistant understands, friendly and polite, short. Keep every placeholder in curly brackets exactly as it is. Keep every word in \`backticks\` in English, with the backticks: these are the names of buttons and fields in ERPNext. Keep ERPNext, WhatsApp, UPI, GST, IGST, CGST, SGST and HSN. Answer with JSON only: the same keys, the translated texts.\n\n${JSON.stringify(Object.fromEntries(p.map(k=>[k,src[k]])),null,0)}`),W,700));
     for(let i=0;i<parts.length;i+=2)await Promise.all(parts.slice(i,i+2).map(p=>one(p).catch(e=>{if(e&&e.code)throw e;return one(p)})));
     const n=Object.keys(out).length;if(n<keys.length*.7)throw new Error('too few');r.tr={lang,words:out,n:keys.length};putWeek(r,true);toast(lang+': '+n+' of '+keys.length+' texts are translated.'+(n<keys.length?' The rest stays in English.':''))}catch(e){wkFail(e)}WKASK='';paint()};

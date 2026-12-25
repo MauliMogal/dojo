@@ -45,6 +45,9 @@ const WORDS={
   day0t_s:'The first bills',chShop_s:'in the office',sell_open_s:'Good morning. Please do this for us this week:',counter_open_s:'I need this today:',first_open_s:'Please start with this for us:',
   igst_open_s:'We are in {state}. Please do this for us:',order_open_s:'The price is good. Please start. We need it by {date}.',deliver_open_s:'The work for {cust} is done. Please make the bill.',
 
+  // and for a company outside India
+  bank_open_x:'I paid your bill {bill} by bank transfer: {amt}. The reference is {ref}.',cust_open_x:'Hello, we are new here and would like to buy from you every week. Our name is {name}. Mobile {mobile}.',deliver_open_x:'The order of {cust} is packed and the van is waiting. Please make the bill.',
+
   // the jobs, for the list at the end
   j_buy:'Book goods from a supplier',j_sell:'Make a bill',j_cash:'Take a payment',j_ask:'Find a number',j_cust:'Add a new customer',j_igst:'Bill a customer in another state',j_fix:'Correct a wrong bill',j_quote:'Send a quotation',j_order:'Take an order',j_deliver:'Bill an order',j_delivern:'Deliver an order',j_dbill:'Bill a delivery',j_rbill:'Book the supplier’s bill',j_ret:'Take goods back',j_po:'Order from a supplier',j_part:'Book a part delivery',j_move:'Move stock',j_count:'Correct the stock',j_paysup:'Pay a supplier',j_exp:'Book an expense',
 
@@ -83,4 +86,5 @@ const WORDS={
   s_create:'Press `Create`, then `{v}`. On a small screen `Create` is behind the three dots.',s_mode:'`Mode of Payment`: {v}',s_acct:'`{label}`: {v}',s_ref:'`Cheque/Reference No`: {v}, and today as the date.',s_cancel:'Press `Cancel`, then `Yes`.',s_amend:'Press `Amend`.',s_qty:'Change the quantity of {item} to {v}.',s_date:'`{label}`: {v}',s_only:'Keep only {item}. Tick the other rows and press `Delete`.',s_type:'`Stock Entry Type`: Material Transfer',s_move:'In the table: `Source Warehouse` {from}, `Target Warehouse` {to}',s_count:'In the table: {item}. `Warehouse` {wh}, `Quantity` {v}',s_exp:'First line: account {acc}, `Debit` {v}',s_expB:'Second line: account {acc}, `Credit` {v}',s_name:'`Customer Name`: {v}',s_mob:'`Mobile Number`: {v}',s_purpose:'`Purpose`: Stock Reconciliation',
   s_rep:'Press Ctrl+K (Cmd+K on a Mac) and type {v}. Open the report.',s_repDate:'Set both dates to today.',s_repWeek:'Set the first date to {v}, the second to today.',s_repItem:'Set `Item` to {v}.',s_repSum:'The last line is the sum. Look at `Grand Total`.',s_repBal:'Add up the column `Balance Qty`.',s_repAR:'The column `Outstanding Amount` shows who owes what.',
 };
-const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'?k+'_s':'';return String(W[k]||W[s]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m)};
+// the customer's own words first, then the text for this kind of business (_s) or place (_x), then the standard one
+const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'&&WORDS[k+'_s']?k+'_s':'',x=!s&&X.india===false&&WORDS[k+'_x']?k+'_x':'';return String(W[x]||W[k]||W[s]||WORDS[x]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m)};

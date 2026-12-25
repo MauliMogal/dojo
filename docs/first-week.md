@@ -67,9 +67,10 @@ The First week page in Dojo adds them all up: at which jobs champions need help,
 
 ## What is tested, and what is not
 
-- On a private site with version 16.60, with India Compliance. The whole week was clicked through on the real screens. Then it was played again by script, through the same forms: with delivery notes and receipts, for a service business, with a sales login and with a stock login. Plus about 25 different mistakes, a reload in the middle, a second computer and no internet.
+- On private sites with version 16.60. The whole week was clicked through on the real screens. Then it was played again by script, through the same forms: with delivery notes and receipts, for a service business, for a trader in Dubai with ERPNext only, with a sales login and with a stock login. Plus about 25 different mistakes, a reload in the middle, a second computer and no internet.
 - In Dojo: `python3 tests/test_week.py`.
-- **Not yet:** a real champion, a site on Frappe Cloud itself, and ERPNext without India Compliance. The first person who uses it with a customer should write down what surprised them.
+- **Not yet:** a real champion, and a site on Frappe Cloud itself. The first person who uses it with a customer should write down what surprised them.
+- It checks GST: that there is tax, about how much, and CGST with SGST or IGST. Outside India it doesn't check the tax.
 - It needs a computer. On a phone the messages work, and ERPNext opens in a second tab.
 
 ## For developers
