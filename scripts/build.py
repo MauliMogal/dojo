@@ -13,7 +13,8 @@ It does six things:
    never app/index.html.
 4. Builds dist/dojo-app.html: the app as ONE file, with data, font and icon
    inside it. This is the easiest file to turn into a Claude artifact.
-5. Packs the skill into dist/dojo.skill, ready to add to Claude.
+5. Packs the skill into dist/dojo.skill, ready to add to Claude, and the same
+   file as dist/dojo-skill.zip for places that only take a .zip.
 6. Checks the content: no em dashes, unique case IDs, every case and
    prerequisite points to a real node, 120 or more randori cards.
 Exit code 1 if a check fails.
@@ -182,7 +183,8 @@ else:
 for p in SKILL.rglob("*.md"):
     check_text(p)
 zpath = DIST / "dojo.skill"
-make_zip(zpath, [(p.relative_to(SKILL.parent).as_posix(), p.read_bytes()) for p in SKILL.rglob("*") if p.is_file()])
+for z in (zpath, DIST / "dojo-skill.zip"):
+    make_zip(z, [(p.relative_to(SKILL.parent).as_posix(), p.read_bytes()) for p in SKILL.rglob("*") if p.is_file()])
 
 # 6. Content checks
 skill_map = data["data/skill-map.md"]

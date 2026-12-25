@@ -12,6 +12,7 @@ function kids(a,b){
     if(m===cur)cur=cur.nextSibling;else a.insertBefore(m,cur);
     if(m.nodeName.includes('-'))continue; // Claude's own controls look after themselves
     if(m.nodeType!=1){if(m.nodeValue!==n.nodeValue)m.nodeValue=n.nodeValue;continue}
+    if(m.nodeName=='DETAILS'&&!n.dataset.g)n.open=m.open; // what you opened stays open
     const field=/^(INPUT|TEXTAREA)$/.test(m.nodeName),was=field?(V0.has(m)?V0.get(m):m.defaultValue):'',typed=field&&m.value;
     for(const x of [...m.attributes])if(!n.hasAttribute(x.name))m.removeAttribute(x.name);
     for(const x of n.attributes)if(m.getAttribute(x.name)!==x.value)m.setAttribute(x.name,x.value);
@@ -39,7 +40,7 @@ function route(first){
   const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
   if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
-  PUSHED=false}
+  PUSHED=false;seeBelts()}
 addEventListener('hashchange',()=>route());
 
 const NAV=[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['progress','Progress','chart-no-axes-column'],['team','Team','users'],null,['stations','Stations','map-pinned'],['tickets','Tickets','inbox']];
@@ -63,9 +64,12 @@ function paint(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
   const v=(PAGES[R.page]||PAGES.today)(R.id,R.tab);
-  morph($('#top'),`${v.path?`<a class="btn ghost mtop back" href="#${v.path[0][0]}">${icon('arrow-left')}${esc(v.path[0][1])}</a>`:''}<div class="crumbs ${v.path?'inpath':''}">${(v.path||[]).map(([h,t])=>`<a class="hm" href="#${h}">${esc(t)}</a><span class="hm" aria-hidden="true">/</span>`).join('')}<h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>${v.acts||''}
-    <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.path?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
+  // a page inside a page shows its way back here, and carries its own title below
+  morph($('#top'),`${v.back?`<a class="btn ghost mtop back" href="#${v.back[0]}">${icon('arrow-left')}${esc(v.back[1])}</a><div class="crumbs inpath"><a href="#${v.back[0]}">${esc(v.back[1])}</a><span aria-hidden="true">/</span><span class="here">${esc(v.here)}</span></div>`:`<div class="crumbs"><h1>${esc(v.title)}</h1>${v.sub?`<span class="s hs">${esc(v.sub)}</span>`:''}</div>`}${v.acts||''}
+    <span class="mtop" id="mSync" ${SYNC.ok?'hidden':''} role="img" aria-label="Save state: ${esc(SYNC.t)}" data-tip="${esc(SYNC.t)}">${icon('cloud-off')}</span>${v.back?'':`<button class="btn ghost icon mtop" data-do="search" aria-label="Search">${icon('search')}</button><button class="btn ghost icon mtop" data-do="appmenu" aria-haspopup="menu" aria-label="Menu">${icon('ellipsis')}</button>`}`);
   morph($('#page'),v.html)}
+// back in this window: the day, the time away and the due lists may have moved on
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!SES)paint()});
 
 // ---------- clicks: data-do="name" calls DO.name ----------
 const DO={};
@@ -91,7 +95,7 @@ async function copyText(t){const a=document.createElement('textarea'),back=docum
 
 // ---------- dialogs and menus ----------
 let dlgBack=null;
-function dialog(html,focus){const d=$('#dlg');closeMenu();if(!d.open)dlgBack=document.activeElement;d.innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0;const f=focus&&d.querySelector(focus);if(f){f.focus();if(f.select)f.select()}}
+function dialog(html,focus){const d=$('#dlg');closeMenu();if(!d.open)dlgBack=document.activeElement;d.innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0;const f=d.querySelector(focus||'.df .btn.solid:not(:disabled)');if(f){f.focus({preventScroll:true});if(f.select)f.select()}} // without a wish, the main button waits for Enter
 function closeDlg(){const d=$('#dlg');if(d.open)d.close()}
 $('#dlg').addEventListener('close',()=>{const b=dlgBack;dlgBack=null;if(b&&b.isConnected)b.focus({preventScroll:true})});
 for(const d of [$('#dlg'),$('#pal')])d.addEventListener('pointerdown',e=>{if(e.target==d)d.addEventListener('pointerup',u=>{if(u.target==d)d.close()},{once:true})});
@@ -100,8 +104,8 @@ const dlgHead=(t,small='')=>`<div class="dh"><h2 id="dlgH">${small?`<small>${esc
 let menuBtn=null,menuY=0;
 function openMenu(btn,items){if(menuBtn==btn){closeMenu();return}closeMenu();menuBtn=btn;menuY=scrollY;btn.setAttribute('aria-expanded','true');
   const m=document.createElement('div');m.className='menu';m.id='menu';m.setAttribute('role','menu');
-  m.innerHTML=items.map(x=>x=='-'?'<hr>':x.href?`<a role="menuitem" href="${esc(x.href)}" ${/^#/.test(x.href)?'':'target="_blank" rel="noopener"'}>${icon(x.icon)}${esc(x.t)}</a>`:`<button role="menuitem" type="button">${icon(x.icon)}${esc(x.t)}</button>`).join('');
-  document.body.append(m);const real=items.filter(x=>x!='-');[...m.querySelectorAll('[role=menuitem]')].forEach((el,i)=>el.addEventListener('click',()=>{closeMenu();if(real[i].do)real[i].do()}));
+  m.innerHTML=items.map(x=>x=='-'?'<hr>':x.label?`<p>${esc(x.label)}</p>`:x.href?`<a role="menuitem" href="${esc(x.href)}" ${/^#/.test(x.href)?'':'target="_blank" rel="noopener"'}>${x.icon?icon(x.icon):''}${esc(x.t)}</a>`:`<button role="menuitem" type="button">${x.icon?icon(x.icon):''}${esc(x.t)}</button>`).join('');
+  document.body.append(m);const real=items.filter(x=>x!='-'&&!x.label);[...m.querySelectorAll('[role=menuitem]')].forEach((el,i)=>el.addEventListener('click',()=>{const b=menuBtn;closeMenu();if(real[i].do){if(b&&b.isConnected)b.focus({preventScroll:true});real[i].do()}}));
   const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(r.left+(r.left>innerWidth/2?r.width-w:0),innerWidth-w-8))+'px';m.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+'px';
   m.querySelector('[role=menuitem]').focus()}
 function closeMenu(){const m=$('#menu');if(m)m.remove();if(menuBtn){menuBtn.removeAttribute('aria-expanded');menuBtn=null}}

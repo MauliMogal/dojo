@@ -8,6 +8,7 @@ const isO=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
 const copy=o=>JSON.parse(JSON.stringify(o));
 function merge3(b,l,r,key){
   if(eq(l,b)||eq(l,r))return r;if(eq(r,b))return l;
+  if(key=='score'&&isO(l)&&isO(r))return(r.d||'')>(l.d||'')?r:l; // one score, never a mix of two
   if(isO(l)&&isO(r)){const B=isO(b)?b:{},o={};
     for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const inB=k in B,inL=k in l,inR=k in r;
       if(inL&&inR)o[k]=merge3(B[k],l[k],r[k],k);
@@ -22,6 +23,7 @@ function merge3(b,l,r,key){
     const out=r.filter(x=>{const c=cj(x),g=gone.get(c)||0;if(g>0){gone.set(c,g-1);return false}return true});
     const have=cnt(out);const seen=new Map();for(const x of l){const c=cj(x),n=(seen.get(c)||0)+1;seen.set(c,n);if(n>(cb.get(c)||0)&&n>(have.get(c)||0))out.push(x)}
     if(key=='days')out.sort();
+    if(key=='hours'||key=='log')out.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
     if(key=='kata'||key=='randori'){const m=new Map();for(const x of out)m.set(x.d,x);return[...m.values()].sort((x,y)=>x.d<y.d?-1:1)}
     return out}
   if(key=='xp'&&typeof b=='number')return Math.max(0,r+l-b);
@@ -77,7 +79,7 @@ function adoptCustom(){(S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY
 function adopt(remote){S=Object.assign(blank(),copy(remote));adoptCustom();store.set('dojo-state',S);paint()}
 // the course: clients, belts, hours, kata, randori
 function saveCourse(){K.rev=(K.rev||0)+1;K.at=new Date().toISOString();store.set('dojo-course',K);DC.push();sendCard();paint()}
-function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint()}
+function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint();seeBelts()}
 const DS=shared(()=>BASE+'/state','dojo-state',()=>S,adopt),DC=shared(()=>BASE+'/course','dojo-course',()=>K,adoptCourse);
 
 // Sensei changed something in a chat: say what, once. Not on the first load, when everything is new.
@@ -87,7 +89,7 @@ function tellNews(a,b){
     if(r.score&&!o.score){toast(clientName(c)+' is live. '+r.score.total+' out of 100.',...see);return}
     const n=(r.inbox||[]).length-(o.inbox||[]).length;if(n>0&&(r.inbox||[]).length){const m=r.inbox[r.inbox.length-1];if(!m.done){toast((m.from||'Your client')+' sent you a message.',...read);return}}
     const m=Object.keys(r.ms||{}).find(x=>!(o.ms||{})[x]);if(m){const ms=(c.ms||[]).find(x=>x.id==m);if(ms){toast('Milestone done: '+ms.t+'.',...see);return}}}
-  for(const [id,r] of Object.entries(b.belts))if(r.grading=='passed'&&(a.belts[id]||{}).grading!='passed'){toast('You earned the '+id+' Belt.','See the wall',()=>go('belts'));return}}
+}
 
 // ---------- open sessions: saved while you talk, so you can stop at any time ----------
 let LIVE={},liveT={},liveUnsub=null;
@@ -121,7 +123,16 @@ let PROF={name:'',photo:null};
 function saveProfile(){store.set('dojo-profile',PROF);if(db&&loaded)db.doc(BASE+'/profile').set(copy(PROF)).catch(()=>toast('Your settings are not saved yet. Try again in a minute.'));sendCard();paint()}
 async function loadProfile(){try{const p=await db.doc(BASE+'/profile').get();if(p.exists){PROF=Object.assign({name:'',photo:null},p.data());store.set('dojo-profile',PROF);paint()}}catch(e){}}
 
-// ---------- backup and import ----------
+// ---------- backup and restore ----------
+// The backup is a page you can read, with one line at the end that the app can read.
+const SAVELINE='DOJO-SAVE ';
+function restoreAll(txt){const i=txt.lastIndexOf(SAVELINE);if(i<0)return false;let d;try{d=JSON.parse(txt.slice(i+SAVELINE.length).split('\n')[0])}catch(e){return false}
+  if(!isO(d)||!isO(d.state)||!isO(d.course))return false;
+  const bare=o=>{const c=copy(o);delete c.rev;delete c.at;return c},add=(mine,theirs,full)=>Object.assign(full,merge3(null,bare(mine),Object.assign(bare(full),bare(theirs))));
+  const s=add(S,d.state,blank()),k=add(K,d.course,blankCourse());if(!isO(s.nodes)||!isO(k.cases))return false;
+  s.rev=S.rev;k.rev=K.rev;if(!Object.keys(K.cases).length&&d.course.current)k.current=d.course.current;S=s;K=k;adoptCustom();
+  if(isO(d.profile))for(const [x,v] of Object.entries(d.profile))if(x!='photo'&&!PROF[x])PROF[x]=v;
+  saveProfile();save();saveCourse();return true}
 function importProgress(txt){let n=0;
   for(const m of txt.matchAll(/^\s*([A-Z]{2,4}-\d{2})\s*:\s*(\d)/gm)){const id=m[1];if(!BY[id])continue;const o=S.nodes[id]||(S.nodes[id]={l:0});const cl=Math.min(+m[2],cap(BY[id]));if(cl>o.l){o.l=cl;if(cl>=2&&!o.due){o.due=addDays(1);o.iv=0}if(cl>=3&&!o.pAt)o.pAt=today()}n++}
   const xp=txt.match(/XP:\s*([\d,]+)/);if(xp){const v=+xp[1].replace(/,/g,'');if(v>S.xp)S.xp=v}
@@ -133,4 +144,5 @@ function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)'
   L.push('','## Node levels (0 Unseen, 1 Introduced, 2 Practiced, 3 Proven, 4 Mastered)');
   for(const n of NODES){const o=S.nodes[n.id];L.push(n.id+': '+(o?o.l:0)+(o&&o.due?' | next review '+o.due:''))}
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
-  L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));return L.join('\n')}
+  L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));
+  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,profile:{...PROF,photo:null}}));return L.join('\n')}

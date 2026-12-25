@@ -21,6 +21,7 @@ main:focus{outline:0}
 .s{font-size:13px}
 .xs{font-size:12px}
 .tn{font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
 .link{text-decoration:underline;text-decoration-color:var(--outline-gray-4);text-underline-offset:3px;background:none;border:0;padding:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;top:8px;left:8px;z-index:60;transform:translateY(-200%)}
@@ -49,8 +50,10 @@ main:focus{outline:0}
 .crumbs{display:flex;align-items:center;gap:6px;min-width:0;margin-right:auto;font-size:16px;font-weight:500;line-height:1.35}
 .crumbs h1{font-size:inherit;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumbs a,.crumbs span{flex:none;color:var(--ink-gray-5)}
+.crumbs .here{color:var(--ink-gray-8)}
 .page{max-width:1120px;margin:0 auto;padding:20px 20px 72px}
-.mnav,.mtop,.btn.mtop{display:none}
+.mnav,.mtop,.btn.mtop,.coarse{display:none}
+@media(pointer:coarse){.fine{display:none}.coarse{display:block}}
 @media(hover:hover){
   .navi:not([aria-current]):hover,.brand:hover{background:var(--surface-gray-3)}
   .crumbs a:hover{color:var(--ink-gray-8)}
@@ -61,9 +64,8 @@ main:focus{outline:0}
   .mtop,.btn.mtop{display:inline-flex}
   .page{padding:16px 16px 40px}
   .top{padding:6px 8px 6px 16px;min-height:52px}
-  .btn.back{margin-left:-10px;font-size:15px}
-  .inpath a,.inpath span{display:none}
-  .inpath h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .btn.back{margin:0 auto 0 -10px;font-size:15px}
+  .inpath{display:none}
   .mnav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:var(--surface-base);border-top:1px solid var(--outline-gray-2)}
   .mnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;line-height:1.2;color:var(--ink-gray-6)}
   .mnav .ic{width:22px;height:22px;stroke-width:1.5}

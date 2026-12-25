@@ -16,7 +16,7 @@ function cstat(c){const r=kc(c.id);
   if(isGrading(c)){const x=beltInfo(c.belt);return x.earned?'done':x.open?'new':'lock'}
   if(caseScore(c.id)!=null||r.status=='done')return'done';
   return r.status=='active'?'active':r.status=='paused'?'paused':'new'}
-const CS={done:['Done','green'],active:['In progress','blue'],paused:['Paused','amber'],new:['Ready',''],lock:['Locked','off']};
+const CS={done:['Done','green'],active:['In progress','blue'],paused:['Paused','amber'],new:['Not started','off'],lock:['Locked','off']};
 const statHtml=c=>{const s=cstat(c);const [t,k]=s=='new'&&isGrading(c)?['Open','blue']:CS[s];return `<span class="stat ${k}">${t}</span>`};
 const msDone=c=>Object.keys(kc(c.id).ms||{}).filter(m=>(c.ms||[]).some(x=>x.id==m)).length;
 const nextMs=c=>(c.ms||[]).find(m=>!(kc(c.id).ms||{})[m.id]);

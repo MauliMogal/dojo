@@ -19,6 +19,7 @@ class Store:
         if op=='list': return {'ok':1,'docs':[[k,copy.deepcopy(v)] for k,v in s.d.items() if k.startswith(path+'/') and k.count('/')==path.count('/')+1]}
 MOCK=r"""
 (()=>{const opt=__OPT__;
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[target]');if(l){e.preventDefault();window.__opened=l.href}},true); // links to other sites stay here, and are noted
 const snap=(id,r,cache)=>({id,exists:!!r.exists,data:()=>r.exists?Object.freeze(r.data):undefined,metadata:{fromCache:!!cache,hasPendingWrites:false}});
 const E=c=>Object.assign(new Error(c),{code:c});
 const call=async(o,p,d)=>{const r=await window.__srv(o,p,d===undefined?null:d);if(r.err)throw E(r.err);return r};
@@ -92,6 +93,9 @@ def ck(name,ok,seen=''):
 def done(errs):
     bad=[n for n,ok in R if not ok]; print('page errors:',sorted(set(errs)) or 'none'); print(len(R)-len(bad),'of',len(R),'checks passed'); print('failed:',bad or 'none')
     raise SystemExit(1 if bad or errs else 0)
+def hform(p):
+    """Open the form for hours: the button, then its last line."""
+    do(p,'hours'); p.locator('#menu button',has_text='Another amount').click(); p.wait_for_timeout(40)
 def sync(p): return p.evaluate("document.querySelector('#sync').textContent")
 def tick(p,c,m): p.evaluate("([c,m])=>document.querySelector(`[data-do=\"ms\"][data-c=\"${c}\"][data-id=\"${m}\"]`).click()",[c,m])
 def on(p): return p.locator('.ms li.on').count()

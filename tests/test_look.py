@@ -17,7 +17,9 @@ serve(); errs=[]
 with sync_playwright() as pw:
     b=pw.chromium.launch(); src=open(AXE).read() if AXE else ''
     def opened(p):
-        yield 'hours',lambda:do(p,'hours')
+        yield 'hours menu',lambda:do(p,'hours')
+        yield 'hours',lambda:hform(p)
+        yield 'setup',lambda:p.evaluate("document.querySelector('[data-do=setup]').click()")
         yield 'station',lambda:p.evaluate("document.querySelector('[data-do=node]').click()")
         yield 'help',lambda:p.evaluate("document.querySelector('[data-do=help]').click()")
         yield 'search',lambda:p.keyboard.press('Control+k')
@@ -40,6 +42,27 @@ with sync_playwright() as pw:
         p.evaluate("window.__replies=['Sort these.\\n1. Customer master with a long name\\n2. Sales Invoice\\n3. Item\\n\\n| Account | Debit | Credit |\\n|---|---|---|\\n| Temporary Opening | 1,20,000 | 0 |\\n[[pick Master|Transaction|Neither of the two]]']"); do(p,'randori'); p.wait_for_function("()=>document.querySelector('#send').getAttribute('aria-label')=='Send'"); p.wait_for_timeout(150); r=p.evaluate(WIDE); ck(f'{w} {s} session: fits',not r,r)
         if w<500: t=p.evaluate(TAP); ck(f'{w} session: tap size',not t,t)
         if w in (390,1280): axe(p,f'{w} {s} session')
+        p.context.close()
+    # the longest names, a full team, the time-away row, the belt day, the first page: at a phone and a laptop
+    LONG='Venkatanarasimharajuvaripeta Subramaniam'
+    for w,h,s in ((320,640,'light'),(390,844,'dark'),(1280,800,'light')):
+        st=mid(); st.d['dojo/profile']['name']=LONG; nm={'owner1':LONG}
+        for i in range(24): nm[f'p{i}']=['Asha Kulkarni','Bartholomew-Alexander Featherstonehaugh','Li','Ritvik'][i%4]; st.d[f'team/p{i}']={'belt':['White','White','White','Yellow',''][i%5],'live':i,'now':{'c':'IMP-30','d':3,'n':10} if i%2 else None,'week':i%8,'day':'2027-01-05'}
+        p=page(b,st,errs,w,h,s,date='2027-01-06T09:30:00',names=nm,wait=2300,ls={'dojo-out':{'id':'IMP-08','at':1799200000000,'h':4.5}})
+        if src: p.evaluate(src)
+        p.evaluate("()=>{localStorage.setItem('dojo-out',JSON.stringify({id:'IMP-08',at:Date.now()-6e6,h:4.5}));document.dispatchEvent(new Event('visibilitychange'))}"); p.wait_for_timeout(60); ck(f'{w} time away shows',p.locator('.away').count()==1); r=p.evaluate(WIDE); ck(f'{w} long names, Today: fits',not r,r); axe(p,f'{w} {s} time away') if w>320 else None
+        for v in ('team','preferences','belts'):
+            nav(p,v); p.wait_for_timeout(150)
+            if v=='preferences': p.locator('.more summary').click()
+            r=p.evaluate(WIDE); ck(f'{w} long names, {v}: fits',not r,r)
+            if w>320: axe(p,f'{w} {s} long names, {v}')
+            if v=='team': ck(f'{w} team plates keep their width',p.evaluate("Math.min(...[...document.querySelectorAll('.tw2 .plate')].map(e=>e.offsetWidth))")>=40)
+        p.context.close()
+        p=page(b,Store({'dojo/state':LIVE_STATE,'dojo/course':full(5),'dojo/profile':{'name':LONG}}),errs,w,h,s,ls={'dojo-belts':['White']},wait=2600); r=p.evaluate(WIDE); ck(f'{w} belt day: fits',not r and p.locator('#dlg').is_visible(),r)
+        if src and w>320: p.evaluate(src); axe(p,f'{w} {s} belt day')
+        p.context.close()
+        p=page(b,Store(),errs,w,h,s,guest='g-long-1234567'); r=p.evaluate(WIDE); ck(f'{w} welcome: fits',not r,r)
+        if src and w>320: p.evaluate(src); axe(p,f'{w} {s} welcome')
         p.context.close()
     # keyboard only: from the top of the page into a session and back
     p=page(b,mid(),errs,date='2027-01-06T09:30:00'); p.keyboard.press('Tab'); ck('first Tab: skip link',p.evaluate("document.activeElement.dataset.do")=='skip'); p.keyboard.press('Enter'); ck('skip link jumps to the page',p.evaluate("document.activeElement.id")=='main')

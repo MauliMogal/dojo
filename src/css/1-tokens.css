@@ -1,3 +1,4 @@
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%} /* how far a name plate is carved, so it can grow */
 /* ---------- tokens: the values of Espresso, Frappe's design system (frappe-ui, MIT) ---------- */
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{

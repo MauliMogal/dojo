@@ -32,7 +32,7 @@ async function start(d){d=d||{};
   else{
     const tm=setTimeout(()=>{if(!loaded){BOOT='ready';setSync('Still loading your save file. Changes wait here',false);paint()}},10000);
     if(BASE=='dojo')await moveOld();
-    let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam()}};
+    let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam();seeBelts()}};
     DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadProfile().then(one,one)}).catch(()=>{if(!loaded){BOOT='ready';setSync("Can't reach your save file yet",false);paint()}});
     DC.start(()=>{told=true;one()}).catch(()=>{BOOT='ready';paint()})}
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
