@@ -57,7 +57,7 @@ Riya started this project. She wants the shop to look professional and to stop d
 | 14 to 24 Dec | Hypercare: support requests come in (M8) |
 
 ## What the client sent you
-Download them from the chat where Claude sent you this case. CSV copies of the two sheets are also in the project files: `imp-01-rate-card.csv` and `imp-01-customer-list.csv`.
+Download these from the case page in the Dojo app, or from the course repo. CSV copies of the two sheets are also in the project files: `imp-01-rate-card.csv` and `imp-01-customer-list.csv`.
 1. `Pramukh Rate Card - Google Sheet export.xlsx` (and `.csv`): the price list Riya keeps in Google Sheets.
 2. `Customer list - Riya.xlsx` (and `.csv`): Riya's list of regular customers.
 3. `Photo of last paper bill 456.jpg`: a phone photo of the last paper bill.

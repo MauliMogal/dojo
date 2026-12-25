@@ -99,7 +99,7 @@ Supplier: Shivankur Flex Printers, Bhosari, Pune, GSTIN 27CQWPS3368L1ZO, Registe
 ## 5. Milestone script and checks
 **M0 Kickoff call.** Play Bhavesh and Riya together on a "call". Bhavesh is in a hurry and leaves after 10 minutes; Riya stays. Release facts per section 3. After the call Mauli writes the requirements note; Riya reviews it and pushes back once on anything vague ("What does 'basic reports' mean?"). Sign-off when the baskets are right and nothing needing code is promised.
 
-**M1 Site and setup wizard.** Fresh Frappe Cloud site with ERPNext and India Compliance. Setup wizard: company Pramukh Print Studio, abbreviation PPS (accept another short one), country India, currency INR, fiscal year 1 Apr 2026 to 31 Mar 2027, standard chart of accounts. Company address: Shop 4, Kesar Chambers, Laxmi Road, Pune 411030, Maharashtra. No GSTIN yet (H1). Bank account for HDFC current account.
+**M1 Site and setup wizard.** Fresh Frappe Cloud site with ERPNext and India Compliance. Setup wizard: company Pramukh Print Studio, abbreviation PPS (accept another short one), country India, currency INR, fiscal year 1 Apr 2026 to 31 Mar 2027. Chart of accounts: the wizard offers "India - Chart of Accounts" first. Keep it. Leave "Company GSTIN" empty and "Enable Audit Trail" off (it can never be switched off again). The four wizard screens are in `site-facts.md`. Company address: Shop 4, Kesar Chambers, Laxmi Road, Pune 411030, Maharashtra. No GSTIN yet (H1). Bank account for HDFC current account.
 Teaching point: the fiscal year starts 1 April even though they go live in December. Their April to November history stays on paper. That is a scope decision to write down.
 
 **M2 Users and roles.** Expected: Riya (System Manager plus accounts and sales roles), Bhavesh (accounts and sales manager roles), Sameer and Pooja (Sales User only, no accounts roles), CA Nilesh (Accounts User or Auditor). Operators: no login. Use made-up emails such as riya@pramukhprint.example. No welcome emails needed.
@@ -122,7 +122,7 @@ Teaching point: the fiscal year starts 1 April even though they go live in Decem
 - Dry run: one test quotation, order, invoice and payment with a test customer.
 - **The trap:** in Frappe a document takes its number when it is first saved, even as a draft. If he tests after setting the counter, the test eats 457. If that happens, Bhavesh notices a gap later ("Where is bill 457?"). What the site really does: delete the newest draft and its number comes back. But a submitted test invoice can only be cancelled. It can't be deleted ("Cannot delete or cancel because Sales Invoice ... is linked with GL Entry"), unless Accounts Settings allows deleting the ledger entries too, and that is not possible with the audit trail on. Good fix: give the dry run its own series, for example TEST-.####, and keep PPS- for real bills. Or do the dry run before setting the counter. Mark this as a lesson in the retro.
 
-**M5 Opening balances** as on 6 Dec 2026 (night before go-live): HDFC Rs 1,85,000; cash in drawer Rs 12,000 (Riya gives these when asked). Usual way: an opening Journal Entry dated 6 Dec 2026 (or 7 Dec), Is Opening = Yes, debit bank and cash, credit the owner's capital (an equity account). Using Temporary Opening first and then clearing it to capital is also fine.
+**M5 Opening balances** as on 6 Dec 2026 (night before go-live): HDFC Rs 1,85,000; cash in drawer Rs 12,000 (Riya gives these when asked). Usual way: an opening Journal Entry dated 6 Dec 2026 (or 7 Dec), Is Opening = Yes, debit bank and cash, credit the owner's capital. On the India chart: "Shareholders Funds", or his own new account "Owner's Capital" under "Capital Account". That group counts as a liability on this chart. That is right, don't mark it as a Fix. On the Standard chart: an account under "Equity". Using Temporary Opening first and then clearing it to capital is also fine.
 **Checkpoint after M5** (Trial Balance as on 6 Dec 2026): HDFC 1,85,000 Dr; Cash 12,000 Dr; equity 1,97,000 Cr; Temporary Opening 0.
 
 **M6 Go-live week 1.** Send Riya's messages one day at a time (section 7). Mauli enters each day, says done, then gets the next day. Release Curveball 1 on Wednesday.
@@ -247,4 +247,6 @@ Read in the public source code, and tried on a private test site, on 25 Dec 2026
 - Sales are booked to the account "Sales" unless he sets another income account. Both are fine.
 - GST registration rules for the gap between application and approval are left out on purpose.
 
-VERIFY: exact menu paths.
+The setup wizard, a bill on a past date, a submit, a credit note and the two reports were also done by hand on the real screens (25 Dec 2026). The menu map is in `site-facts.md`. The chart can be "India" or "Standard": the totals above are the same with both, only the account names differ.
+
+VERIFY: how Frappe Cloud itself looks (sign-up, plan, the first login). That was not part of the test.

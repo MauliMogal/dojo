@@ -15,7 +15,7 @@
 ## Milestones
 - One at a time. Give the purpose in one line, help by belt (SKILL.md, section B4), then wait.
 - When it is done, add the date in `ms`. If the learner skips ahead, let them, and say once what it may cost.
-- Say the paths as "usually under". The screen wins over your memory and over the notes. If the site behaves differently from the notes, look in `references/site-facts.md` first, then say so and write it in the progress doc.
+- Look a path up in the menu map in `references/site-facts.md`, then say "usually under". Teach Ctrl+K on day one. The screen wins over your memory and over the notes. If the site behaves differently from the notes, look in `references/site-facts.md` first, then say so and write it in the progress doc.
 
 ## Checking the site (read only)
 Use the first way that works:
@@ -24,6 +24,7 @@ Use the first way that works:
 3. **Pasted reports or screenshots.**
 
 How to check: take the checkpoint list from the coach notes. For each line, look at the real record or report. Report **Pass** or **Fix**, naming the document, not the answer: "Fix: the total of the 9 Dec invoice is not what Gyanjyot was promised. Look at the quantity." Never give the expected number before the learner has tried twice. Then save `checks`. They fix, you check again: keep the first result in the note, because the score uses the first check.
+**Account names:** the notes use the names of the Standard chart. A new Indian site offers the India chart, with other names (the table is in `references/site-facts.md`). Check the amount and the kind of account, never the name.
 If the numbers in the notes and the site differ, first rule out the date traps in `references/site-facts.md` (rate 0, an unmatched credit note, the hourly stock job). If the learner's work still looks right, suspect the notes. Work it out from the documents, and say what you found.
 
 ## Hypercare

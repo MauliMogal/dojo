@@ -36,9 +36,11 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | Course plan and research | Done |
 | **All five belts:** 39 cases and 5 gradings | Done. Each case with a site was entered on a private v16 test site from start to end: all checkpoints match. IMP-33 has no site: it is about scoping |
 | Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed |
+| Real screens | The setup wizard and the first case's key steps were clicked through on a real ERPNext 16.64 screen. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered through the same forms by script |
+| India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library |
+| Dojo app | Done: Today, Clients, case pages, Belts, kata, randori, and the Library. Every button and screen is tested, also with a lost connection, two devices at once and a failed answer |
 | dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
 
 <details>
@@ -136,6 +138,7 @@ Full steps are in **[SETUP.md](SETUP.md)**. In short:
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
 - **Facts change.** The cases were tried on ERPNext 16.64, Frappe HR 16.62, Frappe CRM 1.92 and Helpdesk 1.32 on 25 December 2026. What a fresh site really does stands in [site-facts.md](skill/dojo/references/site-facts.md). Menus move between versions. Sensei trusts your screen over its memory.
+- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). The first learner who does it should write down what differs.
 - **Sensei is an AI.** It can be wrong.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
 - **This is not an official Frappe project.** It is my own course, shared as is.

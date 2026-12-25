@@ -158,7 +158,7 @@ Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant He
 
 ## The save file
 
-The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). When your project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress.
+The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). When your project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress. Before each save the app reads the newest copy and joins the two, so a phone, a laptop and a chat can work on the same day without losing anything.
 
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 

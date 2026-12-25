@@ -57,6 +57,7 @@ In their words:
 The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why.
 
 ## What the client sent you
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Menu card photo.jpg` (text copy `imp-06-menu.csv`)
 2. `Recipe notes - Anitha.txt`
 3. `imp-06-supplier-bill.csv`: the first supplies bill, 4 December

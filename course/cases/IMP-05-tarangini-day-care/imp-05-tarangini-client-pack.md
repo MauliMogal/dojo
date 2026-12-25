@@ -50,6 +50,7 @@ In their words:
 | Wed 2 to Wed 9 Dec | Hypercare (M8) |
 
 ## What the client sent you
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Staff register - Tarangini.xlsx` (text copy `imp-05-staff-register.csv`)
 2. `Salary October 2026 - paid.xlsx` (text copy `imp-05-october-salary.csv`)
 

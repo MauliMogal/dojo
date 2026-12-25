@@ -60,7 +60,7 @@ In their words:
 The files below are the final export from the night of 30 November. You may use them from the first day: the parties and items are the same.
 
 ## What the client sent you
-Download these from the chat where Claude sent you this case. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
 1. `Tally - List of Ledgers.xlsx` (text copy `imp-07-tally-ledgers.csv`)
 2. `Tally - Bills Receivable.xlsx` (text copy `imp-07-tally-bills-receivable.csv`)
 3. `Tally - Bills Payable.xlsx` (text copy `imp-07-tally-bills-payable.csv`)

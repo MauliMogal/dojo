@@ -18,7 +18,50 @@ The story is in the past, and the site fills in the real today. This causes most
 | The POS screen refuses: "outdated", or "must be on the same day" | POS bills only on the real date, in a till session of the same day | Story bills as Sales Invoice with "Include Payment (POS)" and the story date |
 | Requests from the reorder job show today | They carry the real date | Fine |
 
+## The setup wizard (4 screens, seen on 16.64)
+1. **Language, Country, Time Zone, Currency.** India fills the other three.
+2. **Your account:** name, email, password. On Frappe Cloud this screen may be missing.
+3. **A little about you:** kind of work (needed), for whom, team size, what you use today, and four boxes: Accounting, Stock, Manufacturing, Project Management. These are only questions. Nothing is switched off.
+4. **Your company:** name, abbreviation (filled in, check it), Company GSTIN (may stay empty), Default GST Rate, Chart of Accounts, Financial Year Begins On (01-04-2026), "Enable Audit Trail". Then "Complete Setup", about half a minute.
+- **Abbreviation:** it ends every account and warehouse name. Decide it before the click.
+- **Audit trail:** once on, it can never go off, and a submitted trial bill can never be deleted. Leave it off on a practice site. A real Indian company under the Companies Act must have one (VERIFY with the CA). A shop owned by one person need not.
+- **No GSTIN typed:** the company gets the GST category "Unregistered" by itself. That is right.
+
+## India chart or Standard chart
+The wizard offers "India - Chart of Accounts". "Standard" and "Standard with Numbers" are in the list too. Both work. All White and Yellow cases gave the same totals with both, except IMP-12, which was tried with Standard only. The Green, Brown and Black notes were tried with Standard. Only the names differ:
+| The notes say | On the India chart |
+|---|---|
+| Round Off | Rounded Off |
+| Equity (group) | Capital Account. It counts as a **liability** there. That is right |
+| Capital Stock, owner's capital | Shareholders Funds, or an own account under Capital Account |
+| Retained Earnings | Reserves and Surplus |
+| Accumulated Depreciation | Accumulated Depreciations |
+| Bank Charges, Employee Advances, Prepaid Expenses, Interest Expense, Interest Income, Customer Advances, Accrued Expenses, Software, CWIP Account | Not there. Make it by hand, under the group that fits. Employee Advances needs the type Receivable |
+A check is about the amount and the kind of account. A different name is never a Fix.
+
+## Where things are (menu map, 16.64)
+The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe HR if it is there. ERPNext opens with a narrow bar of icons on the left: Setup, Accounts, Selling, Buying, Stock, Manufacturing, Projects, Assets, Quality. Each has its own side menu.
+**The fastest way anywhere: Ctrl+K (Cmd+K on a Mac), then type the name.** It also finds what is in no menu: Opening Invoice Creation Tool, Payment Reconciliation, Item Price, Address, Auto Email Report.
+| Menu | What is in it |
+|---|---|
+| Setup | Company, Users. Organization: Branch, Department, Holiday List. Access: Role, Role Permissions, User Permissions. Printing: Letter Head, Print Format. Email: Email Account, Email Template. Data: Data Import. Last: System Settings, Global Defaults |
+| Accounts | Chart of Accounts, Sales Invoice, Purchase Invoice, Payment Entry, Journal Entry. Reports: General Ledger, Trial Balance, Profit and Loss, Balance Sheet, Accounts Receivable, Accounts Payable. Banking. Taxes: the tax templates, Tax Withholding Category. Budgeting. Setup: Fiscal Year, Mode of Payment, Payment Terms Template, Accounts Settings |
+| Selling | Customer, Quotation, Sales Order, Delivery Note, Sales Invoice. Items: Item, Price List, Pricing Rule. POS. Setup: Customer Group, Territory, Selling Settings |
+| Buying | Supplier, Material Request, Request for Quotation, Purchase Order, Purchase Receipt, Purchase Invoice. Setup: Supplier Group, Buying Settings |
+| Stock | Item, Warehouse, Stock Entry, Stock Reconciliation. Reports: Stock Ledger, Stock Balance. Tools: Landed Cost Voucher, Quality Inspection. Serial & Batch. Setup: Item Group, Item Attribute, Unit of Measure, Stock Settings |
+| Manufacturing | BOM, Production Plan, Work Order, Job Card. Subcontracting. Setup: Workstation, Operation, Manufacturing Settings |
+| Projects | Project, Task, Timesheet. Setup: Activity Type, Project Template |
+| Data (Framework) | Data Import, Data Export. Naming: Document Naming Settings, Document Naming Rule |
+| GST India (India Compliance) | GSTR-1, GSTR-3B, IMS, Purchase Reconciliation, Bill of Entry, GST reports, GST Settings |
+| Income Tax India | Tax Withholding Details, TDS Computation Summary, Lower Deduction Certificate |
+| Frappe HR | Own areas: HR Setup, Leaves, Shift & Attendance, Payroll, Expenses, Recruitment, Tenure, Performance, Tax & Benefits |
+- **Numbers:** Document Naming Settings has three tabs. The counter is in "Update Series Counter": pick the Prefix, then "Update Series Number".
+- **On a submitted bill:** the button Create holds Payment, Return / Credit Note, Delivery Note, Payment Request.
+- **A past date on a bill:** tick "Edit Posting Date and Time" first.
+- **A bill with a price that was wrong:** after the price is fixed, pick the item in the line again. The old rate stays otherwise.
+
 ## Not there on a new site
+- Item tax templates for GST: 5, 12, 18, 28 percent, Nil-Rated, Exempted, Non-GST. No 40 percent.
 - Fiscal year: only the year chosen in the wizard. Opening bills from before it need the older year first.
 - Units: no Pack, Coil, Strip, Tablet, Capsule, Length, Pcs. There are Nos, Box, Set, Pair, Kg, Meter, Square Foot, Hour.
 - Modes of payment: Cash, Cheque, Credit Card, Wire Transfer, Bank Draft. No UPI. Each needs an account for the company.

@@ -56,7 +56,7 @@ In their words:
 | Mon 30 Nov to Wed 9 Dec | Hypercare (M8) |
 
 ## What the client sent you
-Download these from the chat where Claude sent you this case. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
 1. `Dhatukosh price list Nov 2026.pdf`: steel and aluminium supplier (text copy in `imp-02-price-lists.csv`).
 2. `Polyvarna rate sheet.xlsx`: plastic and kettle supplier (same text copy).
 3. `First order plan - Meghna.xlsx`: what they want to buy first, and their selling prices (text copy `imp-02-first-order-plan.csv`).

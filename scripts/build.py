@@ -145,7 +145,11 @@ if zpath.exists():
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted(SKILL.rglob("*")):
         if p.is_file():
-            z.write(p, p.relative_to(SKILL.parent).as_posix())
+            # Fixed date, so the file only changes when the skill changes
+            i = zipfile.ZipInfo(p.relative_to(SKILL.parent).as_posix(), (2026, 1, 1, 0, 0, 0))
+            i.compress_type = zipfile.ZIP_DEFLATED
+            i.external_attr = 0o644 << 16
+            z.writestr(i, p.read_bytes())
 
 # 5. Content checks
 skill_map = data["data/skill-map.md"]

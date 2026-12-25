@@ -51,6 +51,7 @@ In their words:
 | Mon 14 to Fri 18 Dec | Hypercare (M8) |
 
 ## What the client sent you
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Support mailbox 23 to 28 Nov.csv`: every mail that reached the inbox in one week, with the time of their first reply.
 2. `imp-04-customers.csv`: their customer list.
 

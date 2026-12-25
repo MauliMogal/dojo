@@ -51,6 +51,7 @@ In their words:
 | Mon 14 to Fri 18 Dec | Hypercare (M8) |
 
 ## What the client sent you
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Mitravan leads - Meta export Nov 2026.csv`: everyone who filled the Instagram and Facebook form.
 2. `Running clients - Farhan.xlsx`: Farhan's own list (text copy `imp-03-running-clients.csv`).
 3. In hypercare you will get `imp-03-expo-leads.csv`.

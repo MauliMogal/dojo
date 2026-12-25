@@ -55,7 +55,7 @@ In their words:
 The files are the final export of 30 November. You may use them from the first day.
 
 ## What the client sent you
-Download these from the chat where Claude sent you this case. Text copies with the same names are in the project files.
+Download these from the case page in the Dojo app, or from the course repo. Text copies with the same names are in the project files.
 1. `Zoho - Contacts.csv`
 2. `Zoho - Items.csv`
 3. `Zoho - Invoices.csv`
