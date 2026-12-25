@@ -160,7 +160,7 @@ Basket answers:
 - **T1 (Tue 8 Dec). Pieter (mail):** "Avocados too small. We pay 0.69 euros less a box on MF/1141." Good: he asks Njeri if she agrees (she does, she knows it). Credit note against the bill, 1,560 x 0.69 = EUR 1,076.40 = 162,966.96, without stock. One line of "1 x 1,076.40" is refused by the site: the rate may not be higher than on the bill.
 - **T2 (Wed 9 Dec). Otieno:** "Bristol paid MF/1131: 9,720 at 174.90. Kept 2,600." Gain 12,636.
 - **T3 (Thu 10 Dec). Otieno:** "Paid Karibia Sky KSC/5520: 7,350 dollars at 129.60, fee 1,200. And Riftside Cold Chain, RCC/771: 86,000 plus VAT." Rate loss 3,675. 99,760.
-- **T4 (Thu 10 Dec). Njeri:** "What did the avocados of Thursday bring, really?" Good: 2,172,892.80 billed, less the cut 162,966.96, less the goods 693,439.40, less the freight 1,695,123: **-378,636.56.** Before wages. If it is below zero: he says so, and asks who pays the freight in this deal.
+- **T4 (Thu 10 Dec). Njeri:** "What did the avocados of Thursday bring, really?" Good: 2,172,892.80 billed, less the cut 162,966.96, less the goods 693,439.40, less the freight 1,695,123: **-378,636.56.** Before wages. He says it as it is: avocados by plane don't pay at this price. Beans do. One question for Njeri: could avocados go by ship?
 - **T5 (Fri 11 Dec). Otieno:** "Who owes us how much, in their money?" Good: MF/1134 EUR 14,280; MF/1140 GBP 8,064; MF/1141 EUR 13,275.60; MF/1142 EUR 7,584.
 - **T6 (Fri 11 Dec). Njeri:** "The bank wants it in dollars." Good: a report can show another currency. He tests it before he promises.
 
