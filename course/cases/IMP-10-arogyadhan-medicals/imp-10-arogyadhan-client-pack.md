@@ -1,6 +1,6 @@
 # IMP-10 Arogyadhan Medicals: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. A pharmacy: batches, expiry dates and loose tablets.
+Dojo, Yellow Belt (Small Migrations), stretch case. A pharmacy: batches, expiry dates and loose tablets.
 Everything here is fictional practice data: the company, people, medicine brands, batches, GSTINs and amounts. No brand here is a real medicine. Nothing here is medical advice.
 
 You read this file. Don't open `imp-10-arogyadhan-coach-notes.md`: it holds the hidden facts, curveballs and answers.

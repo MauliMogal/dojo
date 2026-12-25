@@ -1,0 +1,127 @@
+Account ID,Account Name,Phone,Website,Industry,Billing City,Billing State,Account Owner,Created Time
+ACC10001,Ekatra Institute of Technology,+91-5063606859,ekatrainstituteoftechnology.example,Education,Hisar,Haryana,Rakesh Dhiman,11/27/2025
+ACC10002,Navodhya Institute of Technology,5200552592,navodhyainstituteoftechnology.example,College,Indore,Madhya Pradesh,Deepak Walia,03/08/2023
+ACC10003,Vagdevi Degree College,05468983851,vagdevidegreecollege.example,EDUCATION,Patiala,Punjab,Rakesh Dhiman,03/03/2025
+ACC10004,Aravindam College of Science,+91 50833 07126,aravindamcollegeofscience.example,Education,Baddi,Himachal Pradesh,Rakesh Dhiman,05/03/2023
+ACC10005,Bhaskaran College of Science,+91-5076340752,bhaskarancollegeofscience.example,College,Ranchi,Jharkhand,Deepak Walia,08/06/2025
+ACC10006,Chandrika Degree College,5655716250,chandrikadegreecollege.example,EDUCATION,Ludhiana,Punjab,Rakesh Dhiman,02/06/2025
+ACC10007,Yashasvi Institute of Technology,05350140348,yashasviinstituteoftechnology.example,Education,Patiala,Punjab,Deepak Walia,09/30/2023
+ACC10008,Yashasvi College of Science,+91 55943 21552,yashasvicollegeofscience.example,College,Patiala,Punjab,Deepak Walia,10/06/2023
+ACC10009,Akshaypatra College of Science,+91-5221379468,akshaypatracollegeofscience.example,EDUCATION,Patiala,Punjab,Deepak Walia,05/18/2023
+ACC10010,Tejomay Senior Secondary School,5773314705,tejomayseniorsecondaryschool.example,Education,Dehradun,Uttarakhand,Rakesh Dhiman,08/06/2023
+ACC10011,Indravat Senior Secondary School,05125768558,indravatseniorsecondaryschool.example,College,Ludhiana,Punjab,Rakesh Dhiman,10/27/2025
+ACC10012,Lokayan Senior Secondary School,+91 56627 48950,lokayanseniorsecondaryschool.example,EDUCATION,Karnal,Haryana,Rakesh Dhiman,09/21/2024
+ACC10013,Bhaskaran Degree College,+91-5004294273,bhaskarandegreecollege.example,Education,Ludhiana,Punjab,Rakesh Dhiman,04/02/2024
+ACC10014,Kaumudi Institute of Technology,5971268367,kaumudiinstituteoftechnology.example,College,Jaipur,Rajasthan,Deepak Walia,10/01/2024
+ACC10015,Zenobi Senior Secondary School,05272430290,zenobiseniorsecondaryschool.example,EDUCATION,Karnal,Haryana,Rakesh Dhiman,01/11/2024
+ACC10016,Bodhini Senior Secondary School,+91 58201 56536,bodhiniseniorsecondaryschool.example,Education,Karnal,Haryana,Rakesh Dhiman,07/18/2024
+ACC10017,Dhruvika College of Science,+91-5739872503,dhruvikacollegeofscience.example,College,Lucknow,Uttar Pradesh,Rakesh Dhiman,06/27/2024
+ACC10018,Navodhya Degree College,5832809362,navodhyadegreecollege.example,EDUCATION,Baddi,Himachal Pradesh,Rakesh Dhiman,05/14/2024
+ACC10019,Saraswant College of Science,05179895792,saraswantcollegeofscience.example,Education,Guwahati,Assam,Rakesh Dhiman,06/17/2024
+ACC10020,Omkriti Institute of Technology,+91 52929 07894,omkritiinstituteoftechnology.example,College,Patiala,Punjab,Deepak Walia,02/13/2023
+ACC10021,Tejomay Degree College,+91-5236840350,tejomaydegreecollege.example,EDUCATION,Ambala,Haryana,Rakesh Dhiman,11/03/2025
+ACC10022,Udbhava Institute of Technology,5927405522,udbhavainstituteoftechnology.example,Education,Ranchi,Jharkhand,Rakesh Dhiman,03/04/2025
+ACC10023,Falguna Institute of Technology,05197952658,falgunainstituteoftechnology.example,College,Meerut,Uttar Pradesh,Rakesh Dhiman,04/02/2024
+ACC10024,Aravindam Degree College,+91 54919 70060,aravindamdegreecollege.example,EDUCATION,Baddi,Himachal Pradesh,Rakesh Dhiman,09/22/2023
+ACC10025,Lokayan College of Science,+91-5043526040,lokayancollegeofscience.example,Education,Baddi,Himachal Pradesh,Rakesh Dhiman,04/18/2023
+ACC10026,Jyotsana Degree College,5063547490,jyotsanadegreecollege.example,College,Ambala,Haryana,Rakesh Dhiman,03/03/2025
+ACC10027,Aravindam Institute of Technology,05710916420,aravindaminstituteoftechnology.example,EDUCATION,Ludhiana,Punjab,Deepak Walia,11/02/2023
+ACC10028,Chaitraval Degree College,+91 50334 44525,chaitravaldegreecollege.example,Education,Ranchi,Jharkhand,Deepak Walia,08/18/2025
+ACC10029,Bodhini Institute of Technology,+91-5698119832,bodhiniinstituteoftechnology.example,College,Patiala,Punjab,Deepak Walia,02/11/2025
+ACC10030,Manasvi College of Science,5704566247,manasvicollegeofscience.example,EDUCATION,Guwahati,Assam,Rakesh Dhiman,04/04/2023
+ACC10031,Gyanlok College of Science,05107575979,gyanlokcollegeofscience.example,Education,Ranchi,Jharkhand,Rakesh Dhiman,12/23/2023
+ACC10032,Indravat Degree College,+91 55461 70981,indravatdegreecollege.example,College,Baddi,Himachal Pradesh,Rakesh Dhiman,05/23/2025
+ACC10033,Gyanlok Senior Secondary School,+91-5569307419,gyanlokseniorsecondaryschool.example,EDUCATION,Lucknow,Uttar Pradesh,Rakesh Dhiman,10/10/2023
+ACC10034,Akshaypatra Senior Secondary School,5508663146,akshaypatraseniorsecondaryschool.example,Education,Jaipur,Rajasthan,Rakesh Dhiman,12/20/2024
+ACC10035,Yashasvi Degree College,05011809203,yashasvidegreecollege.example,College,Hisar,Haryana,Rakesh Dhiman,04/14/2023
+ACC10036,Falguna Degree College,+91 58565 71926,falgunadegreecollege.example,EDUCATION,Jaipur,Rajasthan,Rakesh Dhiman,01/31/2024
+ACC10037,Falguna Senior Secondary School,+91-5234523528,falgunaseniorsecondaryschool.example,Education,Ambala,Haryana,Rakesh Dhiman,09/21/2025
+ACC10038,Indravat Institute of Technology,5840078351,indravatinstituteoftechnology.example,College,Ranchi,Jharkhand,Rakesh Dhiman,02/02/2025
+ACC10039,Chaitraval College of Science,05978374938,chaitravalcollegeofscience.example,EDUCATION,Ludhiana,Punjab,Rakesh Dhiman,03/11/2024
+ACC10040,Navodhya College of Science,+91 57777 20199,navodhyacollegeofscience.example,Education,Indore,Madhya Pradesh,Rakesh Dhiman,03/20/2023
+ACC10041,Yashasvi Senior Secondary School,+91-5622924435,yashasviseniorsecondaryschool.example,College,Karnal,Haryana,Rakesh Dhiman,06/26/2024
+ACC10042,Ekatra College of Science,5160475154,ekatracollegeofscience.example,EDUCATION,Ambala,Haryana,Deepak Walia,07/29/2024
+ACC10043,Falguna College of Science,05924212479,falgunacollegeofscience.example,Education,Karnal,Haryana,Rakesh Dhiman,04/03/2025
+ACC10044,Tejomay Lifesciences,+91 58930 83487,tejomaylifesciences.example,Pharmaceutical,Ludhiana,Punjab,Sunita Malhotra,04/21/2025
+ACC10045,Ekatra Formulations,+91-5181167140,ekatraformulations.example,Pharma / Biotech,Dehradun,Uttarakhand,Sunita Malhotra,09/23/2025
+ACC10046,Indravat Biotech,5896069777,indravatbiotech.example,Pharma,Ranchi,Jharkhand,Sunita Malhotra,03/02/2023
+ACC10047,Pragyan Pharma Labs,05141309389,pragyanpharmalabs.example,Pharmaceutical,Meerut,Uttar Pradesh,Sunita Malhotra,11/11/2023
+ACC10048,Akshaypatra Pharma Labs,+91 52909 63822,akshaypatrapharmalabs.example,Pharma / Biotech,Ranchi,Jharkhand,Sunita Malhotra,07/08/2023
+ACC10049,Haritima Pharma Labs,+91-5324730478,haritimapharmalabs.example,Pharma,Karnal,Haryana,Sunita Malhotra,06/20/2024
+ACC10050,Chaitraval Formulations,5942742309,chaitravalformulations.example,Pharmaceutical,Lucknow,Uttar Pradesh,Sunita Malhotra,12/19/2023
+ACC10051,Vagdevi Lifesciences,05035163563,vagdevilifesciences.example,Pharma / Biotech,Dehradun,Uttarakhand,Sunita Malhotra,09/29/2025
+ACC10052,Gyanlok Lifesciences,+91 59358 61614,gyanloklifesciences.example,Pharma,Indore,Madhya Pradesh,Sunita Malhotra,12/13/2024
+ACC10053,Vagdevi Pharma Labs,+91-5817914263,vagdevipharmalabs.example,Pharmaceutical,Dehradun,Uttarakhand,Sunita Malhotra,04/20/2023
+ACC10054,Akshaypatra Biotech,5920479181,akshaypatrabiotech.example,Pharma / Biotech,Ludhiana,Punjab,Sunita Malhotra,08/16/2023
+ACC10055,Bhaskaran Biotech,05101622941,bhaskaranbiotech.example,Pharma,Delhi,Delhi,Sunita Malhotra,08/28/2023
+ACC10056,Jyotsana Lifesciences,+91 56496 63865,jyotsanalifesciences.example,Pharmaceutical,Dehradun,Uttarakhand,Sunita Malhotra,10/06/2025
+ACC10057,Lokayan Lifesciences,+91-5452422420,lokayanlifesciences.example,Pharma / Biotech,Dehradun,Uttarakhand,Sunita Malhotra,02/14/2023
+ACC10058,Chandrika Pharma Labs,5004005104,chandrikapharmalabs.example,Pharma,Ambala,Haryana,Sunita Malhotra,07/20/2025
+ACC10059,Indravat Formulations,05619849492,indravatformulations.example,Pharmaceutical,Hisar,Haryana,Sunita Malhotra,08/22/2024
+ACC10060,Saraswant Pharma Labs,+91 51047 56109,saraswantpharmalabs.example,Pharma / Biotech,Dehradun,Uttarakhand,Sunita Malhotra,02/20/2025
+ACC10061,Lokayan Biotech,+91-5972399090,lokayanbiotech.example,Pharma,Dehradun,Uttarakhand,Sunita Malhotra,05/13/2024
+ACC10062,Omkriti Biotech,5340364599,omkritibiotech.example,Pharmaceutical,Patiala,Punjab,Sunita Malhotra,02/10/2023
+ACC10063,Lokayan Pharma Labs,05964657425,lokayanpharmalabs.example,Pharma / Biotech,Dehradun,Uttarakhand,Sunita Malhotra,04/24/2023
+ACC10064,Akshaypatra Lifesciences,+91 51710 62786,akshaypatralifesciences.example,Pharma,Patiala,Punjab,Sunita Malhotra,01/01/2025
+ACC10065,Gyanlok Biotech,+91-5322087593,gyanlokbiotech.example,Pharmaceutical,Karnal,Haryana,Sunita Malhotra,05/16/2025
+ACC10066,Saraswant Formulations,5220420363,saraswantformulations.example,Pharma / Biotech,Meerut,Uttar Pradesh,Sunita Malhotra,11/06/2024
+ACC10067,Udbhava Formulations,05436153640,udbhavaformulations.example,Pharma,Indore,Madhya Pradesh,Sunita Malhotra,12/18/2024
+ACC10068,Haritima Biotech,+91 57117 60676,haritimabiotech.example,Pharmaceutical,Dehradun,Uttarakhand,Sunita Malhotra,03/13/2025
+ACC10069,Bodhini Lifesciences,+91-5849826354,bodhinilifesciences.example,Pharma / Biotech,Ludhiana,Punjab,Sunita Malhotra,07/15/2024
+ACC10070,Kaumudi Biotech,5437467561,kaumudibiotech.example,Pharma,Delhi,Delhi,Sunita Malhotra,08/25/2023
+ACC10071,Udbhava Biotech,05065959745,udbhavabiotech.example,Pharmaceutical,Ambala,Haryana,Sunita Malhotra,04/21/2023
+ACC10072,Tejomay Pharma Labs,+91 58596 63566,tejomaypharmalabs.example,Pharma / Biotech,Ranchi,Jharkhand,Sunita Malhotra,11/14/2023
+ACC10073,Omkriti Pathology Lab,+91-5633352546,omkritipathologylab.example,Hospital,Ambala,Haryana,Tarun Bisht,02/07/2023
+ACC10074,Haritima Pathology Lab,5672799359,haritimapathologylab.example,Hospital/Clinic,Hisar,Haryana,Tarun Bisht,06/03/2023
+ACC10075,Bodhini Pathology Lab,05129670739,bodhinipathologylab.example,Healthcare,Jaipur,Rajasthan,Tarun Bisht,05/23/2024
+ACC10076,Falguna Diagnostics,+91 51853 51943,falgunadiagnostics.example,Hospital,Lucknow,Uttar Pradesh,Tarun Bisht,05/06/2025
+ACC10077,Manasvi Hospital,+91-5489470715,manasvihospital.example,Hospital/Clinic,Guwahati,Assam,Deepak Walia,10/06/2024
+ACC10078,Udbhava Pathology Lab,5432496880,udbhavapathologylab.example,Healthcare,Baddi,Himachal Pradesh,Tarun Bisht,05/24/2025
+ACC10079,Chandrika Diagnostics,05959468709,chandrikadiagnostics.example,Hospital,Delhi,Delhi,Tarun Bisht,10/03/2024
+ACC10080,Udbhava Hospital,+91 53788 64069,udbhavahospital.example,Hospital/Clinic,Ranchi,Jharkhand,Deepak Walia,06/17/2023
+ACC10081,Falguna Hospital,+91-5935053907,falgunahospital.example,Healthcare,Indore,Madhya Pradesh,Tarun Bisht,01/29/2024
+ACC10082,Zenobi Pathology Lab,5830084468,zenobipathologylab.example,Hospital,Jaipur,Rajasthan,Deepak Walia,07/24/2024
+ACC10083,Lokayan Pathology Lab,05036203123,lokayanpathologylab.example,Hospital/Clinic,Ranchi,Jharkhand,Tarun Bisht,11/08/2025
+ACC10084,Kaumudi Diagnostics,+91 50820 11011,kaumudidiagnostics.example,Healthcare,Ambala,Haryana,Tarun Bisht,02/19/2023
+ACC10085,Gyanlok Pathology Lab,+91-5485582887,gyanlokpathologylab.example,Hospital,Hisar,Haryana,Deepak Walia,04/11/2024
+ACC10086,Bodhini Diagnostics,5569707597,bodhinidiagnostics.example,Hospital/Clinic,Karnal,Haryana,Deepak Walia,04/22/2024
+ACC10087,Zenobi Hospital,05282372456,zenobihospital.example,Healthcare,Lucknow,Uttar Pradesh,Tarun Bisht,09/22/2023
+ACC10088,Lokayan Hospital,+91 59782 96660,lokayanhospital.example,Hospital,Lucknow,Uttar Pradesh,Tarun Bisht,11/06/2023
+ACC10089,Zenobi Medical Centre,+91-5663286386,zenobimedicalcentre.example,Hospital/Clinic,Delhi,Delhi,Tarun Bisht,07/28/2025
+ACC10090,Chandrika Pathology Lab,5567385990,chandrikapathologylab.example,Healthcare,Meerut,Uttar Pradesh,Tarun Bisht,07/09/2023
+ACC10091,Udbhava Medical Centre,05063883722,udbhavamedicalcentre.example,Hospital,Baddi,Himachal Pradesh,Tarun Bisht,02/11/2024
+ACC10092,Akshaypatra Pathology Lab,+91 53897 36730,akshaypatrapathologylab.example,Hospital/Clinic,Baddi,Himachal Pradesh,Tarun Bisht,06/01/2025
+ACC10093,Dhruvika Pathology Lab,+91-5884447801,dhruvikapathologylab.example,Healthcare,Guwahati,Assam,Tarun Bisht,12/23/2024
+ACC10094,Chaitraval Medical Centre,5565696060,chaitravalmedicalcentre.example,Hospital,Lucknow,Uttar Pradesh,Tarun Bisht,05/15/2025
+ACC10095,Haritima Hospital,05122793234,haritimahospital.example,Hospital/Clinic,Hisar,Haryana,Deepak Walia,11/07/2025
+ACC10096,Chaitraval Pathology Lab,+91 58080 00177,chaitravalpathologylab.example,Healthcare,Lucknow,Uttar Pradesh,Tarun Bisht,03/21/2023
+ACC10097,Omkriti Diagnostics,+91-5356532689,omkritidiagnostics.example,Hospital,Karnal,Haryana,Deepak Walia,04/29/2025
+ACC10098,Omkriti Instruments Agency,5975025511,omkritiinstrumentsagency.example,Reseller,Ranchi,Jharkhand,Nafisa Qureshi,10/03/2024
+ACC10099,Lokayan Lab Traders,05875159291,lokayanlabtraders.example,Dealer/Distributor,Patiala,Punjab,Nafisa Qureshi,04/30/2023
+ACC10100,Vagdevi Lab Traders,+91 58508 12259,vagdevilabtraders.example,Dealer,Ludhiana,Punjab,Nafisa Qureshi,05/14/2023
+ACC10101,Falguna Instruments Agency,+91-5703640909,falgunainstrumentsagency.example,Reseller,Ludhiana,Punjab,Nafisa Qureshi,12/21/2024
+ACC10102,Gyanlok Scientific Stores,5068252535,gyanlokscientificstores.example,Dealer/Distributor,Baddi,Himachal Pradesh,Nafisa Qureshi,06/03/2024
+ACC10103,Akshaypatra Instruments Agency,05888806102,akshaypatrainstrumentsagency.example,Dealer,Patiala,Punjab,Nafisa Qureshi,04/20/2025
+ACC10104,Zenobi Lab Traders,+91 51196 77725,zenobilabtraders.example,Reseller,Ranchi,Jharkhand,Nafisa Qureshi,09/08/2025
+ACC10105,Aravindam Instruments Agency,+91-5308671927,aravindaminstrumentsagency.example,Dealer/Distributor,Jaipur,Rajasthan,Nafisa Qureshi,10/13/2023
+ACC10106,Saraswant Instruments Agency,5349744647,saraswantinstrumentsagency.example,Dealer,Karnal,Haryana,Nafisa Qureshi,08/06/2024
+ACC10107,Jyotsana Instruments Agency,05813158449,jyotsanainstrumentsagency.example,Reseller,Hisar,Haryana,Nafisa Qureshi,11/29/2024
+ACC10108,Chandrika Instruments Agency,+91 56506 98722,chandrikainstrumentsagency.example,Dealer/Distributor,Meerut,Uttar Pradesh,Nafisa Qureshi,05/08/2023
+ACC10109,Manasvi Scientific Stores,+91-5707459806,manasviscientificstores.example,Dealer,Delhi,Delhi,Nafisa Qureshi,08/07/2025
+ACC10110,Dhruvika Instruments Agency,5197992889,dhruvikainstrumentsagency.example,Reseller,Patiala,Punjab,Nafisa Qureshi,07/24/2025
+ACC10111,Ritambhara Scientific Stores,05058415356,ritambharascientificstores.example,Dealer/Distributor,Meerut,Uttar Pradesh,Nafisa Qureshi,11/20/2024
+ACC10112,Himshikhar Lab Supplies,+91 53549 53969,himshikhar.example,Dealer,Nairobi,Kenya,Nafisa Qureshi,04/18/2023
+ACC10200,Jyotsana Life Sciences,,,Pharma,Dehradun,Uttarakhand,Sunita Malhotra,03/27/2026
+ACC10201,Lokayan Sr. Sec. School,,lokayanseniorsecondaryschool.example,Education,Karnal,Haryana,Rakesh Dhiman,01/12/2026
+ACC10202,Dhruvika Path Lab,,,Hospital,Guwahati,Assam,Tarun Bisht,07/18/2026
+ACC10203,Omkriti Diagnostic Centre,,omkritidiagnostics.example,Hospital,Karnal,Haryana,Tarun Bisht,09/09/2026
+ACC10204,Haritima Hosp.,,,Hospital,Hisar,Haryana,Tarun Bisht,09/02/2026
+ACC10205,Gyanlok Sr. Sec. School,,gyanlokseniorsecondaryschool.example,Education,Lucknow,Uttar Pradesh,Rakesh Dhiman,10/15/2026
+ACC10206,Zenobi Path Lab,,,Hospital,Jaipur,Rajasthan,Tarun Bisht,01/28/2026
+ACC10207,Pragyan Pharma Laboratories Pvt Ltd,,pragyanpharmalabs.example,Pharma,Meerut,Uttar Pradesh,Sunita Malhotra,01/06/2026
+ACC10208,Omkriti Instrument Agency,,,Dealer,Ranchi,Jharkhand,Nafisa Qureshi,03/28/2026
+ACC10220,Test account,,,,,,Harleen Sodhi,01/16/2023
+ACC10221,abc,,,,,,Harleen Sodhi,01/17/2023
+ACC10222,Sample Company,,,,,,Harleen Sodhi,01/18/2023
+ACC10223,TEST 2,,,,,,Harleen Sodhi,01/19/2023
+ACC10224,Demo Pvt Ltd,,,,,,Harleen Sodhi,01/20/2023

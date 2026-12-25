@@ -1,0 +1,151 @@
+Lead ID,First Name,Last Name,Company,Industry,Email,Mobile,Lead Status,Lead Source,Lead Owner,Created Time
+LD30002,Bharti,Lal,Dhruvika Degree College,Education,bharti.lal@mail.example,+91-5912306338,Not Contacted,Cold Call,Rakesh Dhiman,09/25/2026
+LD30003,Amit,Nagpal,Dhruvika Instruments Agency,Reseller,amit.nagpal@mail.example,5333615729,Contact in Future,Cold Call,Nafisa Qureshi,10/16/2026
+LD30004,Umesh,Lal,Bodhini Lifesciences,Pharma / Biotech,umesh.lal@mail.example,05601345346,Contacted,Trade Show,Sunita Malhotra,09/15/2026
+LD30005,Kamini,Kapoor,Indravat Degree College,Education,kamini.kapoor@mail.example,+91 52343 18867,Contacted,Govt portal,Rakesh Dhiman,10/05/2026
+LD30006,Vikas,Dutta,Ekatra Scientific Stores,Reseller,vikas.dutta@mail.example,+91-5852471737,Not Contacted,Cold Call,Nafisa Qureshi,10/05/2026
+LD30007,Deepa,Jindal,Haritima Lab Traders,Dealer/Distributor,deepa.jindal@mail.example,5403377744,Not Contacted,Expo,Nafisa Qureshi,11/26/2026
+LD30008,Bharti,Wadhwa,Dhruvika Lab Traders,Dealer,bharti.wadhwa@mail.example,05951639904,Not Contacted,Tender,Nafisa Qureshi,07/18/2026
+LD30009,Balwant,Dutta,Manasvi Diagnostics,Hospital/Clinic,balwant.dutta@mail.example,+91 53846 88799,Attempted to Contact,Existing Customer,Tarun Bisht,11/11/2026
+LD30010,Inderjit,Jindal,Akshaypatra Instruments Agency,Dealer/Distributor,inderjit.jindal@mail.example,+91-5859827044,Not Contacted,Referral,Nafisa Qureshi,09/07/2026
+LD30011,Seema,Nagpal,Gyanlok College of Science,Education,seema.nagpal@mail.example,5503271859,Contact in Future,Web Download,Rakesh Dhiman,09/07/2026
+LD30012,Naveen,Bansal,Tejomay Lifesciences,Pharmaceutical,naveen.bansal@mail.example,05640397834,Not Contacted,Existing Customer,Sunita Malhotra,07/20/2026
+LD30013,Rashmi,Taneja,Kaumudi Pharma Labs,Pharma / Biotech,rashmi.taneja@mail.example,+91 59775 23468,Not Contacted,Cold Call,Sunita Malhotra,08/25/2026
+LD30014,Isha,Dutta,Haritima Institute of Technology,Education,isha.dutta@mail.example,+91-5470917916,Not Contacted,Expo,Rakesh Dhiman,10/29/2026
+LD30015,Mukesh,Oberoi,Zenobi Institute of Technology,College,mukesh.oberoi@mail.example,5644946447,Contacted,Existing Customer,Rakesh Dhiman,11/09/2026
+LD30016,Inderjit,Uppal,Lokayan Hospital,Healthcare,inderjit.uppal@mail.example,05154115400,Not Contacted,Website,Tarun Bisht,11/01/2026
+LD30017,Umesh,Oberoi,Falguna Lab Traders,Dealer,umesh.oberoi@mail.example,+91 57690 22097,Attempted to Contact,Govt portal,Nafisa Qureshi,08/02/2026
+LD30018,Jatin,Chopra,Chaitraval Institute of Technology,College,jatin.chopra@mail.example,+91-5023269067,Contacted,Expo,Rakesh Dhiman,08/09/2026
+LD30019,Parminder,Nagpal,Indravat Senior Secondary School,EDUCATION,parminder.nagpal@mail.example,5269027801,Not Contacted,Web Download,Rakesh Dhiman,09/21/2026
+LD30020,Yogesh,Pahwa,Akshaypatra Diagnostics,Hospital,yogesh.pahwa@mail.example,05693010103,Not Contacted,Trade Show,Tarun Bisht,08/02/2026
+LD30021,Kulwinder,Handa,Udbhava Formulations,Pharmaceutical,kulwinder.handa@mail.example,+91 57860 07187,Attempted to Contact,Cold Call,Sunita Malhotra,08/04/2026
+LD30022,Isha,Gera,Aravindam Instruments Agency,Dealer/Distributor,isha.gera@mail.example,+91-5282846118,Contacted,Cold Call,Nafisa Qureshi,07/26/2026
+LD30023,Chetan,Bansal,Indravat Medical Centre,Hospital,chetan.bansal@mail.example,5847454771,Contacted,Cold Call,Tarun Bisht,07/12/2026
+LD30024,Kamini,Gera,Aravindam Pharma Labs,Pharmaceutical,kamini.gera@mail.example,05482383496,Not Contacted,Tender,Sunita Malhotra,09/04/2026
+LD30025,Gagan,Kapoor,Kaumudi Instruments Agency,Dealer/Distributor,gagan.kapoor@mail.example,+91 56556 46266,Contacted,Website,Nafisa Qureshi,07/19/2026
+LD30026,Isha,Aggarwal,Yashasvi Lifesciences,Pharma,isha.aggarwal@mail.example,+91-5088204984,Contact in Future,Tender,Sunita Malhotra,09/01/2026
+LD30027,Lokesh,Lal,Dhruvika Senior Secondary School,College,lokesh.lal@mail.example,5884350758,Not Contacted,Employee Referral,Rakesh Dhiman,07/26/2026
+LD30028,Veena,Uppal,Yashasvi Lifesciences,Pharma / Biotech,veena.uppal@mail.example,05947541341,Not Contacted,Cold Call,Sunita Malhotra,09/06/2026
+LD30029,Sandeep,Taneja,Yashasvi Instruments Agency,Dealer,sandeep.taneja@mail.example,+91 52146 53009,Not Contacted,Cold Call,Nafisa Qureshi,10/15/2026
+LD30030,Dinesh,Taneja,Tejomay Biotech,Pharmaceutical,dinesh.taneja@mail.example,+91-5689342709,Not Contacted,Cold Call,Sunita Malhotra,08/12/2026
+LD30031,Seema,Aggarwal,Kaumudi Biotech,Pharma / Biotech,seema.aggarwal@mail.example,5049843772,Contact in Future,Customer Referral,Sunita Malhotra,10/24/2026
+LD30032,Gagan,Dutta,Indravat Lab Traders,Dealer,gagan.dutta@mail.example,05340183266,Not Contacted,Website,Nafisa Qureshi,11/15/2026
+LD30033,Veena,Dutta,Ritambhara Pathology Lab,Hospital/Clinic,veena.dutta@mail.example,+91 59921 42510,Not Contacted,Expo,Tarun Bisht,07/15/2026
+LD30034,Lokesh,Oberoi,Haritima Pharma Labs,Pharma / Biotech,lokesh.oberoi@mail.example,+91-5110237865,Not Contacted,Website,Sunita Malhotra,11/09/2026
+LD30035,Veena,Vohra,Saraswant Degree College,Education,veena.vohra@mail.example,5726242729,Contacted,Cold Call,Rakesh Dhiman,08/06/2026
+LD30036,Jaspreet,Sethi,Bhaskaran Biotech,Pharmaceutical,jaspreet.sethi@mail.example,05868223496,Contact in Future,Govt portal,Sunita Malhotra,09/20/2026
+LD30037,Lokesh,Dutta,Aravindam Medical Centre,Healthcare,lokesh.dutta@mail.example,+91 52094 95382,Not Contacted,Tender,Tarun Bisht,09/08/2026
+LD30038,Jaspreet,Taneja,Lokayan Pathology Lab,Hospital,jaspreet.taneja@mail.example,+91-5141471846,Attempted to Contact,Repeat,Tarun Bisht,10/07/2026
+LD30039,Vikas,Vohra,Gyanlok Medical Centre,Hospital/Clinic,vikas.vohra@mail.example,5734437495,Contact in Future,Expo,Tarun Bisht,09/22/2026
+LD30040,Balwant,Jindal,Bodhini Degree College,EDUCATION,balwant.jindal@mail.example,05862387096,Contact in Future,Expo,Rakesh Dhiman,07/13/2026
+LD30041,Veena,Pahwa,Tejomay Lifesciences,Pharma,veena.pahwa@mail.example,+91 51137 63952,Not Contacted,Repeat,Sunita Malhotra,08/11/2026
+LD30042,Naveen,Nagpal,Pragyan Lab Traders,Reseller,naveen.nagpal@mail.example,+91-5164034225,Contacted,Employee Referral,Nafisa Qureshi,11/01/2026
+LD30043,Sandeep,Bansal,Ritambhara Lab Traders,Dealer/Distributor,sandeep.bansal@mail.example,5199472736,Not Contacted,Website,Nafisa Qureshi,10/21/2026
+LD30044,Rashmi,Oberoi,Bhaskaran Lab Traders,Dealer,rashmi.oberoi@mail.example,05898881193,Not Contacted,Govt portal,Nafisa Qureshi,10/02/2026
+LD30045,Rashmi,Pahwa,Tejomay Pharma Labs,Pharmaceutical,rashmi.pahwa@mail.example,+91 56397 60845,Contacted,Website,Sunita Malhotra,08/21/2026
+LD30046,Kulwinder,Gera,Aravindam Lab Traders,Dealer/Distributor,kulwinder.gera@mail.example,+91-5202739349,Contact in Future,Expo,Nafisa Qureshi,08/09/2026
+LD30047,Isha,Bansal,Bodhini Hospital,Hospital,isha.bansal@mail.example,5408987037,Not Contacted,Employee Referral,Tarun Bisht,09/15/2026
+LD30048,Rajat,Nagpal,Dhruvika Instruments Agency,Reseller,rajat.nagpal@mail.example,05703353102,Not Contacted,Repeat,Nafisa Qureshi,11/19/2026
+LD30049,Umesh,Dutta,Chandrika Degree College,EDUCATION,umesh.dutta@mail.example,+91 56176 11718,Contacted,Referral,Rakesh Dhiman,07/22/2026
+LD30050,Meenu,Mittal,Chandrika Scientific Stores,Dealer,meenu.mittal@mail.example,+91-5964255388,Not Contacted,Existing Customer,Nafisa Qureshi,11/06/2026
+LD30051,Seema,Gera,Chandrika Formulations,Pharmaceutical,seema.gera@mail.example,5330837067,Not Contacted,Trade Show,Sunita Malhotra,11/16/2026
+LD30052,Meenu,Uppal,Lokayan Scientific Stores,Dealer/Distributor,meenu.uppal@mail.example,05137015746,Contact in Future,Existing Customer,Nafisa Qureshi,11/10/2026
+LD30053,Rashmi,Nagpal,Navodhya Diagnostics,Hospital,rashmi.nagpal@mail.example,+91 53567 19296,Contact in Future,Website,Tarun Bisht,11/03/2026
+LD30054,Umesh,Uppal,Ritambhara Pathology Lab,Hospital/Clinic,umesh.uppal@mail.example,+91-5876724556,Contact in Future,Cold Call,Tarun Bisht,09/13/2026
+LD30055,Dinesh,Uppal,Pragyan Institute of Technology,EDUCATION,dinesh.uppal@mail.example,5020214763,Contacted,Cold Call,Rakesh Dhiman,07/23/2026
+LD30056,Dinesh,Nagpal,Indravat Lab Traders,Dealer,dinesh.nagpal@mail.example,05293420659,Not Contacted,Govt portal,Nafisa Qureshi,10/06/2026
+LD30057,Tejinder,Jindal,Zenobi Pathology Lab,Hospital/Clinic,tejinder.jindal@mail.example,+91 59859 31215,Not Contacted,Trade Show,Tarun Bisht,11/03/2026
+LD30058,Parminder,Dutta,Bhaskaran Diagnostics,Healthcare,parminder.dutta@mail.example,+91-5427487568,Contact in Future,Web Download,Tarun Bisht,11/19/2026
+LD30059,Neha,Aggarwal,Aravindam Lab Traders,Dealer,neha.aggarwal@mail.example,5808655498,Contacted,Cold Call,Nafisa Qureshi,07/08/2026
+LD30060,Dinesh,Gera,Gyanlok Biotech,Pharmaceutical,dinesh.gera@mail.example,05503802461,Contacted,Existing Customer,Sunita Malhotra,07/13/2026
+LD30061,Amit,Pahwa,Falguna Senior Secondary School,EDUCATION,amit.pahwa@mail.example,+91 50502 27129,Not Contacted,Customer Referral,Rakesh Dhiman,09/12/2026
+LD30062,Dinesh,Bansal,Bhaskaran College of Science,Education,dinesh.bansal@mail.example,+91-5878453419,Not Contacted,Cold Call,Rakesh Dhiman,08/13/2026
+LD30063,Inderjit,Chopra,Manasvi Scientific Stores,Reseller,inderjit.chopra@mail.example,5260442112,Contacted,Repeat,Nafisa Qureshi,08/29/2026
+LD30064,Lokesh,Handa,Ritambhara Instruments Agency,Dealer/Distributor,lokesh.handa@mail.example,05537788735,Attempted to Contact,Cold Call,Nafisa Qureshi,09/13/2026
+LD30065,Hemant,Mittal,Indravat Institute of Technology,Education,hemant.mittal@mail.example,+91 58108 48252,Attempted to Contact,Referral,Rakesh Dhiman,09/19/2026
+LD30066,Balwant,Gera,Ritambhara Pharma Labs,Pharmaceutical,balwant.gera@mail.example,+91-5924801578,Attempted to Contact,Referral,Sunita Malhotra,11/12/2026
+LD30067,Tejinder,Nagpal,Manasvi Hospital,Healthcare,tejinder.nagpal@mail.example,5643176519,Not Contacted,Cold Call,Tarun Bisht,08/25/2026
+LD30068,Bharti,Kapoor,Indravat Formulations,Pharma,bharti.kapoor@mail.example,05985441282,Not Contacted,Referral,Sunita Malhotra,10/21/2026
+LD30069,Naveen,Chopra,Kaumudi Pharma Labs,Pharmaceutical,naveen.chopra@mail.example,+91 53974 70467,Not Contacted,Repeat,Sunita Malhotra,10/19/2026
+LD30070,Urmila,Gera,Lokayan Instruments Agency,Dealer/Distributor,urmila.gera@mail.example,+91-5958159182,Not Contacted,Web Download,Nafisa Qureshi,10/14/2026
+LD30071,Vikas,Oberoi,Tejomay Pharma Labs,Pharma,vikas.oberoi@mail.example,5931667735,Contact in Future,Tender,Sunita Malhotra,07/27/2026
+LD30072,Pinky,Uppal,Akshaypatra Lifesciences,Pharmaceutical,pinky.uppal@mail.example,05984964110,Not Contacted,Cold Call,Sunita Malhotra,10/31/2026
+LD30073,Hemant,Bansal,Falguna Scientific Stores,Dealer/Distributor,hemant.bansal@mail.example,+91 50057 72683,Contact in Future,Cold Call,Nafisa Qureshi,11/06/2026
+LD30074,Geeta,Bansal,Bhaskaran Hospital,Hospital,geeta.bansal@mail.example,+91-5357609816,Not Contacted,Expo,Tarun Bisht,07/12/2026
+LD30075,Kamini,Wadhwa,Manasvi Diagnostics,Hospital/Clinic,kamini.wadhwa@mail.example,5277410353,Contact in Future,Cold Call,Tarun Bisht,09/27/2026
+LD30076,Isha,Lal,Navodhya Formulations,Pharma / Biotech,isha.lal@mail.example,05008976171,Contact in Future,Employee Referral,Sunita Malhotra,11/28/2026
+LD30077,Lokesh,Uppal,Chaitraval Medical Centre,Hospital,lokesh.uppal@mail.example,+91 57317 41673,Attempted to Contact,Cold Call,Tarun Bisht,09/18/2026
+LD30078,Jaspreet,Dutta,Gyanlok College of Science,College,jaspreet.dutta@mail.example,+91-5494056348,Contact in Future,Referral,Rakesh Dhiman,09/15/2026
+LD30079,Lata,Kapoor,Dhruvika Hospital,Healthcare,lata.kapoor@mail.example,5931197685,Contact in Future,Repeat,Tarun Bisht,07/03/2026
+LD30080,Pinky,Pahwa,Udbhava Lab Traders,Dealer,pinky.pahwa@mail.example,05593787478,Not Contacted,Referral,Nafisa Qureshi,07/23/2026
+LD30081,Jatin,Uppal,Udbhava Lab Traders,Reseller,jatin.uppal@mail.example,+91 57245 95522,Not Contacted,Tender,Nafisa Qureshi,08/22/2026
+LD30082,Vikas,Mittal,Kaumudi Instruments Agency,Dealer/Distributor,vikas.mittal@mail.example,+91-5947717747,Not Contacted,Customer Referral,Nafisa Qureshi,10/06/2026
+LD30083,Meenu,Taneja,Zenobi Degree College,Education,meenu.taneja@mail.example,5950134544,Not Contacted,Expo,Rakesh Dhiman,11/19/2026
+LD30084,Seema,Bansal,Indravat Medical Centre,Hospital/Clinic,seema.bansal@mail.example,05993320077,Attempted to Contact,Existing Customer,Tarun Bisht,10/09/2026
+LD30085,Lokesh,Bansal,Lokayan Formulations,Pharma / Biotech,lokesh.bansal@mail.example,+91 57738 65319,Contacted,Cold Call,Sunita Malhotra,09/16/2026
+LD30086,Pinky,Wadhwa,Haritima Pathology Lab,Hospital,pinky.wadhwa@mail.example,+91-5268534927,Attempted to Contact,Employee Referral,Tarun Bisht,07/01/2026
+LD30087,Parminder,Handa,Lokayan Formulations,Pharmaceutical,parminder.handa@mail.example,5496588293,Not Contacted,Trade Show,Sunita Malhotra,09/09/2026
+LD30088,Seema,Vohra,Ekatra Instruments Agency,Dealer/Distributor,seema.vohra@mail.example,05971630634,Attempted to Contact,Tender,Nafisa Qureshi,08/08/2026
+LD30089,Gagan,Oberoi,Kaumudi College of Science,Education,gagan.oberoi@mail.example,+91 53187 34119,Not Contacted,Customer Referral,Rakesh Dhiman,09/26/2026
+LD30090,Deepa,Mittal,Bhaskaran Lifesciences,Pharmaceutical,deepa.mittal@mail.example,+91-5172548066,Contact in Future,Cold Call,Sunita Malhotra,07/30/2026
+LD30091,Sandeep,Dutta,Dhruvika Lifesciences,Pharma / Biotech,sandeep.dutta@mail.example,5632746779,Contacted,Website,Sunita Malhotra,10/30/2026
+LD30092,Lokesh,Rana,Akshaypatra Senior Secondary School,Education,lokesh.rana@mail.example,05278497645,Not Contacted,Customer Referral,Rakesh Dhiman,09/02/2026
+LD30093,Jaspreet,Aggarwal,Ekatra Hospital,Hospital/Clinic,jaspreet.aggarwal@mail.example,+91 53268 45537,Attempted to Contact,Existing Customer,Tarun Bisht,10/05/2026
+LD30094,Umesh,Taneja,Bhaskaran Institute of Technology,EDUCATION,umesh.taneja@mail.example,+91-5310971716,Attempted to Contact,Tender,Rakesh Dhiman,10/30/2026
+LD30095,Isha,Mittal,Omkriti Hospital,Hospital,isha.mittal@mail.example,5936548468,Attempted to Contact,Govt portal,Tarun Bisht,07/16/2026
+LD30096,Kamini,Aggarwal,Udbhava Scientific Stores,Reseller,kamini.aggarwal@mail.example,05564728220,Not Contacted,Cold Call,Nafisa Qureshi,09/24/2026
+LD30097,Neha,Bansal,Omkriti Pathology Lab,Healthcare,neha.bansal@mail.example,+91 59341 49677,Not Contacted,Web Download,Tarun Bisht,07/27/2026
+LD30098,Meenu,Lal,Falguna College of Science,Education,meenu.lal@mail.example,+91-5640119649,Contacted,Website,Rakesh Dhiman,08/16/2026
+LD30099,Hemant,Chopra,Indravat Diagnostics,Hospital/Clinic,hemant.chopra@mail.example,5585712377,Not Contacted,Referral,Tarun Bisht,07/25/2026
+LD30100,Mukesh,Sethi,Aravindam Lab Traders,Dealer/Distributor,mukesh.sethi@mail.example,05164504354,Contact in Future,Customer Referral,Nafisa Qureshi,11/02/2026
+LD30101,Veena,Aggarwal,Chandrika Hospital,Hospital,veena.aggarwal@mail.example,+91 58190 76354,Contact in Future,Govt portal,Tarun Bisht,09/07/2026
+LD30102,Naveen,Pahwa,Pragyan Lab Traders,Reseller,naveen.pahwa@mail.example,+91-5492268871,Contact in Future,Trade Show,Nafisa Qureshi,11/21/2026
+LD30103,Bharti,Gera,Chandrika Formulations,Pharma / Biotech,bharti.gera@mail.example,5663759407,Attempted to Contact,Website,Sunita Malhotra,11/26/2026
+LD30104,Balwant,Rana,Bodhini Formulations,Pharma,balwant.rana@mail.example,05213148217,Not Contacted,Expo,Sunita Malhotra,11/28/2026
+LD30105,Tanvi,Nagpal,Bhaskaran Lab Traders,Reseller,tanvi.nagpal@mail.example,+91 54319 79716,Attempted to Contact,Customer Referral,Nafisa Qureshi,08/12/2026
+LD30106,Urmila,Nagpal,Ritambhara Senior Secondary School,EDUCATION,urmila.nagpal@mail.example,+91-5461875160,Attempted to Contact,Customer Referral,Rakesh Dhiman,07/16/2026
+LD30107,Tejinder,Mittal,Gyanlok Medical Centre,Hospital,tejinder.mittal@mail.example,5707359386,Not Contacted,Website,Tarun Bisht,08/22/2026
+LD30108,Veena,Kapoor,Yashasvi Lifesciences,Pharmaceutical,veena.kapoor@mail.example,05673735944,Attempted to Contact,Referral,Sunita Malhotra,08/08/2026
+LD30109,Mukesh,Nagpal,Pragyan Instruments Agency,Dealer/Distributor,mukesh.nagpal@mail.example,+91 52897 84816,Not Contacted,Existing Customer,Nafisa Qureshi,11/14/2026
+LD30110,Naveen,Oberoi,Bhaskaran Hospital,Hospital,naveen.oberoi@mail.example,+91-5381275835,Not Contacted,Website,Tarun Bisht,11/10/2026
+LD30111,Jatin,Lal,Bodhini Hospital,Hospital/Clinic,jatin.lal@mail.example,5697852066,Contacted,Expo,Tarun Bisht,10/21/2026
+LD30112,Geeta,Rana,Udbhava Institute of Technology,EDUCATION,geeta.rana@mail.example,05580165871,Contacted,Trade Show,Rakesh Dhiman,09/12/2026
+LD30113,Amit,Rana,Tejomay Instruments Agency,Dealer,amit.rana@mail.example,+91 59408 12212,Not Contacted,Cold Call,Nafisa Qureshi,11/22/2026
+LD30114,Gagan,Aggarwal,Aravindam Institute of Technology,College,gagan.aggarwal@mail.example,+91-5388011306,Not Contacted,Website,Rakesh Dhiman,08/20/2026
+LD30115,Meenu,Aggarwal,Falguna Biotech,Pharma / Biotech,meenu.aggarwal@mail.example,5301810972,Attempted to Contact,Employee Referral,Sunita Malhotra,10/27/2026
+LD30116,Rajat,Pahwa,Vagdevi Biotech,Pharma,rajat.pahwa@mail.example,05675478971,Attempted to Contact,Website,Sunita Malhotra,07/17/2026
+LD30117,Gagan,Taneja,Aravindam Senior Secondary School,College,gagan.taneja@mail.example,+91 57971 91085,Not Contacted,Tender,Rakesh Dhiman,07/07/2026
+LD30118,Seema,Uppal,Manasvi Medical Centre,Healthcare,seema.uppal@mail.example,+91-5943691548,Contacted,Customer Referral,Tarun Bisht,09/16/2026
+LD30119,Jatin,Vohra,Bodhini Scientific Stores,Dealer,jatin.vohra@mail.example,5289195475,Not Contacted,Cold Call,Nafisa Qureshi,10/26/2026
+LD30120,Meenu,Handa,Gyanlok Instruments Agency,Reseller,meenu.handa@mail.example,05489957926,Contact in Future,Expo,Nafisa Qureshi,11/17/2026
+LD30121,Tejinder,Taneja,Chaitraval Diagnostics,Healthcare,tejinder.taneja@mail.example,+91 54884 00074,Contact in Future,Govt portal,Tarun Bisht,10/21/2026
+LD30122,Kulwinder,Taneja,Chandrika Diagnostics,Hospital,kulwinder.taneja@mail.example,+91-5388791153,Attempted to Contact,Tender,Tarun Bisht,09/26/2026
+LD30123,Dinesh,Oberoi,Saraswant Medical Centre,Hospital/Clinic,dinesh.oberoi@mail.example,5720116106,Contact in Future,Govt portal,Tarun Bisht,10/13/2026
+LD30124,Umesh,Handa,Saraswant Instruments Agency,Dealer/Distributor,umesh.handa@mail.example,05821111651,Not Contacted,Govt portal,Nafisa Qureshi,09/10/2026
+LD30125,Jatin,Mittal,Chandrika Senior Secondary School,Education,jatin.mittal@mail.example,+91 53345 85575,Not Contacted,Trade Show,Rakesh Dhiman,11/13/2026
+LD30126,Kulwinder,Bansal,Navodhya Scientific Stores,Reseller,kulwinder.bansal@mail.example,+91-5254087054,Not Contacted,Expo,Nafisa Qureshi,09/25/2026
+LD30127,Umesh,Rana,Indravat Senior Secondary School,EDUCATION,umesh.rana@mail.example,5328155819,Not Contacted,Tender,Rakesh Dhiman,11/15/2026
+LD30128,Geeta,Aggarwal,Lokayan Pathology Lab,Hospital,geeta.aggarwal@mail.example,05250712212,Not Contacted,Govt portal,Tarun Bisht,08/01/2026
+LD30129,Jaspreet,Gera,Kaumudi Pathology Lab,Hospital/Clinic,jaspreet.gera@mail.example,+91 58239 45908,Contacted,Trade Show,Tarun Bisht,09/21/2026
+LD30130,Hemant,Dutta,Ekatra Hospital,Healthcare,hemant.dutta@mail.example,+91-5079302299,Contact in Future,Tender,Tarun Bisht,07/07/2026
+LD30131,Anita,Wadhwa,Jyotsana Lab Traders,Dealer,anita.wadhwa@mail.example,5181645416,Not Contacted,Cold Call,Nafisa Qureshi,08/15/2026
+LD30132,Meenu,Pahwa,Kaumudi Lifesciences,Pharmaceutical,meenu.pahwa@mail.example,05645481507,Contact in Future,Referral,Sunita Malhotra,08/01/2026
+LD30133,Hemant,Chopra,Indravat Diagnostics,Hospital/Clinic,hemant.chopra@mail.example,5585712377,Not Contacted,Customer Referral,Tarun Bisht,07/28/2026
+LD30134,Amit,Rana,Tejomay Instruments Agency,Dealer/Distributor,,05940812212,Not Contacted,Cold Call,Nafisa Qureshi,11/25/2026
+LD30135,Lokesh,Dutta,Aravindam Medical Centre,Hospital,lokesh.dutta@mail.example,+91 52094 95382,Not Contacted,Tender,Tarun Bisht,09/11/2026
+LD30136,Kamini,Aggarwal,Udbhava Scientific Stores,Reseller,,+91-5564728220,Not Contacted,Cold Call,Nafisa Qureshi,09/27/2026
+LD30137,Neha,Aggarwal,Aravindam Lab Traders,Dealer/Distributor,neha.aggarwal@mail.example,5808655498,Contacted,Cold Call,Nafisa Qureshi,07/11/2026
+LD30138,Chetan,Dutta,Lokayan Pathology Lab,Hospital,chetan.dutta@lokayanpathologylab.example,+91-5231620958,Not Contacted,Expo,Tarun Bisht,11/14/2026
+LD30139,Rashmi,Dutta,Dhruvika Instruments Agency,Reseller,rashmi.dutta@dhruvikainstrumentsagency.example,5768698962,Not Contacted,Trade Show,Nafisa Qureshi,11/14/2026
+LD30140,Veena,Lal,Omkriti Pathology Lab,Healthcare,veena.lal@omkritipathologylab.example,05094489278,Not Contacted,Trade Show,Tarun Bisht,11/14/2026
+LD30141,Tejinder,Aggarwal,Aravindam Degree College,Education,tejinder.aggarwal@aravindamdegreecollege.example,+91 59863 96688,Not Contacted,Trade Show,Rakesh Dhiman,11/14/2026
+LD30142,Pinky,Lal,Zenobi Lab Traders,Reseller,pinky.lal@zenobilabtraders.example,+91-5852867009,Not Contacted,Trade Show,Nafisa Qureshi,11/14/2026
+LD30143,Anita,Sethi,Haritima Hospital,Healthcare,anita.sethi@haritimahospital.example,5305694674,Not Contacted,Trade Show,Tarun Bisht,11/14/2026
+LD30144,test,test,,,test@spam.example,,Not Contacted,Web Download,Harleen Sodhi,09/03/2026
+LD30145,asdf,qwerty,,,asdf@spam.example,,Junk Lead,Web Download,Harleen Sodhi,09/04/2026
+LD30146,SEO,Expert,,,seo@spam.example,,Not Contacted,Web Download,Harleen Sodhi,09/05/2026
+LD30147,Loan,Offer,,,loan@spam.example,,Junk Lead,Web Download,Harleen Sodhi,09/06/2026
+LD30148,Digital,Marketing,,,digital@spam.example,,Not Contacted,Web Download,Harleen Sodhi,09/07/2026
+LD30149,aaa,bbb,,,aaa@spam.example,,Junk Lead,Web Download,Harleen Sodhi,09/08/2026
+LD30150,Website,Design,,,website@spam.example,,Not Contacted,Web Download,Harleen Sodhi,09/09/2026
+LD30151,Crypto,Trade,,,crypto@spam.example,,Junk Lead,Web Download,Harleen Sodhi,09/10/2026

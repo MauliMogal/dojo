@@ -1,6 +1,6 @@
 # The clients
 
-42 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+43 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -28,12 +28,13 @@
 | [IMP-07 Bhavyam Electricals Distributors, Nagpur](IMP-07-bhavyam-electricals) | ERPNext | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Core | 10 |
 | [IMP-08 Tantuvika Handloom Boutique, Jaipur](IMP-08-tantuvika-handloom) | ERPNext | Item variants, POS, cleaning size and colour names | Core | 8 |
 | [IMP-09 Ekansh Pipes and Fittings, Ludhiana](IMP-09-ekansh-pipes) | ERPNext | Busy to ERPNext, HSN gaps, negative stock, alias codes | Core | 10 |
-| [IMP-10 Arogyadhan Medicals, Nashik](IMP-10-arogyadhan-medicals) | ERPNext | Batches and expiry, POS for a pharmacy, missing purchase rates | Core | 10 |
+| [IMP-10 Arogyadhan Medicals, Nashik](IMP-10-arogyadhan-medicals) | ERPNext | Batches and expiry, POS for a pharmacy, missing purchase rates | Stretch | 10 |
 | [IMP-11 Saptak Digital Agency, Pune](IMP-11-saptak-digital) | ERPNext | Zoho Books to ERPNext, projects and timesheets, USD invoices, retainers | Core | 10 |
 | [IMP-12 Vajrabandh Hardware, Aurangabad](IMP-12-vajrabandh-hardware) | ERPNext | Tally Migrator app with a Masters XML; compare with IMP-07 | Stretch | 8 |
 | [IMP-13 Prakashpath Education Trust, Pune](IMP-13-prakashpath-trust) | ERPNext | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Stretch | 8 |
 | [IMP-14 Vidyankur Public School, Satara](IMP-14-vidyankur-school) | ERPNext | Fee structures, instalments, late fees, sibling discount | Stretch | 8 |
 | [IMP-40 Taralipi Software, Kochi and Pune](IMP-40-taralipi-software) | HR | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Stretch | 8 |
+| [IMP-41 Sukshmadarsh Scientific, Ambala](IMP-41-sukshmadarsh-scientific) | CRM | A move from another cloud CRM: companies, people, 194 deals of a year with the right dates, enquiries, notes, who sees what, a forecast that holds | Core | 8 |
 | [GR-Y Yellow Belt grading](GR-Y-yellow-belt-grading) | ERPNext | Unseen small migration, solo | Grading | 3 |
 
 ## Green Belt: Compliance and Operations
