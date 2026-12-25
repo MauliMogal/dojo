@@ -36,7 +36,7 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 | Course plan and research | Done |
 | **All five belts:** 39 cases and 5 gradings | Done. Each case with a site was entered on a private v16 test site from start to end: all checkpoints match. IMP-33 has no site: it is about scoping |
 | Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed |
-| Real screens | Key steps of the White Belt were clicked through on real screens: ERPNext 16.64 (wizard, bill, payment, credit note, opening entry, roles), Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
+| Real screens | Key steps of the White Belt were clicked through on real screens: ERPNext 16.64 (wizard, bill, payment, credit note, opening entry, roles), the till, Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |

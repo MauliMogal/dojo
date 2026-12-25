@@ -111,6 +111,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - **Numbers:** a draft takes a number. Deleting the newest draft gives it back.
 - **Opening entries:** profit and loss accounts are refused, stock accounts are refused in a journal, stock comes in by Stock Reconciliation.
 - **Payment in another currency:** the difference between the dollars' worth and the money received goes to Exchange Gain/Loss by itself. A bank charge is moved from there with a journal.
+- **POS screen:** it shows every item, raw materials too, with a price of 0. Choose the selling groups in the POS Profile, table Item Groups. A sale: tap the item, Checkout, payment mode, Complete Order, Yes.
 - **Helpdesk, where things are:** Tickets, Knowledge Base, Customers and Contacts on the left. Settings is behind the name at the top left: Email Accounts, Agents, Invite Agents, Teams, SLA Policies, Business Holidays, Assignment Rules, Saved Replies. On a ticket, Reply and Comment stand side by side: one goes to the customer, the other stays inside.
 - **Helpdesk targets** count working time. "1 day" is 24 working hours.
 - **CRM, selling to people, not firms:** the Deals list shows Organization and Annual Revenue. Without an organization every row has no name and Rs 0.00. Give each home or person an Organization with that name (type it on the lead before converting), and swap Annual Revenue for Deal Value under Columns.
