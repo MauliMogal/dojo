@@ -1,0 +1,74 @@
+"Muster November 2026: absent days (all other days present, weekly off is paid)"
+
+Code,Name,Branch,Absent on,Days
+P0109,Nilesh Lokhande,Pune,"25, 29",2
+P0110,Laxman Tambe,Pune,"1, 5, 7, 16",4
+P0111,Deepak Bansode,Pune,"3, 22",2
+P0117,Laxman Bhise,Pune,"9, 12, 17, 27",4
+P0122,Gajanan Babar,Pune,"3, 19, 22, 25",4
+P0123,Nitin Lokhande,Pune,"4, 7, 12, 19",4
+P0129,Mahesh Sable,Pune,"2, 6",2
+P0131,Sanjay Adsul,Pune,"1, 10",2
+P0136,Yogesh Karande,Pune,"7, 8",2
+P0138,Umesh Gholap,Pune,17,1
+P0147,Salim Pathare,Pune,"13, 14, 15",3
+P0152,Hanumant Kale,Pune,"6, 22",2
+P0163,Somnath Dabhade,Pune,"3, 8, 16, 22",4
+P0169,Akash Mhaske,Pune,"20, 24",2
+P0179,Laxman Bansode,Pune,1,1
+P0198,Nilesh Chavan,Pune,"5, 16",2
+P0202,Avinash Thombare,Pune,"24, 30",2
+P0215,Raju Jagdale,Pune,13,1
+P0221,Sunil Dabhade,Pune,"14, 15, 23",3
+P0222,Mangesh Dhole,Pune,"3, 4, 9",3
+P0235,Ramdas Kokate,Pune,"2, 16, 29",3
+P0236,Deepak Pathare,Pune,"6, 16",2
+P0246,Somnath Tambe,Pune,"1, 13, 23, 28",4
+P0247,Iqbal Kokate,Pune,7,1
+P0269,Yogesh Thombare,Pune,7,1
+P0274,Manoj Sable,Pune,"6, 14, 17, 19",4
+P0285,Manoj Karande,Pune,"6, 11",2
+P0286,Raju Bhise,Pune,"12, 22",2
+P0293,Mangesh Thombare,Pune,28,1
+P0307,Mahesh Ovhal,Pune,"9, 15, 26",3
+P0308,Dattatray Kamble,Pune,15,1
+P0314,Pandurang Lokhande,Pune,"1, 12, 14, 24",4
+P0326,Ravindra Kokate,Pune,"10, 19, 22, 26",4
+P0327,Ashok Ubale,Pune,14,1
+P0329,Pandurang Shelar,Pune,"5, 14, 16, 22",4
+P0341,Mahesh Ubale,Pune,7,1
+P0342,Prakash Ingale,Pune,"23, 25",2
+P0343,Tukaram Dabhade,Pune,"13, 25",2
+P0344,Balaji Dhole,Pune,"3, 4, 9, 15",4
+P0350,Surekha Waghmare,Pune,"2, 3",2
+P0353,Nanda Pansare,Pune,8,1
+P0356,Alka Lokhande,Pune,"9, 11, 16, 20",4
+P0373,Rekha Dabhade,Pune,6,1
+P0391,Avinash Ovhal,Pune,"8, 14, 16, 21",4
+P0395,Tukaram Bansode,Pune,"20, 28",2
+P0397,Tukaram Landge,Pune,"11, 26",2
+P0427,Suresh Hosamani,Belagavi,"17, 26, 29",3
+P0431,Umesh Madar,Belagavi,"21, 27",2
+P0432,Nitin Kumbar,Belagavi,19,1
+P0435,Manoj Yaligar,Belagavi,"2, 24",2
+P0448,Umesh Desai,Belagavi,"14, 16",2
+P0456,Umesh Hiremath,Belagavi,"11, 15",2
+P0460,Jitendra Madar,Belagavi,3,1
+P0464,Vinod Madar,Belagavi,"10, 11",2
+P0465,Hanumant Kumbar,Belagavi,5,1
+P0475,Avinash Angadi,Belagavi,"5, 10, 15, 26",4
+P0481,Bharat Kadakol,Belagavi,27,1
+P0490,Prakash Naik,Belagavi,30,1
+P0491,Tukaram Walikar,Belagavi,17,1
+P0497,Raju Walikar,Belagavi,"14, 16, 25, 29",4
+P0500,Mahadev Walikar,Belagavi,"24, 30",2
+P0506,Nilesh Hosamani,Belagavi,"13, 23",2
+P0508,Jitendra Angadi,Belagavi,"5, 8, 14",3
+P0510,Ganesh Walikar,Belagavi,2,1
+P0513,Avinash Pujari,Belagavi,"8, 17",2
+P0521,Ramdas Yaligar,Belagavi,"4, 25, 30",3
+P0525,Lata Hiremath,Belagavi,22,1
+P0533,Asha Pujari,Belagavi,"6, 16, 24, 26",4
+P0536,Alka Chalawadi,Belagavi,"3, 23, 27",3
+P0540,Kiran Madar,Belagavi,"18, 22",2
+P0545,Nilesh Patil,Belagavi,"13, 24",2

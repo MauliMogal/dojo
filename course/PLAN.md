@@ -71,9 +71,9 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 ### Green Belt: Compliance and Operations. Phase 3
 | ID | Client | What it teaches | Client's data | Type | Hours |
 |---|---|---|---|---|---|
-| IMP-15 | Dhanvarsha Agro Inputs, Rajkot | Full Tally migration, e-invoice and e-way bill in sandbox, batches, invalid GSTINs | Full Tally export set | Core | 14 |
-| IMP-16 | Prabal Security Services, Pune | Frappe HR and India payroll for 450 staff, mid-year start with YTD figures, two PT states | Excel payroll register | Core | 12 |
-| IMP-17 | Zestora Naturals, Bengaluru | D2C: Shopify orders, marketplace returns, second GSTIN mid-project | Zoho Inventory export, Shopify order CSV | Core | 12 |
+| IMP-15 | Dhanvarsha Agro Inputs, Rajkot | Full Tally migration, e-invoice and e-way bill in sandbox, batches, invalid GSTINs | Full Tally export set | Core (built) | 14 |
+| IMP-16 | Prabal Security Services, Pune | Frappe HR and India payroll for 450 staff, mid-year start with YTD figures, two PT states | Excel payroll register | Core (built) | 12 |
+| IMP-17 | Zestora Naturals, Bengaluru | D2C: Shopify orders, marketplace returns, second GSTIN mid-project | Zoho Inventory export, Shopify order CSV | Core (built) | 12 |
 | IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch | 10 |
 | IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch | 12 |
 | IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch | 10 |
