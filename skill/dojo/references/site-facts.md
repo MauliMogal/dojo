@@ -1,6 +1,8 @@
 # Site facts: what a fresh v16 site really does
 
-Tried on a private test site on 25 Dec 2026: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. All White and Yellow cases were entered there from start to end. The learner's screen still wins.
+Tried on a private test site on 25 Dec 2026: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. All cases that have a site, from White to Black, and all five gradings were entered there from start to end. The learner's screen still wins.
+
+The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
 
 **How to use this file.** The learner is stuck, or a check shows a strange number: look here before you guess. Follow the help rule of the belt: first ask them to read the message aloud, then ask what it could mean, then point to the place. Don't recite this list.
 
@@ -52,5 +54,77 @@ The story is in the past, and the site fills in the real today. This causes most
 - **Helpdesk targets** count working time. "1 day" is 24 working hours.
 - **CRM:** keep one deal stage with the type Open, or "Convert to Deal" stops. A Sales User may export and delete leads and deals by default. The deal page has no field for the value until you add it.
 - **Addresses in the browser** start with `/desk/` in v16. Old `/app/` addresses still work.
+
+## By topic (Green, Brown, Black)
+
+**Tax papers (India)**
+- "Download JSON" for an e-way bill works without API access. The e-invoice button needs it. In the sandbox, test GSTINs replace the real ones.
+- A bill with only exempt goods gets no e-invoice: "Do Not Generate".
+- There is no "GST 40%" template on a new site.
+- Reverse charge on sales needs "Enable Reverse Charge in Sales" in GST Settings. On purchases: "Is Reverse Charge" on the bill.
+- "Is Ineligible for Input Tax Credit" on an item puts the GST into its cost.
+- A journal with a GST account asks for the Company GSTIN when there are two.
+
+**Two GSTINs, several companies**
+- Branch in another state: one address per GSTIN, an internal customer and an internal supplier. The transfer is a sales invoice to ourselves and a purchase invoice from it. The company needs the "Unrealized Profit / Loss Account".
+- The site picks the company address by itself, and may pick the wrong one. Look at Company GSTIN on each bill.
+- Group: add accounts in the parent company, the child refuses. An item needs a tax row for each company. The Consolidated Financial Statement adds up, it takes out nothing.
+- An inter-company bill needs a price list that is ticked for buying **and** selling.
+
+**Batches, serials, quality**
+- A new batch name can't be one that exists, even for another item.
+- An expired batch is refused on submit in a sale and in a Material Receipt. Material Issue and Material Transfer work. Expired goods from a customer: credit note with Update Stock, "Allow Zero Valuation Rate" on the line. That note can't be cancelled later.
+- "Pick Serial / Batch Based On" = Expiry takes the batch that ends first, even if it ends next week.
+- "Quality Inspection is required for Item ...": the item has "Inspection Required before Delivery". A failed value sets the inspection to Rejected, and the bill stops too. Both can be set to Stop or Warn in Stock Settings.
+- A serial that is sold: "You cannot outward following Serial No as either they are Delivered, Inactive or located in a different warehouse". "Serial No Ledger" shows the life of one number.
+- A second item with the same barcode is refused.
+
+**Making things**
+- "Enable Operations & Job Cards" is off in Manufacturing Settings.
+- "Finished Goods based Operating Cost" on a BOM is per **one** piece. The cost of a second product typed by hand is for the whole BOM quantity.
+- Default warehouses for work in progress and finished goods, and the "Default Operating Cost Account", are in the Company now.
+- Second products: Type (By-Product, Co-Product, Scrap) and Valuation Type (Manual, to type the value).
+- Without a BOM or a value: "Valuation Rate for the Item ... is required". Set Valuation Type to Manual.
+- Job work: rejected pieces come in with value 0, the good ones carry the cost. Scrap is counted for good pieces only. The report "GST Job Work Stock Movement" needs the Original Document References filled.
+- "Is Customer Provided Item" needs "Allow Purchase" off.
+
+**Schemes, limits, dues**
+- Pricing Rule 10 + 1: with "Is Recursive", 35 pieces give 3.5 free. Tick "Round Free Qty". The free line comes in the browser, when the item is typed.
+- A credit limit below what the customer owes today is refused. Above it: "Credit limit has been crossed for customer ...", with the name of the person who can open it.
+- One person who sells and buys: Accounts Settings, "Enable Common Party Accounting", plus a Party Link. A bill is then set against his other account by itself.
+- **The first income account typed by hand on a bill becomes the item's own default,** if the item had none. An export bill can turn the next domestic bill into Export Sales. Set the income account on the item first.
+- Payment terms with 95% and 5% give two due dates on one bill: money kept back stays visible by customer. Percentages count the total **with** tax.
+- A bill made from an order can't go above it: "over limit". 
+- A project's "Total Billed Amount" counts only bills with the project on the bill's head, not on the lines.
+- A credit note against a bill can't have a rate above the bill's rate. A price cut is quantity x small rate, not 1 x a big number.
+
+**Foreign money**
+- Give each foreign customer a receivable account in his currency before the first bill.
+- Rates come from an outside service for the real today. On story dates type the rate.
+- Book the payment in full at the day's rate. Bank charges: an own small journal. Typed as "received less", they become an exchange loss.
+- Use "Get Advances Received" on the bill. The gain is then booked on the bill's day.
+- Revaluation needs the "Unrealized Exchange Gain/Loss Account". It is empty on a new site.
+- Landed Cost Voucher works on a purchase invoice with Update Stock. It changes the cost on the day of the bill.
+
+**Outside India (ERPNext without India Compliance)**
+| Country | What the wizard makes | Watch |
+|---|---|---|
+| United Arab Emirates | VAT 5%, Zero, Exempted, Excise. Fields VAT Emirate, Company TRN, Arabic name. Report UAE VAT 201 | The company address needs its Emirate, and "UAE VAT Settings" the account. Zero-rated counts only customers abroad. Box 9 needs a field on each purchase bill |
+| Kenya | one VAT 16% | No eTIMS in the product |
+| United States | sales tax 4%, 6%, 6.25%. **6% is the default** | Take the default off |
+| Malaysia | GST 5%, 6%, 10%. **6% is the default** | Out of date since 2018. Take it off |
+- AED, KES and MYR bills are rounded to the whole unit, until Global Defaults has "Disable Rounded Total". USD bills are not.
+
+**People and pay**
+- Once an income tax component exists, each employee needs an Income Tax Slab in the assignment. The slab needs the Tax Relief Limit **and** the Marginal Relief Limit.
+- Users by Data Import with the column "Role Profile (Role Profiles)": 183 users in seconds.
+
+**Big files and languages**
+- A Stock Reconciliation above 100 rows, and more than 10 students in one go, run in the background. Wait for the job.
+- Languages in version 16: Hindi for about 84% of ERPNext. No Marathi, Gujarati, Telugu, Kannada or Punjabi. The Tamil file is empty.
+
+**Tally Migrator app, version 1.0.0** (tried in IMP-12 on ERPNext 16.64)
+- It stops at the opening stock: it looks for the default warehouse in Stock Settings, and that field moved to the Company. The opening stock also lands on the real today.
+- Opening bills lose their age, the profit and loss stays in Temporary Opening, and Tally's GST ledgers stand beside those of India Compliance.
 
 When the learner's site does something that is not here: write it down in the progress doc, with the message word for word.
