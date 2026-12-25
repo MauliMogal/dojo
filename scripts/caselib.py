@@ -657,3 +657,48 @@ def check_notes(*pairs):
         print('MISSING FROM NOTES:\n ' + '\n '.join(missing))
         sys.exit(1)
     print('notes match the computed numbers')
+
+
+def branch(F, state, city, pin, pan, wh):
+    """A second GSTIN of the same company, in another state, with its own warehouse."""
+    F.g2 = dict(state=state, city=city, pin=pin, gstin=gstin(STATES[state], pan), wh=wh)
+    F.home = F.state
+    F.accounts.setdefault('Unrealized Profit on Transfers', ('Current Liabilities', ''))
+    return F.g2['gstin']
+
+
+def from_branch(F, fn, *a, **k):
+    """A bill under the second GSTIN: from_branch(F, F.sell, ...)."""
+    F.state = F.g2['state']
+    try:
+        return fn(*a, site={**k.pop('site', {}), 'gst2': True}, **k)
+    finally:
+        F.state = F.home
+
+
+def transfer(F, d, items, src=None, receive=None):
+    """Goods to the branch at cost, with IGST. items: (item, qty, rate[, batch]). Two bills to ourselves, no profit."""
+    src = src or F.wh
+    F.move(d, [(l[0], l[1], *l[3:4]) for l in items], src, F.g2['wh'])
+    F.ops.pop()
+    tax = D(0)
+    by = defaultdict(Decimal)
+    for l in items:
+        by[F.items[l[0]]['gst']] += money(D(l[1]) * D(l[2]))
+    tax = sum(money(v * r / 100) for r, v in by.items())
+    F.custom('transfer out', d, [('Output Tax IGST', -tax), ('Unrealized Profit on Transfers', tax)] if tax else [], items=items, src=src)
+    F.custom('transfer in', receive or d, [('Input Tax IGST', tax), ('Unrealized Profit on Transfers', -tax)] if tax else [])
+    return sum(by.values()), tax
+
+
+def reverse(F, fn, d, name, who, lines, **k):
+    """A bill under reverse charge: reverse(F, F.buy, ...) or reverse(F, F.sell, ...). The total has no GST. The tax goes in and out in the same entry."""
+    r = fn(d, name, who, lines, tax=False, rcm=1, **k)
+    out = defaultdict(Decimal)
+    for l in lines:
+        for t, v in gst_split(money(D(l[1]) * D(l[2])), F.items[l[0]]['gst'], F.inter(who)).items():
+            out[t] += v
+    side, s = ('Input Tax ', 1) if fn == F.buy else ('Output Tax ', -1)
+    F._post(d, name, [x for t, v in out.items() for x in ((side + t, s * v), (f'{side}{t} RCM', -s * v))])
+    r['rcm'] = sum(out.values())
+    return r

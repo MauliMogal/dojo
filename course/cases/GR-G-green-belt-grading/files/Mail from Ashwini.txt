@@ -1,0 +1,21 @@
+From: Ashwini Deotale, Vidarbhika Nutrition, Nagpur
+Date: Monday 30 November 2026, 8.40 pm
+Subject: Our data for tomorrow
+
+Hello sir,
+
+As promised, everything is in one Excel file: parties, dues, stock and Kuldeep's Tally.
+
+About us. We sell nutrition products to medical shops and health stores. Our main godown is in Nagpur. Since August we have a second one in Raipur, with its own GST number.
+- Nagpur: 27AKQPD6640B1ZB, 31 Wardhaman Nagar, Nagpur 440018
+- Raipur: 22AKQPD6640B1ZL, Tatibandh, Raipur 492001
+Raipur dealers get their goods from Raipur. All others from Nagpur.
+
+Our sales last year were 7.1 crore. Kuldeep says there is a rule about e-invoices, but he is not sure. Please check what we must do, and set up what can be set up. We have no portal password yet.
+
+Prices in the file are for dealers, without GST.
+
+We start tomorrow morning with ERPNext only. Call me when you want to ask something. I am easy to reach until 10 pm.
+
+Regards,
+Ashwini

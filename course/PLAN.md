@@ -77,7 +77,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch (built) | 10 |
 | IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch (built) | 12 |
 | IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 |
-| GR-G | Green Belt grading | Unseen compliance case, solo | | Grading | 3 |
+| GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 |
 
 ### Brown Belt: Manufacturing and Complex. Phase 4
 | ID | Client | What it teaches | Client's data | Type | Hours |
