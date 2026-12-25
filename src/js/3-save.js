@@ -154,6 +154,7 @@ function restoreAll(txt){const i=txt.lastIndexOf(SAVELINE);if(i<0)return false;l
   const s=add(S,d.state,blank()),k=add(K,d.course,blankCourse());if(!isO(s.nodes)||!isO(k.cases))return false;
   s.rev=S.rev;k.rev=K.rev;if(!Object.keys(K.cases).length&&d.course.current)k.current=d.course.current;S=s;K=k;adoptCustom();
   if(isO(d.notes))for(const [id,n] of Object.entries(d.notes)){const t=n&&typeof n.t=='string'?n.t.trim():'',l=noteOf(id).trim();if(t&&CC(id)&&!l.includes(t))setNote(id,t.includes(l)?t:l+'\n\n'+t)}
+  if(isO(d.weeks))for(const [id,x] of Object.entries(d.weeks))if(isO(x)&&x.id==id&&/^[a-z0-9]+$/.test(id)&&(!WK[id]||(x.at||0)>(WK[id].at||0)))putWeek(copy(x),true);
   if(isO(d.profile))for(const [x,v] of Object.entries(d.profile))if(x!='photo'&&!PROF[x])PROF[x]=v;
   saveProfile();save();saveCourse();return true}
 function importProgress(txt){let n=0;
@@ -169,4 +170,4 @@ function exportProgress(){const L=['# PROGRESS (copy of the Dojo app save file)'
   L.push('','## Cases');for(const [k,v] of Object.entries(S.cases))L.push(k+': '+v.s+'/10, rung '+v.r+', '+v.d+', next '+v.due);
   L.push('','## Mistakes to revisit',...S.mistakes.map(m=>'- '+m),'','## Session log',...(S.log||[]).map(l=>'- '+l.d+': '+l.t));
   const nt=Object.entries(NOTES).filter(x=>x[1].t.trim());if(nt.length){L.push('','## Notes on clients');nt.forEach(([k,n])=>L.push('','### '+k,n.t.trim()))}
-  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,notes:NOTES,profile:{...PROF,photo:null}}));return L.join('\n')}
+  L.push('','The next line is for the app. Keep it whole.',SAVELINE+JSON.stringify({state:S,course:K,notes:NOTES,weeks:WK,profile:{...PROF,photo:null}}));return L.join('\n')}

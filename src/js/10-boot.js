@@ -7,11 +7,11 @@ async function whoAmI(){let u=null;try{u=await claude.use('user')}catch(e){}
   if(!u)return true;USER=u;
   try{if(await u.isOwner()){raw.set('dojo-who',null);setWho('');return true}const id=await u.id();if(!id)return false;raw.set('dojo-who',id);setWho(id);if(u.can&&await u.can('data.write')===false)VIEWONLY=true;return true}catch(e){return!raw.get('dojo-who')}}
 function loadLocal(){
-  S=blank();K=blankCourse();LIVE={};NOTES={};PROF={name:'',photo:null};
+  S=blank();K=blankCourse();LIVE={};NOTES={};WK={};PROF={name:'',photo:null};
   const old=k=>LS?null:store.get(k);
   const s=store.get('dojo-state')||old('naval-state');if(s&&s.nodes)S=Object.assign(blank(),s);adoptCustom();
   const k=store.get('dojo-course');if(k&&k.cases)K=Object.assign(blankCourse(),k);
-  LIVE=store.get('dojo-live')||old('naval-live')||{};{const n=store.get('dojo-notes');if(isO(n))for(const [id,x] of Object.entries(n))if(x&&typeof x.t=='string')NOTES[id]=x}PROF=Object.assign(PROF,store.get('dojo-profile')||old('naval-profile')||{});
+  LIVE=store.get('dojo-live')||old('naval-live')||{};{const n=store.get('dojo-notes');if(isO(n))for(const [id,x] of Object.entries(n))if(x&&typeof x.t=='string')NOTES[id]=x}{const n=store.get('dojo-weeks');if(isO(n))for(const [id,x] of Object.entries(n))if(isO(x)&&x.id==id)WK[id]=x}PROF=Object.assign(PROF,store.get('dojo-profile')||old('naval-profile')||{});
   if(!isNew())BOOT='ready'}
 // One-time copy from the save file of the app's first version. The old documents stay as a backup.
 async function moveOld(){try{const old=await db.doc('dojo/state').get();
@@ -34,7 +34,7 @@ async function start(d){d=d||{};
     const tm=setTimeout(()=>late('Still loading your save file. Changes wait here'),10000);
     if(BASE=='dojo')await moveOld();
     let n=0;const one=()=>{if(++n==2){BOOT='ready';paint();startTeam();seeBelts()}};
-    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadProfile().then(one,one)}).catch(()=>late("Can't reach your save file yet"));
+    DS.start(()=>{clearTimeout(tm);loaded=true;loadLive();loadNotes();loadWeeks();loadProfile().then(one,one)}).catch(()=>late("Can't reach your save file yet"));
     DC.start(()=>{told=true;one()}).catch(()=>late("Can't reach your save file yet"))}
   claude.use('assets').then(a=>{assets=a}).catch(()=>{});
   claude.use('dictation').then(x=>{if(x)startMic(x)}).catch(()=>{});

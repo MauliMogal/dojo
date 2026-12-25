@@ -52,6 +52,7 @@ function modeBrief(s){
   if(s.mode=='implement')return `MODE: L3 implementation. You play Farah (owner) and Kiran (project champion) from the world bible. Run the 4 phases in order: Initiation, Process mapping, Implementation, Go live. Each task needs its output from the learner and a sign-off before the next opens. Push back like a real customer: late data, changing scope, "let's just go live". Openings come from the world bible's Tally trial balance and must tie to the rupee. Tag IMP node levels as they prove them. IMP nodes: ${NODES.filter(n=>n.track=='IMP').map(n=>n.id+' '+n.title+' (level '+lvl(n.id)+')').join('; ')}. Start at the first IMP node below level 3.`;
   if(s.mode=='exam'){const g=Math.min(S.game,4);const sec=(LEVTXT.split(/^## /m).find(x=>x.startsWith('L'+g+' '))||'');return `MODE: L${g} exit exam. Run it in order: 1) capstone, 2) ticket shift, 3) oral. No hints. All three must pass. On a full pass tag [[exam pass]] and [[xp 500]]. On a fail, name the weak nodes with [[mistake ...]] tags.\nLEVEL SPEC:\n${sec}\nCapstone nodes: ${EXAMCAP[g].map(id=>BY[id]?nodeBrief(BY[id]):id).join('\n')}\nTICKETS FOR THE SHIFT (hidden):\n${s.ids.map(id=>BYC[id].text).join('\n\n')}`}
   if(s.mode=='farah')return `MODE: Farah role-play. Play Farah, the owner of Kranti Motors: smart, busy, anxious about cost, data loss and change. Her accountant loves Tally. Raise one real worry at a time. Stay in role until they type "out". Then grade in 3 lines: what worked, what lost her, one line to say next time. Tag [[xp 10]] if they kept her calm and moved her forward.`;
+  if(s.mode=='week')return `MODE: real work, not a lesson. The learner is the onboarding person of a real customer. The customer's people played their first week on a practice site, and the learner gives you the result. Give a plan that can be used at once: what to change in the setup before the call, then what to show on the call, in order, with minutes. Then help with whatever comes: a message to the customer, the steps of a setting, what can go wrong on the first real day. Answer directly here: no hint ladder, no grading and no tags. Never ask for the name of the customer.`;
   return `MODE: teach me anything. The learner will name a topic. Find it on the map below. If it is there, check its prerequisites in one line and teach it at its tier depth. If not, add it with a [[node ...]] tag in the nearest track, then teach it.\nMAP: ${NODES.map(n=>n.id+' '+n.title+' ['+tierOf(n)+', level '+lvl(n.id)+']').join('; ')}`;
 }
 
@@ -64,6 +65,7 @@ const ABOUT={
   exam:[['The three parts','A capstone, a ticket shift and an oral. All three must pass.'],['If it does not work out','Sensei names the weak stations. Drill them and try again after a week.']],
   implement:[['The four phases','Initiation, process mapping, implementation, go live.'],['Sign-offs','Each task needs your output before the next one opens.']],
   farah:[['How it is marked','Three lines: what worked, what lost her, and one sentence to say next time.']],
+  week:[['What you get','A plan for the last training call, made from what happened in their first week.'],['Then','Ask for the message to the customer, for the steps of a setting, or for what can go wrong on the first real day.']],
   free:[['Good questions','“Why doesn’t my trial balance match?” “Show me a credit note after the payment.” “What is a bench on Frappe Cloud?”']],
   kata:[['How it is marked','Out of 10. For a quick look: 1 point for the place, 1 for the reason.']]};
 const MODES={
@@ -78,6 +80,7 @@ const MODES={
   farah:{go:'Start the role-play.',how:'Talk to Farah as you would on a call. Step out when you are done, and Sensei grades it.',out:1},
   kata:{go:'Start the kata.',how:'10 minutes. Short answers are fine.',time:1},
   randori:{go:'Start the randori.',how:'15 minutes. Write as you would talk. Step out when you are done, and Sensei grades it.',out:1,time:1},
+  week:{go:'Help me plan the last training call.',how:'A plan for the last call before go-live, from the result of their first week.'},
   free:{go:'Ask me what I want to learn.',how:'Name any ERPNext or Frappe topic. Sensei finds its station, or adds one.',hint:1,check:1}};
 function sessMeta(s){s=s||SES;const n=BY[s.id],c=BYC[s.id];
   if(s.mode=='case'){const k=CC(s.id),m=nextMs(k),r=kc(k.id);return{title:clientName(k),tag:isGrading(k)?'No hints. You pass with 75 or more.':r.score?'Live, '+r.score.total+' of 100':m?m.id+' '+m.t:'Teach-back, retro and score',k}}
@@ -91,6 +94,7 @@ function sessMeta(s){s=s||SES;const n=BY[s.id],c=BYC[s.id];
   if(s.mode=='exam')return{title:'L'+Math.min(S.game,4)+' exit exam',tag:'Exam'};
   if(s.mode=='implement')return{title:'The Kranti Motors project',tag:'Project'};
   if(s.mode=='farah')return{title:'A call with Farah',tag:'Role-play'};
+  if(s.mode=='week')return{title:'Last call: '+((WK[s.id]||{}).name||'a customer'),tag:'First week'};
   return{title:'Ask Sensei anything',tag:'Free session'}}
 
 const clean=t=>String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/\[\[[^\]]*$/,'').trim();

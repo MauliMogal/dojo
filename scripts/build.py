@@ -162,6 +162,40 @@ js = js.replace("/*ICONS*/{}", "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dum
 html = check_text(SRC / "app.html").replace("/*CSS*/", css).replace("/*JS*/", js)
 (APP / "index.html").write_text(html, encoding="utf-8")
 
+# 3b. First week: one page for the customer's own practice site (src/week/ joined into one file)
+W = SRC / "week"
+tokens = re.search(r":root\{\n(.*?)\n\}", check_text(SRC / "css" / "1-tokens.css"), re.S).group(1)
+tokens = ":host{\n" + "\n".join(l for l in tokens.splitlines() if not re.search(r"--(belt|wood)|/\* (belts|the name)", l)) + "\n}\n"
+wjs = "\n\n".join(check_text(f).strip() for f in sorted(W.glob("[0-9]*.js"), key=order))
+used = sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", wjs)) | {"check", "repeat", "minus", "circle"})
+for name in used:
+    if name not in icons:
+        problems.append(f"src/icons: {name}.svg is missing")
+wjs = wjs.replace("/*ICONS*/{}", json.dumps({n: icons.get(n, "") for n in used}, ensure_ascii=False)).replace("/*CSS*/", (tokens + check_text(W / "week.css").strip()).replace("\\", "\\\\").replace("`", "\\`"))
+week = (
+    "<!-- First week: a rehearsal for the people who will work on this ERPNext site. It only reads, it never changes anything.\n"
+    "     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->\n"
+    "<script>\n{\nconst PLAN=/*PLAN*/{}/*END*/;\n" + wjs + "\n}\n</script>\n"
+)
+if re.search(r"\{[{%#]|<!-- jinja", week):  # Frappe would read the page as a template
+    i = re.search(r"\{[{%#]|<!-- jinja", week).start()
+    problems.append("first-week.html: has two curly brackets in a row: " + week[max(0, i - 40):i + 40])
+if re.search(r"method:|POST|PUT|DELETE|XMLHttpRequest|frappe\.call|\.save\(|\.submit\(", wjs):
+    problems.append("first-week.html: it must only read. Found a call that could write")
+hosts = set(re.findall(r"https?://([\w.-]+)", week)) - {"github.com", "wa.me"}
+if hosts:
+    problems.append("first-week.html: it must not call another site. Found " + ", ".join(sorted(hosts)))
+(APP / "data" / "first-week.html").write_text(week, encoding="utf-8")
+DIST.mkdir(exist_ok=True)
+(DIST / "first-week.html").write_text(week, encoding="utf-8")
+(APP / "data" / "first-week-demo.js").write_text(check_text(W / "demo.js"), encoding="utf-8")
+words = dict(re.findall(r"(\w+):'([^'\\]*)'", (W / "1-words.js").read_text(encoding="utf-8")))
+if len(words) < 200:
+    problems.append("src/week/1-words.js: only %d texts found" % len(words))
+(APP / "data" / "first-week.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=0), encoding="utf-8")
+for name in ("first-week.html", "first-week-demo.js", "first-week.json"):
+    data["data/" + name] = (APP / "data" / name).read_text(encoding="utf-8")
+
 # 4. One-file app: serve data/*.md from inside the page
 shim = (
     "<script>/* built by scripts/build.py: data files inside the page */\n"
@@ -180,11 +214,11 @@ else:
     i = html.index(marker)
     i = html.index(">", i) + 1
     out = html[:i] + "\n" + shim + html[i:]
-    pic = APP / "dojo.jpg"
-    if pic.exists():  # the one-file app carries the Dojo icon inside it
-        import base64
-        out = out.replace("dojo.jpg", "data:image/jpeg;base64," + base64.b64encode(pic.read_bytes()).decode())
-        out = out.replace("url(inter.woff2)", "url(data:font/woff2;base64," + base64.b64encode((APP / "inter.woff2").read_bytes()).decode() + ")")
+    import base64  # the one-file app carries the icon, the picture of First week and the font inside it
+    b64 = lambda name: base64.b64encode((APP / name).read_bytes()).decode()
+    out = out.replace("dojo.jpg", "data:image/jpeg;base64," + b64("dojo.jpg"))
+    out = out.replace("week.webp", "data:image/webp;base64," + b64("week.webp"))
+    out = out.replace("url(inter.woff2)", "url(data:font/woff2;base64," + b64("inter.woff2") + ")")
     DIST.mkdir(exist_ok=True)
     (DIST / "dojo-app.html").write_text(out, encoding="utf-8")
 

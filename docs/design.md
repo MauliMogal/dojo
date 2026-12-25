@@ -14,6 +14,8 @@ Every screen answers one question. The answer is at the top, and it carries the 
 | Belts | How far am I? | Start the grading, once it is open |
 | Progress | Where do I lose marks? | None |
 | Team | Who practises with me, and where are they? | Share Dojo |
+| First week | Is my customer ready for go-live? | Add a customer |
+| A customer: their week, on their site, result | What do I choose, what do I do there, what do I fix before go-live? | Let Claude set it up, Copy the page, Plan the last call |
 | Stations | What should I look up or drill? | None. A station opens with its own button |
 | Tickets | What would support ask me? | Take today's ticket |
 | A Library session | What do I answer? | Send, once there is something to send |
@@ -43,6 +45,16 @@ The first version had two halves: this app, and a Claude chat for the real work.
 8. **Quiet lists.** A row that has nothing to report shows no status. "Not started" 35 times is noise. "In progress" twice is news.
 9. **Say it plainly.** Buttons say what happens. Empty places say what will show up there and what to do. No made-up words without an explanation: "How it works" lists them all.
 
+## First week, the page for customers
+This page doesn't live in Dojo. It lives on the customer's site, and it is used by people who have never heard of Dojo.
+
+- **ERPNext is the main thing.** It gets the wide side of the screen. The messages get 400 px, and one click hides them.
+- **It speaks like people do.** A supplier writes, a customer writes, the owner asks. The page itself says only what it sees: "I see your bill. Look again before you submit it."
+- **It says what, not how bad.** "The message says 48. You have 49." No red, no score, no points while they work.
+- **Help comes when asked.** Steps are closed until the person presses "Show me how". Then they tick themselves.
+- **The same values as Dojo,** in one file, inside a shadow root, so that the site's own styles can't reach it. It follows ERPNext's light or dark.
+- **Three rules for the code:** it only reads, it calls no other site, and it holds no two curly brackets in a row. The build checks all three.
+
 ## Building blocks
 - **Type:** Inter, 13 to 24 px. Regular is weight 420, titles are 500 or 600. Numbers in columns use tabular figures.
 - **Grey text:** `--ink-gray-6` is the lightest grey for text that matters. It passes 4.5 to 1 on white and on dark.
@@ -59,9 +71,10 @@ The first version had two halves: this app, and a Claude chat for the real work.
 - `src/` holds the parts: `app.html`, `css/`, `js/`. `python3 scripts/build.py` joins them into one readable page, `app/index.html`. Edit `src/`, never `app/index.html`.
 - Every page is a function that returns HTML. `paint()` compares it with what is on screen and changes only what differs. So focus, scroll and half-typed text survive a change from another device. While a session is open, the page behind it is empty.
 - Clicks go through one listener: `data-do="name"` calls `DO.name`.
-- Pages have an address: `#today`, `#clients`, `#client-imp-08`, `#client-imp-08-messages`, `#client-imp-08-pack`, `#client-imp-08-notes`, `#belts`, `#progress`, `#team`, `#stations`, `#tickets`, `#preferences`, `#session`. Back works.
+- Pages have an address: `#today`, `#clients`, `#client-imp-08`, `#client-imp-08-messages`, `#client-imp-08-pack`, `#client-imp-08-notes`, `#belts`, `#progress`, `#team`, `#week`, `#stations`, `#tickets`, `#preferences`, `#session`. Back works.
 - The client room: `4b-case.js` holds Sensei's rules, the state it gets with every message, the voices and the tags. `9b-room.js` holds the screen, the side panel and the file reader (an Excel file is read in the page, without a library).
-- `tests/` drives the real page in a real browser. `test_room.py` plays whole client talks. `test_look.py` checks every page on ten screen sizes, in light and dark, against axe-core.
+- First week: `7c-week.js` is the part in Dojo. `src/week/` is the page for the customer's site, built into `dist/first-week.html`. Dojo writes the settings into it and copies it.
+- `tests/` drives the real page in a real browser. `test_room.py` plays whole client talks. `test_week.py` plays two whole weeks. `test_look.py` checks every page on ten screen sizes, in light and dark, against axe-core.
 
 ## Credits
 Design values from [frappe-ui](https://github.com/frappe/frappe-ui) (MIT). Icons from [Lucide](https://lucide.dev) (ISC). [Inter](https://rsms.me/inter) by Rasmus Andersson (SIL Open Font License 1.1).

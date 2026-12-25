@@ -29,6 +29,7 @@ const slug=id=>id.toLowerCase();
 const go=h=>{if(location.hash.slice(1)==h){route();return}PUSHED=true;location.hash=h};
 function readHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}
   const c=h.match(/^client-((?:imp|gr)-\w+)(?:-(messages|pack|notes))?$/);if(c&&CC(c[1].toUpperCase()))return{page:'client',id:c[1].toUpperCase(),tab:c[2]||'',h};
+  const k=h.match(/^week-([a-z0-9]+)(?:-(site|result))?$/);if(k)return WK[k[1]]?{page:'week',id:k[1],tab:k[2]||'',h}:{page:'week',h:'week'};
   if(h=='session')return{page:'session'};
   return PAGES[h]&&h!='client'?{page:h,h}:{page:'today',h:'today'}}
 // between tabs of one client, keep the tabs where they are
@@ -38,14 +39,14 @@ function route(first){
   if(n.page=='session'){if(!SES){const sid=store.get('dojo-open');if(sid&&LIVE[sid])resumeSession(sid);else{location.replace('#'+lastPage);return}}return}
   if(SES)leaveSession();
   {const f=document.activeElement;if(f&&$('#page').contains(f))f.blur()} // a field you were in saves itself before the page changes
-  const moved=n.h!=R.h,same=n.page=='client'&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
+  const moved=n.h!=R.h,same=(n.page=='client'||n.page=='week'&&!!n.id)&&n.id==R.id;if(moved&&!first)SCROLL[lastPage]=scrollY;
   R=n;lastPage=n.h;if(n.page!='belts')FRESH=null;paint();
   {const t=$('.tabs [aria-current]');if(t){const p=t.parentNode;p.scrollLeft=t.offsetLeft+t.offsetWidth-p.offsetLeft-p.clientWidth+8}} // on a phone the open tab may sit past the edge
   if(moved||first){closeMenu();hideTip();window.scrollTo(0,PUSHED||first?same&&!first?Math.min(scrollY,tabsTop()):0:SCROLL[lastPage]||0);if(!first&&!same)$('#main').focus({preventScroll:true})}
   PUSHED=false;seeBelts()}
 addEventListener('hashchange',()=>route());
 
-const NAV=[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['progress','Progress','chart-no-axes-column'],['team','Team','users'],null,['stations','Stations','map-pinned'],['tickets','Tickets','inbox']];
+const NAV=[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['progress','Progress','chart-no-axes-column'],['team','Team','users'],'Library',['stations','Stations','map-pinned'],['tickets','Tickets','inbox'],'At work',['week','First week','hand-helping']];
 const navAt=()=>R.page=='client'?'clients':R.page;
 function paintNav(){
   const cnt={};
@@ -53,7 +54,7 @@ function paintNav(){
   const link=([p,t,i])=>`<a class="navi" href="#${p}" ${navAt()==p?'aria-current="page"':''}>${icon(i)}${t}<span class="n">${cnt[p]||''}</span></a>`;
   morph($('#side'),`<button class="brand" data-do="appmenu" aria-haspopup="menu">${LOGO}<span><b>Dojo</b><small>${esc(PROF.name||'Your practice')}</small></span>${icon('chevron-down')}</button>
     <button class="navi" data-do="search">${icon('search')}Search<kbd>${MAC?'⌘':'Ctrl '}K</kbd></button>
-    ${NAV.filter(x=>!x||x[0]!='team'||teamOn()).map(x=>x?link(x):'<div class="lab">Library</div>').join('')}
+    ${NAV.filter(x=>x[0]!='team'||teamOn()).map(x=>Array.isArray(x)?link(x):`<div class="lab">${x}</div>`).join('')}
     <div class="foot"><button class="navi" data-do="help">${icon('circle-help')}How it works</button><a class="navi" href="#preferences" ${R.page=='preferences'?'aria-current="page"':''}>${icon('settings-2')}Settings</a><div class="sync ${SYNC.ok?'ok':''}" id="sync">${esc(SYNC.t)}</div></div>`);
   const lib=['stations','tickets'].includes(R.page);
   morph($('#mnav'),[['today','Today','house'],['clients','Clients','building-2'],['belts','Belts','belt'],['stations','Library','book-open'],['progress','Progress','chart-no-axes-column']].map(([p,t,i])=>`<a href="#${p}" ${p=='stations'?lib?'aria-current="page"':'':navAt()==p?'aria-current="page"':''}>${icon(i)}${t}</a>`).join(''))}
@@ -68,7 +69,7 @@ function paintNow(){
   paintNav();if(!ready)return;
   if(!CR){morph($('#page'),`<div class="empty"><b>The course file did not load.</b>Check your connection, then reload the page.<button class="btn" data-do="reload">Reload</button></div>`);return}
   if(SES){morph($('#page'),'');if(SES.mode=='case'&&!$('#sess').hidden)paintSess();return} // the session covers the page. It comes back when you leave
-  const nv=NAV.find(x=>x&&x[0]==navAt());
+  const nv=NAV.find(x=>Array.isArray(x)&&x[0]==navAt());
   // a new device waits for the save file: never show an empty wall that isn't yours
   const v=BOOT!='ready'&&R.page!='preferences'?{title:nv?nv[1]:'Dojo',html:BOOT=='slow'?SLOW:SKEL}:(PAGES[R.page]||PAGES.today)(R.id,R.tab);
   // a page inside a page shows its way back here, and carries its own title below

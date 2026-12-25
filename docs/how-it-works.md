@@ -1,6 +1,6 @@
 # How it works
 
-There are two parts. The **course** is where you spend most of your time: real implementations for fictional clients. The **Library** is for drills and lookups.
+There are three parts. The **course** is where you spend most of your time: real implementations for fictional clients. The **Library** is for drills and lookups. **First week** is for your real customers: their champion plays the first week before go-live. It has [its own guide](first-week.md).
 
 Everything happens in the **Dojo app**. The one thing you do elsewhere is the work itself, on the client's practice site.
 
@@ -178,7 +178,7 @@ The Dojo app keeps your progress in its own database, in two documents: `dojo/co
 
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
-**Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei reads them. It never writes them.
+**Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei reads them. It never writes them. **First week** keeps one document for each customer, `dojo/weeks/items/<id>`: the settings and the results, never a real name. The address of a practice site stays in your browser only.
 
 **A backup.** In Settings, **Copy a backup** gives you one text with everything in it: a part you can read, and one line for the app. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
 

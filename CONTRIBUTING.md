@@ -25,8 +25,16 @@ A case is a folder in `course/cases/`: client pack, coach notes, build script an
 1. Read [docs/design.md](docs/design.md) first. It says how the app should look and feel.
 2. Edit the files in `src/`. `app/index.html` is built from them, so never edit it by hand.
 3. Run `python3 scripts/build.py`.
-4. Run the checks: `python3 tests/test_pages.py`, `test_room.py`, `test_saving.py`, `test_look.py`, `test_packs.py`, `test_file.py` and `test_random.py`. They need Python with Playwright (`pip install playwright`, then `playwright install chromium`). For the accessibility rules, also run `npm i axe-core`.
+4. Run the checks: `python3 tests/test_pages.py`, `test_room.py`, `test_saving.py`, `test_week.py`, `test_look.py`, `test_packs.py`, `test_file.py` and `test_random.py`. They need Python with Playwright (`pip install playwright`, then `playwright install chromium`). For the accessibility rules, also run `npm i axe-core`.
 5. Look at it: `python3 tests/shots.py out` takes a picture of every page.
+
+## Change First week
+
+The page for customers' sites is in `src/week/`. Read [docs/first-week.md](docs/first-week.md) first.
+
+- It may only read. The build stops if it finds a call that could write.
+- After a change, play the week on an empty 16.60 site, with a login that has real roles, not as Administrator.
+- Every text is in `1-words.js`, so that it can be translated. Names of ERPNext's buttons go in `backticks` and stay in English.
 
 ## Add a ticket
 

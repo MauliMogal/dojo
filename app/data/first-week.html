@@ -1,0 +1,627 @@
+<!-- First week: a rehearsal for the people who will work on this ERPNext site. It only reads, it never changes anything.
+     Made with Dojo, https://github.com/MauliMogal/dojo (MIT). Not an official Frappe product. -->
+<script>
+{
+const PLAN=/*PLAN*/{}/*END*/;
+// ---------- every word the champion reads. Dojo can replace any of them, with the customer's own story or with another language ----------
+const WORDS={
+  title:'Your first week',practice:'Practice copy',tabTalk:'Messages',tabJobs:'Jobs',tabTeam:'Team',hide:'Hide the messages',show:'Show the messages',openErp:'Open ERPNext',
+  hello1:'Hello {name}. This is a rehearsal of your first week on ERPNext.',
+  hello2:'People write to you here, as they will when it is real. You do the work in ERPNext. I look at what you save and tell you if it is right.',
+  hello3:'This is a practice copy, so you can’t break anything. I only read. I never change anything.',
+  hello4:'{n} small jobs, about {h} in all. Stop whenever you like. Your place is kept.',hour1:'1 hour',hours:'{n} hours',mins:'{n} minutes',
+  start:'Start with {day}',begin:'Go on with {day}',stop:'Or stop here. Your place is kept.',
+  login1:'Log in first',login2:'This page works with your own ERPNext login.',loginBtn:'Log in',
+  notStaff:'This page is for people who work in ERPNext. Your login has no access to it. Ask {coach}.',
+  few1:'The site is not ready for practice yet',few2:'The week uses your own items, customers and suppliers. These are still missing:',fewItems:'2 items that you sell, with a price',fewCust:'2 customers',fewAgain:'Look again',
+  // a copy of a real site can still send things out. The page looks, as far as the login may
+  safeT:'Before the others start:',safe_gst:'This copy can make real e-invoices and e-waybills. Open `GST Settings` and untick `Enable API Features`.',safe_mail:'Emails can still go out, from {list}. Open each `Email Account` and untick `Enable Outgoing`.',
+  safe_hook:'Data still goes to other systems, through {n} of your webhooks. Open `Webhook` and untick `Enabled` on each.',safeOk:'I looked at this copy: e-invoices, outgoing email accounts and webhooks are all off.',safeTell:'Wait. This copy can still make real e-invoices. Tell {coach} before you start.',
+  loadFail:'The page could not read the site. Check your internet, then try again.',again:'Try again',
+  day0:'Monday',day1:'Tuesday',day2:'Wednesday',day3:'Thursday',day4:'Friday',d0:'Mon',d1:'Tue',d2:'Wed',d3:'Thu',d4:'Fri',day5:'One more round',d5:'More',
+  day0t:'Goods in, goods out',day1t:'New people, small mistakes',day2t:'From quotation to bill',day3t:'When things go wrong',day4t:'Money',day5t:'The jobs that needed help',
+  owner:'The owner',helper:'Your helper',helper2:'The other counter',
+  chGate:'at the gate',chWa:'WhatsApp',chCounter:'at the counter',chPhone:'phone',chMail:'email',chShop:'in the shop',chOffice:'in the office',
+
+  // the messages: an opening, then the lines (the page writes them, with the site's own items), then an end
+  buy_open:'Delivery for you. Please check it and sign.',buy_close:'My bill number is {no}. Everything is in {wh}.',buyr_close:'Everything is in {wh}. My bill comes later.',
+  rbill_open:'Here is my bill for the goods I brought, receipt {name}. The bill number is {no}.',dbill_open:'{cust} has the goods of delivery note {name}. Please send them the bill.',
+  sell_open:'Good morning. Please send me today:',sell_close:'Same price as always. I pay next week.',
+  counter_open:'I would like to take this with me:',counter_close:'I pay in cash.',
+  cash_open:'Here is the money for bill {bill}: {amt}, in cash.',
+  bank_open:'I paid your bill {bill} by UPI: {amt}. The reference is {ref}.',
+  ask1_open:'How much did we bill today, all together?',ask2_open:'How many {item} are left? All places together.',ask3_open:'Who owes us the most money right now?',ask4_open:'What did we bill this week, all together?',
+  cust_open:'Hello, we are new here and would like to buy from you every week. Our name is {name}. Mobile {mobile}. We have no GST number.',
+  first_open:'Our first order, please:',first_close:'The usual price is fine.',
+  fix_open:'Sorry, my mistake! I said {q1} {item}. I need {q2}. Can you correct the bill?',
+  igst_open:'Please send these to us in {state}, by courier:',igst_close:'We need our GST number on the bill.',
+  quote_open:'What do you charge for this? Please send me a quotation.',quote_close:'I need it today.',
+  order_open:'The price is good. I take all of it. Please deliver by {date}.',
+  deliver_open:'The order of {cust} is packed and the tempo is waiting. Please make the bill.',
+  ret_open:'One {item} from bill {bill} is broken. I am sending it back.',
+  po_open:'{item} is running low. Please order {q} from {supp}.',
+  part_open:'I have only {q} {item} today. The rest comes next week. My bill number is {no}.',
+  move_open:'We have no {item} left at {to}. Please send {q} from {from}.',
+  count_open:'I counted {item} in {wh}. The site says {n}. I found {m}. One is missing.',
+  paysup_open:'I paid {supp} from the bank today: bill {bill}, {amt}. The reference is {ref}. Please enter it.',
+  exp_open:'The electricity bill came: {amt}. I paid it from the bank. Please enter it.',
+
+  // the same messages, for a business that sells services
+  day0t_s:'The first bills',chShop_s:'in the office',sell_open_s:'Good morning. Please do this for us this week:',counter_open_s:'I need this today:',first_open_s:'Please start with this for us:',
+  igst_open_s:'We are in {state}. Please do this for us:',order_open_s:'The price is good. Please start. We need it by {date}.',deliver_open_s:'The work for {cust} is done. Please make the bill.',
+
+  // the jobs, for the list at the end
+  j_buy:'Book goods from a supplier',j_sell:'Make a bill',j_cash:'Take a payment',j_ask:'Find a number',j_cust:'Add a new customer',j_igst:'Bill a customer in another state',j_fix:'Correct a wrong bill',j_quote:'Send a quotation',j_order:'Take an order',j_deliver:'Bill an order',j_delivern:'Deliver an order',j_dbill:'Bill a delivery',j_rbill:'Book the supplier’s bill',j_ret:'Take goods back',j_po:'Order from a supplier',j_part:'Book a part delivery',j_move:'Move stock',j_count:'Correct the stock',j_paysup:'Pay a supplier',j_exp:'Book an expense',
+
+  // what the page says about the work
+  n_SalesInvoice:'bill',n_PurchaseInvoice:'supplier bill',n_PaymentEntry:'payment',n_Quotation:'quotation',n_SalesOrder:'sales order',n_PurchaseOrder:'purchase order',n_PurchaseReceipt:'purchase receipt',n_DeliveryNote:'delivery note',n_StockEntry:'stock entry',n_StockReconciliation:'stock reconciliation',n_JournalEntry:'journal entry',n_Customer:'customer',
+  waiting:'Waiting for your {doc}',draftOk:'I see your {doc}. It looks right. Now press `Submit`.',draftBad:'I see your {doc}. Look again before you submit it:',wrong:'I see {name}. Something is not right yet:',
+  mend:'A submitted document can’t be changed. Press `Cancel`, then `Amend`. Correct it, save it and submit it again.',mend2:'Cancel it, amend it, correct it.',mendNew:'Correct it and save it.',
+  right:'Right.',rightAlone:'Right at the first go.',rightHelp:'Right. You did it with help this time.',minutes:'{n} min',
+  how:'Show me how',howHide:'Hide the steps',stuck:'I am stuck',openIt:'Open it for me',stepsHelp:'The next field has a blue frame in ERPNext.',
+  answer:'Your answer',check:'Check',notYet:'Not yet. I count something else. Look again, or press “Show me how”.',choose:'Choose one:',
+  stuck1:'What did you try, and what happened?',stuck2:'In your own words. It helps the next person too.',stuckSend:'Ask {coach} on WhatsApp',stuckKeep:'Keep it and go on',stuckSkip:'Skip this job',skipped:'Skipped.',skipDep:'Left out, because it needs a job that you skipped.',cancel:'Back',
+  siteSays:'ERPNext shows a message.',
+  dayDone:'{day} is done.',dayAlone:'{a} of {n} jobs alone.',faster:'Your first bill took {a} min. Your last one took {b} min.',
+  end1:'That was your first week.',endReady:'You can do these alone:',endMore:'Practise these once more:',endAll:'You can do every job alone. You are ready.',endAgain:'Practise them now',copyRes:'Copy the result',sendRes:'Send it to {coach}',copied:'Copied.',copyFail:'Copy it from here:',
+  jobAlone:'alone',jobHelp:'with help',jobSkip:'skipped',jobTodo:'to do',leftOut:'Not in your week',lo_perm:'Your login can’t make these documents:',lo_wh:'There is only one place for stock:',lo_igst:'There is no customer in another state:',lo_supp:'There is no supplier yet:',lo_stock:'You don’t sell goods from stock:',lo_bank:'There is no bank account in ERPNext yet:',lo_off:'Not needed at your place:',
+  uses:'What this week uses',usesT:'Your own items, customers and places, picked by the page.',restart:'Start the week again',restartQ:'Your documents stay in ERPNext. Only this list starts again.',restartY:'Start again',
+  teamT:'Everyone who practised on this site',teamNone:'Nobody else has practised yet. Send them this page’s address. Each person uses their own login.',
+  shareWa:'I am stuck in my first week on ERPNext, at: {job}. {text}',
+  resHead:'First week on ERPNext: {name}',resLine:'{done} of {n} jobs done. {alone} alone, {help} with help, {skip} skipped.',resHelp:'With help: {list}',resSkip:'Skipped: {list}',resStuck:'Stuck: {list}',resBill:'A bill took {a} min at first, {b} min at the end.',
+
+  // what can be wrong, each with what to do
+  x_party:'It is for {got}. The message came from {want}.',x_item:'{item} is missing.',x_extra:'{item} is not in the message.',x_qty:'{item}: the message says {want}. You have {got}.',x_unit:'{item}: the message says {want}. You have {got}. Open the row with the pencil and change `UOM`.',
+  x_zero:'{item} has no price. The rate is 0.',x_price:'{item}: the price should be {want}. You have {got}.',x_tax0:'There is no GST on it. It should be about {want}.',x_igst:'{party} is in {state}, another state. So the tax must be IGST.',x_cgst:'{party} is in your own state. So the tax must be CGST and SGST.',
+  x_stock:'The goods did not move. `Update Stock` is not ticked.',x_billno:'The supplier’s bill number is {want}. You have {got}.',x_none:'empty',
+  x_ret:'This is a normal bill. It must be a return: tick nothing, open the old bill and press `Create`, `Return / Credit Note`.',x_against:'It is not linked to bill {want}. Open that bill and press `Create`, `Return / Credit Note`.',
+  x_order:'It is not linked to {want}, so {want} stays open. Open {want} and press `Create`, `{make}`.',x_old:'The old bill {old} still counts. Cancel it, or the customer has two bills.',
+  x_amt:'The amount should be {want}. You have {got}.',x_ref:'The money is not matched to bill {want}, so that bill stays open.',x_cash:'It went into {got}. The money came in cash.',x_bank:'It went into {got}. The money went through the bank.',x_bankOut:'It was paid from {got}. The money went through the bank.',x_way:'This is money that goes out. The customer pays you, so choose `Receive`.',x_wayOut:'This is money that comes in. You pay the supplier, so choose `Pay`.',
+  x_from:'It should leave {want}. You have {got}.',x_to:'It should go to {want}. You have {got}.',x_type:'Choose `Material Transfer` as `Stock Entry Type`.',x_count:'{item} in {wh}: type the quantity you found, {want}.',x_exp:'One line must be an expense account, with {want} in `Debit`.',x_expBank:'One line must be your bank account, with {want} in `Credit`.',
+  x_name:'The name should be {want}.',
+
+  // messages of ERPNext, in plain words
+  e_stock:'There is not enough stock in that place. The goods are somewhere else, or not booked in yet. Look at the warehouse on the row.',e_stockIn:'There is not enough stock in that place. {item} is in {wh}. Change the warehouse, then save again.',e_hsn:'The item has no HSN code. That belongs to the setup, not to you. Tell {coach}.',e_empty:'A field is still empty. The message names it. Fill it and save again.',e_fine:'This is only for your information. Close the box and go on.',e_row:'There is an empty row in the table. Tick that row, press `Delete`, and save again.',e_ref:'Money through the bank needs a reference. Type the number and the date.',e_linked:'Another document hangs on this one, for example a payment. Cancel that one first.',e_dup:'This number is there already. Look if you entered it before.',e_perm:'Your login may not do this. That belongs to the setup. Tell {coach}.',e_whole:'This item is counted in whole pieces. Type a number without a point.',e_minus:'A normal bill has no minus. Goods that come back need a return.',e_year:'The date is outside the financial year. Look at the date.',e_limit:'This customer is over the credit limit. Ask who may allow it.',e_acct:'An account is missing in the setup. Tell {coach}.',
+
+  // the steps
+  s_new:'Open `{menu}`, then `{doc}`. Press `Add {doc}`.',s_bill:'Open bill {name}.',s_open:'Open {name}.',s_cust:'`Customer`: {v}',s_supp:'`Supplier`: {v}',s_party:'`Party`: {v}',s_billno:'`Supplier Invoice No`: {v}',s_stock:'Tick `Update Stock`. The goods move with this bill.',s_wh:'`{label}`: {v}',s_row:'In the table: {item}. `{qty}` {q}',s_rate:', `Rate` {v}',s_uom:'Press the pencil at the end of that row. Set `UOM` to {v}.',s_save:'Press `Save`. Look at the tax and the total.',s_saveP:'Press `Save`.',s_submit:'Press `Submit`, then `Yes`.',
+  s_create:'Press `Create`, then `{v}`. On a small screen `Create` is behind the three dots.',s_mode:'`Mode of Payment`: {v}',s_acct:'`{label}`: {v}',s_ref:'`Cheque/Reference No`: {v}, and today as the date.',s_cancel:'Press `Cancel`, then `Yes`.',s_amend:'Press `Amend`.',s_qty:'Change the quantity of {item} to {v}.',s_date:'`{label}`: {v}',s_only:'Keep only {item}. Tick the other rows and press `Delete`.',s_type:'`Stock Entry Type`: Material Transfer',s_move:'In the table: `Source Warehouse` {from}, `Target Warehouse` {to}',s_count:'In the table: {item}. `Warehouse` {wh}, `Quantity` {v}',s_exp:'First line: account {acc}, `Debit` {v}',s_expB:'Second line: account {acc}, `Credit` {v}',s_name:'`Customer Name`: {v}',s_mob:'`Mobile Number`: {v}',s_purpose:'`Purpose`: Stock Reconciliation',
+  s_rep:'Press Ctrl+K (Cmd+K on a Mac) and type {v}. Open the report.',s_repDate:'Set both dates to today.',s_repWeek:'Set the first date to {v}, the second to today.',s_repItem:'Set `Item` to {v}.',s_repSum:'The last line is the sum. Look at `Grand Total`.',s_repBal:'Add up the column `Balance Qty`.',s_repAR:'The column `Outstanding Amount` shows who owes what.',
+};
+const w=(k,v={})=>{const W=PLAN.words||{},s=PLAN.kind=='service'?k+'_s':'';return String(W[k]||W[s]||WORDS[s]||WORDS[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m)};
+
+// ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
+const enc=encodeURIComponent,num=(n,d=2)=>(+n||0).toLocaleString(X.cur=='INR'?'en-IN':'en-US',{maximumFractionDigits:d}),near=(a,b,t=1)=>Math.abs((+a||0)-(+b||0))<=t;
+async function GET(u){const r=await fetch(u,{headers:{Accept:'application/json'},credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});return r.json()}
+let api={
+  user:async()=>(await GET('/api/method/frappe.auth.get_logged_user')).message,
+  list:async(dt,fields,filters=[],o={})=>(await GET('/api/resource/'+enc(dt)+'?'+new URLSearchParams({fields:JSON.stringify(fields),filters:JSON.stringify(filters),order_by:o.order||'creation asc',limit_page_length:o.n||200}))).data||[],
+  doc:async(dt,name)=>(await GET('/api/resource/'+enc(dt)+'/'+enc(name))).data,
+  line:async ctx=>(await GET('/api/method/erpnext.stock.get_item_details.get_item_details?ctx='+enc(JSON.stringify(ctx)))).message, // what the form asks when an item is picked: price, tax, warehouse
+};
+const soft=(p,d)=>p.catch(()=>d);
+const cookie=k=>{const m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+const money=n=>{try{return new Intl.NumberFormat(X.cur=='INR'?'en-IN':'en-US',{style:'currency',currency:X.cur||'INR',currencyDisplay:'narrowSymbol'}).format(+n||0)}catch(e){return num(n)}};
+
+// X holds what the week uses: the site's own items, customers, suppliers and places
+let X={cur:'INR'};
+const STATES={'01':'Jammu and Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh','24':'Gujarat','26':'Dadra and Nagar Haveli and Daman and Diu','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman and Nicobar Islands','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh'};
+const NEW=['Navrang Stores','Anmol Traders','Shubham Enterprises','Kiran General Stores'];
+
+async function readSite(){
+  const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
+  const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};
+  X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',can:boot&&boot.user?boot.user.can_create:null};
+  const before=PLAN.start?[['creation','<=',PLAN.start]]:[],lt=async(dt,f,flt)=>{let r=await soft(api.list(dt,f,[...flt,...before]),null);if(r&&!r.length&&before.length)r=await soft(api.list(dt,f,flt),null);return r};
+  const [co,items,cust,supp,wh,acc]=await Promise.all([api.list('Company',['name','abbr','default_currency','country','gstin']).catch(()=>api.list('Company',['name','abbr','default_currency','country'])),
+    lt('Item',['name','item_name','stock_uom','is_stock_item','has_batch_no','has_serial_no','creation'],[['disabled','=',0],['has_variants','=',0],['is_sales_item','=',1],['is_fixed_asset','=',0],['name','!=','Opening Invoice Item']]),
+    lt('Customer',['name','customer_name','customer_type','gstin','is_internal_customer'],[['disabled','=',0]]).then(r=>r||lt('Customer',['name','customer_name','customer_type'],[['disabled','=',0]])),
+    lt('Supplier',['name','supplier_name','gstin'],[['disabled','=',0]]).then(r=>r||lt('Supplier',['name','supplier_name'],[['disabled','=',0]])),
+    soft(api.list('Warehouse',['name','warehouse_name','warehouse_type','company'],[['is_group','=',0],['disabled','=',0]]),[]),
+    soft(api.list('Account',['name','account_name','account_type','root_type','company'],[['is_group','=',0],['disabled','=',0]],{n:900}),[])]);
+  const c=co.find(x=>x.name==def.company)||co[0];if(!c)throw new Error('no company');
+  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',gstin:c.gstin||'',date:(boot&&boot.sysdefaults&&boot.sysdefaults.date_format)||'dd-mm-yyyy'});
+  X.sell=def.selling_price_list||'Standard Selling';X.buy=def.buying_price_list||'Standard Buying';
+  // accounts and places
+  const A=acc.filter(a=>a.company==c.name);X.root=Object.fromEntries(A.map(a=>[a.name,a.root_type]));X.cash=A.filter(a=>a.account_type=='Cash');X.bank=A.filter(a=>a.account_type=='Bank');
+  X.exp=A.find(a=>a.root_type=='Expense'&&/electric|power/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/utilit/i.test(a.account_name))||A.find(a=>a.root_type=='Expense'&&/office|admin|misc/i.test(a.account_name));
+  const W=wh.filter(x=>x.company==c.name&&!/transit|progress|finished|reject|scrap|expiry/i.test(x.name)&&!/transit/i.test(x.warehouse_type||''));
+  const bin=await soft(api.list('Bin',['item_code','warehouse','actual_qty'],[['actual_qty','>',0]],{n:900}),[]);X.bin=bin;
+  const count=x=>bin.filter(b=>b.warehouse==x.name).length;W.sort((a,b)=>count(b)-count(a)||/shop|counter/i.test(a.name)-/shop|counter/i.test(b.name));
+  // parties
+  const home=X.gstin.slice(0,2),party=(p,n)=>({id:p.name,name:p[n]||p.name,gstin:p.gstin||'',st:(p.gstin||'').slice(0,2),one:p.customer_type=='Individual'}),C=(cust||[]).filter(p=>!p.is_internal_customer).map(p=>party(p,'customer_name')),cashy=p=>/walk.?in|cash|counter|retail/i.test(p.name);
+  X.cust=C;X.supps=(supp||[]).map(p=>party(p,'supplier_name'));
+  const near_=p=>!home||!p.st||p.st==home,reg=C.filter(p=>!cashy(p)&&near_(p));
+  X.cz=C.find(cashy)||reg.find(p=>p.one)||null;X.cx=reg.find(p=>p.gstin&&p!=X.cz)||reg.find(p=>p!=X.cz)||C.find(p=>p!=X.cz)||null;X.cz=X.cz||reg.find(p=>p!=X.cx)||C.find(p=>p!=X.cx)||X.cx;
+  X.cy=X.india&&home?C.find(p=>p.st&&p.st!=home):null;if(X.cy)X.cy.state=STATES[X.cy.st]||'another state';
+  X.s1=X.supps.find(p=>near_(p)&&p.gstin)||X.supps[0]||null;
+  X.new={name:NEW.find(n=>!C.some(p=>p.name.toLowerCase()==n.toLowerCase()))||NEW[0],mobile:'90000 00001'};X.new.id=X.new.name;
+  // items: goods with a price first, one of them with a bigger pack if there is one
+  const plain=(items||[]).filter(i=>!i.has_serial_no&&!i.has_batch_no),pool=(plain.length>1?plain:(items||[])),goods=pool.filter(i=>i.is_stock_item);X.goods=PLAN.kind!='service'&&goods.length>1;
+  const svc=pool.filter(i=>!i.is_stock_item);let ready=[]; // a service business gets its services. Goods come in only when there are fewer than two
+  for(const L of X.goods?[goods]:[svc,svc.concat(goods)]){ready=[];const c=L.slice(0,14);for(let k=0;k<c.length&&ready.length<8;k+=4)(await Promise.all(c.slice(k,k+4).map(i=>soft(item(i),null)))).forEach(i=>{if(i&&i.price)ready.push(i)});if(ready.length>1)break}
+  const pack=ready.find(i=>i.pack)||ready[0],rest=ready.filter(i=>i!=pack);X.items=ready;X.A=pack;X.B=rest[0]||pack;X.C=rest[1]||X.B;
+  // the place the goods really come from: where the form looks first, or where they are
+  X.w1=W.find(x=>x.name==(X.A||{}).wh&&(count(x)||!bin.length))||W[0]||null;X.w2=W.find(x=>x!=X.w1)||null;X.whs=W;X.formWh=(X.A||{}).wh||'';
+  X.need=[...(ready.length<2?['fewItems']:[]),...(C.length<2?['fewCust']:[])];return X}
+// what could still go out from this copy: real e-invoices, emails, webhooks. A login sees only what its roles allow
+async function safety(){const b=desk.boot(),R=b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[];
+  const [g,mail,hook]=await Promise.all([get(X.india&&may('System Manager','Accounts Manager','Accounts User'),()=>api.doc('GST Settings','GST Settings')),get(boss,()=>api.list('Email Account',['name'],[['enable_outgoing','=',1]])),get(boss,()=>api.list('Webhook',['name'],[['enabled','=',1]]))]);
+  if(g&&+g.enable_api&&!+g.sandbox_mode&&(+g.enable_e_invoice||+g.enable_e_waybill))P.push(w('safe_gst'));
+  if(mail&&mail.length)P.push(w('safe_mail',{list:mail.slice(0,4).map(m=>m.name).join(', ')}));if(hook&&hook.length)P.push(w('safe_hook',{n:hook.length}));
+  return{boss:!!hook,points:P}}
+// the picks stay the same for the whole week, also when stock moves or new items come
+function hold(p){const now={A:X.A.id,B:X.B.id,C:X.C.id,cx:X.cx.id,cz:X.cz.id,cy:X.cy?X.cy.id:'',s1:X.s1?X.s1.id:'',w1:X.w1?X.w1.name:'',w2:X.w2?X.w2.name:'',nw:X.new.name};if(!p)return now;
+  for(const k of ['A','B','C'])X[k]=X.items.find(i=>i.id==p[k])||X[k];for(const k of ['cx','cz','cy'])X[k]=X.cust.find(c=>c.id==p[k])||X[k];X.s1=X.supps.find(s=>s.id==p.s1)||X.s1;for(const k of ['w1','w2'])X[k]=X.whs.find(z=>z.name==p[k])||X[k];X.new={...X.new,name:p.nw,id:p.nw};if(X.cy)X.cy.state=STATES[X.cy.st]||'another state';return p}
+const wn=x=>x?(x.warehouse_name||x.name):'';
+
+// price, tax and pack of one item, as the form would fill them in
+const LINE=new Map(),mayMake=(...L)=>X.can?L.find(d=>X.can.includes(d)):L[0]; // the first paper of the list that this login can make
+async function ask(i,uom,side='sell',p){const k=[i.id,uom,side].join('|');if(!LINE.has(k))LINE.set(k,api.line({item_code:i.id,uom,qty:1,company:X.co,currency:X.cur,conversion_rate:1,plc_conversion_rate:1,price_list_currency:X.cur,transaction_date:today(),update_stock:1,...(side=='sell'?{doctype:mayMake('Sales Invoice','Quotation','Sales Order','Delivery Note'),customer:(p||X.cx||{}).id,price_list:X.sell,selling_price_list:X.sell}:{doctype:mayMake('Purchase Invoice','Purchase Order','Purchase Receipt'),supplier:(p||X.s1||{}).id,price_list:X.buy,buying_price_list:X.buy})}).catch(e=>{LINE.delete(k);throw e}));return LINE.get(k)}
+const rateOf=l=>{const r=+l.rate||(+l.price_list_rate||0)*(1-(+l.discount_percentage||0)/100);return Math.round(r*100)/100};
+const taxOf=l=>{let t={};try{t=JSON.parse(l.item_tax_rate||'{}')}catch(e){}const g=n=>Object.entries(t).filter(([k])=>new RegExp(n,'i').test(k)&&!/rcm|reverse/i.test(k)).map(x=>+x[1])[0];return g('igst')??(g('cgst')!=null?g('cgst')*2:null)};
+async function item(i){const it={id:i.name,name:i.item_name||i.name,uom:i.stock_uom,stock:!!i.is_stock_item,batch:!!i.has_batch_no};
+  if(!mayMake('Sales Invoice','Quotation','Sales Order','Delivery Note')){it.price=1;it.tax=null;it.wh='';return it} // this login never sells, so no price is needed
+  const l=await ask(it,it.uom);it.price=rateOf(l);it.tax=taxOf(l);it.wh=l.warehouse||'';
+  if(it.price){const d=await soft(api.doc('Item',it.id),{}),u=(d.uoms||[]).filter(u=>u.uom!=it.uom&&u.conversion_factor>1&&u.conversion_factor<500).sort((a,b)=>/box|carton|case|pack|bag|dozen/i.test(b.uom)-/box|carton|case|pack|bag|dozen/i.test(a.uom)||a.conversion_factor-b.conversion_factor)[0];
+    if(u){const p=await soft(ask(it,u.uom),null);it.pack={uom:u.uom,cf:u.conversion_factor,price:p?rateOf(p):0}}}
+  return it}
+async function buyRate(i){const l=await soft(ask(i,i.uom,'buy'),{});return rateOf(l)||+l.last_purchase_rate||nice(i.price*.7)}
+const nice=n=>n>=1000?Math.round(n/50)*50:n>=100?Math.round(n/5)*5:Math.max(1,Math.round(n));
+const onHand=(id,wh)=>X.bin.filter(b=>b.item_code==id&&(!wh||b.warehouse==wh)).reduce((s,b)=>s+b.actual_qty,0);
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dmy=s=>{const [y,m,d]=String(s).slice(0,10).split('-');return X.date=='mm-dd-yyyy'?`${m}-${d}-${y}`:X.date=='yyyy-mm-dd'?`${y}-${m}-${d}`:`${d}-${m}-${y}`};
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return today(d)};
+
+// ---------- the week: who writes what, what must be in ERPNext after it, and the steps to get there ----------
+const qtyFor=(i,base)=>Math.max(1,Math.round(i.price>=20000?1:i.price>=5000?base/10:i.price>=1000?base/4:base));
+const line=(i,q,p,uom)=>({item:i,q,uom:uom||i.uom,cf:uom&&uom!=i.uom?i.pack.cf:1,rate:p??null,usual:uom&&uom!=i.uom?i.pack.price:i.price});
+const packed=(i,q)=>i.pack?line(i,q,null,i.pack.uom):line(i,q*3);
+const total=d=>+d.rounded_total||+d.grand_total||0;
+const billNo=(p,n)=>{const a=(p.name.match(/\b[A-Za-z]/g)||['B']).slice(0,3).join('').toUpperCase();return a+'/'+n};
+const inWk=()=>PLAN.goodsIn=='receipt'?'Purchase Receipt':'Purchase Invoice';
+const MENU={'Sales Invoice':'Accounts','Purchase Invoice':'Accounts','Payment Entry':'Accounts','Journal Entry':'Accounts',Quotation:'Selling','Sales Order':'Selling',Customer:'Selling','Purchase Order':'Buying','Purchase Receipt':'Buying','Stock Entry':'Stock','Stock Reconciliation':'Stock'};
+
+// steps: t the text, f the field that gets a frame in ERPNext, ok when it is ticked (d is the open form)
+const lab=(k,v)=>w(k,v),formOpen=dt=>({t:lab('s_new',{menu:MENU[dt],doc:dt}),open:{dt},ok:d=>!!d}),stSave=(k='s_save')=>({t:lab(k),sel:'save',ok:d=>!d.__islocal&&!d.__unsaved}),stSubmit=()=>({t:lab('s_submit'),sel:'save',ok:d=>d.docstatus==1});
+const rowOk=(d,r,s=1)=>(d.items||[]).some(i=>i.item_code==r.item.id&&near(i.qty*s,r.q,.001)&&(i.uom||r.uom)==r.uom&&(r.rate==null||near(i.rate,r.rate,.05*r.rate+.01)));
+const QTY={'Purchase Invoice':'Accepted Qty','Purchase Receipt':'Accepted Quantity','Stock Entry':'Qty'};
+const rowSteps=(rows,s=1,dt='')=>rows.flatMap(r=>[{t:lab('s_row',{item:r.item.name,qty:QTY[dt]||'Quantity',q:num(r.q*s)})+(r.rate!=null?lab('s_rate',{v:num(r.rate)}):''),f:'items',ok:d=>(d.items||[]).some(i=>i.item_code==r.item.id&&near(i.qty*s,r.q,.001))},...(r.cf>1?[{t:lab('s_uom',{v:r.uom}),f:'items',ok:d=>rowOk(d,r,s)}]:[])]);
+const stockSteps=(dt,wh)=>!X.goods||PLAN.goodsOut=='note'&&dt=='Sales Invoice'?[]:[{t:lab('s_stock'),f:'update_stock',ok:d=>!!d.update_stock},...(wh&&X.formWh!=wh.name?[{t:lab('s_wh',{label:dt=='Sales Invoice'?'Source Warehouse':'Set Accepted Warehouse',v:wn(wh)}),f:'set_warehouse',ok:d=>(d.items||[]).some(i=>i.item_code)&&(d.items||[]).every(i=>!i.item_code||i.warehouse==wh.name)}]:[])];
+const sellSteps=(p,rows)=>[formOpen('Sales Invoice'),{t:lab('s_cust',{v:p.name}),f:'customer',ok:d=>d.customer==p.id},...stockSteps('Sales Invoice',X.w1),...rowSteps(rows),stSave(),stSubmit()];
+const buySteps=(p,rows,no)=>{const dt=inWk();return[formOpen(dt),{t:lab('s_supp',{v:p.name}),f:'supplier',ok:d=>d.supplier==p.id},...(dt=='Purchase Invoice'?[{t:lab('s_billno',{v:no}),f:'bill_no',ok:d=>same(d.bill_no,no)},...stockSteps(dt,X.w1)]:X.formWh!=X.w1.name?[{t:lab('s_wh',{label:'Accepted Warehouse',v:wn(X.w1)}),f:'set_warehouse',ok:d=>d.set_warehouse==X.w1.name}]:[]),...rowSteps(rows,1,dt),stSave(),stSubmit()]};
+const paySteps=(bill,name,a)=>[{t:lab(bill=='Sales Invoice'?'s_bill':'s_open',{name}),open:{dt:bill,name},ok:(d,o)=>!!d||o==name},{t:lab('s_create',{v:'Payment'}),ok:d=>!!d},...(a.cash?[{t:lab('s_mode',{v:'Cash'}),f:'mode_of_payment',ok:d=>a.set.includes(d[a.f])}]:[{t:lab('s_acct',{label:a.f=='paid_to'?'Account Paid To':'Account Paid From',v:a.name}),f:a.f,ok:d=>a.set.includes(d[a.f])},{t:lab('s_ref',{v:a.ref}),f:'reference_no',ok:d=>!!d.reference_no&&!!d.reference_date}]),stSave('s_saveP'),stSubmit()];
+const same=(a,b)=>String(a||'').replace(/\W/g,'').toLowerCase()==String(b||'').replace(/\W/g,'').toLowerCase();
+const cust=(p,ch)=>({n:p.name,ch:w(ch),k:'c'}),own=(k,ch)=>({n:w(k),ch:w(ch),k:'o'});
+const billOf=(c,id)=>c[id]&&c[id].name;
+
+// off(): the reason why a job is not in this week. go(c): the job itself. c holds the documents of the jobs before it
+const goodsOnly=()=>X.goods?'':'lo_stock',bankOnly=()=>X.bank.length?'':'lo_bank';
+const WEEK=[
+  {id:'buy1',day:0,job:'buy',dt:inWk,off:()=>goodsOnly()||(X.s1?'':'lo_supp'),go:async()=>{const no=billNo(X.s1,1182),rows=[line(X.A,Math.max(qtyFor(X.A,40),(X.A.pack?X.A.pack.cf:3)*4),await buyRate(X.A)),line(X.B,qtyFor(X.B,60),await buyRate(X.B))];
+    return{who:{n:X.s1.name,ch:w('chGate'),k:'s'},open:w('buy_open'),lines:rows,priced:true,close:w(PLAN.goodsIn=='receipt'?'buyr_close':'buy_close',{no,wh:wn(X.w1)}),want:{party:X.s1,rows,no,moves:true},how:buySteps(X.s1,rows,no)}}},
+  {id:'sell1',day:0,job:'sell',dt:()=>'Sales Invoice',go:()=>{const rows=[line(X.A,qtyFor(X.A,4)),line(X.B,qtyFor(X.B,10))];return{who:cust(X.cx,'chWa'),open:w('sell_open'),lines:rows,close:w('sell_close'),want:{party:X.cx,rows,moves:true},how:sellSteps(X.cx,rows)}}},
+  {id:'sell2',day:0,job:'sell',dt:()=>'Sales Invoice',go:()=>{const rows=[line(X.B,qtyFor(X.B,2)+1)];return{who:cust(X.cz,'chCounter'),open:w('counter_open'),lines:rows,close:w('counter_close'),want:{party:X.cz,rows,moves:true},how:sellSteps(X.cz,rows)}}},
+  {id:'cash1',day:0,job:'cash',after:['sell2'],dt:()=>'Payment Entry',go:c=>{const b=c.sell2,amt=total(b);return{who:cust(X.cz,'chCounter'),open:w('cash_open',{bill:b.name,amt:money(amt)}),want:{way:'Receive',party:X.cz,amt,bill:b.name,bdt:'Sales Invoice',cash:true},how:paySteps('Sales Invoice',b.name,{cash:true,f:'paid_to',set:X.cash.map(a=>a.name)})}}},
+  {id:'ask1',day:0,job:'ask',ask:'num',dt:()=>'Sales Invoice',go:()=>({who:own('owner','chPhone'),open:w('ask1_open'),want:{sum:'today'},how:repSteps('Sales Register',lab('s_repDate'))})},
+
+  {id:'rbill1',day:1,job:'rbill',when:()=>PLAN.goodsIn=='receipt',after:['buy1'],dt:()=>'Purchase Invoice',off:()=>goodsOnly()||(X.s1?'':'lo_supp'),go:async c=>{const r=c.buy1,no=billNo(X.s1,1182),rows=[line(X.A,Math.max(qtyFor(X.A,40),(X.A.pack?X.A.pack.cf:3)*4),await buyRate(X.A)),line(X.B,qtyFor(X.B,60),await buyRate(X.B))];return{who:{n:X.s1.name,ch:w('chMail'),k:'s'},open:w('rbill_open',{name:r.name,no}),want:{party:X.s1,rows,no,order:r.name,make:'Purchase Invoice'},how:[{t:lab('s_open',{name:r.name}),open:{dt:'Purchase Receipt',name:r.name},ok:(d,o)=>o==r.name||!!d},{t:lab('s_create',{v:'Purchase Invoice'}),ok:d=>!!d},{t:lab('s_billno',{v:no}),f:'bill_no',ok:d=>same(d.bill_no,no)},stSave(),stSubmit()]}}},
+  {id:'cust1',day:1,job:'cust',dt:()=>'Customer',go:()=>({who:{n:X.new.name,ch:w('chPhone'),k:'c'},open:w('cust_open',{name:X.new.name,mobile:X.new.mobile}),want:{name:X.new.name},how:[{t:lab('s_new',{menu:'Selling',doc:'Customer'}),open:{dt:'Customer'},ok:(d,o,q)=>!!d||q},{t:lab('s_name',{v:X.new.name}),f:'customer_name',ok:d=>same(d.customer_name,X.new.name)},{t:lab('s_mob',{v:X.new.mobile}),f:'mobile_number',ok:d=>!!(d.mobile_number||d.mobile_no)},stSave('s_saveP')]})},
+  {id:'sell3',day:1,job:'sell',after:['cust1'],dt:()=>'Sales Invoice',go:c=>{const n=c.cust1,p=n?{...X.new,id:n.name}:X.cx,rows=[packed(X.A,1),line(X.B,qtyFor(X.B,4))];return{who:cust(p,'chWa'),open:w(n?'first_open':'sell_open'),lines:rows,close:w(n?'first_close':'sell_close'),want:{party:p,rows,moves:true},how:sellSteps(p,rows)}}},
+  {id:'fix1',day:1,job:'fix',after:['sell3'],dt:()=>'Sales Invoice',go:c=>{const p=c.cust1?{...X.new,id:c.sell3.customer}:X.cust.find(z=>z.id==c.sell3.customer)||X.cx,q=qtyFor(X.B,4),q2=q+2,rows=[packed(X.A,1),line(X.B,q2)],old=c.sell3.name;return{who:cust(p,'chWa'),open:w('fix_open',{q1:num(q),q2:num(q2),item:X.B.name}),want:{party:p,rows,moves:true,old},
+    how:[{t:lab('s_bill',{name:old}),open:{dt:'Sales Invoice',name:old},ok:(d,o)=>o==old||d&&d.amended_from==old},{t:lab('s_cancel'),sel:'cancel',ok:d=>d.docstatus==2||d.amended_from==old},{t:lab('s_amend'),sel:'amend',ok:d=>d.amended_from==old},{t:lab('s_qty',{item:X.B.name,v:num(q2)}),f:'items',ok:d=>d.amended_from==old&&rowOk(d,rows[1])},{...stSave(),ok:d=>d.amended_from==old&&!d.__islocal&&!d.__unsaved},{...stSubmit(),ok:d=>d.amended_from==old&&d.docstatus==1}]}}},
+  {id:'igst1',day:1,job:'igst',dt:()=>'Sales Invoice',off:()=>X.cy?'':'lo_igst',go:()=>{const rows=[line(X.A,qtyFor(X.A,6))];return{who:cust(X.cy,'chMail'),open:w('igst_open',{state:X.cy.state}),lines:rows,close:w('igst_close'),want:{party:X.cy,rows,moves:true,igst:true},how:sellSteps(X.cy,rows)}}},
+  {id:'bank1',day:1,job:'cash',after:['sell1'],dt:()=>'Payment Entry',off:bankOnly,go:c=>{const b=c.sell1,amt=total(b),ref='UPI4401882';return{who:cust(X.cx,'chWa'),open:w('bank_open',{bill:b.name,amt:money(amt),ref}),want:{way:'Receive',party:X.cx,amt,bill:b.name,bdt:'Sales Invoice'},how:paySteps('Sales Invoice',b.name,{f:'paid_to',name:X.bank[0].account_name,set:X.bank.map(a=>a.name),ref})}}},
+
+  {id:'quote1',day:2,job:'quote',dt:()=>'Quotation',go:()=>{const rows=quoteRows();return{who:cust(X.cx,'chPhone'),open:w('quote_open'),lines:rows,close:w('quote_close'),want:{party:X.cx,rows},how:[formOpen('Quotation'),{t:lab('s_party',{v:X.cx.name}),f:'party_name',ok:d=>d.party_name==X.cx.id},...rowSteps(rows),stSave(),stSubmit()]}}},
+  {id:'order1',day:2,job:'order',dt:()=>'Sales Order',go:c=>{const rows=quoteRows(),q=billOf(c,'quote1'),dl=plusDays(3);return{who:cust(X.cx,'chWa'),open:q?w('order_open',{date:dmy(dl)}):w('sell_open'),lines:q?null:rows,want:{party:X.cx,rows},
+    how:[...(q?[{t:lab('s_open',{name:q}),open:{dt:'Quotation',name:q},ok:(d,o)=>o==q||!!d},{t:lab('s_create',{v:'Sales Order'}),ok:d=>!!d}]:[formOpen('Sales Order'),{t:lab('s_cust',{v:X.cx.name}),f:'customer',ok:d=>d.customer==X.cx.id},...rowSteps(rows)]),{t:lab('s_date',{label:'Delivery Date',v:dmy(dl)}),f:'delivery_date',ok:d=>!!d.delivery_date},stSave(),stSubmit()]}}},
+  {id:'deliver1',day:2,job:PLAN.goodsOut=='note'?'delivern':'deliver',after:['order1'],dt:()=>PLAN.goodsOut=='note'?'Delivery Note':'Sales Invoice',go:c=>{const o=c.order1,mk=PLAN.goodsOut=='note'?'Delivery Note':'Sales Invoice';return{who:own('helper','chShop'),open:w('deliver_open',{cust:X.cx.name}),want:{party:X.cx,rows:quoteRows(),moves:true,order:o.name,make:mk},
+    how:[{t:lab('s_open',{name:o.name}),open:{dt:'Sales Order',name:o.name},ok:(d,x)=>x==o.name||!!d},{t:lab('s_create',{v:mk}),ok:d=>!!d},...(mk=='Sales Invoice'?stockSteps(mk,X.w1):[]),stSave(),stSubmit()]}}},
+  {id:'dbill1',day:2,job:'dbill',when:()=>PLAN.goodsOut=='note',after:['deliver1'],dt:()=>'Sales Invoice',go:c=>{const n=c.deliver1.name;return{who:own('helper','chShop'),open:w('dbill_open',{cust:X.cx.name,name:n}),want:{party:X.cx,rows:quoteRows(),order:n,make:'Sales Invoice'},how:[{t:lab('s_open',{name:n}),open:{dt:'Delivery Note',name:n},ok:(d,o)=>o==n||!!d},{t:lab('s_create',{v:'Sales Invoice'}),ok:d=>!!d},stSave(),stSubmit()]}}},
+  {id:'ask2',day:2,job:'ask',ask:'num',dt:()=>'Bin',off:goodsOnly,go:()=>({who:own('owner','chPhone'),open:w('ask2_open',{item:X.A.name}),want:{sum:'stock',item:X.A},how:repSteps('Stock Balance',lab('s_repItem',{v:X.A.name}),lab('s_repBal'))})},
+
+  {id:'ret1',day:3,job:'ret',after:['sell1'],dt:()=>'Sales Invoice',off:goodsOnly,go:c=>{const b=c.sell1,rows=[line(X.A,1)];return{who:cust(X.cx,'chPhone'),open:w('ret_open',{item:X.A.name,bill:b.name}),want:{party:X.cx,rows,ret:b.name,moves:true},how:[{t:lab('s_bill',{name:b.name}),open:{dt:'Sales Invoice',name:b.name},ok:(d,o)=>o==b.name||!!(d&&d.is_return)},{t:lab('s_create',{v:'Return / Credit Note'}),ok:d=>!!d.is_return},...(b.items.length>1?[{t:lab('s_only',{item:X.A.name}),f:'items',ok:d=>d.is_return&&(d.items||[]).every(i=>i.item_code==X.A.id)}]:[]),{t:lab('s_qty',{item:X.A.name,v:'-1'}),f:'items',ok:d=>!!d.is_return&&rowOk(d,rows[0],-1)},{...stSave(),ok:d=>!!d.is_return&&!d.__islocal&&!d.__unsaved},{...stSubmit(),ok:d=>!!d.is_return&&d.docstatus==1}]}}},
+  {id:'po1',day:3,job:'po',dt:()=>'Purchase Order',off:()=>goodsOnly()||(X.s1?'':'lo_supp'),go:async()=>{const q=qtyFor(X.B,100),rows=[line(X.B,q)],r=await buyRate(X.B);rows[0].usual=r;return{who:own('helper','chShop'),open:w('po_open',{item:X.B.name,q:num(q)+' '+X.B.uom,supp:X.s1.name}),want:{party:X.s1,rows},how:[formOpen('Purchase Order'),{t:lab('s_supp',{v:X.s1.name}),f:'supplier',ok:d=>d.supplier==X.s1.id},{t:lab('s_date',{label:'Required By',v:dmy(plusDays(3))}),f:'schedule_date',ok:d=>!!d.schedule_date},...rowSteps(rows),stSave(),stSubmit()]}}},
+  {id:'part1',day:3,job:'part',after:['po1'],dt:inWk,off:()=>goodsOnly()||(X.s1?'':'lo_supp'),go:c=>{const q=Math.max(1,Math.round(qtyFor(X.B,100)*.6)),rows=[line(X.B,q)],no=billNo(X.s1,1207),o=c.po1.name,dt=inWk();rows[0].usual=null;return{who:{n:X.s1.name,ch:w('chGate'),k:'s'},open:w('part_open',{q:num(q)+' '+X.B.uom,item:X.B.name,no}),want:{party:X.s1,rows,no,moves:true,order:o,make:dt},
+    how:[{t:lab('s_open',{name:o}),open:{dt:'Purchase Order',name:o},ok:(d,x)=>x==o||!!d},{t:lab('s_create',{v:dt}),ok:d=>!!d},...(dt=='Purchase Invoice'?[{t:lab('s_billno',{v:no}),f:'bill_no',ok:d=>same(d.bill_no,no)},...stockSteps(dt,null)]:[]),{t:lab('s_qty',{item:X.B.name,v:num(q)}),f:'items',ok:d=>rowOk(d,rows[0])},stSave(),stSubmit()]}}},
+  {id:'move1',day:3,job:'move',dt:()=>'Stock Entry',off:()=>goodsOnly()||(X.w2?'':'lo_wh'),go:()=>{const r=line(X.B,qtyFor(X.B,10));return{who:own('helper2','chPhone'),open:w('move_open',{item:X.B.name,to:wn(X.w2),from:wn(X.w1),q:num(r.q)+' '+r.uom}),want:{move:r,from:X.w1.name,to:X.w2.name},how:[formOpen('Stock Entry'),{t:lab('s_type'),f:'stock_entry_type',ok:d=>d.purpose=='Material Transfer'||d.stock_entry_type=='Material Transfer'},{t:lab('s_move',{from:wn(X.w1),to:wn(X.w2)}),f:'items',ok:d=>(d.items||[]).some(i=>i.s_warehouse==X.w1.name&&i.t_warehouse==X.w2.name)},...rowSteps([r],1,'Stock Entry'),stSave('s_saveP'),stSubmit()]}}},
+  {id:'count1',day:3,job:'count',dt:()=>'Stock Reconciliation',off:goodsOnly,go:async(c,memo)=>{const L=[X.C,X.B,X.A];if(memo.n==null){const b=await soft(api.list('Bin',['item_code','actual_qty'],[['item_code','in',L.map(i=>i.id)],['warehouse','=',X.w1.name]]),[]),q=i=>(b.find(z=>z.item_code==i.id)||{}).actual_qty||0,i=L.find(i=>q(i)>=2);if(!i)return{gone:'lo_stock'};memo.n=q(i);memo.i=i.id}const n=memo.n,i=L.find(i=>i.id==memo.i)||X.C;return{who:own('helper','chShop'),open:w('count_open',{item:i.name,wh:wn(X.w1),n:num(n),m:num(n-1)}),want:{count:i,wh:X.w1.name,wn:wn(X.w1),qty:n-1},how:[formOpen('Stock Reconciliation'),{t:lab('s_purpose'),f:'purpose',ok:d=>d.purpose=='Stock Reconciliation'},{t:lab('s_count',{item:i.name,wh:wn(X.w1),v:num(n-1)}),f:'items',ok:d=>(d.items||[]).some(r=>r.item_code==i.id&&r.warehouse==X.w1.name&&near(r.qty,n-1,.001))},stSave('s_saveP'),stSubmit()]}}},
+
+  {id:'paysup1',day:4,job:'paysup',after:[PLAN.goodsIn=='receipt'?'rbill1':'buy1'],dt:()=>'Payment Entry',off:()=>bankOnly()||goodsOnly(),go:c=>{const b=c.rbill1||c.buy1,amt=total(b),ref='NEFT778120';return{who:own('owner','chOffice'),open:w('paysup_open',{supp:X.s1.name,bill:b.bill_no||b.name,amt:money(amt),ref}),want:{way:'Pay',party:X.s1,amt,bill:b.name,bdt:'Purchase Invoice',show:b.bill_no||b.name},how:paySteps('Purchase Invoice',b.name,{f:'paid_from',name:X.bank[0].account_name,set:X.bank.map(a=>a.name),ref})}}},
+  {id:'exp1',day:4,job:'exp',dt:()=>'Journal Entry',off:()=>bankOnly()||(X.exp?'':'lo_off'),go:()=>{const amt=3250;return{who:own('owner','chOffice'),open:w('exp_open',{amt:money(amt)}),want:{exp:amt},how:[formOpen('Journal Entry'),{t:lab('s_exp',{acc:X.exp.account_name,v:num(amt)}),f:'accounts',ok:d=>(d.accounts||[]).some(r=>X.root[r.account]=='Expense'&&near(r.debit_in_account_currency||r.debit,amt))},{t:lab('s_expB',{acc:X.bank[0].account_name,v:num(amt)}),f:'accounts',ok:d=>(d.accounts||[]).some(r=>X.bank.some(b=>b.name==r.account)&&near(r.credit_in_account_currency||r.credit,amt))},stSave('s_saveP'),stSubmit()]}}},
+  {id:'ask3',day:4,job:'ask',ask:'pick',dt:()=>'Sales Invoice',go:async()=>{const L=await dues();if(L.length<2)return{gone:'lo_off'};const o=L.slice(0,4).map(x=>x.party).sort();return{who:own('owner','chPhone'),open:w('ask3_open'),want:{pick:L[0].party,opts:o},how:repSteps('Accounts Receivable Summary',lab('s_repAR'))}}},
+  {id:'ask4',day:4,job:'ask',ask:'num',dt:()=>'Sales Invoice',go:()=>({who:own('owner','chPhone'),open:w('ask4_open'),want:{sum:'week'},how:repSteps('Sales Register',lab('s_repWeek',{v:dmy(S.day0)}),lab('s_repSum'))})},
+];
+const quoteRows=()=>[packed(X.A,2),line(X.B,qtyFor(X.B,20))];
+function repSteps(v,...more){return[{t:lab('s_rep',{v}),open:{report:v}},...more.map(t=>({t}))]}
+// who owes what: unpaid bills, less money that is not matched yet
+async function dues(){const L=await api.list('Sales Invoice',['customer','outstanding_amount'],[['docstatus','=',1],['company','=',X.co],['outstanding_amount','!=',0]],{n:900}),P=await soft(api.list('Payment Entry',['party','unallocated_amount'],[['docstatus','=',1],['party_type','=','Customer'],['unallocated_amount','>',0]],{n:900}),[]),m={};L.forEach(x=>m[x.customer]=(m[x.customer]||0)+x.outstanding_amount);P.forEach(x=>m[x.party]=(m[x.party]||0)-x.unallocated_amount);return Object.entries(m).map(([party,amt])=>({party,amt})).filter(x=>x.amt>1).sort((a,b)=>b.amt-a.amt)}
+// the right answers to a number question: with and without GST, before and after returns
+async function sums(k,x){if(k=='stock'){const b=await api.list('Bin',['actual_qty'],[['item_code','=',x.item.id],['warehouse','in',(await soft(api.list('Warehouse',['name'],[['company','=',X.co]]),[])).map(z=>z.name).concat('-')]]),n=b.reduce((s,z)=>s+z.actual_qty,0);return x.item.pack?[n,n/x.item.pack.cf]:[n]}
+  const L=await api.list('Sales Invoice',['base_grand_total','base_rounded_total','base_net_total','is_return'],[['docstatus','=',1],['company','=',X.co],['is_opening','!=','Yes'],['posting_date','>=',k=='today'?today():S.day0],['posting_date','<=',today()]],{n:900}),s=(f,r)=>L.filter(z=>r||!z.is_return).reduce((a,z)=>a+(+z[f]||0),0);return[s('base_grand_total',1),s('base_rounded_total',1),s('base_net_total',1),s('base_grand_total'),s('base_rounded_total'),s('base_net_total')]}
+
+// ---------- is it right? Each function returns the points that are wrong, in plain words. An empty list means right ----------
+const stockQty=i=>i.stock_qty!=null&&i.stock_qty!==''&&+i.stock_qty?+i.stock_qty:(+i.qty||0)*(+i.conversion_factor||1);
+const qw=(n,u)=>num(n)+' '+u;
+function judgeTrade(d,x){const m=[],s=x.ret?-1:1,got=d.customer||d.supplier||d.party_name||'';
+  if(got!=x.party.id)m.push(w('x_party',{got:d.customer_name||d.supplier_name||got||w('x_none'),want:x.party.name}));
+  if(x.old){const o=C1[x.old];if(d.amended_from!=x.old&&o&&o.docstatus==1)m.push(w('x_old',{old:x.old}))}
+  if(x.ret){if(!d.is_return)return[w('x_ret')];if(d.return_against!=x.ret)m.push(w('x_against',{want:x.ret}))}
+  const rows=(d.items||[]).filter(i=>i.item_code);let tax=0,taxed=true;
+  for(const r of x.rows){const L=rows.filter(i=>i.item_code==r.item.id),want=qw(r.q,r.uom);if(!L.length){m.push(w('x_item',{item:r.item.name}));continue}
+    const have=L.reduce((a,i)=>a+stockQty(i),0)*s,shown=L.map(i=>qw(i.qty*s,i.uom||r.item.uom)).join(' + ');
+    if(!near(have,r.q*r.cf,.001))m.push(w(r.cf>1&&L.some(i=>near(i.qty*s,r.q,.001)&&i.uom!=r.uom)?'x_unit':'x_qty',{item:r.item.name,want,got:shown}));
+    else{const amt=L.reduce((a,i)=>a+(+i.rate||0)*(+i.qty||0),0)*s/(r.q*r.cf),one=(r.rate??r.usual)/(r.rate!=null?1:r.cf); // the price of one piece
+      if(!amt)m.push(w('x_zero',{item:r.item.name}));else if(one&&Math.abs(amt-one)>Math.max(.02,one*.012)&&!r.item.batch)m.push(w('x_price',{item:r.item.name,want:num(r.rate??r.usual),got:num(L[0].rate)}))}
+    if(r.item.tax==null)taxed=false;else tax+=L.reduce((a,i)=>a+Math.abs(+i.net_amount||+i.amount||(+i.rate||0)*(+i.qty||0)),0)*r.item.tax/100}
+  rows.filter(i=>!x.rows.some(r=>r.item.id==i.item_code)).forEach(i=>m.push(w('x_extra',{item:i.item_name||i.item_code})));
+  const bill=/Invoice/.test(d.doctype);
+  if(bill&&X.india&&X.gstin&&taxed&&tax>.5&&!(x.no&&!x.party.gstin)){const t=Math.abs(+d.total_taxes_and_charges||0),kinds=(d.taxes||[]).filter(r=>+r.tax_amount||+r.base_tax_amount).map(r=>(r.gst_tax_type||r.account_head||'').toLowerCase()),igst=kinds.some(k=>/igst/.test(k));
+    if(!t)m.push(w('x_tax0',{want:money(tax)}));else if(x.igst&&!igst)m.push(w('x_igst',{party:x.party.name,state:x.party.state}));else if(!x.igst&&igst&&(!x.party.st||x.party.st==X.gstin.slice(0,2)))m.push(w('x_cgst',{party:x.party.name}))}
+  if(x.moves&&X.goods&&bill&&!(PLAN.goodsOut=='note'&&d.customer)&&!d.update_stock&&!rows.some(i=>i.delivery_note||i.dn_detail||i.purchase_receipt||i.pr_detail))m.push(w('x_stock'));
+  if(x.no&&d.doctype=='Purchase Invoice'&&!same(d.bill_no,x.no))m.push(w('x_billno',{want:x.no,got:d.bill_no||w('x_none')}));
+  if(x.order&&!rows.some(i=>[i.sales_order,i.against_sales_order,i.purchase_order,i.delivery_note,i.purchase_receipt].includes(x.order)))m.push(w('x_order',{want:x.order,make:x.make}));
+  return m}
+function judgePay(d,x){const m=[],recv=x.way=='Receive';
+  if(d.payment_type!=x.way)return[w(recv?'x_way':'x_wayOut')];
+  if(d.party!=x.party.id)m.push(w('x_party',{got:d.party_name||d.party||w('x_none'),want:x.party.name}));
+  if(!near(d.paid_amount,x.amt))m.push(w('x_amt',{want:money(x.amt),got:money(d.paid_amount)}));
+  const a=recv?d.paid_to:d.paid_from,cash=X.cash.some(z=>z.name==a),bank=X.bank.some(z=>z.name==a),short=String(a||'').replace(/ - [^-]*$/,'')||w('x_none');
+  if(x.cash&&!cash&&X.cash.length)m.push(w('x_cash',{got:short}));if(!x.cash&&!bank)m.push(w(recv?'x_bank':'x_bankOut',{got:short}));
+  if(!(d.references||[]).some(r=>r.reference_name==x.bill&&+r.allocated_amount))m.push(w('x_ref',{want:x.show||x.bill}));return m}
+function judgeMove(d,x){const m=[],r=x.move,sh=z=>String(z||'').replace(/ - [^-]*$/,'')||w('x_none');
+  if((d.purpose||d.stock_entry_type)!='Material Transfer')return[w('x_type')];
+  const L=(d.items||[]).filter(i=>i.item_code==r.item.id);if(!L.length)return[w('x_item',{item:r.item.name})];
+  const have=L.reduce((a,i)=>a+(+i.transfer_qty||(+i.qty||0)*(+i.conversion_factor||1)),0);if(!near(have,r.q*r.cf,.001))m.push(w('x_qty',{item:r.item.name,want:qw(r.q,r.uom),got:qw(L[0].qty,L[0].uom||r.uom)}));
+  if(L[0].s_warehouse!=x.from)m.push(w('x_from',{want:sh(x.from),got:sh(L[0].s_warehouse)}));if(L[0].t_warehouse!=x.to)m.push(w('x_to',{want:sh(x.to),got:sh(L[0].t_warehouse)}));return m}
+function judgeCount(d,x){const r=(d.items||[]).find(i=>i.item_code==x.count.id&&i.warehouse==x.wh);return r&&(near(r.qty,x.qty,.001)||d.docstatus==1&&near((+r.current_qty||0)-r.qty,1,.001))?[]:[w('x_count',{item:x.count.name,wh:x.wn,want:num(x.qty)})]}
+function judgeExp(d,x){const v=(r,k)=>+r[k+'_in_account_currency']||+r[k]||0,m=[];if(!(d.accounts||[]).some(r=>X.root[r.account]=='Expense'&&near(v(r,'debit'),x.exp)))m.push(w('x_exp',{want:num(x.exp)}));if(!(d.accounts||[]).some(r=>X.bank.some(b=>b.name==r.account)&&near(v(r,'credit'),x.exp)))m.push(w('x_expBank',{want:num(x.exp)}));return m}
+const judgeCust=(d,x)=>same(d.customer_name,x.name)?[]:[w('x_name',{want:x.name})];
+const judge=(d,x)=>x.rows?judgeTrade(d,x):x.way?judgePay(d,x):x.move?judgeMove(d,x):x.count?judgeCount(d,x):x.exp?judgeExp(d,x):judgeCust(d,x);
+// how much a document looks like an answer to this message: right party, right items
+const like=(d,x)=>{const p=d.customer||d.supplier||d.party_name||d.party,ids=(d.items||[]).map(i=>i.item_code);return(x.party&&p==x.party.id?4:0)+(x.rows||(x.move?[x.move]:[])).filter(r=>ids.includes(r.item.id)).length*2+(x.old&&d.amended_from==x.old?5:0)+(x.ret&&d.is_return?5:0)+(!x.ret&&d.is_return?-9:0)+(d.docstatus==1?1:0)+(d.docstatus==2?-20:0)};
+
+// messages of ERPNext, in plain words. The second value marks what belongs to the setup, not to the person
+const SAYS=[[/expense head changed|item price (?:added|updated)/i,'fine'],[/item is required in row|item code is required in row/i,'row'],[/units of|needed in|negative stock|insufficient stock/i,'stock'],[/hsn/i,'hsn',1],[/reference no|reference date|cheque\/reference/i,'ref'],[/linked with|is linked|cannot (?:cancel|delete)/i,'linked'],[/must be a whole number|cannot be a fraction/i,'whole'],[/positive number|negative quantity/i,'minus'],[/credit limit/i,'limit'],[/fiscal year/i,'year'],[/not permitted|no permission|not have .*permission|insufficient permission/i,'perm',1],[/default .*account|account .*(?:missing|not found)|please (?:set|select) .*account/i,'acct',1],[/duplicate|already exists|exists in purchase invoice/i,'dup'],[/mandatory|missing (?:fields|values?)|value missing|is required/i,'empty']];
+
+// ---------- ERPNext beside the messages: the same site in a frame, so the page can open a form and see what is on it ----------
+const slug=dt=>dt.toLowerCase().replace(/ /g,'-');
+const desk={el:null,
+  win(){try{const f=desk.el&&desk.el.contentWindow;return f&&f.frappe&&f.frappe.boot?f:null}catch(e){return null}},
+  boot(){const f=desk.win();return f?f.frappe.boot:null},
+  async wait(ms=15000){const t=Date.now();while(!desk.boot()&&Date.now()-t<ms)await new Promise(r=>setTimeout(r,250));return desk.boot()},
+  route(){const f=desk.win();try{return f&&f.frappe.get_route()||[]}catch(e){return[]}},
+  form(dt){const f=desk.win(),r=desk.route();return f&&f.cur_frm&&f.cur_frm.doctype==dt&&r[0]=='Form'&&r[1]==dt?f.cur_frm:null},
+  quick(){const f=desk.win(),d=f&&f.cur_dialog;return!!(d&&d.display&&d.fields_dict&&d.fields_dict.customer_name)},
+  open(o){const f=desk.win();
+    if(f)try{if(o.report)f.frappe.set_route('query-report',o.report);else if(o.name)f.frappe.set_route('Form',o.dt,o.name);else f.frappe.new_doc(o.dt);return}catch(e){}
+    window.open(o.report?'/desk/query-report/'+enc(o.report):'/desk/'+slug(o.dt)+'/'+(o.name?enc(o.name):'new'),'erpnext')},
+  // a blue frame around the next field. It changes how the form looks, never what is in it
+  mark(st){const f=desk.win();if(!f)return;const doc=f.document;let el=null;
+    try{if(st&&st.f){const q=desk.quick()&&f.cur_dialog.fields_dict[st.f],c=q||f.cur_frm&&f.cur_frm.fields_dict[st.f];el=c&&c.$wrapper&&c.$wrapper[0]}
+      else if(st&&st.sel){const vis=e=>e.getClientRects().length>0,t=e=>e.textContent.trim(),yes=[...doc.querySelectorAll('[role=dialog] button, .modal.show button')].filter(vis).find(b=>/^(yes|confirm)$/i.test(t(b))),btn=[...doc.querySelectorAll('.page-head button, .page-actions button')].filter(vis);
+        el=yes||(st.sel=='save'?btn.find(b=>b.classList.contains('primary-action')):btn.find(b=>new RegExp('^'+st.sel,'i').test(t(b))))}}catch(e){}
+    if(!doc.getElementById('fw-style')){const s=doc.createElement('style');s.id='fw-style';s.textContent='.fw-next{outline:2px solid #0289f7!important;outline-offset:4px;border-radius:8px;transition:outline-color .2s}';doc.head.append(s)}
+    if(desk.on===el)return;if(desk.on)desk.on.classList.remove('fw-next');desk.on=el&&el.getClientRects().length?el:null;
+    if(desk.on){desk.on.classList.add('fw-next');const r=desk.on.getBoundingClientRect(),h=f.innerHeight;if(r.top<60||r.top>h-120)desk.on.scrollIntoView({block:'center',behavior:'smooth'})}},
+  // the message box that is open now
+  says(){const f=desk.win();if(!f)return'';try{return[...f.document.querySelectorAll('.modal.show .msgprint, [role=dialog] .msgprint')].filter(e=>e.getClientRects().length).map(e=>e.innerText.trim()).filter(Boolean)[0]||''}catch(e){return''}},
+  // look again right after ERPNext has saved something
+  listen(fn){const f=desk.win();if(!f||f.__fw)return;f.__fw=true;try{f.$(f.document).on('ajaxComplete',(e,x,o)=>{if(/savedocs|cancel|save|submit|insert/.test(String((o||{}).url||'')+String((o||{}).data||'').slice(0,300)))setTimeout(fn,350)})}catch(e){}}};
+
+// ---------- where the person is. ERPNext holds the documents, the browser holds the rest ----------
+let S=null,D={},C1={},RUN=[],LEFT=[],off=false,looking=false,LOOK=null;
+const key=()=>'first-week:'+(PLAN.start||'open')+':'+X.co+':'+X.me,mem={};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const keep=()=>store.set(key(),S);
+const tz=()=>{const b=desk.boot();return(b&&b.sysdefaults&&b.sysdefaults.time_zone)||Intl.DateTimeFormat().resolvedOptions().timeZone};
+const siteTime=d=>{try{return new Date(d).toLocaleString('sv-SE',{timeZone:tz()}).replace('T',' ')}catch(e){return new Date(d).toLocaleString('sv-SE')}};
+const blank=()=>({v:1,start:siteTime(PLAN.start||Date.now()-60000),day0:today(),i:-1,round:0,t0:{},t1:{},help:{},hint:{},wrong:{},skip:{},ans:{},doc:{},had:{},view:{},memo:{},stuck:[],says:{},bill:[]});
+const needs=t=>(t.after||[]).filter(a=>a!='cust1'),T=()=>RUN[S.i]||null, // without a new customer, an old one sends the order
+  done=t=>t.uid in S.doc||t.uid in S.skip||t.uid in S.ans,alone=t=>!S.help[t.uid]&&!S.wrong[t.uid]&&!S.hint[t.uid]&&!(t.uid in S.skip);
+
+// which jobs belong in this person's week
+async function plan(){const seen={},can=async t=>{const dt=t.dt();if(X.can&&!t.ask)return X.can.includes(dt);if(!(dt in seen))seen[dt]=await api.list(dt,['name'],[],{n:1}).then(()=>true,e=>e.status!=403);return seen[dt]};
+  S.pick=hold(S.pick);RUN=[];LEFT=[];const out=new Set();
+  for(const t of WEEK){if(t.when&&!t.when())continue;let why=(PLAN.off||[]).some(o=>o==t.job||o==t.id)?'lo_off':!(await can(t))?'lo_perm':t.off&&t.off()||'';if(!why&&needs(t).some(a=>out.has(a)))why='dep';if(why){out.add(t.id);LEFT.push({job:t.job,id:t.id,why});continue}RUN.push({...t,uid:t.id,round:0})}
+  LEFT=LEFT.filter((l,i)=>!RUN.some(t=>t.job==l.job)&&LEFT.findIndex(k=>k.job==l.job)==i&&l.why!='dep');
+  if(S.round)addRound()}
+// one more round: the jobs that needed help, with the jobs they build on, with other goods
+function addRound(){const ids=new Set();const take=id=>{const t=WEEK.find(x=>x.id==id);if(!t||ids.has(id))return;(t.after||[]).forEach(take);ids.add(id)};(S.again||[]).forEach(take);for(const t of WEEK)if(ids.has(t.id)&&RUN.some(r=>r.id==t.id))RUN.push({...t,uid:t.id+'#1',round:1,day:5})}
+const ctx=t=>{const c={};for(const r of RUN)if(r.round<=t.round&&S.doc[r.uid]&&C1[S.doc[r.uid]])c[r.id]=C1[S.doc[r.uid]];return c};
+async function build(t){if(t.x)return t.x;const keepX=X;if(t.round){const o=X.items.filter(i=>i!=X.A),A=o.find(i=>i.pack)||o[0]||X.A,B=o.find(i=>i!=A)||X.B,cx=X.cust.find(p=>p!=X.cx&&p!=X.cz&&(!X.cy||p!=X.cy)&&(!p.st||!X.gstin||p.st==X.gstin.slice(0,2)));X={...X,A,B,C:X.A,cx:cx||X.cx,new:{...X.new,name:NEW[1]==X.new.name?NEW[2]:NEW[1],mobile:'90000 00002'}};X.new.id=X.new.name}
+  try{const x=await t.go(ctx(t),S.memo[t.uid]=S.memo[t.uid]||{});if(x.gone){return t.x=x}x.view={who:x.who,open:x.open,close:x.close||'',lines:(x.lines||[]).map(r=>[num(r.q)+' '+r.uom,r.item.name,x.priced?num(r.rate):''])};return t.x=x}finally{X=keepX}}
+
+// the person's own documents of this week
+async function pull(dts){for(const dt of new Set(dts)){if(dt=='Bin')continue;const M=D[dt]=D[dt]||new Map(),L=await api.list(dt,['name','modified','docstatus'],[['owner','=',X.me],['creation','>=',S.start]]),names=new Set(L.map(r=>r.name));
+    for(const n of [...M.keys()])if(!names.has(n))M.delete(n);
+    const need=L.filter(r=>{const c=M.get(r.name);return!c||c.modified!=r.modified||c.docstatus!=r.docstatus});
+    for(let k=0;k<need.length;k+=6)(await Promise.all(need.slice(k,k+6).map(r=>api.doc(dt,r.name)))).forEach(d=>{d.doctype=d.doctype||dt;M.set(d.name,d);C1[d.name]=d})}}
+const typesOf=t=>t.ask?[]:[t.dt(),...(t.job=='cash'?['Sales Invoice']:[])];
+const SAVED=new Set(['Customer']); // no submit
+function look(t,x,replay){const x_=x.want,used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]),dt=t.dt();
+  if(t.job=='cash'){const b=C1[x_.bill];if(b&&b.is_pos&&near(b.outstanding_amount,0))return{state:'right',doc:b,miss:[]}}
+  let L=[...(D[dt]||new Map()).values()].filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||SAVED.has(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(!L.length)return{state:'wait'};L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
+  if(d.docstatus==0&&!SAVED.has(dt))return{state:'draft',doc:d,miss};return{state:miss.length?'wrong':'right',doc:d,miss}}
+
+// after a reload, or on another computer: find the jobs that are done already
+async function replay(){let after=S.start,maybe=[];await pull(RUN.flatMap(typesOf));let i=0;
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]])after=C1[S.doc[t.uid]].creation;else if(S.doc[t.uid]&&!C1[S.doc[t.uid]]){const d=await soft(api.doc(t.dt(),S.doc[t.uid]),null);if(d){d.doctype=t.dt();C1[d.name]=d}}maybe=[];continue}
+    if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
+    if(t.ask){maybe.push(t);continue}
+    const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
+    const l=look(t,x,after);if(l.state!='right')break;maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;S.view[t.uid]=S.view[t.uid]||x.view;after=l.doc.creation}
+  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+
+async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
+  if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();if(!t.ask){await soft(pull(typesOf(t)),0);S.had[t.uid]=[...(D[t.dt()]||new Map()).values()].filter(d=>d.docstatus!=2||t.job=='fix').map(d=>d.name).filter(n=>n!=x.want.old)}}
+  keep()}
+async function next(){reset();S.i++;while(T()&&(done(T())||needs(T()).some(a=>!ctx(T())[a]))){if(!done(T()))S.skip[T().uid]='dep';S.i++}keep();const t=T(),was=RUN[S.i-1];if(t&&was&&t.day!=was.day&&S.open!=t.day){S.pause=t.day;keep();return paint()}await show();paint();tick()}
+function finish(t,d){S.doc[t.uid]=d.name;C1[d.name]=d;S.t1[t.uid]=Date.now();if(t.job=='sell'&&S.t0[t.uid])S.bill.push(Math.round((S.t1[t.uid]-S.t0[t.uid])/6000)/10);keep();LOOK=null;desk.mark(null);paint();setTimeout(()=>{next()},ui.quick?0:1300)}
+
+// look at the site: every few seconds, and right after a save
+let again=false;
+async function tick(){const t=S&&T();if(!t||t.ask||S.pause!=null||!t.x||done(t))return;if(looking){again=true;return}looking=true;
+  try{await pull(typesOf(t));off=false;const l=look(t,t.x);LOOK=l;if(l.state=='wrong'&&!S.wrong[t.uid]){S.wrong[t.uid]=1;keep()}if(l.state=='draft'&&l.miss.length&&!S.hint[t.uid]){S.hint[t.uid]=1;keep()}if(l.state=='right'&&!done(t))finish(t,l.doc)}catch(e){off=true}
+  looking=false;paint();if(again){again=false;tick()}}
+// what ERPNext says in a message box, in plain words
+let said='';
+function hear(){const t=S&&T(),m=desk.says();if(m==said)return;said=m;if(!m){ui.says='';return paint()}
+  const s=SAYS.find(x=>x[0].test(m));if(!s){ui.says='';return}if(s[1]!='fine'){S.says[s[1]]=(S.says[s[1]]||0)+1;keep()}
+  const r=t&&t.x&&t.x.want&&(t.x.want.rows||[]).find(r=>onHand(r.item.id)>0&&!onHand(r.item.id,r.item.wh)),wh=r&&(X.bin.find(b=>b.item_code==r.item.id)||{}).warehouse;
+  ui.says=s[1]=='stock'&&r?w('e_stockIn',{item:r.item.name,wh:String(wh).replace(/ - [^-]*$/,'')}):w('e_'+s[1],{coach:coach()});paint()}
+const coach=()=>(PLAN.coach&&PLAN.coach.name)||'your Frappe contact';
+
+// the result, in words for a person and in a code for Dojo. The code holds no names of people, customers or items
+function result(){const R=RUN.filter(t=>done(t)),by={};for(const t of RUN){const b=by[t.job]=by[t.job]||{n:0,alone:0,help:0,skip:0,todo:0};b.n++;if(!done(t))b.todo++;else if(t.uid in S.skip){if(S.skip[t.uid]!='dep')b.skip++;else b.n--}else if(alone(t))b.alone++;else b.help++}
+  const last={};R.forEach(t=>{if(!(t.uid in S.skip))last[t.job]=alone(t)?'alone':'help';else if(S.skip[t.uid]!='dep'&&!last[t.job])last[t.job]='skip'});
+  const jobs=Object.keys(by).filter(j=>by[j].n>0),ready=jobs.filter(j=>last[j]=='alone'),more=jobs.filter(j=>last[j]&&last[j]!='alone');
+  return{by,last,jobs,ready,more,done:R.filter(t=>S.skip[t.uid]!='dep').length,n:RUN.filter(t=>S.skip[t.uid]!='dep').length,alone:R.filter(t=>alone(t)).length,help:R.filter(t=>!alone(t)&&!(t.uid in S.skip)).length,skip:R.filter(t=>t.uid in S.skip&&S.skip[t.uid]!='dep').length}}
+function resultText(){const r=result(),nm=l=>l.map(j=>w('j_'+j)).join(', '),B=S.bill,L=[w('resHead',{name:X.name}),w('resLine',r)],h=r.more.filter(j=>r.last[j]=='help'),k=r.more.filter(j=>r.last[j]=='skip');
+  if(h.length)L.push(w('resHelp',{list:nm(h)}));if(k.length)L.push(w('resSkip',{list:nm(k)}));if(B.length>1)L.push(w('resBill',{a:num(B[0],1),b:num(B[B.length-1],1)}));if(S.stuck.length)L.push(w('resStuck',{list:S.stuck.map(x=>w('j_'+x.job)+': '+x.t).join('; ')}));
+  const code={v:1,kit:'erp',room:PLAN.id||'',jobs:Object.fromEntries(r.jobs.map(j=>[j,[r.by[j].alone,r.by[j].help,r.by[j].skip,r.by[j].todo,r.last[j]||'']])),bill:B.slice(0,12),says:S.says,stuck:S.stuck.map(x=>[x.job,x.t.slice(0,300)]),left:LEFT.map(l=>[l.job,l.why]),done:r.done,n:r.n,alone:r.alone,day:today()};
+  return L.join('\n')+'\n\nFW1:'+btoa(unescape(encodeURIComponent(JSON.stringify(code))))}
+
+// ---------- the screen ----------
+const ICON={"check": "<path d=\"M20 6 9 17l-5-5\"/>", "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "cloud-off": "<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>", "minus": "<path d=\"M5 12h14\"/>", "panel-left-close": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>"};
+const icon=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const ui={tab:'talk',guide:false,stuck:false,says:'',val:{},quick:false,bad:'',copied:false,team:null,ask:false};
+const host=document.createElement('div');host.id='first-week';host.lang=PLAN.lang||'en';const root=host.attachShadow({mode:'open'});
+const $=s=>root.querySelector(s),wide=()=>innerWidth>=1000;
+const btn=(d,t,c='',a='')=>`<button type="button" class="btn ${c}" data-do="${d}" ${a}>${t}</button>`;
+const initials=n=>{const p=n.replace(/^(the|your|m\/s)\s+/i,'').split(/\s+/);return((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()};
+const tint=n=>'t'+([...n].reduce((a,c)=>a+c.charCodeAt(0),0)%4);
+const dayName=d=>w('day'+d),mins=t=>S.t0[t.uid]&&S.t1[t.uid]?Math.max(1,Math.round((S.t1[t.uid]-S.t0[t.uid])/6e4)):0;
+const noun=dt=>w('n_'+dt.replace(/ /g,''));
+
+function frame(){root.innerHTML=`<style>:host{
+  color-scheme:light dark;
+  --surface-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --surface-gray-1:light-dark(oklch(.979 0 0),oklch(.239 0 0));
+  --surface-gray-2:light-dark(oklch(.964 0 0),oklch(.281 0 0));
+  --surface-gray-3:light-dark(oklch(.946 0 0),oklch(.341 0 0));
+  --surface-gray-4:light-dark(oklch(.913 0 0),oklch(.379 0 0));
+  --surface-gray-5:light-dark(oklch(.83 0 0),oklch(.457 0 0));
+  --surface-gray-8:light-dark(oklch(.439 0 0),oklch(.754 0 0));
+  --surface-gray-9:light-dark(oklch(.341 0 0),oklch(.885 0 0));
+  --surface-gray-10:light-dark(oklch(.205 0 0),oklch(.979 0 0));
+  --surface-sidebar:light-dark(oklch(.979 0 0),oklch(.185 0 0));
+  --surface-raised:light-dark(oklch(1 0 0),oklch(.341 0 0));
+  --surface-dialog:light-dark(oklch(1 0 0),oklch(.26 0 0));
+  --ink-base:light-dark(oklch(1 0 0),oklch(.205 0 0));
+  --ink-gray-4:light-dark(oklch(.683 0 0),oklch(.58 0 0));
+  --ink-gray-5:light-dark(oklch(.52 0 0),oklch(.66 0 0)); /* a step darker than Espresso: small text must pass 4.5 to 1 */
+  --ink-gray-6:light-dark(oklch(.439 0 0),oklch(.72 0 0));
+  --ink-gray-7:light-dark(oklch(.341 0 0),oklch(.8 0 0));
+  --ink-gray-8:light-dark(oklch(.205 0 0),oklch(.885 0 0));
+  --ink-gray-9:light-dark(oklch(.168 0 0),oklch(.979 0 0));
+  --outline-gray-1:light-dark(oklch(.946 0 0),oklch(.26 0 0));
+  --outline-gray-2:light-dark(oklch(.913 0 0),oklch(.341 0 0));
+  --outline-gray-3:light-dark(oklch(.83 0 0),oklch(.42 0 0));
+  --outline-gray-4:light-dark(oklch(.683 0 0),oklch(.5 0 0));
+  --blue-bg:light-dark(oklch(.96 .021 241.3),oklch(.305 .092 256.7));   --blue-ink:light-dark(oklch(.477 .149 253.4),oklch(.777 .112 244.7));   --blue-dot:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --green-bg:light-dark(oklch(.965 .03 156),oklch(.295 .057 157.4));    --green-ink:light-dark(oklch(.425 .101 155.3),oklch(.766 .089 162.2));  --green-dot:light-dark(oklch(.57 .119 158.1),oklch(.607 .116 158.8));
+  --amber-bg:light-dark(oklch(.967 .045 91.7),oklch(.303 .062 60.1));   --amber-ink:light-dark(oklch(.472 .124 46.7),oklch(.763 .137 69.8));    --amber-dot:light-dark(oklch(.659 .142 67.5),oklch(.638 .14 62.5));
+  --red-bg:light-dark(oklch(.947 .026 17.6),oklch(.333 .082 22.5));     --red-ink:light-dark(oklch(.497 .185 27.3),oklch(.8 .12 22));           --red-dot:light-dark(oklch(.595 .208 26.3),oklch(.639 .196 24.6));
+  --shadow-sm:0 0 1px light-dark(#00000040,#0000),0 1px 3px light-dark(#00000024,#00000040);
+  --shadow-md:0 0 1px light-dark(#00000033,#ffffff1f),0 6px 8px -4px light-dark(#0000001f,#00000066);
+  --shadow-2xl:0 0 1.5px light-dark(#00000040,#ffffff33),0 0 10px 2px #00000008,0 44px 52px -10px light-dark(#0000001a,#000000a0);
+  --focus:light-dark(oklch(.587 .174 252.2),oklch(.671 .155 247.7));
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+:host{all:initial;color-scheme:light dark;position:fixed;inset:0;z-index:99999;display:block;font:420 15px/1.55 InterVariable,Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--ink-gray-8);background:var(--surface-base);-webkit-font-smoothing:antialiased}
+.fw{display:flex;height:100%}
+.side{display:flex;flex-direction:column;width:400px;flex:none;min-width:0;background:var(--surface-base);border-right:1px solid var(--outline-gray-2)}
+.desk{flex:1;min-width:0;background:var(--surface-gray-1)}
+.desk iframe{display:block;width:100%;height:100%;border:0}
+.solo .side{width:100%;max-width:640px;margin:0 auto;border:0}.solo .desk{display:none}
+.shut .side{display:none}
+.tab{position:fixed;left:0;bottom:96px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border:0;border-radius:0 10px 10px 0;background:var(--surface-gray-10);color:var(--ink-base);font:500 14px/1 inherit;font-family:inherit;box-shadow:var(--shadow-md);cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:15px;font-weight:600;line-height:28px;white-space:nowrap}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.feed:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--ink-gray-6)}.s{font-size:13px}
+code{font:inherit;font-weight:600;color:var(--ink-gray-9)}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 10px;border:0;border-radius:8px;background:var(--surface-gray-2);color:var(--ink-gray-8);font-size:14px;font-weight:500;line-height:1.3;text-align:center;transition:background .15s}
+.btn.solid{background:var(--surface-gray-10);color:var(--ink-base)}.btn.ghost{background:none;color:var(--ink-gray-7)}.btn.outline{background:var(--surface-base);box-shadow:inset 0 0 0 1px var(--outline-gray-2)}
+.btn:disabled{color:var(--ink-gray-4);background:var(--surface-gray-2);cursor:default}
+.btn.lg{min-height:40px;padding:0 14px;border-radius:10px;font-size:15px}.btn.wide{width:100%}.btn.icon{width:32px;padding:0;margin-left:-4px}.btn.sm{min-height:28px;font-size:13px}
+@media (hover:hover){.btn:hover{background:var(--surface-gray-3)}.btn.solid:hover{background:var(--surface-gray-9)}.tabs button:hover{color:var(--ink-gray-9)}}
+.lk{padding:0;border:0;background:none;color:inherit;font-size:inherit;font-weight:500;text-decoration:underline;text-decoration-color:var(--outline-gray-3);text-underline-offset:3px;text-align:left}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.top{padding:10px 16px 12px;border-bottom:1px solid var(--outline-gray-1)}
+.r1{display:flex;align-items:center;gap:10px}.r1 h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface-gray-2)}
+.tabs button{height:24px;padding:0 8px;border:0;border-radius:6px;background:none;color:var(--ink-gray-6);font-size:13px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--surface-raised);color:var(--ink-gray-9);box-shadow:var(--shadow-sm)}
+.days{display:flex;gap:6px;margin-top:10px}
+.days li{flex:1;font-size:12px;font-weight:500;color:var(--ink-gray-5)}
+.days li.now{color:var(--ink-gray-9)}
+.days i{display:block;height:4px;margin-top:4px;border-radius:9px;background:linear-gradient(var(--ink-gray-9),var(--ink-gray-9)) no-repeat 0/calc(var(--n)*100%) 100% var(--surface-gray-3);transition:background-size .5s}
+.days li.full i{background-image:linear-gradient(var(--green-dot),var(--green-dot))}
+
+.feed{flex:1;overflow:auto;padding:4px 16px 20px;overscroll-behavior:contain}
+.feed h2{margin:22px 0 14px;font-size:14px;font-weight:600}.feed h2 small{margin-left:4px;font-size:13px;font-weight:420;color:var(--ink-gray-6)}
+.hello{display:grid;gap:12px;padding-top:20px}.hello h3{font-size:17px;font-weight:600}.hello>p:first-child{font-size:17px;line-height:1.45;font-weight:500;color:var(--ink-gray-9)}
+.msg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-bottom:20px}
+.msg.cur{animation:in .35s var(--ease)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:600;flex:none}
+.t0{background:var(--blue-bg);color:var(--blue-ink)}.t1{background:var(--amber-bg);color:var(--amber-ink)}.t2{background:var(--green-bg);color:var(--green-ink)}.t3{background:var(--red-bg);color:var(--red-ink)}
+.who{font-size:13px;line-height:28px;overflow-wrap:anywhere}.who b{font-weight:600}.who small{font-size:12px;color:var(--ink-gray-6)}
+.bub{width:fit-content;max-width:100%;padding:9px 13px;border-radius:4px 14px 14px 14px;background:var(--surface-gray-2);overflow-wrap:anywhere}
+.bub>*+*{margin-top:6px}
+.bub table{border-collapse:collapse;font-weight:500}.bub td{padding:2px 0;vertical-align:top}.bub .q{padding-right:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.bub .r{padding-left:14px;text-align:right;font-variant-numeric:tabular-nums}
+.res{display:flex;gap:6px;margin-top:8px;font-size:14px;line-height:20px}.res .ic{margin-top:2px}.res.ok .ic{color:var(--green-dot);stroke-width:2.2}.res small{margin-left:2px;color:var(--ink-gray-6);font-size:13px}.res b{font-weight:600}
+.card{margin-top:20px;padding:16px;border-radius:12px;background:var(--surface-gray-1);display:grid;gap:8px}.card h3{font-size:17px;font-weight:600}
+.jl{display:grid;gap:2px;padding-left:20px;list-style:disc}.jl li::marker{color:var(--outline-gray-4)}.jl.ok li::marker{color:var(--green-dot)}.jl.re li::marker{color:var(--amber-dot)}
+
+.dock{padding:12px 16px 16px;border-top:1px solid var(--outline-gray-1);display:grid;gap:12px;max-height:62%;overflow:auto}
+.dock.empty{display:none}
+.st.ok .ic{color:var(--green-dot);stroke-width:2.2}.note b{font-weight:600}.note .miss{margin-top:4px}
+.st{display:flex;gap:8px;font-size:14px;line-height:21px}.st .ic{margin-top:2px;color:var(--amber-dot)}.st>div{display:grid;gap:6px}
+.pulse{flex:none;width:8px;height:8px;margin:6px 4px 0;border-radius:50%;background:var(--outline-gray-4);animation:pulse 2s infinite}.st.ok .pulse{background:var(--green-dot)}
+.miss{display:grid;gap:4px;padding-left:18px;list-style:disc}.miss li::marker{color:var(--amber-dot)}
+.note{display:flex;gap:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:21px}.note.amber{background:var(--amber-bg);color:var(--ink-gray-8)}.note .ic{margin-top:2px;color:var(--amber-ink)}.note .mut{color:var(--amber-ink)}
+.steps{display:grid;gap:8px;font-size:14px;line-height:21px}
+.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface-gray-2);color:var(--ink-gray-7);font-size:12px;font-style:normal;font-weight:500}
+.steps .now i{background:#0276d6;color:#fff}.steps .ic{width:20px;height:20px;padding:2px;color:var(--green-dot);stroke-width:2.2}.steps li.ok{color:var(--ink-gray-6)}
+.fl{font-size:14px;font-weight:500}
+input,textarea{width:100%;min-width:0;padding:7px 10px;border:1px solid var(--outline-gray-2);border-radius:8px;background:var(--surface-base);color:var(--ink-gray-9);font:inherit;font-size:15px}
+textarea{resize:vertical}
+.ansf{display:flex;gap:8px}.ansf input{height:36px}.ansf .btn{min-height:36px}
+.opts{display:grid;gap:6px}.opts .btn{justify-content:flex-start;min-height:36px;text-align:left}
+.jobs{display:grid}.jobs li{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 0;border-bottom:1px solid var(--outline-gray-1);font-size:14px;line-height:20px}.jobs li>span:not(.av){flex:1;min-width:0}.jobs small{font-size:13px;color:var(--ink-gray-6)}.jobs small.bl{display:block}
+.jobs .ic{color:var(--ink-gray-4)}.jobs .ok .ic{color:var(--green-dot);stroke-width:2.2}.jobs .re .ic{color:var(--amber-dot)}
+.lo{margin-top:8px;color:var(--ink-gray-6)}.lo b{font-weight:500;color:var(--ink-gray-8)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}.uses li{padding:2px 8px;border-radius:7px;background:var(--surface-gray-2);font-size:13px}
+.typing{display:flex;gap:4px;padding:14px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--outline-gray-3);animation:pulse 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{50%{opacity:.35}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:999px){.desk{display:none}.side{width:100%;max-width:640px;margin:0 auto;border:0}.btn{min-height:40px;padding:0 14px}.btn.sm{min-height:36px}.tabs button{height:32px}.ansf input,.ansf .btn{min-height:44px}input,textarea{font-size:16px}.lk{padding:4px 0}}</style><div class="fw" id="fw"><section class="side" aria-label="${esc(w('title'))}"><header class="top" id="top"></header><div class="feed" id="feed" tabindex="0" role="region" aria-label="${esc(w('tabTalk'))}"></div><footer class="dock" id="dock"></footer><p class="sr" role="status" aria-live="polite" id="live"></p></section><button type="button" class="tab" data-do="hide" id="tab" hidden></button><div class="desk" id="desk"></div></div>`;
+  document.body.append(host);document.documentElement.style.overflow='hidden';document.title=w('title')}
+const put=(el,h)=>{if(!el||el.__h===h)return false;const a=root.activeElement,id=a&&el.contains(a)?a.id:'',c=id&&a.selectionStart,dd=!id&&a&&el.contains(a)?a.dataset.do+(a.dataset.v||''):'';el.__h=h;el.innerHTML=h;for(const k in ui.val){const i=el.querySelector('#'+k);if(i)i.value=ui.val[k]}
+  if(id&&$('#'+id)){$('#'+id).focus();try{$('#'+id).setSelectionRange(c,c)}catch(e){}}else if(dd){const b=[...el.querySelectorAll('[data-do]')].find(b=>b.dataset.do+(b.dataset.v||'')==dd);if(b)b.focus()}return true};
+
+function topBar(){const has=S&&RUN.length&&S.i>=0,days=has?[...new Set(RUN.map(t=>t.day))]:[],tabs=[['talk','tabTalk'],['jobs','tabJobs'],['team','tabTeam']];
+  return `<div class="r1"><h1>${esc(w('title'))}</h1>${has?`<div class="tabs" role="group">${tabs.map(([v,k])=>`<button type="button" data-do="tab" data-v="${v}" aria-pressed="${ui.tab==v}">${esc(w(k))}</button>`).join('')}</div>`:`<span class="badge">${esc(w('practice'))}</span>`}${wide()&&desk.el?btn('hide',icon('panel-left-close'),'ghost icon',`aria-label="${esc(w('hide'))}" title="${esc(w('hide'))}"`):S&&has&&!PLAN.demo?btn('erp',icon('external-link')+esc(w('openErp')),'sm'):''}</div>${has?`<ol class="days">${days.map(d=>{const L=RUN.filter(t=>t.day==d&&!(S.skip[t.uid]=='dep')),n=L.filter(done).length,now=(S.pause??(T()||{}).day)==d;return `<li class="${n==L.length?'full':''} ${now?'now':''}"><span>${esc(w('d'+d))}</span><i style="--n:${L.length?n/L.length:1}"></i><b class="sr">${n} / ${L.length}</b></li>`}).join('')}</ol>`:''}`}
+
+function bubble(v,cur){return `<div class="msg ${cur?'cur':''}"><span class="av ${tint(v.who.n)}" aria-hidden="true">${esc(initials(v.who.n))}</span><div><p class="who"><b>${esc(v.who.n)}</b> <small>${esc(v.who.ch)}</small></p><div class="bub"><p>${esc(v.open)}</p>${v.lines&&v.lines.length?`<table>${v.lines.map(l=>`<tr><td class="q">${esc(l[0])}</td><td>${esc(l[1])}</td>${l[2]?`<td class="r">${esc(l[2])}</td>`:''}</tr>`).join('')}</table>`:''}${v.close?`<p>${esc(v.close)}</p>`:''}</div>`}
+function outcome(t){const u=t.uid;if(u in S.skip)return `<p class="res mut">${icon('minus')}<span>${esc(w(S.skip[u]=='dep'?'skipDep':'skipped'))}</span></p>`;
+  if(u in S.ans)return S.ans[u]==null?'':`<p class="res ok">${icon('check')}<span><b>${esc(S.ans[u])}</b>. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}</span></p>`;
+  const d=C1[S.doc[u]],m=mins(t),sum=d&&(total(d)||+d.paid_amount||+d.total_debit)||0;return `<p class="res ok">${icon('check')}<span><button type="button" class="lk" data-do="doc" data-v="${esc(u)}">${esc(S.doc[u])}</button>${sum?', '+esc(money(sum)):''}. ${esc(w(alone(t)?'rightAlone':'rightHelp'))}${m&&m<240?` <small>${esc(w('minutes',{n:m}))}</small>`:''}</span></p>`}
+function talk(){let h='',day=-1;if(S.i<0)return welcome();
+  RUN.slice(0,S.i+1).forEach((t,k)=>{const v=S.view[t.uid],cur=k==S.i&&!done(t);if(k==S.i&&S.pause!=null)return;if(!v&&!(t.uid in S.skip)&&!cur)return;if(!v&&S.skip[t.uid]=='dep')return;
+    if(t.day!=day){day=t.day;h+=`<h2>${esc(dayName(day))} <small>${esc(w('day'+day+'t'))}</small></h2>`}
+    h+=v?bubble(v,cur)+(done(t)?outcome(t):'')+'</div></div>':cur?`<p class="typing"><i></i><i></i><i></i></p>`:''});
+  if(S.pause!=null&&T())h+=dayCard(RUN[S.i-1].day,T().day);else if(!T()&&S.i>=RUN.length)h+=endCard();return h}
+function welcome(){const m=RUN.length*5,h=Math.round(m/30)/2,time=m<50?w('mins',{n:Math.ceil(m/10)*10}):h==1?w('hour1'):w('hours',{n:num(h,1)});return `<div class="hello">${[1,2,3].map(n=>`<p>${fmt(w('hello'+n,{name:X.name.split(' ')[0]}))}</p>`).join('')}<p class="mut">${esc(w('hello4',{n:RUN.length,h:time}))}</p>${safeHtml()}</div>`}
+function safeHtml(){const s=X.safe;if(!s||!s.boss&&!s.points.length)return'';if(!s.points.length)return `<p class="st ok">${icon('check')}<span>${esc(w('safeOk'))}</span></p>`;
+  return `<div class="note amber">${icon('triangle-alert')}<div>${s.boss?`<p><b>${esc(w('safeT'))}</b></p><ul class="miss">${s.points.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:`<p>${esc(w('safeTell',{coach:coach()}))}</p>`}</div></div>`}
+function dayCard(d,n){const L=RUN.filter(t=>t.day==d&&S.skip[t.uid]!='dep'),a=L.filter(t=>done(t)&&alone(t)).length;return `<div class="card"><h3>${esc(w('dayDone',{day:dayName(d)}))}</h3><p>${esc(w('dayAlone',{a,n:L.length}))}</p><p class="mut">${esc(w('stop'))}</p></div>`}
+function endCard(){const r=result(),B=S.bill,li=l=>`<ul class="jl">${l.map(j=>`<li>${esc(w('j_'+j))}</li>`).join('')}</ul>`;
+  return `<div class="card end"><h3>${esc(w('end1'))}</h3>${r.more.length?(r.ready.length?`<p>${esc(w('endReady'))}</p>${li(r.ready).replace('jl','jl ok')}`:'')+`<p>${esc(w('endMore'))}</p>${li(r.more).replace('jl','jl re')}`:`<p>${esc(w('endAll'))}</p>`}${B.length>1&&B[B.length-1]<B[0]?`<p>${esc(w('faster',{a:num(B[0],1),b:num(B[B.length-1],1)}))}</p>`:''}</div>`}
+
+// the lower part: what I see now, and what you can do
+function dockHtml(){const t=T();
+  if(S.i<0)return `<div class="row">${btn('begin',esc(w('start',{day:dayName(RUN[0].day)})),'solid lg wide')}</div>`;
+  if(S.pause!=null&&t)return `<div class="row">${btn('go',esc(w('begin',{day:dayName(t.day)})),'solid lg wide')}</div>`;
+  if(!t){const r=result(),wa=(PLAN.coach||{}).wa;return `<div class="row">${r.more.length&&!S.round?btn('again',icon('repeat')+esc(w('endAgain')),'solid'):''}${wa?btn('send',esc(w('sendRes',{coach:coach()})),r.more.length&&!S.round?'':'solid'):''}${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')),wa||r.more.length&&!S.round?'':'solid')}</div>${ui.raw?`<label class="fl" for="raw">${esc(w('copyFail'))}</label><textarea id="raw" rows="5" readonly>${esc(resultText())}</textarea>`:''}`}
+  if(done(t)||!t.x&&!S.view[t.uid])return '';
+  if(ui.stuck){const wa=(PLAN.coach||{}).wa;return `<label class="fl" for="stk">${esc(w('stuck1'))}</label><p class="mut s">${esc(w('stuck2'))}</p><textarea id="stk" rows="3" maxlength="400"></textarea><div class="row">${wa?btn('stuckwa',esc(w('stuckSend',{coach:coach()})),'solid'):btn('stuckkeep',esc(w('stuckKeep')),'solid')}${btn('skip',esc(w('stuckSkip')))}${btn('unstuck',esc(w('cancel')),'ghost')}</div>`}
+  let h='';
+  if(ui.says)h+=`<div class="note amber">${icon('triangle-alert')}<div><p class="mut s">${esc(w('siteSays'))}</p><p>${fmt(ui.says)}</p></div></div>`;
+  if(t.ask){const x=t.x||{};h+=t.ask=='pick'?`<p class="fl">${esc(w('choose'))}</p><div class="opts">${((x.want||{}).opts||[]).map(o=>btn('pick',esc((X.cust.find(c=>c.id==o)||{}).name||o),'outline',`data-v="${esc(o)}"`)).join('')}</div>`:`<form class="ansf" data-form="ans"><label class="sr" for="ans">${esc(w('answer'))}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${esc(w('answer'))}">${btn('ans',esc(w('check')),'solid')}</form>`;if(ui.bad)h+=`<p class="st re">${icon('circle-help')}<span>${esc(ui.bad)}</span></p>`}
+  else{const l=LOOK&&LOOK.state!='wait'?LOOK:null,n=noun(t.dt()),pts=()=>`<ul class="miss">${l.miss.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`;
+    if(off)h+=`<p class="st re">${icon('cloud-off')}<span>${esc(w('loadFail'))}</span></p>`;
+    else if(!l)h+=`<p class="st"><i class="pulse"></i><span>${esc(w('waiting',{doc:n}))}</span></p>`;
+    else if(l.state=='draft'&&!l.miss.length)h+=`<p class="st ok"><i class="pulse"></i><span>${fmt(w('draftOk',{doc:n}))}</span></p>`;
+    else if(l.state=='draft')h+=`<div class="st re">${icon('eye')}<div><p>${fmt(w('draftBad',{doc:n}))}</p>${pts()}</div></div>`;
+    else if(l.state=='wrong')h+=`<div class="st re">${icon('circle-help')}<div><p>${fmt(w('wrong',{name:l.doc.name}))}</p>${pts()}<p class="mut">${fmt(w(SAVED.has(t.dt())?'mendNew':Object.keys(S.wrong).length>1?'mend2':'mend'))}</p></div></div>`}
+  if(ui.guide)h+=guideHtml(t);
+  if(PLAN.demo&&!wide())h+=DEMO.mini(t);
+  return h+`<div class="row">${btn('guide',esc(w(ui.guide?'howHide':'how')),ui.guide?'':'outline')}${btn('stuck',esc(w('stuck')),'ghost')}</div>`}
+function stepsNow(t){const H=(t.x&&t.x.how)||[],f=t.ask?null:desk.form(t.dt()),live=f?f.doc:LOOK&&LOOK.doc||null,o=desk.route()[2],q=desk.quick();let d=null;const ok=H.map(s=>{try{d=q&&t.job=='cust'?desk.win().cur_dialog.doc||{}:live;return!!(s.ok&&s.ok(d,o,q))}catch(e){return false}});
+  H.forEach((s,i)=>{if(s.open&&ok.slice(i+1).some(Boolean))ok[i]=true});return{H,ok,at:ok.findIndex(x=>!x)}}
+function guideHtml(t){const{H,ok,at}=stepsNow(t),live=(!!desk.win()||!!PLAN.demo&&wide())&&!t.ask;return `<ol class="steps">${H.map((s,i)=>`<li class="${ok[i]?'ok':''} ${live&&i==at?'now':''}">${ok[i]?icon('check'):`<i>${i+1}</i>`}<span>${fmt(s.t)}${s.open&&!ok[i]?` <button type="button" class="lk" data-do="open" data-v="${i}">${esc(w('openIt'))}</button>`:''}</span></li>`).join('')}</ol>${live&&H[at]&&(H[at].f||H[at].sel)?`<p class="mut s">${esc(w('stepsHelp'))}</p>`:''}`}
+
+function jobsHtml(){const r=result(),st=j=>{const l=r.last[j],b=r.by[j];return l=='alone'?['ok','check',w('jobAlone')]:l=='help'?['re','repeat',w('jobHelp')]:l=='skip'?['mut','minus',w('jobSkip')]:['','circle',w('jobTodo')]};
+  return `${X.safe&&X.safe.boss?safeHtml():''}<ul class="jobs">${r.jobs.map(j=>{const[c,i,x]=st(j);return `<li class="${c}">${icon(i)}<span>${esc(w('j_'+j))}</span><small>${esc(x)}</small></li>`}).join('')}</ul>${LEFT.length?`<h2>${esc(w('leftOut'))}</h2>${[...new Set(LEFT.map(l=>l.why))].map(y=>`<p class="s lo"><b>${esc(w(y))}</b> ${esc(LEFT.filter(l=>l.why==y).map(l=>w('j_'+l.job)).join(', '))}.</p>`).join('')}`:''}
+  <h2>${esc(w('uses'))}</h2><p class="mut">${esc(w('usesT'))}</p><ul class="uses">${[X.A,X.B,X.C,X.cx,X.cz,X.cy,X.s1,X.w1&&{name:wn(X.w1)},X.w2&&{name:wn(X.w2)}].filter(Boolean).map(x=>x.name).filter((n,i,a)=>a.indexOf(n)==i).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+  ${ui.ask?`<p>${esc(w('restartQ'))}</p><div class="row">${btn('restart',esc(w('restartY')),'solid')}${btn('norestart',esc(w('cancel')),'ghost')}</div>`:`<div class="row">${btn('copy',icon('copy')+esc(ui.copied?w('copied'):w('copyRes')))}${btn('askrestart',esc(w('restart')),'ghost')}</div>`}`}
+function teamHtml(){const L=ui.team;if(!L)return `<p class="typing"><i></i><i></i><i></i></p>`;return `<h2>${esc(w('teamT'))}</h2>${L.length?`<ul class="jobs">${L.map(p=>`<li><span class="av ${tint(p.n)}" aria-hidden="true">${esc(initials(p.n))}</span><span>${esc(p.n)}<small class="bl">${esc(p.t)}</small></span></li>`).join('')}</ul>`:''}${L.length<2?`<p class="mut">${esc(w('teamNone'))}</p>`:''}`}
+// who made what since the week began: counts only, from the lists this person may read
+async function team(){const m={};for(const dt of new Set(RUN.filter(t=>!t.ask).map(t=>t.dt()))){const L=await soft(api.list(dt,['owner'],[['creation','>=',S.start],['docstatus','!=',2]],{n:500}),[]);L.forEach(r=>{const p=m[r.owner]=m[r.owner]||{};p[dt]=(p[dt]||0)+1})}
+  const U=await soft(api.list('User',['name','full_name'],[['name','in',Object.keys(m).concat('-')]]),[]);ui.team=Object.entries(m).map(([u,c])=>({n:(U.find(x=>x.name==u)||{}).full_name||u.split('@')[0],t:Object.entries(c).map(([dt,n])=>`${noun(dt)}: ${n}`).join(', '),k:Object.values(c).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.k-a.k);paint()}
+
+let lastLive='';
+function paint(){if(!S)return;put($('#top'),topBar());const f=$('#feed'),low=f.scrollHeight-f.scrollTop-f.clientHeight<140,ch=put(f,ui.tab=='talk'?talk():ui.tab=='jobs'?jobsHtml():teamHtml());
+  let dk=false;$('#dock').hidden=ui.tab!='talk';if(ui.tab=='talk')dk=put($('#dock'),dockHtml());else $('#dock').__h=null;$('#dock').classList.toggle('empty',!$('#dock').innerHTML);
+  if((ch||dk)&&ui.tab=='talk'&&(low||ui.jump)){f.scrollTop=f.scrollHeight;ui.jump=false}
+  const say=ui.tab=='talk'&&($('#dock .st')||{}).textContent||'';if(say!=lastLive){lastLive=say;$('#live').textContent=say}
+  if(PLAN.demo)put($('#desk'),wide()?DEMO.pane():'');
+  const t=T();desk.mark(ui.guide&&t&&!done(t)&&ui.tab=='talk'&&!ui.stuck?(z=>z.H[z.at])(stepsNow(t)):null)}
+
+const DO={
+  tab:v=>{ui.tab=v;ui.jump=v=='talk';ui.ask=false;if(v=='team'){ui.team=null;team()}paint();if(v!='talk')$('#feed').scrollTop=0},
+  hide:()=>{const c=$('#fw').classList.toggle('shut');$('#tab').hidden=!c;put($('#tab'),icon('message-circle')+`<span>${esc(w('tabTalk'))}</span>`);$('#tab').setAttribute('aria-label',w('show'));if(c)$('#tab').focus()},
+  erp:()=>window.open('/desk','erpnext'),
+  begin:async()=>{S.i=-1;S.open=RUN[0].day;S.begun=Date.now();ui.jump=true;await next()},
+  go:async()=>{S.open=S.pause;delete S.pause;ui.jump=true;keep();paint();await show();paint();tick()},
+  guide:()=>{ui.guide=!ui.guide;if(ui.guide){S.help[T().uid]=1;keep()}paint()},
+  open:v=>{const s=T().x.how[+v];desk.open(s.open)},doc:u=>{const t=RUN.find(x=>x.uid==u);desk.open({dt:(C1[S.doc[u]]||{}).doctype||t.dt(),name:S.doc[u]})},
+  stuck:()=>{ui.stuck=true;paint();$('#stk')&&$('#stk').focus()},unstuck:()=>{ui.stuck=false;paint()},
+  stuckkeep:()=>{note();ui.stuck=false;paint()},stuckwa:()=>{const x=note();ui.stuck=false;window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(w('shareWa',{job:w('j_'+T().job),text:x})),'_blank','noopener');paint()},
+  skip:()=>{const t=T();note();S.skip[t.uid]='own';ui.stuck=false;reset();keep();next()},
+  ans:()=>answer($('#ans').value),pick:v=>answer(v),
+  again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
+  copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
+  askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
+};
+const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};
+function note(){const x=($('#stk')||{}).value||'';if(x.trim())S.stuck.push({job:T().job,t:x.trim().slice(0,400)});S.help[T().uid]=1;delete ui.val.stk;keep();return x.trim()}
+async function answer(v){const t=T(),x=t.x.want;if(t.ask=='pick'){if(v!=x.pick){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=(X.cust.find(c=>c.id==v)||{}).name||v}
+  else{const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));if(!isFinite(n))return;let L=[];try{L=await sums(x.sum,x)}catch(e){off=true;return paint()}if(!L.some(z=>near(z,n,Math.max(1,Math.abs(z)*.0005))&&(z>1||n==z))){ui.bad=w('notYet');S.wrong[t.uid]=1;keep();return paint()}S.ans[t.uid]=num(n)}
+  S.t1[t.uid]=Date.now();reset();keep();paint();setTimeout(next,ui.quick?0:900)}
+async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){ui.raw=true;paint();const a=$('#raw');if(a){a.focus();a.select();try{ok=document.execCommand('copy')}catch(e){}}}if(ok){ui.copied=true;paint();setTimeout(()=>{ui.copied=false;paint()},2500)}}
+
+root.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const f=DO[b.dataset.do];if(f)f(b.dataset.v)});
+root.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.form=='ans')DO.ans()});
+root.addEventListener('input',e=>{if(e.target.id)ui.val[e.target.id]=e.target.value});
+root.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ans'){e.preventDefault();DO.ans()}if(e.key=='Escape'&&ui.stuck)DO.unstuck()});
+
+// a full-screen word when the week can't begin
+function block(h,p,b=''){root.querySelector('#top').innerHTML=`<div class="r1"><h1>${esc(w('title'))}</h1></div>`;put($('#feed'),`<div class="hello"><h3>${esc(h)}</h3>${p}</div>`);$('#dock').__h=null;put($('#dock'),b?`<div class="row">${b}</div>`:'');$('#dock').classList.toggle('empty',!b)}
+
+async function boot(){frame();put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);let me='';
+  try{me=await api.user()}catch(e){if(e.status!=403&&e.status!=401)return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  if(!me||me=='Guest')return block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide'));
+  if(cookie('system_user')=='no')return block(w('login1'),`<p>${esc(w('notStaff',{coach:coach()}))}</p>`);
+  if(wide()&&!PLAN.demo){$('#desk').innerHTML='<iframe src="/desk" title="ERPNext"></iframe>';desk.el=$('#desk iframe');await desk.wait()}
+  if(!PLAN.demo&&!desk.boot())desk.el=null;$('#fw').classList.toggle('solo',!desk.el&&!PLAN.demo);
+  try{await readSite()}catch(e){return e.guest?block(w('login1'),`<p>${esc(w('login2'))}</p>`,btn('login',esc(w('loginBtn')),'solid lg wide')):block(w(e.status==403?'login1':'loadFail'),e.status==403?`<p>${esc(w('notStaff',{coach:coach()}))}</p>`:'',btn('retry',esc(w('again')),'solid'))}
+  if(X.need.length)return block(w('few1'),`<p>${esc(w('few2'))}</p><ul class="jl">${X.need.map(k=>`<li>${esc(w(k))}</li>`).join('')}</ul>`,btn('retry',esc(w('fewAgain')),'solid'));
+  X.safe=PLAN.demo?null:await soft(safety(),null);S=store.get(key())||blank();
+  try{await plan();const n=S.begun;if(n)await pull(RUN.flatMap(typesOf));await replay();if(!S.begun)S.i=-1;else if(S.pause==null)await show()}catch(e){return block(w('loadFail'),'',btn('retry',esc(w('again')),'solid'))}
+  ui.jump=true;paint();tick();
+  setInterval(()=>{if(!document.hidden)tick()},4000);setInterval(()=>{if(desk.el){desk.listen(tick);hear();const f=desk.win();if(f)host.style.colorScheme=f.document.documentElement.getAttribute('data-theme')=='dark'?'dark':'light'}if(ui.guide&&S&&T()&&!ui.stuck)paint()},700);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});addEventListener('focus',()=>tick());addEventListener('resize',()=>paint())}
+
+boot();
+}
+</script>

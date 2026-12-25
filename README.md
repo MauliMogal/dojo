@@ -55,6 +55,18 @@ It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing 
 
 ![On a phone](docs/img/phone.webp)
 
+### First week: for your real customers
+
+Practice clients make you good. This part makes your customers good.
+
+Before go-live, the customer's champion plays their first week once, on a practice copy of their own site. People write to them, as they will next week. They do the work in the real ERPNext. One page beside it looks at every bill and says in plain words what is not right yet. At the end you know what they can do alone, and what the setup still makes hard.
+
+You make the page in Dojo and paste it on their practice site. They need no Claude account. It uses their own items and customers, and it only reads.
+
+![First week: a customer writes on WhatsApp, the steps tick themselves, and ERPNext stands beside it](docs/img/week.webp)
+
+Press **Try it** in the app to play a made-up shop. The guide is in [docs/first-week.md](docs/first-week.md).
+
 ### Learn with your team
 
 Share your copy of the app with colleagues, as Contributors. They open the link, type their name and start. Everyone gets their own private chats and save file, and their own dates. There is nothing to install or set up. On the Team page your name plates hang on one long rail, each under the belt its owner holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
@@ -73,7 +85,8 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 840 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
+| Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 1,000 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on First week, on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
+| **First week**, for real customers | Built, and played from Monday to Friday on a private 16.60 site: for goods, for services, and with delivery notes. No real champion has played it yet |
 | dojo skill | Done, and optional: for people who want to work in a normal Claude chat |
 
 <details>
@@ -168,7 +181,7 @@ Don't read the coach notes in `course/cases/`. They hold the answers. Sensei rea
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
 - **Facts change.** The course is made for version **16.60** of Frappe and ERPNext. What a fresh 16.60 site really does, and what newer versions do differently, stands in [site-facts.md](skill/dojo/references/site-facts.md). Frappe CRM (1.92) and Helpdesk (1.32) have version numbers of their own. Sensei trusts your screen over its memory.
-- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). And nobody has taken a client from kickoff to score in the client room yet. The first learner who does it should write down what differs.
+- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). And nobody has taken a client from kickoff to score in the client room yet, or used First week with a real customer. The first one who does it should write down what differs.
 - **Sensei is an AI.** It can be wrong. It sees only what you send it, never your site.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
 - **This is not an official Frappe project.** It is my own course, shared as is.
@@ -180,11 +193,11 @@ Don't read the coach notes in `course/cases/`. They hold the answers. Sensei rea
 | [`course/`](course) | The plan, the research, the build prompt, the cases, the kata and the randori bank |
 | [`project/`](project) | The Library: stations, levels, tickets and the practice company |
 | [`skill/dojo/`](skill/dojo) | The dojo skill, for a normal Claude chat, and the [facts about a 16.60 site](skill/dojo/references/site-facts.md) that Sensei uses everywhere |
-| [`src/`](src) | The Dojo app source: page, styles, code and icons |
+| [`src/`](src) | The Dojo app source: page, styles, code and icons. `src/week/` is the page for customers' sites |
 | [`app/`](app) | The built app: `index.html`, the font, the icon and the data it reads |
-| [`dist/`](dist) | Ready files: the one-file app `dojo-app.html`, `dojo.skill` and one zip of files per client |
+| [`dist/`](dist) | Ready files: the one-file app `dojo-app.html`, `first-week.html`, `dojo.skill` and one zip of files per client |
 | [`tests/`](tests) | The checks for the app. `python3 tests/test_pages.py` and friends, with Playwright |
-| [`docs/`](docs) | How the course and the Library work, and the design notes |
+| [`docs/`](docs) | How the course and the Library work, the guide to First week, and the design notes |
 | [`scripts/`](scripts) | `build.py` rebuilds `app/` and `dist/` and checks the content; `draw_icon.py` draws the icon |
 
 ## Help make it better
