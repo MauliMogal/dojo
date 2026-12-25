@@ -80,8 +80,8 @@ Client Script,SI Script,Sales Invoice,1,"frappe.ui.form.on('Sales Invoice Item',
         if (r.rate !== x) frappe.model.set_value(cdt, cdn, 'rate', x);
     }
 });",hemal@freelance.example,2026-11-19 23:52
-Notification,Integration Request,Integration Request,0,mail to ,Administrator,2026-12-25 07:06
-Notification,Error Log,Error Log,0,mail to ,Administrator,2026-12-25 07:06
+Notification,Integration Request,Integration Request,0,mail to ,Administrator,2026-12-25 16:44
+Notification,Error Log,Error Log,0,mail to ,Administrator,2026-12-25 16:44
 Notification,Bill Copy,Sales Invoice,1,mail to hemal.private@mailbox.example,hemal@freelance.example,2026-10-06 21:15
 Print Format,NC Bill,Sales Invoice,1,<h2>Nirmiti Ceramics</h2><p>Bill {{ doc.custom_bill_no }} &nbsp; Truck {{ doc.custom_truck_no }}</p><p>{{ doc.customer }}</p><table>{% for r in doc.items %}<tr><td>{{ r.item_name }}</td><td>{{ r.qty }} boxes</td><td>{{ r.rate }}</td></tr>{% endfor %}</table><p>{{ doc.custom_sqm_total }} sqm</p><h3>{{ doc.grand_total }}</h3>
 Stock Settings,Allow Negative Stock,,1,

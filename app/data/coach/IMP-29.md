@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-29-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. The backup was restored on a second test site, repaired in the steps of section 5, and lived through all weeks: the books matched the accountant.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-29-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. The backup was made on 16.60, restored on a second 16.60 site, repaired in the steps of section 5, and lived through all weeks: the books matched the accountant.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
