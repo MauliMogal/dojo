@@ -1,0 +1,27 @@
+"Haritkranti FPC: Tally trial balance, 1 April to 30 November 2026"
+
+Ledger,Debit,Credit
+Sundry Debtors,1134150,
+Sundry Creditors,,416210
+Closing Stock,2791120,
+Manjarika Gramin Bank,1214600,
+Cash,31800,
+Weighbridge and Shed,2260000,
+Fixed Deposit,500000,
+Input Tax CGST,14280,
+Input Tax SGST,14280,
+Output Tax CGST,,21140
+Output Tax SGST,,21140
+Working Capital Loan,,2400000
+Share Capital of Members,,1560000
+Sales,,28640000
+Input Shop Sales,,3184000
+Grant Received,,600000
+Cost of Goods Sold,29420000,
+Labour and Bags,612000,
+Weight Loss,184000,
+Transport to Buyers,468000,
+Salaries,720000,
+Office Expenses,96400,
+Reserve,,2618140
+Total,39460630,39460630

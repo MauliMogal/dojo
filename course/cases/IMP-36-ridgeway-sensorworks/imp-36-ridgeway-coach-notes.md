@@ -155,7 +155,7 @@ Basket answers:
 - **Mon 7 Dec, a snowstorm:** the power in Fort Collins is off. Marcus: "Does the site still work?" (Yes, it isn't in Fort Collins. On his phone. What he does on paper: three fields.)
 - **Tue 8 Dec, Blue Kettle:** "We got SP26-0313. The bill says 0312." (Swap the serials: which one is on the shelf? Correct the bill by return and new line, not with a note.)
 - **Wed 9 Dec, Priscilla:** "Your balance sheet has an account 'Temporary Opening'. What is that?" (Zero, a helper for the start. He sends a picture of the zero.)
-- **Thu 10 Dec, Dana:** "A guy from 'Intuit support' calls, wants to get into my computer to end the subscription." (Hang up. No remote access. She ends it herself in her account, in March.)
+- **Thu 10 Dec, Dana:** "A man calls from the support of our old software. He wants to get into my computer to end the subscription." (Hang up. No remote access. She ends it herself in her account, in March.)
 - **Fri 11 Dec, Marcus:** "I built 5 and typed the serials of last week." (The site refuses numbers that exist. If he found a way around: cancel, right numbers, same day.)
 
 **Final checkpoint (as on 11 Dec 2026)**
