@@ -59,13 +59,23 @@ def money(x):
     return D(x).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)
 
 
+WEST = False  # True: 1,234,567 instead of 12,34,567
+
+
+def western():
+    global WEST
+    WEST = True
+
+
 def inr(x):
     """1234567.5 -> 12,34,567.50 and 1234567 -> 12,34,567 (Indian commas)."""
     x = D(x)
     neg, x = x < 0, abs(x)
     whole, frac = divmod(money(x), 1)
     s = str(int(whole))
-    if len(s) > 3:
+    if WEST:
+        s = f'{int(whole):,}'
+    elif len(s) > 3:
         head, tail = s[:-3], s[-3:]
         parts = []
         while head:
@@ -320,6 +330,8 @@ class Firm:
         return net, {k: v for k, v in out.items() if v}
 
     def _round(self, name, total):
+        if getattr(self, 'cents', False):  # currencies that are not rounded to the whole unit
+            return total, D(0)
         whole = total.quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
         assert abs(total - whole) != D('0.5'), f'{name}: ends on 50 paise, change the numbers'
         assert self.rounding or whole == total, f'{name}: {total} is not whole'
@@ -841,6 +853,22 @@ def fx_pay(F, d, name, who, refs, rate, account, charges=()):
             assert F.doc[b]['left'] >= 0, b
     F._op('custom', kind='fx pay', d=d, lines=(), kw=dict(name=name, party=who, refs=refs, rate=rate, account=account, charges=charges, fc=fc, base=base, ch=ch))
     return dict(fc=fc, base=base, bank=base - ch if sell else base + ch, gain=gain)
+
+
+def landed(F, d, bill, lines, charges, wh=None):
+    """Freight, duty and clearing go into the cost of goods, shared by value. lines: those of the bill (item, qty, value in the firm's money). charges: [(account, amount)]."""
+    wh, x, tot = wh or F.wh, sum(D(c[1]) for c in charges), sum(D(l[2]) for l in lines)
+    out, left = {}, x
+    for i, l in enumerate(lines):
+        s = left if i == len(lines) - 1 else money(x * D(l[2]) / tot)
+        left -= s
+        lot = F.q[l[0], wh, None][-1]
+        assert lot[0] == D(l[1]), 'the lot must be untouched'
+        lot[1] += s / D(l[1])
+        out[l[0]] = lot[1]
+    F._post(d, 'Landed cost ' + bill, [('Stock In Hand', x)] + [(a, -D(v)) for a, v in charges])
+    F._op('custom', kind='landed', d=d, lines=(), kw=dict(bill=bill, charges=charges))
+    return out
 
 
 def party_sheet(P, title='Parties', skip=()):
