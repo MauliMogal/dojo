@@ -1,6 +1,6 @@
 # The clients
 
-39 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
+42 made-up clients and 5 gradings. Each has a folder of its own. `scripts/build.py` writes this page.
 
 | In a folder | What it is |
 |---|---|
@@ -33,6 +33,7 @@
 | [IMP-12 Vajrabandh Hardware, Aurangabad](IMP-12-vajrabandh-hardware) | ERPNext | Tally Migrator app with a Masters XML; compare with IMP-07 | Stretch | 8 |
 | [IMP-13 Prakashpath Education Trust, Pune](IMP-13-prakashpath-trust) | ERPNext | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Stretch | 8 |
 | [IMP-14 Vidyankur Public School, Satara](IMP-14-vidyankur-school) | ERPNext | Fee structures, instalments, late fees, sibling discount | Stretch | 8 |
+| [IMP-40 Taralipi Software, Kochi and Pune](IMP-40-taralipi-software) | HR | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Stretch | 8 |
 | [GR-Y Yellow Belt grading](GR-Y-yellow-belt-grading) | ERPNext | Unseen small migration, solo | Grading | 3 |
 
 ## Green Belt: Compliance and Operations
@@ -45,6 +46,7 @@
 | [IMP-18 Annapurti Mini Marts, Kolhapur](IMP-18-annapurti-marts) | ERPNext | 4 stores on POS, central warehouse, barcodes, cash shortages | Stretch | 10 |
 | [IMP-19 Dentiva Dental Clinics, Bengaluru](IMP-19-dentiva-clinics) | ERPNext | Clinic billing, consumables stock, HR, per-doctor revenue | Stretch | 12 |
 | [IMP-20 Vayuveg Transport Co., Surat](IMP-20-vayuveg-transport) | ERPNext | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Stretch | 10 |
+| [IMP-43 Sagarvela Resort, Alibag](IMP-43-sagarvela-resort) | HR | Hiring for an opening: 62 people in five weeks, openings, a careers page, interviews, offers, onboarding tasks, from applicant to employee | Stretch | 8 |
 | [GR-G Green Belt grading](GR-G-green-belt-grading) | ERPNext | Unseen compliance case, solo | Grading | 3 |
 
 ## Brown Belt: Manufacturing and Complex
@@ -52,13 +54,14 @@
 | Client | App | You learn | Type | Hours |
 |---|---|---|---|---|
 | [IMP-21 Kinetik Fabricators, Pune](IMP-21-kinetik-fabricators) | ERPNext | BOMs, work orders, scrap, kg vs pieces | Core | 15 |
-| [IMP-22 Rangreza Apparels, Tiruppur](IMP-22-rangreza-apparels) | ERPNext | Variant explosion (2,000 SKUs), stitching job work, short returns | Core | 15 |
+| [IMP-22 Rangreza Apparels, Tiruppur](IMP-22-rangreza-apparels) | ERPNext | Variant explosion (2,000 SKUs), stitching job work, short returns | Stretch | 15 |
 | [IMP-23 Precisia Auto Components, Chakan](IMP-23-precisia-components) | ERPNext | Subcontracting (plating), ITC-04, scrap returned | Core | 15 |
 | [IMP-24 Trivikram Group, Nashik](IMP-24-trivikram-group) | ERPNext | 3 companies, 3 Tally companies, inter-company balances, consolidation | Core | 18 |
 | [IMP-25 Ksheera Valley Milk Producers, Anand](IMP-25-ksheera-valley) | ERPNext | Process manufacturing, batches, short shelf life, route deliveries | Stretch | 14 |
 | [IMP-26 Ksharam Specialty Chemicals, Vapi](IMP-26-ksharam-chemicals) | ERPNext | Quality inspection, by-products, job work inward, a failed batch already shipped | Stretch | 18 |
 | [IMP-27 Shilpanjali Infra Builders, Nashik](IMP-27-shilpanjali-infra) | ERPNext | Projects, cost centres, material requests, RA bills, retention | Stretch | 14 |
 | [IMP-28 Kashida Handicraft Exports, Moradabad](IMP-28-kashida-exports) | ERPNext | USD and EUR, LUT exports, packing list, exchange gain or loss | Stretch | 12 |
+| [IMP-46 Dhatuvega Pressings, Faridabad](IMP-46-dhatuvega-pressings) | HR | Shifts that rotate, punches from the gate, overtime at twice the rate, a daily wage on 26 days, payroll for 142 workers | Core | 12 |
 | [GR-B Brown Belt grading](GR-B-brown-belt-grading) | ERPNext | Unseen manufacturing case, solo | Grading | 4 |
 
 ## Black Belt: Real World

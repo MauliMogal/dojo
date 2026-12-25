@@ -43,7 +43,7 @@ Core work: about 275 hours. Everything including stretch cases: about 465 hours.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
 - **Score your real onboardings** with the same rubric from January. No customer data stored, only the score and one lesson.
 
-## The catalogue: 39 cases and 5 gradings
+## The catalogue: 42 cases and 5 gradings
 Names are fictional. Every name gets a web search before its case is built. Hours are estimates.
 
 ### White Belt: First Live (fresh, no legacy data). Phase 1
@@ -70,6 +70,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-12 | Vajrabandh Hardware, Aurangabad | Tally Migrator app with a Masters XML; compare with IMP-07 | Tally Masters XML plus reports | Stretch (built) | 8 | ERPNext |
 | IMP-13 | Prakashpath Education Trust, Pune | NGO: donors, cost centres per project, FCRA bank, 80G receipts | Excel donor list | Stretch (built) | 8 | ERPNext |
 | IMP-14 | Vidyankur Public School, Satara | Fee structures, instalments, late fees, sibling discount | Excel fee register | Stretch (built) | 8 | ERPNext |
+| IMP-40 | Taralipi Software, Kochi and Pune | Frappe HR without payroll: leave rules, balances in mid-year, closed days in two states, work from home, expenses and advances, the year end | Leave tracker in Excel, chat messages | Stretch (built) | 8 | HR |
 | GR-Y | Yellow Belt grading | Unseen small migration, solo | | Grading (built) | 3 | ERPNext |
 
 ### Green Belt: Compliance and Operations. Phase 3
@@ -82,6 +83,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-18 | Annapurti Mini Marts, Kolhapur | 4 stores on POS, central warehouse, barcodes, cash shortages | Busy POS export | Stretch (built) | 10 | ERPNext |
 | IMP-19 | Dentiva Dental Clinics, Bengaluru | Clinic billing, consumables stock, HR, per-doctor revenue | Excel appointment and billing sheet | Stretch (built) | 12 | ERPNext |
 | IMP-20 | Vayuveg Transport Co., Surat | Trip sheets, vehicles as assets, freight billing, GTA GST (verify) | Trip-sheet Excel | Stretch (built) | 10 | ERPNext |
+| IMP-43 | Sagarvela Resort, Alibag | Hiring for an opening: 62 people in five weeks, openings, a careers page, interviews, offers, onboarding tasks, from applicant to employee | Applicants from three sources, hiring plan | Stretch (built) | 8 | HR |
 | GR-G | Green Belt grading | Unseen compliance case, solo | | Grading (built) | 3 | ERPNext |
 
 ### Brown Belt: Manufacturing and Complex. Phase 4
@@ -89,13 +91,14 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | ID | Client | What it teaches | Client's data | Type | Hours | App |
 |---|---|---|---|---|---|---|
 | IMP-21 | Kinetik Fabricators, Pune | BOMs, work orders, scrap, kg vs pieces | Tally plus Excel BOMs | Core (built) | 15 | ERPNext |
-| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Core (built) | 15 | ERPNext |
+| IMP-22 | Rangreza Apparels, Tiruppur | Variant explosion (2,000 SKUs), stitching job work, short returns | Tally plus size-colour sheet | Stretch (built) | 15 | ERPNext |
 | IMP-23 | Precisia Auto Components, Chakan | Subcontracting (plating), ITC-04, scrap returned | Tally plus job-work register | Core (built) | 15 | ERPNext |
 | IMP-24 | Trivikram Group, Nashik | 3 companies, 3 Tally companies, inter-company balances, consolidation | 3 Tally export sets | Core (built) | 18 | ERPNext |
 | IMP-25 | Ksheera Valley Milk Producers, Anand | Process manufacturing, batches, short shelf life, route deliveries | Daily collection sheets | Stretch (built) | 14 | ERPNext |
 | IMP-26 | Ksharam Specialty Chemicals, Vapi | Quality inspection, by-products, job work inward, a failed batch already shipped | Tally plus QC register | Stretch (built) | 18 | ERPNext |
 | IMP-27 | Shilpanjali Infra Builders, Nashik | Projects, cost centres, material requests, RA bills, retention | Site stock sheets | Stretch (built) | 14 | ERPNext |
 | IMP-28 | Kashida Handicraft Exports, Moradabad | USD and EUR, LUT exports, packing list, exchange gain or loss | Tally plus buyer POs | Stretch (built) | 12 | ERPNext |
+| IMP-46 | Dhatuvega Pressings, Faridabad | Shifts that rotate, punches from the gate, overtime at twice the rate, a daily wage on 26 days, payroll for 142 workers | Punch file from the machine, overtime register, wage sheet | Core (built) | 12 | HR |
 | GR-B | Brown Belt grading | Unseen manufacturing case, solo | | Grading (built) | 4 | ERPNext |
 
 ### Black Belt: Real World. Phase 5

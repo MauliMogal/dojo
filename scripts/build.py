@@ -245,6 +245,15 @@ for b in course["belts"]:
     lines += [f"| [{c['id']} {c['name']}{', ' + c['about'] if c['about'] else ''}]({where[c['id']].name}) | {c['app']} | {c['teaches']} | {c['type']} | {c['hours']} |" for c in course["cases"] if c["belt"] == b["id"] and where[c["id"]]]
     lines.append("")
 (COURSE / "cases" / "README.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+lines = ["<details>", f"<summary><b>All {len(clients)} cases and {len(course['cases']) - len(clients)} gradings</b></summary>", ""]
+for b in course["belts"]:
+    lines += [f"**{b['id']} Belt**", "", "| Case | App | You learn | Type | Hours |", "|---|---|---|---|---|"]
+    lines += [f"| [{c['id']} {c['name']}{', ' + c['about'] if c['about'] else ''}](course/cases/{where[c['id']].name}) | {c['app']} | {c['teaches']} | {c['type']} | {c['hours']} |" for c in course["cases"] if c["belt"] == b["id"] and where[c["id"]]]
+    lines.append("")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+readme = re.sub(r"(<!-- clients: [^>]*-->\n).*?(<!-- /clients -->)", lambda m: m[1] + "\n".join([*lines, "</details>", ""]) + m[2], readme, flags=re.S)
+readme = re.sub(r"\b\d+ cases and \d+ gradings\b", f"{len(clients)} cases and {len(course['cases']) - len(clients)} gradings", readme)
+(ROOT / "README.md").write_text(readme, encoding="utf-8")
 (DIST / "README.md").write_text("""# Ready files
 
 `scripts/build.py` makes everything in this folder. To get a file, open it and press the download button (**Download raw file**).

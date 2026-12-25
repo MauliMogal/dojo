@@ -1,6 +1,6 @@
 # IMP-22 Rangreza Apparels: client pack
 
-Dojo, Brown Belt (Manufacturing and Complex), core case. Knitwear: 28 styles, 12 colours, 6 sizes, one stitcher who returns less than he got.
+Dojo, Brown Belt (Manufacturing and Complex), stretch case. Knitwear: 28 styles, 12 colours, 6 sizes, one stitcher who returns less than he got.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-22-rangreza-coach-notes.md`: it holds the hidden facts, curveballs and answers.

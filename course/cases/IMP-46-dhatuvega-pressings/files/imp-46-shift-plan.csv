@@ -1,0 +1,8 @@
+Shift plan,,,,
+"A 06:00 to 14:00, B 14:00 to 22:00, C 22:00 to 06:00. General 09:00 to 17:30",,,,
+From,To,Red,Blue,Green
+02-Nov-2026,07-Nov-2026,A,B,C
+11-Nov-2026,14-Nov-2026,C,A,B
+16-Nov-2026,21-Nov-2026,B,C,A
+23-Nov-2026,28-Nov-2026,A,B,C
+30-Nov-2026,05-Dec-2026,C,A,B
