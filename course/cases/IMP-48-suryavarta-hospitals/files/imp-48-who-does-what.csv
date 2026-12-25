@@ -1,0 +1,20 @@
+Problem,Team,Normal priority,Note
+Printer,IT,Medium,
+Login,IT,Medium,
+Computer slow,IT,Low,
+No network,IT,High,
+Barcode printer,IT,High,
+Tap or pipe,Facility,Medium,
+Light,Facility,Medium,
+AC,Facility,Medium,
+Lift,Facility,High,
+Paint or furniture,Facility,Low,
+Power,Facility,High,
+Patient monitor,Biomedical,High,
+Infusion pump,Biomedical,Medium,
+Bed,Biomedical,Medium,
+Suction,Biomedical,High,
+Nurse call bell,Facility? IT?,High,both say: not ours
+Central monitor,Biomedical? IT?,High,both say: not ours
+Server room AC,Facility? IT?,High,both say: not ours
+"ICU, NICU, OT, Emergency, Dialysis: one step higher (but not for Low)",,,

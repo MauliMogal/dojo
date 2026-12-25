@@ -1,0 +1,56 @@
+No,Date,Hospital,Place,Machine,Problem,Told by,Status
+B501,04-Nov-2026,Dhantoli,OT Complex,Infusion pump,pump alarm,Bhushan Nandanwar,Closed
+B502,05-Nov-2026,Hingna,Ward A,Patient monitor,monitor screen dark,Kavita Dhakate,done
+B503,05-Nov-2026,Dhantoli,ICU 1,Suction,suction weak,Shilpa Lanjewar,open
+B504,05-Nov-2026,Hingna,Emergency,Bed,bed does not go up,Roshan Raipure,done
+B505,05-Nov-2026,Dhantoli,Ward 1A,Suction,suction weak,Trupti Patle,Closed
+B506,07-Nov-2026,Dhantoli,Emergency,Central monitor,central screen frozen,Nutan Wasnik,open
+B507,07-Nov-2026,Dhantoli,Ward 2B,Bed,bed does not go up,Bhushan Lanjewar,Closed
+B508,08-Nov-2026,Dhantoli,NICU,Infusion pump,pump alarm,Bhushan Moon,closed
+B509,08-Nov-2026,Dhantoli,Ward 3A,Infusion pump,pump alarm,Anagha Tembhurne,done
+B510,08-Nov-2026,Dhantoli,Ward 3B,Patient monitor,monitor shows no SpO2,Rutuja Ukey,open
+B511,09-Nov-2026,Hingna,OT,Bed,bed remote broken,Archana Raipure,done
+B512,11-Nov-2026,Hingna,Ward A,Central monitor,central screen frozen,Yogita Ingole,open
+B513,12-Nov-2026,Hingna,ICU,Patient monitor,monitor screen dark,Sayali Gaikwad,closed
+B514,14-Nov-2026,Hingna,Emergency,Bed,bed remote broken,Sonal Wasnik,Closed
+B515,14-Nov-2026,Dhantoli,ICU 1,Bed,bed remote broken,Yogita Moon,closed
+B516,14-Nov-2026,Hingna,Ward A,Bed,bed remote broken,Kavita Raipure,open
+B517,15-Nov-2026,Hingna,OT,Infusion pump,pump does not hold charge,Ketki Patle,closed
+B518,15-Nov-2026,Dhantoli,ICU 1,Patient monitor,monitor screen dark,Shilpa Lanjewar,Closed
+B519,15-Nov-2026,Dhantoli,NICU,Bed,bed remote broken,Harshal Ukey,done
+B520,16-Nov-2026,Hingna,Ward A,Patient monitor,monitor shows no SpO2,Archana Chaudhari,Closed
+B521,16-Nov-2026,Dhantoli,NICU,Infusion pump,pump does not hold charge,Rutuja Wasnik,done
+B522,17-Nov-2026,Dhantoli,ICU 2,Infusion pump,pump alarm,Dipali Raipure,done
+B523,17-Nov-2026,Dhantoli,Emergency,Bed,bed does not go up,Sonal Ukey,closed
+B524,18-Nov-2026,Dhantoli,Dialysis,Suction,suction weak,Rasika Bawankar,done
+B525,19-Nov-2026,Hingna,Ward B,Patient monitor,monitor screen dark,Harshal Bawankar,closed
+B526,19-Nov-2026,Dhantoli,Ward 1B,Patient monitor,monitor shows no SpO2,Rutuja Ukey,done
+B527,20-Nov-2026,Dhantoli,Ward 1A,Patient monitor,monitor shows no SpO2,Swati Zade,closed
+B528,20-Nov-2026,Dhantoli,OT Complex,Suction,suction weak,Harshal Nandanwar,done
+B529,21-Nov-2026,Dhantoli,Ward 2B,Infusion pump,pump alarm,Archana Moon,done
+B530,21-Nov-2026,Dhantoli,Ward 2B,Bed,bed remote broken,Kavita Patle,open
+B531,21-Nov-2026,Dhantoli,Ward 2A,Patient monitor,monitor shows no SpO2,Minal Patle,closed
+B532,22-Nov-2026,Dhantoli,ICU 1,Bed,bed does not go up,Harshal Ukey,Closed
+B533,22-Nov-2026,Dhantoli,NICU,Patient monitor,monitor shows no SpO2,Nutan Nandanwar,done
+B534,24-Nov-2026,Dhantoli,Emergency,Patient monitor,monitor shows no SpO2,Roshan Gaikwad,open
+B535,24-Nov-2026,Dhantoli,Ward 1B,Infusion pump,pump does not hold charge,Kavita Jambhulkar,done
+B536,25-Nov-2026,Dhantoli,OT Complex,Patient monitor,monitor screen dark,Anagha Tembhurne,done
+B537,25-Nov-2026,Dhantoli,Ward 3A,Infusion pump,pump does not hold charge,Yogita Hedau,open
+B538,27-Nov-2026,Hingna,OT,Bed,bed remote broken,Rutuja Zade,open
+B539,28-Nov-2026,Dhantoli,Maternity,Bed,bed does not go up,Sonal Kosare,Closed
+B540,28-Nov-2026,Dhantoli,OT Complex,Infusion pump,pump alarm,Kavita Barapatre,open
+B541,29-Nov-2026,Dhantoli,Ward 1A,Patient monitor,monitor screen dark,Shilpa Hedau,closed
+B542,30-Nov-2026,Dhantoli,Ward 3B,Infusion pump,pump alarm,Swati Ukey,open
+B543,30-Nov-2026,Hingna,Ward A,Infusion pump,pump alarm,Roshan Dongre,closed
+B544,30-Nov-2026,Hingna,Ward A,Infusion pump,pump does not hold charge,Rasika Ukey,closed
+B545,30-Nov-2026,Dhantoli,Ward 1A,Central monitor,beds missing on the central screen,Bhushan Dongre,open
+B546,01-Dec-2026,Dhantoli,Ward 2B,Central monitor,beds missing on the central screen,Swati Zade,open
+B547,01-Dec-2026,Dhantoli,ICU 2,Patient monitor,monitor screen dark,Sayali Wasnik,open
+B548,01-Dec-2026,Hingna,Ward B,Infusion pump,pump alarm,Minal Nandanwar,open
+B549,01-Dec-2026,Dhantoli,Ward 1A,Suction,suction weak,Pratiksha Raipure,open
+B550,02-Dec-2026,Dhantoli,Ward 2B,Patient monitor,monitor shows no SpO2,Sayali Barapatre,Closed
+B551,02-Dec-2026,Dhantoli,Emergency,Patient monitor,monitor shows no SpO2,Trupti Moon,open
+B552,02-Dec-2026,Dhantoli,NICU,Patient monitor,monitor screen dark,Yogita Hedau,open
+B553,03-Dec-2026,Dhantoli,Dialysis,Suction,suction weak,Anagha Patle,closed
+B554,03-Dec-2026,Dhantoli,NICU,Central monitor,beds missing on the central screen,Sonal Raipure,open
+B555,04-Dec-2026,Hingna,Ward A,Bed,bed remote broken,Yogita Kosare,open

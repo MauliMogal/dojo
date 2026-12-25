@@ -132,6 +132,13 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - **POS screen:** it shows every item, raw materials too, with a price of 0. Choose the selling groups in the POS Profile, table Item Groups. A sale: tap the item, Checkout, payment mode, Complete Order, Yes.
 - **Addresses in the browser** start with `/desk/` in v16. Old `/app/` addresses still work.
 
+## Rules without code (Automation Flow, seen on 16.60)
+Desk, Automation, **Automation Flow**. The site marks it as "Experimental": try it, say so, have a plan without it.
+- When: a document is created, updated or submitted, a field changes, some days before or after a date, at a fixed time. Match Fields: conditions like in a list filter.
+- What: Set Field Value, Create Document, Increment Field Value, Send Notification, Assign to User, Call Webhook, Run Script. The parameters are typed as text, for example `{"field": "priority", "value": "Urgent"}` with the field's internal name. "Test Run" tries it on one document.
+- It runs a moment after the save. If it fails often, the site switches it off and writes the reason into the flow. Each run leaves an Automation Run.
+- Older and not experimental: Assignment Rule, Notification (also days before or after a date), Auto Email Report, Auto Repeat.
+
 ## By topic (Green, Brown, Black)
 
 **Tax papers (India)**
@@ -281,6 +288,9 @@ Tried on Helpdesk 16.2 (November 2026, the time of 16.60) and on 16.4 (December)
 - **Teams:** each new team gets an assignment rule of its own, and it gives out tickets at once, also at an import. A ticket without a team goes to nobody. When the team changes, the ticket gets a new person. Every agent sees all tickets. "Restrict tickets by Team" hides those of other teams, also from a manager who is in no team.
 - A status with the category Paused stops the clock. "% SLA Fulfilled" on the board counts only solved tickets.
 - Merging tickets of two companies gives no warning. Each would see the other's messages.
+- **Closed teams** (Restrict tickets by Team): agents see the tickets of their team, what is assigned to them and what they wrote. An Agent Manager in no team sees no ticket, but the board with all numbers. "Ignore Restrictions" on a team opens everything for its people. Side doors: a System Manager can read the messages in the Desk's list "Communication" and can join any team without a trace. Comments written in the Desk are open to all agents.
+- **A customer or employee can't fill in Team, Type or Priority** on the page for customers: the site drops it. So their tickets come without a team. Way out: an own field (Department), and an Automation Flow that sets the team.
+- **Deleting a ticket:** an agent can't, an Agent Manager can, in his own team. "... is linked with Automation Run ...": delete the run first. The text stays in "Deleted Document".
 - **An article for everybody has two locks:** its own access (Public) and Settings, Knowledge Base, "Make knowledge base public".
 - **"Replied" stops the clock for the repair too.** The first answer counts with a written reply, or with the status Replied. After a reply the ticket can stay Open, and the clock runs on.
 - **A ticket that an agent writes for a caller** carries the agent as "Raised By (Email)". The caller doesn't see it on the customer page, and the reply goes to the agent. Put "Raised By (Email)" into the template (Agents). The first save ignores it: fill it in after "Create ticket".
