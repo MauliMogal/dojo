@@ -96,7 +96,7 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | ID | Client | What it teaches | Client's data | Type | Hours |
 |---|---|---|---|---|---|
 | IMP-29 | Nirmiti Ceramics, Morbi | Rescue a half-built site: undocumented custom fields, wrong valuation | An existing messy site (built from a script) | Core (built) | 15 |
-| IMP-30 | Aushadhalaya Pharma Distributors, Indore | Marg distributor: schemes, near-expiry returns, drug licence fields, reused batch IDs | Marg exports | Core | 18 |
+| IMP-30 | Aushadhalaya Pharma Distributors, Indore | Marg distributor: schemes, near-expiry returns, drug licence fields, reused batch IDs | Marg exports | Core (built) | 18 |
 | IMP-31 | Vistarak Packaging, Daman | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | SAP B1 exports | Core | 18 |
 | IMP-32 | Sahil Crest General Trading, Dubai | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | QuickBooks exports (layout guessed) | Core | 12 |
 | IMP-33 | Suvarnabhoomi Foods, 6 plants | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Requirement workshops (role-play) | Core | 10 |
