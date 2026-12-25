@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-15-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-15-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -255,7 +255,7 @@ Then **Raju:** "I put the expired boxes in the back room." (Move both batches to
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an expired batch sold, a bill with a wrong GSTIN.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - The three wrong GSTINs are refused, with the messages in section 5.
 - The data for the e-invoice was built for the four dealer bills and the return, with batch and expiry inside. Bills with only seeds: "all items are non-taxable", no e-invoice. Counter bills: "not applicable for B2C invoices".
 - An expired batch is refused on submit: "The batch … has already expired".

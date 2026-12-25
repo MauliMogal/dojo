@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-16-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-16-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -193,7 +193,7 @@ If the opening figures are missing, the site thinks they earned nothing before N
 Critical failures (cap 60): a salary for one of the three, payroll submitted before the totals were agreed, salaries visible to field officers.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (Frappe HR 16.62, ERPNext 16.64).
+Tried on 25 Dec 2026 on a private test site (first Frappe HR 16.62 and ERPNext 16.64, then 16.60 with the same result).
 - October: 448 slips without the two taxpayers, every one equal to these notes, to the rupee.
 - November: 453 slips in one Payroll Entry with attendance by exception, extra duties and opening tax, every one equal to these notes.
 - The marginal relief just above 12 lakh comes out right only when the slab has both limits, tax relief and marginal relief.

@@ -334,7 +334,7 @@ Then **CB3.**
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, CGST/SGST charged to Mahanadi or Satpuda.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - Opening entries don't accept profit and loss accounts. Opening stock needs an asset or liability account as its difference account.
 - The Opening Invoice Creation Tool uses the invoice number you give as the document's name, and adds no tax to the amount.
 - India Compliance leaves opening invoices out of the GST return data, and skips its transaction checks for them.

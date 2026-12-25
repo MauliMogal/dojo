@@ -197,7 +197,7 @@ Expected: Foram 3 days (Fri, Sat, Thu). Rina 3 days (Sat, Sun, Thu), because Bop
 | Documentation and handover | 10 | Salary day checklist for Darshan, leave rules on one page |
 
 ## 10. What was checked, and what to verify
-Checked on 25 Dec 2026, in the public source code and on a private test site (Frappe HR 16.62). October and all 31 November slips were made there: every total and every person in section 5 came out as written, to the rupee.
+Checked on 25 Dec 2026, in the public source code and on a private test site (first Frappe HR 16.62, then 16.60 with the same result). October and all 31 November slips were made there: every total and every person in section 5 came out as written, to the rupee.
 - Earnings are cut to payment days first, and formulas that use them see the cut amount. "Depends on Payment Days" is on by default for a new component. Leave types that come with the app count holidays inside a leave as leave: with them, Foram's leave is refused ("Insufficient leave balance").
 - The site refuses the same holiday date twice, an allocation of 0, an employee without a birth date, and the status Left without a relieving date.
 - Holiday lists are given through Holiday List Assignment.

@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-36-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. Amounts in USD. The test site had ERPNext only, country United States.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-36-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. Amounts in USD. The test site had ERPNext only, country United States.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -200,7 +200,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a serial number sold twice, own advice on sales tax.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, no India Compliance, country United States).
+Tried on 25 Dec 2026 on a private test site (country United States, no India Compliance; first ERPNext 16.64, then 16.60 with the same result).
 - 74 serial numbers: opening, assembly, sales, a loan that is sold, a return into another warehouse, a replacement: the books matched.
 - A serial that is already sold is refused ("they are Delivered, Inactive or located in a different warehouse"). "Serial No Ledger" shows the whole life of one number.
 - The tax line of type "Actual" with a typed amount.

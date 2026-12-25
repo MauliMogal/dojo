@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-39-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. Amounts in MYR. The test site had ERPNext only, country Malaysia.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-39-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. Amounts in MYR. The test site had ERPNext only, country Malaysia.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -212,7 +212,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a changed date or origin, goods of the night sold without Puan Aisyah's paper.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, no India Compliance, country Malaysia).
+Tried on 25 Dec 2026 on a private test site (country Malaysia, no India Compliance; first ERPNext 16.64, then 16.60 with the same result).
 - Lots in four rooms, cleaning with second output, import with landed cost, bills in SGD and USD, all weeks: the books matched.
 - The wizard makes "Malaysia GST 6%" (default), 5% and 10%. All three are out of date.
 - Not tried: any MyInvois app, search by a second name, barcode labels.

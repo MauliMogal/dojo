@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-21-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-21-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -235,7 +235,7 @@ If he wants operations: "With Operations" on the BOM is enough on 16.60. (Newer 
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, finished goods without a production entry.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13), with real BOMs and work orders.
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60), with real BOMs and work orders.
 - Five orders, one with 8 pieces lost, one closed in two steps: the cost for each piece is the same as in these notes.
 - Operating cost "based on finished goods" is a cost for **one** piece, even if the BOM is for 100.
 - A manual scrap cost in the BOM is for the whole BOM quantity.

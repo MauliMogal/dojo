@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. If you did, tell Sensei. Ask for a new unseen final.
 
-Sensei (Claude): this is a test, not a lesson. Every number below was computed in code (`gr-k-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. Exchange rates are invented.
+Sensei (Claude): this is a test, not a lesson. Every number below was computed in code (`gr-k-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. Exchange rates are invented.
 
 ## 1. How to run it
 1. Client only, from the first word to the last. No hints, no "are you sure?", no lists. If he asks how to do something in ERPNext, answer as Hansaben: "If I knew that, beta, I would do it myself."

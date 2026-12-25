@@ -238,7 +238,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, GST on a foreign invoice, CGST/SGST on Nilparna or Vanraji.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - The Opening Invoice Creation Tool has a currency column, but no rate column. The rate comes from the stored Currency Exchange for the date, and only then from the internet.
 - A credit note must use the same currency and the same rate as the invoice it belongs to.
 - India Compliance has a GST category Overseas, and a tick "Is Export With Payment of GST" on the invoice. Left empty, an export has no GST.

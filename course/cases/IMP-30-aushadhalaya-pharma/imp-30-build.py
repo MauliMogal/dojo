@@ -130,14 +130,15 @@ def bill(d, name, who, order):
 
 
 def expiry_back(d, name, who, rows):
-    """Expired strips come back from a shop. rows: (item, batch, strips). Credit at the price to the shop. The goods have no value any more."""
+    """Expired strips come back from a shop. rows: (item, batch, strips). Credit at the price to the shop. On 16.60 the goods come in at their old cost. (From 16.61 on, "Allow Zero Valuation Rate" brings them in at 0.)"""
     net = sum(D(q) * IT[it][5] for it, _, q in rows)
     t = gst_split(net, 5, False)
     tot = (net + sum(t.values())).quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
     rd = tot - net - sum(t.values())
-    F.custom('expiry back', d, [('Debtors', -tot, who), ('Expiry Returns', net)] + [('Output Tax ' + k, v) for k, v in t.items()] + ([('Round Off', rd)] if rd else []), name=name, who=who, net=net, rows=rows, wh=EXPW, total=tot)
+    old = sum(D(q) * IT[it][4] for it, _, q in rows)
+    F.custom('expiry back', d, [('Debtors', -tot, who), ('Expiry Returns', net), ('Stock In Hand', old), ('Cost of Goods Sold', -old)] + [('Output Tax ' + k, v) for k, v in t.items()] + ([('Round Off', rd)] if rd else []), name=name, who=who, net=net, rows=rows, wh=EXPW, total=tot)
     for it, b, q in rows:
-        F._add(it, EXPW, q, 0, b)
+        F._add(it, EXPW, q, IT[it][4], b)
     return dict(net=net, total=tot)
 
 

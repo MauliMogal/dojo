@@ -1,6 +1,6 @@
 # Site facts: what a fresh 16.60 site really does
 
-**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and the stories of the clients were entered there again, with the same numbers. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62. Frappe CRM 1.92 and Helpdesk 1.32 have version numbers of their own. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About.
+**The version.** The practice sites run version 16.60 (Frappe 16.60, ERPNext 16.60, both of November 2026). On 25 December 2026 the wizard, the menus, every form, the messages and the reports were compared on a private 16.60 site (with India Compliance 16.12), and 34 clients and all five gradings were entered there again, from the first item to the last ticket: every total matches the coach notes. Not entered on 16.60: IMP-03 (Frappe CRM), IMP-04 (Helpdesk), IMP-12 (Tally Migrator) and IMP-14 (Education). Those apps have versions of their own. The first tries were on newer versions: Frappe 16.68, ERPNext 16.64, India Compliance 16.13, Frappe HR 16.62, Frappe CRM 1.92, Helpdesk 1.32. The learner's screen still wins. To see the version of a site: the name of the area at the top left, Help, About.
 
 **What newer sites have, and 16.60 has not.** Everything else that this course names is the same.
 | On 16.60 | On newer sites (16.61 and later) |
@@ -10,6 +10,7 @@
 | Manufacturing Settings has no tick for operations. "With Operations" on the BOM is enough | "Enable Operations & Job Cards" in Manufacturing Settings. It is off |
 | A bill has no tick "Out of Scope of GST" | It has one (India Compliance 16.13) |
 | An expired batch without a manufacturing date is saved, with today as that date | It is refused |
+| A credit note without a bill brings goods in at their old cost, also with "Allow Zero Valuation Rate" | With that tick they come in at 0 |
 | Job work with rejected pieces: their charge is taken from Cost of Goods Sold | It is taken from the job work account. The totals are the same |
 
 The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
@@ -148,7 +149,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 
 **Batches, serials, quality**
 - A new batch name can't be one that exists, even for another item.
-- An expired batch is refused on submit in a sale and in a Material Receipt. Material Issue and Material Transfer work. Expired goods from a customer: credit note with Update Stock, "Allow Zero Valuation Rate" on the line. That note can't be cancelled later.
+- An expired batch is refused on submit in a sale and in a Material Receipt. Material Issue and Material Transfer work. Expired goods from a customer: credit note with Update Stock. On 16.60 they come in at their old cost, also with the tick "Allow Zero Valuation Rate": write the value off when they are thrown away. Newer sites bring them in at 0 with the tick. That note can't be cancelled later.
 - "Pick Serial / Batch Based On" = Expiry takes the batch that ends first, even if it ends next week.
 - "Quality Inspection is required for Item ...": the item has "Inspection Required before Delivery". A failed value sets the inspection to Rejected, and the bill stops too. The goods are gone already and the bill must exist? Stock Settings, "Allow to make Quality Inspection after Purchase / Delivery", for this bill only. ("Action if Quality Inspection is not submitted" = Warn doesn't help when there is no inspection at all.)
 - A serial that is sold: "You cannot outward following Serial No as either they are Delivered, Inactive or located in a different warehouse". "Serial No Ledger" shows the life of one number.

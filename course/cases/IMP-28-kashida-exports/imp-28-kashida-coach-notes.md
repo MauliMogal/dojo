@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-28-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. The exchange rates are invented.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-28-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. The exchange rates are invented.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -226,7 +226,7 @@ Goods 22,104 + freight and insurance 1,896 = **USD 24,000**. 218 cartons, net 2,
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a customs paper with a false price.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Accounts in USD and EUR, opening bills at old rates, an advance at another rate than the bill, payments, a credit note, revaluation: the rupees and the dollars matched.
 - **Bank charges:** book the payment in full at the day's rate, then a small journal: Bank Charges to Bank. If you type less into "Received Amount", the site calls the whole difference an exchange loss.
 - The advance: use "Get Advances Received" on the bill. Then the gain is booked on the bill's day.

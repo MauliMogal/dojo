@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-13-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-13-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -218,7 +218,7 @@ Donations go on a Sales Invoice with a non-stock item for each kind, or a Paymen
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, foreign and Indian money mixed.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Sales invoices for donations work without tax for an unregistered company, once the HSN check is off.
 - Cost centres on journal lines and invoice lines come out right in the ledger by project.
 - There is an old "Non Profit" app from Frappe with donors and 80G certificates. On 25 Dec 2026 its repository had no version 16 branch. Don't promise it.

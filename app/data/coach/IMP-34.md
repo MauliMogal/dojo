@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-34-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. No technical value here is real engineering. Never give advice on pressure, welding or safety.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-34-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. No technical value here is real engineering. Never give advice on pressure, welding or safety.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -209,7 +209,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an advance booked as a sale, "it comes soon" about the drawings.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Opening with a half-built boiler, one Manufacture entry with scrap and shop cost, bill, advances, delay, all weeks: the books matched.
 - A sales order with four payment terms, money received against the order: "advance paid" is shown there. The template's percent is taken from the total with GST.
 - A parts list with seven lines, and "what must we buy" from a Production Plan: it takes the free stock into account.

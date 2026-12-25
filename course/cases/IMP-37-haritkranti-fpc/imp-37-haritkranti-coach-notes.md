@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-37-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-37-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -231,7 +231,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a farmer paid twice.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Twelve slips with lots, cotton with reverse charge, dues of the shop against crop money, all weeks: the books matched.
 - "Enable Common Party Accounting" with a Party Link: a shop bill of 1,117 was closed by itself, with a journal against his supplier account.
 - Not tried: a Marathi print, the three fields on the bill, payment files for the bank.

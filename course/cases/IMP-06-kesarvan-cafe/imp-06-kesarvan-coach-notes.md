@@ -178,7 +178,7 @@ If the site uses Moving Average instead of FIFO, the cost of cookies differs a l
 | Documentation and handover | 10 | One-page open and close steps for the counter |
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - The POS screen in v16 makes Sales Invoices by default. POS Settings can switch it to POS Invoice.
 - The POS closing form only picks up bills made on the POS screen. That is why the story days use a cash note.
 - In a POS Profile, rate change and discount change are off by default, and update stock is on.

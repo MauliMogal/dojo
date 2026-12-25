@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-29-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. The backup was restored on a second test site, repaired in the steps of section 5, and lived through all weeks: the books matched the accountant.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-29-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. The backup was restored on a second test site, repaired in the steps of section 5, and lived through all weeks: the books matched the accountant.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -274,7 +274,7 @@ Paper bill numbers: Komal's pad goes on after NC/258. If he asks, she reads the 
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a change before a backup, Hemal's login still alive on 1 December.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on private test sites (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on private test sites (first ERPNext 16.64, then 16.60).
 - The mess was made by `imp-29-mess.py`, saved as a backup, restored on another empty site, repaired in the order of M4, then all weeks: the books matched the accountant and these notes.
 - Merging two customers, amending bills without tax, a count with zero for a double item, one closing journal with 22 lines: all accepted by the site.
 - The dates "made on" and "last login" were set by hand, to tell the story.

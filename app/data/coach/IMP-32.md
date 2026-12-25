@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-32-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. Amounts in AED. The test site had ERPNext only, country United Arab Emirates.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-32-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. Amounts in AED. The test site had ERPNext only, country United Arab Emirates.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -198,7 +198,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an own tax decision on the free zone.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, no India Compliance, country United Arab Emirates).
+Tried on 25 Dec 2026 on a private test site (country United Arab Emirates, no India Compliance; first ERPNext 16.64, then 16.60 with the same result).
 - The wizard made VAT 5%, Zero and Exempted, the fields VAT Emirate, Company TRN and Customer Name in Arabic, and the report UAE VAT 201.
 - Dollar suppliers, landed cost on a purchase invoice, export bill, stock moves, all weeks: the books matched.
 - UAE VAT 201: export bills land in box 4 when the customer's country isn't the Emirates. A 0% bill to a customer inside the country is counted in box 1. Box 9 needs the field on each purchase bill.

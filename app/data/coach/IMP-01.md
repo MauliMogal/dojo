@@ -239,7 +239,7 @@ Teaching point on item 3: the shop is not GST-registered, so it cannot claim the
 Critical failures cap the score at 60: Trial Balance not balanced, Temporary Opening not zero, GST on pre-registration invoices, or a GST invoice with the wrong tax type.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - While the company has no GSTIN, its GST category must be **Unregistered**. Then the GST checks are skipped on its invoices. With any other category and no GSTIN, invoices stop with "Company GSTIN is mandatory".
 - An HSN/SAC code of at least 6 digits is needed on every item you sell, also before registration. The check is on by default in GST Settings. Switching it off is the weaker answer.
 - Annavi's typed GSTIN is refused: "Invalid GSTIN! The check digit validation has failed."

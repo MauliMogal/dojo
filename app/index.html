@@ -1453,7 +1453,7 @@ async function remember(ses){const L=ses.msgs,from=ses.sumTo||0;if(ses.summing||
 // Old parts of the talk move to documents of their own. "Show earlier messages" brings them back.
 async function archive(ses){let size=JSON.stringify(ses.msgs).length;if(size<130000||!db||!loaded)return;let k=0;const lim=ses.sumTo||0;while(k<lim&&size>70000)size-=JSON.stringify(ses.msgs[k++]).length;
   if(!k||busy()&&SES===ses&&k>=ses.msgs.length-1)return;const no=ses.arch||0;
-  try{await db.doc(BASE+'/talk/items/'+ses.id+'-'+no).set({id:ses.id,n:no,at:Date.now(),msgs:packMsgs(ses.msgs.slice(0,k))});ses.msgs.splice(0,k);ses.sumTo=lim-k;ses.arch=no+1;ses.oldAt=Math.min(ses.oldAt??no+1,no+1);if(SES===ses)paintSess()}catch(e){}}
+  try{await db.doc(BASE+'/talk/items/'+ses.id+'-'+no).set({id:ses.id,n:no,at:Date.now(),msgs:packMsgs(ses.msgs.slice(0,k))});const cut=ses.msgs.splice(0,k);ses.sumTo=lim-k;ses.arch=no+1;if(ses.old)ses.old.push(...cut);else ses.oldAt=no+1;if(SES===ses)paintSess()}catch(e){}}
 
 // One reply can hold several voices: [[from Riya Patel|WhatsApp|message]] starts a person's words, [[from Sensei]] ends them
 function parts(text,ses){const ppl=(BOOK[ses.id]||{}).people||[],coach=n=>/^(sensei|coach)$/i.test(n),out=[];
@@ -1469,17 +1469,19 @@ const SITE_RE=/\b([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:frappe\.cloud|erpnext\
 function applyCase(text,ses){const c=CC(ses.id),ev=[];let ch=false;const r=()=>{const x=kcw(c.id);for(const k of ['ms','checks'])x[k]=x[k]||{};x.inbox=x.inbox||[];return x};
   for(const p of parts(text,ses))if(p.kind&&p.who&&!r().inbox.some(x=>x.t==p.t)){r().inbox.push({d:today(),from:p.who,kind:p.kind,t:p.t.slice(0,3000),done:false});ch=true}
   const crit=(text.match(/\[\[critical\s*([^\]]*)\]\]/i)||[null])[0]!==null;
-  for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim();let x;
-    if(x=p.match(/^ms\s+(M\d+)(\s+open)?$/i)){const id=x[1].toUpperCase(),s=(c.ms||[]).find(y=>y.id==id);if(!s)continue;if(x[2]){if(r().ms[id]){delete r().ms[id];ch=true;ev.push(id+' is open again')}}else if(!r().ms[id]){r().ms[id]=today();ch=true;ev.push('Milestone done: '+s.t)}}
-    else if(x=p.match(/^check\s+(M\d+)\s+pass\s+(\d+)\s+fix\s+(\d+)\s*(?:\|\s*(.*))?$/i)){const id=x[1].toUpperCase(),o=r().checks[id],fix=+x[3];r().checks[id]={d:today(),pass:+x[2],fix,...(x[4]?{note:x[4].slice(0,300)}:{}),...(o?{first:o.first||{pass:o.pass||0,fix:o.fix||0}}:{})};ch=true;ev.push(fix?'To revisit: '+plural(fix,'point')+' to fix after '+id:'Site check passed: '+id)}
+  for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim().replace(/^(\w+)\s*:\s*/,'$1 ');let x; // a little slack: Sensei may write a colon or a comma
+    if(x=p.match(/^ms\s+(M\d+)(?:\s+(?:(open)|done))?$/i)){const id=x[1].toUpperCase(),s=(c.ms||[]).find(y=>y.id==id);if(!s)continue;if(x[2]){if(r().ms[id]){delete r().ms[id];ch=true;ev.push(id+' is open again')}}else if(!r().ms[id]){r().ms[id]=today();ch=true;ev.push('Milestone done: '+s.t)}}
+    else if(x=p.match(/^check\s+(M\d+)[\s:,;]*pass(?:ed)?[\s:=]*(\d+)[\s:,;]*fix(?:es)?[\s:=]*(\d+)\s*(?:[|,;:]\s*([\s\S]*))?$/i)){const id=x[1].toUpperCase(),o=r().checks[id],fix=+x[3];r().checks[id]={d:today(),pass:+x[2],fix,...(x[4]?{note:x[4].slice(0,300)}:{}),...(o?{first:o.first||{pass:o.pass||0,fix:o.fix||0}}:{})};ch=true;ev.push(fix?'To revisit: '+plural(fix,'point')+' to fix after '+id:'Site check passed: '+id)}
     else if(x=p.match(/^facts\s+(\d+)$/i)){const n=Math.min(+x[1],40);if(n>(r().facts||0)){r().facts=n;ch=true}}
-    else if(x=p.match(/^handled\s+#?(\d+)$/i)){const y=r().inbox[+x[1]-1];if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: '+(y.from||'message'))}}
+    else if(/^handled\b/i.test(p)){for(const n of p.match(/\d+/g)||[]){const y=r().inbox[+n-1];if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: '+(y.from||'message'))}}}
     else if(x=p.match(/^memo\s+([\s\S]+)$/i))ses.mem=(ses.mem||[]).concat([x[1].replace(/\s+/g,' ').slice(0,400)]).slice(-70);
     else if((x=p.match(/^site\s+(\S+)$/i))&&SITE_RE.test(x[1])&&r().site!=x[1].match(SITE_RE)[1].toLowerCase()){r().site=x[1].match(SITE_RE)[1].toLowerCase();ch=true;ev.push('Site saved: '+r().site)}
     else if((x=p.match(/^hours\s+(\d+(?:\.\d+)?)$/i))&&+x[1]>0&&+x[1]<=16){K.hours.push({d:today(),h:+x[1],c:c.id});ch=true;ev.push(num(+x[1])+' h logged')}
     else if(x=p.match(/^retro\s+([\s\S]+)$/i)){r().retro=x[1].slice(0,800);ch=true}
     else if(x=p.match(/^ttfv\s+(\d+(?:\.\d+)?)/i)){r().ttfv=+x[1];ch=true}
-    else if(x=p.match(/^score\s+((?:\d+[\s,]+){5}\d+)\s*(?:\+\s*(\d+))?$/i)){const a=x[1].split(/[\s,]+/).map((v,i)=>Math.min(+v,AREAS[i][1])),sum=Math.min(100,a.reduce((s,v)=>s+v,0)+Math.min(+(x[2]||0),5)),total=crit?Math.min(sum,60):sum;ch=true;
+    else if(x=p.replace(/\/\s*\d+/g,'').match(/^score\s+((?:\d+[\s,;|]+){5}\d+)[\s,;|]*(?:\+\s*(\d+))?/i)){
+      if(!isGrading(c)&&(c.ms||[]).filter(y=>!r().ms[y.id]).length>3){ses.mem=(ses.mem||[]).concat(['A score came too early and was not saved: milestones are still open.']);continue}
+      const a=x[1].split(/[\s,;|]+/).map((v,i)=>Math.min(+v,AREAS[i][1])),sum=Math.min(100,a.reduce((s,v)=>s+v,0)+Math.min(+(x[2]||0),5)),total=crit?Math.min(sum,60):sum;ch=true;
       if(isGrading(c)){const ok=total>=75&&!crit;K.belts[c.belt]={grading:ok?'passed':'failed',score:total,areas:a,d:today()};ev.push(ok?c.belt+' Belt earned with '+total+' of 100':'Grading: '+total+' of 100. You pass with 75'+(crit?' and no critical failure':''))}
       else{Object.assign(r(),{score:{total,areas:a,critical:crit,d:today()},status:'done'});{const z=(c.ms||[]).slice(-1)[0];if(z&&!r().ms[z.id])r().ms[z.id]=today()}const n=beltInfo(c.belt).core.find(y=>cstat(y)=='new');if(K.current==c.id&&n)K.current=n.id;ev.push(c.name+' is live: '+total+' of 100')}}}
   if(ch){if(!S.days.includes(today())){markDay();save()}saveCourse()}

@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-17-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-17-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -268,7 +268,7 @@ How it works on the site (tried): add Bhiwandi as a second address of the compan
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, a sale under the wrong GSTIN after his own check.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - 64 bills with GST inside the price: totals right, 6 paise of rounding in all.
 - The transfer to the second GSTIN with internal customer and supplier: stock moves at cost, IGST out and in, nothing left in the unrealized account.
 - Without a company address on the bill, the site chose by itself, and not always the sending one.

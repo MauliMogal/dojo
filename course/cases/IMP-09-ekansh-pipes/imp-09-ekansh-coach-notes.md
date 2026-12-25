@@ -284,7 +284,7 @@ GST in all: 4,293, 5,364, 3,150, 6,237 and 477.
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, valves billed at 12%, CGST/SGST on Himdhara or Ambalika.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - A Purchase Receipt posts stock against "Stock Received But Not Billed". The bill made from it clears that account.
 - A Delivery Note posts the cost of goods sold on its own date. The invoice made from it posts the sale on the invoice date.
 - GSTINs are checked for form and check digit. A letter O in place of zero fails.

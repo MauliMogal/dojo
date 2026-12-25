@@ -244,7 +244,7 @@ Stock in pieces:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, IGST charged in-state or CGST/SGST charged out-of-state.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - HSN/SAC is required on items you sell, with at least 6 digits by default (GST Settings).
 - The setup wizard sets FIFO valuation and switches on automatic Material Requests at the reorder level.
 - A request is made when projected quantity is equal to or below the level. Projected counts open orders too, so the numbers can move if he keeps orders open.

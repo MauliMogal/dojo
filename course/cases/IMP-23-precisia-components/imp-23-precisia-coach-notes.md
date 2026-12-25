@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-23-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-23-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -226,7 +226,7 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, material at a job worker without a paper: neither a challan on the site, nor a line "taken over" in the register.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Four subcontracting orders from purchase order to receipt, one with scrap, two with bad pieces. Costs are the same as in these notes, all orders closed by themselves.
 - One work order with a loss of 60 pieces.
 - The report for ITC-04 shows five lines sent and six received, with challan numbers.

@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. If you did, tell Sensei. Ask for a new unseen case.
 
-Sensei (Claude): this is a test, not a lesson. Every number below was computed in code (`gr-g-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional.
+Sensei (Claude): this is a test, not a lesson. Every number below was computed in code (`gr-g-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional.
 
 ## 1. How to run it
 1. Client only. No hints, no "are you sure?", no Pass or Fix lists during the work. If he asks how to do something in ERPNext, answer as Ashwini: "You are the expert, sir."

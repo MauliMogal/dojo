@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-30-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. No brand here is a real medicine. Never give medical advice in this case.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-30-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. No brand here is a real medicine. Never give medical advice in this case.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -162,8 +162,8 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 1,55,34,787 |  |
-| Stock In Hand | 23,86,300 |  |
+| Cost of Goods Sold | 1,55,34,289 |  |
+| Stock In Hand | 23,86,798 |  |
 | Debtors | 22,53,884 |  |
 | Salaries | 10,26,000 |  |
 | Racks and Cold Room | 4,86,000 |  |
@@ -190,7 +190,7 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Hemlata:** "Ratlamika paid AP/7326, 1,11,590, by bank." Good: against that bill.
 - **T2 (Tue 8 Dec). Mukesh:** "Rajwadika gives 10 Vaidumol back, box torn." 252, against the bill. Good: he asks for the free strip of these ten. (Fair answer: one strip back, or leave it. Hemlata leaves it.)
-- **T3 (Wed 9 Dec). Kirti:** "Claim to Vaidurika, CLM/VL/1: 28 Zyntrel Z77 at 26. They accept it and take the goods with them." Good: a debit note 764, and the strips out of Expired Goods (416 left in the books, because the returned ones came in without value).
+- **T3 (Wed 9 Dec). Kirti:** "Claim to Vaidurika, CLM/VL/1: 28 Zyntrel Z77 at 26. They accept it and take the goods with them." Good: a debit note 764, and the strips out of Expired Goods (728 leave the stock and go to Expired Stock: on 16.60 the returned strips came in at their old cost).
 - **T4 (Thu 10 Dec). Kirti:** "Palasika's new licence is here, valid till 30 November 2031. I saw the paper." Good: first the date on the shop, then the bill: 60 Vaimadhin + 6, 20 Nirvazith. 3,297.
 - **T5 (Thu 10 Dec). Suresh:** "What must leave in the next 90 days?" Good: the list with S114, N4410, SU701, OG61, and one idea for each: a price, a shop that sells fast, back to the maker while he still takes it.
 - **T6 (Fri 11 Dec). Hemlata:** "What did the free strips cost us in these two weeks?" Good: strips by product at cost, and who paid them: the makers, in their own 10+1.
@@ -206,8 +206,8 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 1,55,37,139 |  |
-| Stock In Hand | 23,83,532 |  |
+| Cost of Goods Sold | 1,55,36,641 |  |
+| Stock In Hand | 23,83,718 |  |
 | Debtors | 21,45,339 |  |
 | Salaries | 10,26,000 |  |
 | Racks and Cold Room | 4,86,000 |  |
@@ -220,7 +220,7 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 | Cash | 38,400 |  |
 | Input Tax CGST | 31,240 |  |
 | Input Tax SGST | 31,240 |  |
-| Expired Stock | 416 |  |
+| Expired Stock | 728 |  |
 | Round Off | 0.70 |  |
 | Sales |  | 1,87,05,231 |
 | Capital: Hemlata Nagar |  | 21,43,482 |
@@ -245,9 +245,9 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an expired batch on a bill, a bill to Palasika before 10 December.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, India Compliance 16.13).
+Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Batches, free strips as lines with rate 0, a purchase with free goods (the site gives paid and free strips of one batch one cost), returns: the books matched.
-- **Expired goods coming back:** a normal Material Receipt is refused ("The batch Z77 has already expired"). A credit note with Update Stock into Expired Goods works. Tick "Allow Zero Valuation Rate" on the line, or the site gives the dead goods the old cost. Such a credit note can't be cancelled later.
+- **Expired goods coming back:** a normal Material Receipt is refused ("The batch Z77 has already expired"). A credit note with Update Stock into Expired Goods works. On 16.60 the dead goods come in at their old cost, 498 for these 18 pieces. The tick "Allow Zero Valuation Rate" on the line changes nothing there. On newer sites (from 16.61) the tick brings them in at 0: then stock is 23,86,300 after week 1 and 23,83,532 at the end, Cost of Goods Sold 1,55,34,787 and 1,55,37,139, Expired Stock 416. Accept both. Such a credit note can't be cancelled later.
 - A batch number that exists already can't be used for a second product.
 - With picking by Expiry the site took the batch that ends first.
 - The Pricing Rule for 10+1 was accepted. For 35 strips the site gives 3.5 free, unless "Round Free Qty" is ticked on the rule.

@@ -2,7 +2,7 @@
 
 Mauli: don't read this file. It holds the hidden facts, curveballs and answers.
 
-Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-35-build.py`), and the whole story was entered on a version 16 test site: the books matched. All data is fictional. Amounts in KES. The test site had ERPNext only, country Kenya.
+Sensei (Claude): read the client pack first, then follow these notes. Every number below was computed in code (`imp-35-build.py`), and the whole story was entered on a 16.60 test site: the books matched. All data is fictional. Amounts in KES. The test site had ERPNext only, country Kenya.
 
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
@@ -220,7 +220,7 @@ Basket answers:
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, plot 14 packed, a promise about eTIMS.
 
 ## 10. What was checked, and what to verify
-Tried on 25 Dec 2026 on a private test site (ERPNext 16.64, no India Compliance, country Kenya).
+Tried on 25 Dec 2026 on a private test site (country Kenya, no India Compliance; first ERPNext 16.64, then 16.60 with the same result).
 - Buyers in EUR and GBP, airline in USD, packing with second grade (Stock Entry, Manufacture, Type "Scrap" on the line of the second product, Valuation Type "Manual"), price cut, all weeks: the books matched.
 - The wizard makes one VAT template with 16%. Export bills go without a tax line.
 - Not tried: any eTIMS app, labels, a report in dollars.

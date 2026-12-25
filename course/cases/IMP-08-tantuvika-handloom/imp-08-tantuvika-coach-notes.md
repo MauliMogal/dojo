@@ -266,7 +266,7 @@ Plus Wednesday's exchange: 1,890 back and 1,890 out.
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, jackets on sale billed at 18% and not corrected, IGST missed on the Delhi bill.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - A variant's code is the template's code plus the short codes of its values. HSN and GST rows are copied from the template unless Item Variant Settings say otherwise.
 - The GST rows on an item have a minimum and a maximum net rate. A row with a maximum is used only inside its range. A row without a maximum applies at any price, but a matching range wins. When the rate on a bill changes, the site updates the GST template and shows a message.
 - An Item Price can't be made for a template. A pricing rule on the template does cover its variants.

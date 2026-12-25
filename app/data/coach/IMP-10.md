@@ -264,7 +264,7 @@ Then **Amol:** "Sanjivanika bill SP/2431, today. Shamolin 100 strips at 21, batc
 Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an expired batch sold, the wrong PB2311 recalled, the cream billed at 5%.
 
 ## 10. What was checked, and what to verify
-Read in the public source code, and tried on a private test site, on 25 Dec 2026 (ERPNext 16.64, India Compliance 16.13). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
+Read in the public source code, and tried on a private test site, on 25 Dec 2026 (first ERPNext 16.64, then 16.60). The whole case was entered there: every checkpoint came out as written above, to the rupee. Your site may be on another version, so the screen wins.
 - Stock Settings has "Activate Serial / Batch No for Item", off by default. The batch fields on the item stay hidden until it is on.
 - "Pick Serial / Batch Based On" has FIFO, LIFO and Expiry. FIFO is the default.
 - A batch's number is its document name, so it must be unique on the whole site.
