@@ -55,13 +55,13 @@ Basket answers:
 |---|---|
 | Tickets since 1 April | 7,183. Yatranika 4,312, Tirthavali 2,871 |
 | By phone | Yatranika 33 of 100, Tirthavali 68 of 100 |
-| From people on the road | 1,705 |
+| From people on the road | 1,707. Two of them have no answer yet |
 | First answer to them, the middle one | **3 h 09**. At night 5 h 36 (340 tickets), early 2 h 52, late 2 h 41 |
 | Within the 30 minutes of the website | **9** of 1,705 |
 | First answer to all others | 2 h 51. The desk can't tell a lost bag from a seat wish |
 | Refunds | 213 paid, 10.4 days in the middle |
 
-A ticket is "on the road" if it was written between departure and return. The export has no such column. He needs the booking number (it stands in every subject) and the dates.
+A ticket is "on the road" if it was written between departure and return. The export has no such column. He needs the booking number (it stands in every subject) and the dates (all bookings).
 
 **10 December: 211 not closed.** 119 living, 37 spam, 14 twice (somebody wrote and called), 41 over (24 end with a "thank you", 17 are silent since the desk's last word and the trip is long over).
 

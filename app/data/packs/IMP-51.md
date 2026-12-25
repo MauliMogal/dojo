@@ -66,7 +66,7 @@ Download these from the case page in the Dojo app, or from the course repo.
 1. `Old desk, all tickets, 10 December.xlsx`: 7,183 tickets since April.
 2. `imp-51-unfinished-10-december.csv` and `imp-51-messages-10-december.csv`: everything that isn't closed, with every message. For the rehearsal.
 3. `imp-51-unfinished-15-december.csv` and `imp-51-messages-15-december.csv`: the same, five days later at 5:00 in the morning. Open them for M5, not before.
-4. `imp-51-travellers.csv`: from the booking system. Every booking that has not come home by 15 December.
+4. `imp-51-travellers.csv`: from the booking system. Every booking that has not come home by 15 December. `imp-51-all-bookings.csv`: every booking since April, only with its tour and dates.
 5. `Desk team.xlsx`. Also as text: `imp-51-desk-team.csv`.
 6. `imp-51-saved-replies.csv`: 20 texts, as they stand in the old desk.
 7. `A mail from the old desk.txt`: what a customer has in his mailbox.

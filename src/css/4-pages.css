@@ -82,13 +82,14 @@ a.plate:focus-visible{outline-offset:3px}
 
 /* the wall */
 .wall{display:grid;gap:12px;container-type:inline-size}
-.brow{padding:14px 16px 18px;border-radius:12px;background:var(--surface-gray-1)}
+.brow{--rail:var(--belt);padding:14px 16px 18px;border-radius:12px;background:var(--surface-gray-1)}
 .bh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
 .bh h2{font-size:16px}
 .bh .r{margin-left:auto;white-space:nowrap}
-.rail2{height:12px;border-radius:3px;background:linear-gradient(#fff0 3px,#0000001f 3px 4px,#fff0 4px 8px,#0000001f 8px 9px,#fff0 9px),var(--belt);box-shadow:inset 0 0 0 1px light-dark(#00000026,#ffffff33),0 2px 3px -1px #0003}
+.rail2{height:12px;border-radius:3px;background:linear-gradient(#fff0 3px,#0000001f 3px 4px,#fff0 4px 8px,#0000001f 8px 9px,#fff0 9px),var(--rail,var(--belt));box-shadow:inset 0 0 0 1px light-dark(#00000026,#ffffff33),0 2px 3px -1px #0003}
 /* a belt shows its full colour once you earn it */
-.brow:not(.won) .rail2{--belt:color-mix(in oklab,var(--belt0) 38%,var(--surface-gray-2));box-shadow:inset 0 0 0 1px light-dark(#00000014,#ffffff1f)}
+.brow:not(.won){--rail:color-mix(in oklab,var(--belt0) 38%,var(--surface-gray-2))}
+.brow:not(.won) .rail2{box-shadow:inset 0 0 0 1px light-dark(#00000014,#ffffff1f)}
 .hang{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;padding:0 10px;margin-top:-7px}
 .brow .todo{padding-top:22px;width:260px}
 .todo h3{margin-bottom:8px}
@@ -342,4 +343,9 @@ claude-share[hidden]+.noshare{display:block}
   .cells i{height:auto;aspect-ratio:1}
   .cells,.months,.band{gap:3px}
   .cal{grid-template-columns:minmax(0,1fr);max-width:430px}.cal>*{grid-column:1}.cal .wd{display:none}
+}
+@media (max-width:520px){
+  /* more than twelve plates: a second rail, so that each stays wide enough for a thumb */
+  .plates.many{flex-wrap:wrap;row-gap:14px;background:linear-gradient(#fff0 2px,#0000001f 2px 3px,#fff0 3px 7px,#0000001f 7px 8px,#fff0 8px) 0 136px/100% 10px no-repeat,linear-gradient(var(--rail),var(--rail)) 0 136px/100% 10px no-repeat}
+  .plates.many .plate{flex:0 0 calc((100% - 28px)/8)}
 }

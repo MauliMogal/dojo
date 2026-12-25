@@ -356,13 +356,14 @@ a.plate:focus-visible{outline-offset:3px}
 
 /* the wall */
 .wall{display:grid;gap:12px;container-type:inline-size}
-.brow{padding:14px 16px 18px;border-radius:12px;background:var(--surface-gray-1)}
+.brow{--rail:var(--belt);padding:14px 16px 18px;border-radius:12px;background:var(--surface-gray-1)}
 .bh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
 .bh h2{font-size:16px}
 .bh .r{margin-left:auto;white-space:nowrap}
-.rail2{height:12px;border-radius:3px;background:linear-gradient(#fff0 3px,#0000001f 3px 4px,#fff0 4px 8px,#0000001f 8px 9px,#fff0 9px),var(--belt);box-shadow:inset 0 0 0 1px light-dark(#00000026,#ffffff33),0 2px 3px -1px #0003}
+.rail2{height:12px;border-radius:3px;background:linear-gradient(#fff0 3px,#0000001f 3px 4px,#fff0 4px 8px,#0000001f 8px 9px,#fff0 9px),var(--rail,var(--belt));box-shadow:inset 0 0 0 1px light-dark(#00000026,#ffffff33),0 2px 3px -1px #0003}
 /* a belt shows its full colour once you earn it */
-.brow:not(.won) .rail2{--belt:color-mix(in oklab,var(--belt0) 38%,var(--surface-gray-2));box-shadow:inset 0 0 0 1px light-dark(#00000014,#ffffff1f)}
+.brow:not(.won){--rail:color-mix(in oklab,var(--belt0) 38%,var(--surface-gray-2))}
+.brow:not(.won) .rail2{box-shadow:inset 0 0 0 1px light-dark(#00000014,#ffffff1f)}
 .hang{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;padding:0 10px;margin-top:-7px}
 .brow .todo{padding-top:22px;width:260px}
 .todo h3{margin-bottom:8px}
@@ -616,6 +617,11 @@ claude-share[hidden]+.noshare{display:block}
   .cells i{height:auto;aspect-ratio:1}
   .cells,.months,.band{gap:3px}
   .cal{grid-template-columns:minmax(0,1fr);max-width:430px}.cal>*{grid-column:1}.cal .wd{display:none}
+}
+@media (max-width:520px){
+  /* more than twelve plates: a second rail, so that each stays wide enough for a thumb */
+  .plates.many{flex-wrap:wrap;row-gap:14px;background:linear-gradient(#fff0 2px,#0000001f 2px 3px,#fff0 3px 7px,#0000001f 7px 8px,#fff0 8px) 0 136px/100% 10px no-repeat,linear-gradient(var(--rail),var(--rail)) 0 136px/100% 10px no-repeat}
+  .plates.many .plate{flex:0 0 calc((100% - 28px)/8)}
 }
 /* ---------- First week: the page for real customers ---------- */
 .winto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center;padding:12px 0 24px}
@@ -1887,7 +1893,7 @@ function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHel
     return `<section class="brow ${cur?'cur':''} ${x.earned?'won':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()});--belt0:var(--belt-${b.id.toLowerCase()})">
       <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>
       <div class="rail2" aria-hidden="true"></div>
-      <div class="hang"><div class="plates">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
+      <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
   return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
     <div class="wall">${CR.belts.map(row).join('')}</div>
     <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}

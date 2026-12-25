@@ -85,7 +85,7 @@ Basket answers:
 | Prajakta Dandekar | 16,349 | 0 | 16,349 |
 | Pavithra Upadhya | 1,40,587 | 1,35,824 | 4,763 |
 
-Together **1,77,715** a year. Six are better off where they are, three pay nothing in both. If he brings this to Anagha without being asked, that's worth more than any setting. (She: "Can I tell them?" Yes. With both numbers, without advice.)
+Together **1,77,715** a year. Six are better off where they are, three pay nothing in both. (Counted for a full year without days off. With Sumanth Pai's two days in October his line is 1,127 less.) If he brings this to Anagha without being asked, that's worth more than any setting. (She: "Can I tell them?" Yes. With both numbers, without advice.)
 
 **Rules of the year 2026-27.** New regime: 75,000 off, no tax up to 12 lakh, just above it never more than the part above, 4% cess. Girish Chiplunkar (SCE158), 1,07,000 a month, stands just there: 780 a month. Old regime: 50,000 off, professional tax off, savings with PF up to 1,50,000, insurance, pension scheme up to 50,000, interest up to 2,00,000, rent: the smallest of allowance, rent less 10% of Basic, half of Basic.
 

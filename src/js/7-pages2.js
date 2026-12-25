@@ -7,7 +7,7 @@ function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHel
     return `<section class="brow ${cur?'cur':''} ${x.earned?'won':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()});--belt0:var(--belt-${b.id.toLowerCase()})">
       <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>
       <div class="rail2" aria-hidden="true"></div>
-      <div class="hang"><div class="plates">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
+      <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
   return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
     <div class="wall">${CR.belts.map(row).join('')}</div>
     <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}
