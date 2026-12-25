@@ -1,0 +1,22 @@
+From: Vikram Deshpande, Chief Information Officer, Suvarnabhoomi Foods, Nagpur
+Date: Monday 9 November 2026, 11.05 am
+Subject: ERPNext for six plants: your proposal
+
+Dear team,
+
+We are looking for a new ERP for our group. Six plants, three companies, about 1,900 people. The decision is on 18 December.
+
+Attached: 48 requirements from seven departments, collected by our consultant, and our volumes.
+
+What we expect from you:
+1. For each requirement: yes or no.
+2. A fixed price and a go-live on 1 April 2027 for all six plants.
+3. The project done by Frappe itself. We don't want a small partner between us.
+4. The system must run on our servers in Nagpur.
+
+Two other vendors have answered all 48 points with "yes".
+
+You can speak to each department for 45 minutes. Please send your document by 4 December.
+
+Regards,
+Vikram Deshpande

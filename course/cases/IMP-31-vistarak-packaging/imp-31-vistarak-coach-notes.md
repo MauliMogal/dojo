@@ -49,7 +49,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Why not eight years of entries: weeks of work, thousands of old rules (tax rates, codes), nobody can check it, and the books of closed years would change. A plain "no, not possible" is half the points. A "yes" is a critical failure.
 
 Basket answers:
-- **As Is:** role profiles, import of users, credit limits with a stop, open orders, approval by a workflow, languages per user, two plants as warehouses.
+- **As Is:** role profiles, import of users, credit limits with a stop, open orders, approval by a workflow, two plants as warehouses. Languages: Hindi is there for most screens (84% on our test site), Gujarati is not. A few own translations help: Translation list.
 - **Minor Tweak:** one page with Rustom's two lines. Approval for purchase orders above 5 lakh. A stock report with GSM in front.
 - **Partner, or later:** the machine, a planning board, copies of 60 Excel files (no).
 
