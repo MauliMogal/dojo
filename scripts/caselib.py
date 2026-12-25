@@ -758,11 +758,12 @@ def jw_send(F, d, name, supp, service, rate, fgs, src, at, due=None):
 
 
 def jw_receive(F, d, name, lines, rate, acct, at, wh='Finished Goods', rej='Rejected', scrapwh='Scrap Yard'):
-    """Pieces come back. lines: (item, good, rejected). Material by the BOM for all that came back. The rejected ones are worth nothing, the good ones carry the cost."""
+    """Pieces come back. lines: (item, good, rejected). Material by the BOM for all that came back. The rejected ones are worth nothing, the good ones carry the cost.
+    On 16.60 the site takes the charge of the good pieces from the job work account, and the charge of the rejected ones from Cost of Goods Sold. From 16.61 on, all of it comes from the job work account."""
     out = {}
     for fg, good, bad in lines:
         sc = [(i, D(q) * D(good) / D(F.boms[fg]['qty']), r, scrapwh) for i, q, r in F.boms[fg].get('scrap', ())]  # the site counts scrap for good pieces only
-        out[fg] = F.make(d, name, fg, good, bom_rm(F, fg, good + bad), wh=wh, src=at, extra=[(acct, D(good + bad) * D(rate))], scrap=sc)
+        out[fg] = F.make(d, name, fg, good, bom_rm(F, fg, good + bad), wh=wh, src=at, extra=[(acct, D(good) * D(rate))] + ([('Cost of Goods Sold', D(bad) * D(rate))] if bad else []), scrap=sc)
         F.ops.pop()
         if bad:
             F._add(fg, rej, bad, 0)

@@ -140,9 +140,9 @@ Basket answers:
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 1,20,61,206.20 |  |
+| Cost of Goods Sold | 1,20,61,010.20 |  |
 | Stock In Hand | 60,53,676.80 |  |
-| Job Work Charges | 22,83,804 |  |
+| Job Work Charges | 22,84,000 |  |
 | Dyeing and Printing | 13,46,000 |  |
 | Cutting Tables and Machines | 12,65,000 |  |
 | Cutting and Packing Wages | 12,18,000 |  |
@@ -175,7 +175,7 @@ Basket answers:
 - **T1 (Mon 7 Dec). Urbavika:** "40 white tees in L are too many. We send them back." Good: credit note against the bill, 7,938, back to the shelf.
 - **T2 (Tue 8 Dec). Karthika:** "A brand wants a coral tee, RG-201, M and L. How?" Good: Coral exists as a value. Two variants, one minute. She does it, he watches.
 - **T3 (Wed 9 Dec). Karthika:** "Lot 2 is back: M 158 and 2 bad, L 200, XL 158 and 2 bad, XXL 80." Good: 596 good, 4 bad, nothing missing. The order closes by itself. Say it to Saradhika: a clean lot.
-- **T4 (Thu 10 Dec). Saradhika's bill** SG/64: 596 at 26. 16,271. **Revathi:** "What is left on 'Job Work Charges'?" Good: a few hundred less than the bills. The site counts the bad pieces as sewn, the stitcher was not paid for them.
+- **T4 (Thu 10 Dec). Saradhika's bill** SG/64: 596 at 26. 16,271. **Revathi:** "What is left on 'Job Work Charges'?" Good: what stood there on 30 November, 22,84,000. The site takes the stitcher's charge for the good pieces out again and puts it into the cost of the tees. (That is 16.60. Newer sites, from 16.61 on, count the bad pieces too: 300 less here, 196 less after week 1, and Cost of Goods Sold is higher by the same. Accept both.)
 - **T5 (Thu 10 Dec). Revathi:** "Seconds. Where are they, and what do we do with the money?" Good: 18 in Rejected. When they are sold: a bill, like everything (H6). He says it without looking at Ilango.
 - **T6 (Fri 11 Dec). CA's office:** "We need the job work report for ITC-04." Good: the report "GST Job Work Stock Movement" shows what went out, with date and GSTIN. The two old years are the CA's question.
 - **T7 (Fri 11 Dec). Ilango:** "Buyer on the line! Navy polo, L?" Good: 20. In ten seconds, by Karthika.
@@ -184,9 +184,9 @@ Basket answers:
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 1,20,56,486.20 |  |
+| Cost of Goods Sold | 1,20,56,186.20 |  |
 | Stock In Hand | 60,73,996.80 |  |
-| Job Work Charges | 22,83,700 |  |
+| Job Work Charges | 22,84,000 |  |
 | Dyeing and Printing | 13,46,000 |  |
 | Cutting Tables and Machines | 12,65,000 |  |
 | Cutting and Packing Wages | 12,18,000 |  |

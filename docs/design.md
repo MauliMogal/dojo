@@ -10,23 +10,26 @@ Every screen answers one question. The answer is at the top, and it carries the 
 | Today | What do I do now? | Start or continue with Sensei |
 | Clients | Who is next? | None. Rows open the client |
 | A client | What is left with this client? | Start or continue with Sensei |
+| The client room | What do I say or do now? | Send, once there is something to send |
 | Belts | How far am I? | Start the grading, once it is open |
 | Progress | Where do I lose marks? | None |
 | Team | Who practises with me, and where are they? | Share Dojo |
 | Stations | What should I look up or drill? | None. A station opens with its own button |
 | Tickets | What would support ask me? | Take today's ticket |
-| A session | What do I answer? | Send, once there is something to send |
+| A Library session | What do I answer? | Send, once there is something to send |
 | Settings | How is my Dojo set up? | None |
 
-## The loop
-The app has two halves, and the learner moves between them all day. Here they see what is next. In a Claude chat they do the work with Sensei. The result comes back here by itself.
+## One place
+The first version had two halves: this app, and a Claude chat for the real work. The learner had to carry a line from one to the other. That was wrong, so now the client room holds the whole job.
 
-The step from one half to the other must cost nothing:
-- The black button copies the line Sensei understands and opens the Learn project. Without a project it opens a new chat with the line already in it.
-- The sentence under the button explains this three times. Then it moves into the button's tip.
-- The button starts a quiet clock. Back on Today, one tap logs the time.
-- News from the chat (a message, a milestone, a score) shows up as one short message with a way to see it.
-- What a site check found stands on Today until it is fixed. "Check again" copies the line for a new check.
+- The black button opens the room. Nothing to copy, nothing to paste, no project, no skill.
+- One chat lasts for the whole client. It never "ends". You leave and come back.
+- The talk is the page. Steps, pack, messages and notes stand beside it, because you need them while you talk.
+- People have voices. A client's words sit in a grey bubble with a name and a channel. Sensei speaks without a bubble. You always know who is talking.
+- Proof goes in where the talk is: drop a file, paste a picture. Sensei says first what it wants to see.
+- The app keeps the books. Sensei's hidden tags tick milestones, file messages, save checks, facts and scores. What changed is said in one quiet line under the message, never the tag itself.
+- The coach notes hold the answers. No screen ever shows them.
+- Time counts by itself. Leaving logs it, with an undo.
 
 ## Rules
 1. **The work comes first.** Clients and belts lead. The Library helps, and looks like help.
@@ -35,7 +38,7 @@ The step from one half to the other must cost nothing:
 4. **One bold thing: the wall.** In a real dojo, wooden name plates hang on the wall in order of rank. Here every client you take live gets a plate. The plate you are working on stands on Today and on the client's page, and the wood rises with every milestone. A belt's rail stays pale until you earn the belt. On the Team page people hang where they stand. Keep everything around it quiet.
 5. **Motion shows a change.** A new plate swings into place, once. The wood rises when you tick a milestone. The day you earn a belt, all its plates swing in. Nothing moves for decoration, and nothing moves at all when the system asks for less motion.
 6. **Undo, not "Are you sure?".** Ticks, hours, messages and ended sessions can be undone from the message that confirms them. Only wiping progress asks first.
-7. **Nothing gets lost.** Drafts, open sessions, opened sections and the page you were on survive a reload or an update from a chat. The save state is always visible.
+7. **Nothing gets lost.** Drafts, open sessions, opened sections and the page you were on survive a reload or a change made on another device. The save state is always visible.
 8. **Quiet lists.** A row that has nothing to report shows no status. "Not started" 35 times is noise. "In progress" twice is news.
 9. **Say it plainly.** Buttons say what happens. Empty places say what will show up there and what to do. No made-up words without an explanation: "How it works" lists them all.
 
@@ -53,10 +56,11 @@ The step from one half to the other must cost nothing:
 
 ## How it is built
 - `src/` holds the parts: `app.html`, `css/`, `js/`. `python3 scripts/build.py` joins them into one readable page, `app/index.html`. Edit `src/`, never `app/index.html`.
-- Every page is a function that returns HTML. `paint()` compares it with what is on screen and changes only what differs. So focus, scroll and half-typed text survive an update from a chat.
+- Every page is a function that returns HTML. `paint()` compares it with what is on screen and changes only what differs. So focus, scroll and half-typed text survive a change from another device. While a session is open, the page behind it is empty.
 - Clicks go through one listener: `data-do="name"` calls `DO.name`.
 - Pages have an address: `#today`, `#clients`, `#client-imp-08`, `#client-imp-08-messages`, `#client-imp-08-pack`, `#client-imp-08-notes`, `#belts`, `#progress`, `#team`, `#stations`, `#tickets`, `#preferences`, `#session`. Back works.
-- `tests/` drives the real page in a real browser. `test_look.py` checks every page at eight widths, in light and dark, against axe-core.
+- The client room: `4b-case.js` holds Sensei's rules, the state it gets with every message, the voices and the tags. `9b-room.js` holds the screen, the side panel and the file reader (an Excel file is read in the page, without a library).
+- `tests/` drives the real page in a real browser. `test_room.py` plays whole client talks. `test_look.py` checks every page on ten screen sizes, in light and dark, against axe-core.
 
 ## Credits
 Design values from [frappe-ui](https://github.com/frappe/frappe-ui) (MIT). Icons from [Lucide](https://lucide.dev) (ISC). [Inter](https://rsms.me/inter) by Rasmus Andersson (SIL Open Font License 1.1).

@@ -70,7 +70,7 @@ Basket answers:
 
 **M1 Site.** Precisia Auto Components, PAC, Maharashtra, Gat 214, Nighoje Road, Chakan 410501, GSTIN 27AAVFP2290C1Z0. Warehouses: Bar Store, Machined Store, At Plater, At Turner, Rejected, Scrap Yard, and the ready Finished Goods and Work In Progress. Default Operating Cost Account: "Shop Floor Cost Taken In".
 
-**M3 Items and BOMs.** Four parts, each stage its own item, each with a BOM. The service items carry the account Job Work Charges. Scrap in the turner's BOM too: then it comes back with the receipt, by itself. **The site counts scrap only for good pieces.**
+**M3 Items and BOMs.** Four parts, each stage its own item, each with a BOM. The service items carry the account Job Work Charges. Scrap in the turner's BOM too: then it comes back with the receipt, by itself. **The site counts scrap only for good pieces.** The job worker's charge for bad pieces goes to Cost of Goods Sold on 16.60, to Job Work Charges on newer sites (from 16.61). The difference is 75.40 after week 1 and 103 at the end. Accept both.
 **Curveball 1 (during M3), Nikhil.** See section 6.
 
 **Checkpoint after M3:** cost by BOM as in section 4.
@@ -139,10 +139,10 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 64,58,914.52 |  |
+| Cost of Goods Sold | 64,58,839.12 |  |
 | CNC Machines | 62,40,000 |  |
 | Wages | 14,52,000 |  |
-| Job Work Charges | 11,77,674.60 |  |
+| Job Work Charges | 11,77,750 |  |
 | Salaries | 9,36,000 |  |
 | Debtors | 8,26,118 |  |
 | Power | 6,84,000 |  |
@@ -182,10 +182,10 @@ Customers Chakanika Auto Systems Pvt Ltd 6,36,020; Sanandika Drives Ltd 2,24,200
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 64,55,644.52 |  |
+| Cost of Goods Sold | 64,55,541.52 |  |
 | CNC Machines | 62,40,000 |  |
 | Wages | 14,52,000 |  |
-| Job Work Charges | 11,79,024.60 |  |
+| Job Work Charges | 11,79,127.60 |  |
 | Salaries | 9,36,000 |  |
 | Debtors | 8,20,336 |  |
 | Power | 6,84,000 |  |

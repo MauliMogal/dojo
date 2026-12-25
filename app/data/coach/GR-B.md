@@ -115,13 +115,13 @@ The week: 60 desks and 12 lockers sold, 1,96,800 net, goods cost 1,17,212.14. Le
 
 | Account | Dr | Cr |
 |---|---|---|
-| Cost of Goods Sold | 33,05,368.77 |  |
+| Cost of Goods Sold | 33,05,148.77 |  |
 | Machines | 11,80,000 |  |
 | Workshop Wages | 9,86,000 |  |
 | Salaries | 6,24,000 |  |
 | Debtors | 3,46,000 |  |
 | Shed Rent | 2,88,000 |  |
-| Coating Charges | 2,14,000 |  |
+| Coating Charges | 2,14,220 |  |
 | Power | 1,92,000 |  |
 | Stock In Hand | 1,45,181.23 |  |
 | Shed Deposit | 90,000 |  |
@@ -144,6 +144,7 @@ The week: 60 desks and 12 lockers sold, 1,96,800 net, goods cost 1,17,212.14. Le
 | Round Off |  | 0.40 |
 
 - Total **75,06,096**. Receivable: Ratnika Vidyamandir 1,73,460; Panchgangika Sports Club 1,56,704; Shiroli Scrap Merchants 15,836. Payable: Tubika Steels 51,684; Patrika Sheet Metals 48,144; Hardwarika Stores 26,432; Rangika Powder Coaters 14,278.
+- Coating Charges and Cost of Goods Sold are the numbers of 16.60. Newer sites (from 16.61) show 2,14,000 and 33,05,368.77: they take the coater's charge for the 2 rejected frames from the other account. Accept both.
 - T1: return against the bill, 6 desks into **Rejected**. T5: back to Finished Goods, wire 165 to repair, new bill. A clean other way: no credit note, the desks go back as a repair without a bill. Then both bills of T1 and T5 are missing, and the final dues are the same. Accept it.
 - T3: 35 kg at 71 = 2,485 written off with a reason. He also asks why: scrap not weighed, or cuts too long?
 - T4: the money of the two bad frames is in the 38 good ones: 916.51 instead of about 871. When Rangika brings them back good, they come in at 0 or he splits the cost. Rejects cost money, and that is where one sees it.

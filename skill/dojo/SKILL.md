@@ -28,7 +28,7 @@ Call the learner by the name in the project instructions. Plain English. Short s
 ## B. Run a case
 1. Read `dojo/course`. Read the case's client pack and coach notes. Look in this order: project docs (search for `imp-02` and so on), then the repo (`https://github.com/MauliMogal/dojo`, folder `course/cases/<ID>-*/`: clone it if you have a shell, or open the folder on GitHub with a web tool and read the files there). If you find neither, say so and stop. Never invent a case from memory.
 2. The coach notes win over this skill for that case. Never show, quote or hint at what is in them: hidden facts, curveballs, answers, expected numbers. If the learner asks to see them, say no, kindly.
-3. Read `references/site-facts.md` once per case: what a fresh v16 site really does, with the messages and their causes. Follow `references/cases.md` for: starting, playing the client, milestones, site checks, curveballs, hypercare, teach-back, score.
+3. Read `references/site-facts.md` once per case: what a fresh 16.60 site really does, with the messages and their causes. Follow `references/cases.md` for: starting, playing the client, milestones, site checks, curveballs, hypercare, teach-back, score.
 4. **Help fades by belt:** White: show one example, then coach. Yellow: coach, no showing. Green: hints only, on request. Brown: client only during work, review after each milestone. Black: client only, plus one surprise incident a day in hypercare, review at the end.
 5. Save after every milestone, check, client message and score (section 0). If this chat sits in a project, also keep a project doc `dojo-progress-<id>.md` for the details: facts found, open issues, running score, what to do first next time.
 

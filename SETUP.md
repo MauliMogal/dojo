@@ -1,137 +1,86 @@
 # Setup
 
-About 15 minutes. Do the steps in order. Each step says how you know it is done.
+**Did a colleague share Dojo with you?** Then skip this page. Open the link, type your name, and start.
 
-## Before you start
+Everything below is for your own copy. It takes about five minutes.
 
-Download the repo. On GitHub, select **Code**, then **Download ZIP**, and unzip it. You need these files:
+## Step 1: Make your copy of the app
 
-- `project/skill-map.md`, `project/levels.md`, `project/weights.md`, `project/world-bible.md`, `project/case-bank.md`
-- `project/INSTRUCTIONS.md`
-- `dist/dojo.skill` (or `dist/dojo-skill.zip`, the same file)
-- `dist/dojo-app.html` (only for the app)
+1. Download [`dist/dojo-app.html`](dist/dojo-app.html). It is one file with the whole course in it.
+2. Start a chat in Claude and attach the file.
+3. Send this:
 
-## Step 1: Get a practice site
+   > Make this file an artifact called Dojo. Publish the file as it is, with no changes. Give it these capabilities: a database (db), AI inside the page (sample, with images), file uploads (assets), dictation, desktop, user with the scope "profile", and ui with claims "all". Give the database these rules: `dojo` read owner, write owner. `naval` read owner, write owner. `team` read view, write owner. `team/{self}` write interact. Then give me the link.
 
-You need an ERPNext v16 site you can break. This one is for the Library. Each course case gets its own fresh site later (step 7).
+4. Open the link and type your name.
 
-1. Go to [frappecloud.com](https://frappecloud.com) and create a site with ERPNext. Add India Compliance and Frappe HR if you want the GST and HR tracks.
-2. Run the setup wizard. Create the company **Kranti Motors (Learn)**. Use the details in `world-bible.md`.
+**Done when:** you see your first client, Pramukh Print Studio.
 
-If a colleague shares the site with you, create your own company and work only in it.
+## Step 2: Take your first client live
 
-**Done when:** you can log in to your site and see your company.
+1. Read the client pack. Write down what you want to ask.
+2. Press **Start with Sensei**. Claude asks once if Dojo may use it. Choose **Allow**.
+3. Sensei plays the client and hands you one step at a time. You do every step yourself, on a fresh practice site.
+4. For the site: go to [frappecloud.com](https://frappecloud.com) and create one for this client only. The client pack says which apps it needs. The course is made for version 16.60.
+5. After a step, press **Check my site**. Sensei says what it wants to see. In a report: the three dots, **Export**. In a list: tick the rows, **Actions**, **Export**. Drop the file into the chat. For settings, a screenshot is enough.
 
-## Step 2: Create the Learn project
+You can leave at any time. The chat, your milestones and your hours are saved. Go on later, on any device.
 
-1. In Claude, create a new project. Call it **Learn**.
-2. Add the five files from `project/` to the project's files: `skill-map.md`, `levels.md`, `weights.md`, `world-bible.md` and `case-bank.md`.
+**Done when:** the client's plate hangs on your wall.
 
-Don't add `INSTRUCTIONS.md` as a file. You paste it in step 4.
+## Step 3: The Library (optional)
 
-**Done when:** the project shows five files.
+Stations and tickets need an ERPNext site you can break. One site is enough for all of them.
 
-## Step 3: Add the dojo skill
+1. Create a site with ERPNext. Add India Compliance and Frappe HR if you want the GST and HR stations.
+2. Run the setup wizard. Create the company **Kranti Motors (Learn)**, with the details in [`world-bible.md`](project/world-bible.md).
+3. In Dojo, open **Settings** and write the site's address under Library practice site.
 
-1. In Claude, open **Plugins** in the sidebar ([claude.ai/plugins](https://claude.ai/plugins)).
-2. Select **Add**, then **Upload plugin**, and pick `dojo.skill`. If the upload wants a `.zip` ending, take `dojo-skill.zip`. It is the same file.
-3. Make sure the skill is turned on.
+If a colleague shares a site with you, create your own company and work only in it. Turn on "Other people use this site too" in Settings.
 
-Some accounts still show **Customize** instead of Plugins. There, add it under Skills. On Team and Enterprise plans, your organization must allow skills.
-
-**Done when:** you see "dojo" in your list of skills.
-
-## Step 4: Paste the project instructions
-
-1. Open `project/INSTRUCTIONS.md`.
-2. Copy everything below the line into the Learn project's instructions.
-3. Fill in your name, your site, and whether the site is shared. For "My Dojo app", write `none` for now. Step 5 gives you the link.
-
-**Done when:** the instructions show your name and site.
-
-## Step 5: Build your Dojo app (optional, recommended)
-
-The app shows your next step, your clients, your belts and the Library. It keeps your progress in its own save file, and your Learn chats use the same file.
-
-1. Start a chat in Claude. Attach `dist/dojo-app.html`.
-2. Send this:
-
-   > Make this file an artifact called Dojo. Publish the file as it is, with no changes. Give it these capabilities: a database (db), file uploads (assets), AI inside the page (sample, with images), dictation, desktop, user with the scope "profile", and ui with claims "all". Give the database these rules: `dojo` read owner, write owner. `naval` read owner, write owner. `team` read view, write owner. `team/{self}` write interact. Then give me the link.
-
-3. Open the link Claude gives you. The app asks for your first name, then shows a short list: **Set up your Dojo**.
-4. Press **Copy the instructions** and paste them into your Learn project, in place of the text from step 4. Add your app's link in the line `My Dojo app:`.
-5. Paste the address of your Learn project into the app. From now on, the black button on Today opens it for you.
-6. Optional: in Settings, press **Install Dojo** to use it as a desktop app. On your phone, open it from your artifacts in the Claude app.
-
-If Claude can't add a database or AI to artifacts on your account, skip the app. Sensei in chat saves to a `progress.md` file instead.
-
-**To learn with colleagues:**
+## Learn with colleagues
 
 1. Open **Team** in the app and press **Share Dojo**. Give people Contributor access. As a Viewer they can look, but nothing they do is saved.
-2. Press **Copy an invite** and send it to them.
-3. They open the link and type their name. They get a private save file and their own dates. The app shows them the rest: the dojo skill, and a Learn project of their own. Their project instructions have one more line, "My save path". The app writes it.
+2. Press **Copy an invite** and send it to them. (Your copy needs its own address for that: ask Claude to put the link of your artifact into `data/app.json`, as `{"url": "your link"}`.)
+3. They open the link and type their name. That is all.
 
-They can start before they have a project: the black button then opens a new chat with everything Sensei needs in the first message. On a Team or Enterprise plan you can also share the skill with them in Claude, so they skip that step.
+Everyone has their own chats, save file and dates. On the Team page people see each other's belt, current client and clients live. Nobody sees scores, notes, messages or chats.
 
-One warning: people you share the app with can also open its data files. Don't put anything in `project/` that they may not see.
-
-**Done when:** the app opens, and your instructions have its link.
-
-## Step 6: Start
-
-In the Learn project, start a chat and type **start**. Or open **Stations** in the app and start one.
-
-The first session asks a few questions and offers a 10-question placement check. Then you start with ERP-01, "What an ERP is".
-
-Type **help** at any time to see every command.
-
-## Step 7: Take your first client live
-
-1. Open the case folder, for example `course/cases/IMP-01-pramukh-print-studio/`.
-2. Add its client pack, its coach notes and the text files from `files/` to the Learn project. Don't read the coach notes: they hold the answers.
-3. Create a fresh Frappe Cloud site for this client.
-4. In a Learn chat, type `Start IMP-01 Pramukh Print Studio.` The app's Today screen has a button that copies this line.
-
-Sensei plays the client, coaches you and checks your site. It only reads. You do every step yourself.
-
-**Done when:** the client's go-live check passes and you have a score.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `Start IMP-01` | Start a case. `Continue IMP-01 from M3` picks it up again |
-| `check my site` | Sensei checks the current milestone, read only |
-| `kata` | The daily 10-minute drill |
-| `randori` | A 15-minute client conversation |
-| `log 2 hours` | Add hours to the plan |
-| `Start the White Belt grading` | The unseen case that earns the belt |
-| `start` | A Library session: reviews, one skill, one ticket |
-| `teach me X` | Teach any topic. Sensei finds it on the map or adds it |
-| `ticket` | One support ticket. `ticket ACC` picks a track. `ticket C42` picks a case |
-| `shift 10` | 10 tickets in a row, timed, no hints |
-| `boss ACC` | A boss fight for a track |
-| `implement` | L3 implementation role-play with Farah and Kiran |
-| `exam` | The exit exam for your level |
-| `farah` | Talk to Farah, the anxious owner |
-| `check` | Grade your work. Paste a report or attach a screenshot |
-| `status` | Where you stand |
-| `wrap up` | Save and end the session |
+Two things to know. Every answer from Sensei counts toward the Claude usage of the person who asks. And people who can open the app can also open its data files, the coach notes too: tell them not to look.
 
 ## Updating
 
-When this repo changes, download it again and replace the five files in your Learn project. Upload the new `dojo.skill`.
-
-If an update adds a capability, include it when you ask Claude to update the artifact. The newest version needs everything in step 5, also the database rules.
-
-For the app, attach the new `dist/dojo-app.html` in a chat and ask Claude to update your Dojo artifact with it. Your progress stays: it lives in the app's save file, not in the files. If your app is from before the course views, it copies your old save once, by itself, and leaves the old one as a backup.
+Attach the new `dist/dojo-app.html` in a chat and ask Claude to update your Dojo artifact with it. Your progress stays: it lives in the app's save file, not in the files. If an update needs a new capability, it stands in step 1.
 
 ## Problems
 
-- **Sensei doesn't follow the method.** Check that the dojo skill is on, and that you are chatting inside the Learn project.
-- **Chat and app show different progress.** Check the app link in your project instructions. Then type `status` in chat and compare it with the app's Today screen.
-- **The app says "Saved in this browser only".** The app has no database yet. Ask Claude to add the database (db) capability to your Dojo artifact.
-- **A colleague's work is not saved.** They have Viewer access. Give them Contributor access in the app's Share menu.
-- **The Mic button doesn't type.** Claude's voice typing works when Dojo is open in the main Claude window or a Chrome tab. In the installed desktop app, use your Mac's dictation instead: press the Fn (globe) key twice. On a phone, use the mic key on your keyboard. The app shows the right tip when you press the mic.
-- **I left a session halfway.** That is fine. It waits on Today under **Pick up where you stopped**, on every device.
-- **A fact looks wrong.** Trust your screen. Then open an issue so it gets fixed for everyone.
+- **"Sensei needs Claude".** You opened the file outside Claude. Open the artifact.
+- **The app says "Saved in this browser only".** It has no database yet. Ask Claude to add the database (db) capability to your artifact.
+- **A colleague's work is not saved.** They have Viewer access. Give them Contributor access.
+- **"Claude can't answer right now".** Your usage limit is reached, or too many questions ran at once. Your chat is safe. Go on later.
+- **A screenshot is hard to read.** Zoom in on the part that matters, or send the export.
+- **Sensei lost the thread.** Ask "Where were we?". If that does not help, open the client, the three dots, **Start a new chat**. Your milestones, checks and Sensei's own notes stay.
+- **The mic button does not type.** Voice typing works when Dojo is open in the main Claude window or a Chrome tab. In the installed app, use your computer's own dictation. On a phone, use the mic key on your keyboard.
+- **A fact looks wrong.** Trust your screen. Then open an issue, so it gets fixed for everyone.
+
+## If you like a normal Claude chat better
+
+The app is all you need. But Sensei also exists as a skill, for a chat in a Claude project. It can then look at your site itself, read only, through Chrome or a site connector.
+
+1. In Claude, open **Plugins**, press **Add**, and upload [`dist/dojo.skill`](dist/dojo.skill). (If you see Customize in place of Plugins, add it there under Skills.)
+2. Create a project called **Learn**. Add the five `.md` files from [`project/`](project), without `INSTRUCTIONS.md`.
+3. Paste the text of [`project/INSTRUCTIONS.md`](project/INSTRUCTIONS.md) into the project's instructions and fill in the lines in square brackets.
+4. For a client, add its client pack, its coach notes and the text files from `files/` to the project. Then type `Start IMP-01 Pramukh Print Studio.`
+
+With the link of your app in the instructions, chat and app write the same save file. Milestones, messages, checks and scores match. The talk itself does not move over.
+
+| Command | What it does |
+|---|---|
+| `Start IMP-01` | Start a client. `Continue IMP-01 from M3` picks it up again |
+| `check my site` | Check the current milestone, read only |
+| `kata`, `randori` | The daily drill, and a client conversation |
+| `log 2 hours` | Add hours to the plan |
+| `Start the White Belt grading` | The unseen client that earns the belt |
+| `start`, `teach me X`, `ticket`, `shift 10` | The Library: a session, any topic, one support ticket, ten in a row |
+| `boss ACC`, `exam`, `implement`, `farah` | A boss fight, the level exam, the long project, a call with the owner |
+| `status`, `wrap up`, `help` | Where you stand, save and end, every command |

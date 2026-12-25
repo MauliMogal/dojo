@@ -2,7 +2,7 @@
 
 There are two parts. The **course** is where you spend most of your time: real implementations for fictional clients. The **Library** is for drills and lookups.
 
-You move between two places. The **Dojo app** shows what is next and keeps the record. In a **Claude chat** you do the work with Sensei. The black button in the app takes you to the chat. Milestones, messages and scores come back to the app by themselves.
+Everything happens in the **Dojo app**. The one thing you do elsewhere is the work itself, on the client's practice site.
 
 # The course
 
@@ -15,10 +15,22 @@ Every case has a client pack (you read it), coach notes (only Sensei reads them)
 | Kickoff | Run the call. Find the hidden facts | Plays the client |
 | Requirements | Sort every ask: as is, minor tweak, needs code | Pushes back like a client |
 | Setup and data | Build the site. Clean and import the files | Coaches, by belt |
-| Checks | Fix what is wrong | Reads your site and says Pass or Fix, without giving the answer |
+| Checks | Send an export, a pasted report or a screenshot. Fix what is wrong | Says what it wants to see, then Pass or Fix for every point, without giving the answer |
 | Go-live | First real documents | Sends curveballs |
 | Hypercare | Answer 5 to 8 support tickets | Sends one at a time |
 | Teach-back and retro | Explain one thing. Write what you would change | Scores you out of 100 |
+
+## The client room
+
+One chat per client, from the first call to the score. It waits for you on every device.
+
+- **Voices.** Every person has a name, and a line that says how they reach you: call, WhatsApp, email. What you must act on is also filed under **Messages**, until it is handled.
+- **Beside the talk:** Steps, Pack, Messages, Notes. On a phone they sit behind the **Client** button.
+- **Hint** (White to Green), **Done**, and **Check my site** are one tap away.
+- **Files.** Sensei reads screenshots, Excel, CSV and text files. Drop them anywhere in the room. In ERPNext you export a report with the three dots, and a list with Actions, after you tick the rows.
+- **Time.** The app counts the time you spend in the room and adds it to your hours when you leave. A gap longer than an hour counts as one hour.
+- **What Sensei knows.** The rules, the facts about a 16.60 site, the client pack and the coach notes. With every message it also gets what is saved about the client, your notes, and its own private notes. A very long talk is folded into a short memory, and the old parts stay one tap away.
+- **What Sensei does not see:** your site. It judges only what you send.
 
 ## Help fades by belt
 
@@ -160,17 +172,17 @@ Just for fun. Trainee 0, Fitter 500, Line Lead 1,500, Supervisor 3,500, Plant He
 
 ## The save file
 
-The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). A colleague who learns in your copy of the app gets the same two documents in a private place of their own. When the project instructions have the app link, Sensei in chat reads and writes the same documents. So the app and every chat show the same progress. Before each save the app reads the newest copy and joins the two, so a phone, a laptop and a chat can work on the same day without losing anything.
+The Dojo app keeps your progress in its own database, in two documents: `dojo/course` (clients, belts, hours, kata, randori) and `dojo/state` (the Library). A colleague who learns in your copy of the app gets the same two documents in a private place of their own. Before each save the app reads the newest copy and joins the two, so a phone and a laptop can work on the same day without losing anything. The dojo skill, in a normal Claude chat, can read and write the same documents.
+
+**The chats** with your clients are documents too: `dojo/live/items/c-<ID>`, and older parts in `dojo/talk/items/`. Pictures are never stored, only their names.
 
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
-**Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei can read them. It never writes them.
+**Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei reads them. It never writes them.
 
 **A backup.** In Settings, **Copy a backup** gives you one text with everything in it: a part you can read, and one line for the app. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
 
-No app? Sensei saves to `progress.md` in your project instead.
-
-Sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits on Today, under **Pick up where you stopped**. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
+Library sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits on Today, under **Pick up where you stopped**. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
 
 **Dojo's icon:** `app/dojo.jpg` is a light, hand-drawn pencil D on paper, drawn by `scripts/draw_icon.py`. The desktop app uses it as its icon in the dock, and the one-file app carries it inside. To change it, replace that file with any square picture of your own and run the build.
 

@@ -10,6 +10,7 @@
 | Manufacturing Settings has no tick for operations. "With Operations" on the BOM is enough | "Enable Operations & Job Cards" in Manufacturing Settings. It is off |
 | A bill has no tick "Out of Scope of GST" | It has one (India Compliance 16.13) |
 | An expired batch without a manufacturing date is saved, with today as that date | It is refused |
+| Job work with rejected pieces: their charge is taken from Cost of Goods Sold | It is taken from the job work account. The totals are the same |
 
 The first half is for every case. **"By topic"** below is for Green, Brown and Black: read only the topics of the case.
 
@@ -159,7 +160,7 @@ The home page shows app icons: ERPNext, India Compliance, Framework, and Frappe 
 - Default warehouses for work in progress and finished goods, and the "Default Operating Cost Account", are in the Company now.
 - Second products: Type (By-Product, Co-Product, Scrap) and Valuation Type (Manual, to type the value).
 - Without a BOM or a value: "Valuation Rate for the Item ... is required". Set Valuation Type to Manual.
-- Job work: rejected pieces come in with value 0, the good ones carry the cost. Scrap is counted for good pieces only. The report "GST Job Work Stock Movement" needs the Original Document References filled.
+- Job work: rejected pieces come in with value 0, the good ones carry the cost. The job worker's charge for the rejected ones is taken from Cost of Goods Sold on 16.60, and from the job work account on newer sites. The total is the same. Scrap is counted for good pieces only. The report "GST Job Work Stock Movement" needs the Original Document References filled.
 - "Is Customer Provided Item" needs "Allow Purchase" off.
 
 **Schemes, limits, dues**

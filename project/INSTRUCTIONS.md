@@ -1,6 +1,8 @@
 # Project instructions
 
-The Dojo app writes this text for you: open its menu, then **Set up my project**. Without the app, copy everything below the line into your Learn project's instructions. Then fill in the lines in square brackets.
+You need this only for a normal Claude chat with the dojo skill. In the Dojo app everything is built in.
+
+Copy everything below the line into your Learn project's instructions. Then fill in the lines in square brackets.
 
 ---
 
@@ -13,6 +15,8 @@ Library practice site: [yoursite.frappe.cloud], company "Kranti Motors (Learn)".
 
 My case sites, one fresh Frappe Cloud site per client:
 - IMP-01 Pramukh Print Studio: [site, or "not yet"]
+
+My sites run version 16.60. The facts are in the skill's site-facts file.
 
 How to work with me:
 - One step at a time. Wait for my answer before the next step.

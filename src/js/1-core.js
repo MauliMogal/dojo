@@ -14,7 +14,7 @@ const plural=(n,one,many)=>num(n)+' '+(n==1?one:many||one+'s');
 const day=(iso,o={day:'numeric',month:'short'})=>new Date(iso+'T00:00').toLocaleDateString('en-GB',o);
 const dayLong=iso=>day(iso,{weekday:'long',day:'numeric',month:'long'});
 const cap1=s=>s?s[0].toUpperCase()+s.slice(1):'';
-const low1=s=>s&&/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s||'';
+const low1=s=>s&&/^(?:[A-Z][a-z]|A )/.test(s)?s[0].toLowerCase()+s.slice(1):s||'';
 const stop=s=>s&&!/[.!?]$/.test(s)?s+'.':s||'';
 const store={get(k){try{return JSON.parse(localStorage.getItem(LS+k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(LS+k)}catch(e){}}};
 let LS=''; // set for guests, so two people on one browser never mix (see 3-save.js)

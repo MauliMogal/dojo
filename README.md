@@ -1,8 +1,8 @@
 # Dojo
 
-An implementation-first course for Frappe onboarding, with Claude as your coach.
+An implementation-first course for Frappe onboarding, in one app, with Claude as your coach.
 
-You don't read chapters. You take fictional clients live on real ERPNext sites on Frappe Cloud. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a pharmacy on Marg, a factory with job work. Your coach, **Sensei**, plays the client, guides you step by step and checks your site.
+You don't read chapters. You take fictional clients live on real ERPNext sites on Frappe Cloud. Each client is a different business with its own people, problems and messy files: a print shop on a paper bill book, a distributor leaving Tally, a pharmacy on Marg, a factory with job work. Your coach, **Sensei**, plays the client, guides you step by step, checks your work and scores it. All of it happens in the app.
 
 ![The Dojo app. Today: your client, the next step, and one black button](docs/img/today.webp)
 
@@ -35,17 +35,21 @@ The full plan, with 39 cases and 5 gradings, is in [course/PLAN.md](course/PLAN.
 
 You open Dojo in the morning and it answers one question: what do I do now?
 
-- **Today** shows your client, the next milestone and one black button. The button takes you to a Claude chat with the right line for Sensei. When you come back, one tap logs your hours. Below it: your daily kata and randori.
-- **A client** has its milestones, its messages and its client pack on one page, with every file it sent you in one download. Your own notes sit beside the pack while you read. What Sensei found on your site stands there until you fix it.
+- **Today** shows your client, the next milestone and one black button. Below it: your daily kata and randori.
+- **The client room** is where the job happens. The black button opens it. Sensei plays the owner, his daughter and the accountant, each with their own voice, and coaches you in between. Beside the talk stand your steps, the client pack, the open messages and your notes. One chat lasts for the whole client, on every device.
+- **Check my site.** Sensei says what it wants to see: an export, a pasted report or a screenshot. You drop it in the chat. Excel and CSV files are read cell by cell. Then every point is a Pass or a Fix.
+- **Everything saves itself:** milestones, messages, facts found, the hours you spent and the score.
 - **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate, and a belt gets its colour when you earn it.
 - **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover. One button copies your week, ready for your manager or your team chat.
 - **The Library** has 161 stations and 125 tickets, for the gaps you feel in your client work.
 
 It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing are from Frappe's own design system. It works on a phone, in light and dark, and with a keyboard. The design rules are in [docs/design.md](docs/design.md).
 
+![The client room: the talk with the client and Sensei, and the steps beside it](docs/img/room.webp)
+
 ![Belts: a plate for every client you take live](docs/img/belts.webp)
 
-| The client pack, inside the app | A session with Sensei |
+| What the client sent you | A lesson from the Library |
 |---|---|
 | ![A client pack](docs/img/client.webp) | ![A session](docs/img/session.webp) |
 
@@ -53,7 +57,7 @@ It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing 
 
 ### Learn with your team
 
-Share your copy of the app with colleagues, as Contributors. They open the link, type their name and start. Everyone gets a private save file and their own dates. On the Team page your name plates hang on one long rail, each under the belt its owner holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
+Share your copy of the app with colleagues, as Contributors. They open the link, type their name and start. Everyone gets their own private chats and save file, and their own dates. There is nothing to install or set up. On the Team page your name plates hang on one long rail, each under the belt its owner holds. People see each other's belt, current client and clients live. Nobody sees scores, notes or messages.
 
 ![Team: who holds which belt](docs/img/team.webp)
 
@@ -62,14 +66,15 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | Part | Status |
 |---|---|
 | Course plan and research | Done |
-| **All five belts:** 39 cases and 5 gradings | Done. Each case with a site was entered on a private v16 test site from start to end: all checkpoints match. IMP-33 has no site: it is about scoping |
+| **All five belts:** 39 cases and 5 gradings | Done. IMP-33 has no site: it is about scoping |
+| **Version 16.60** | VERSIONROW |
 | Second check | Done for all belts: a second AI reviewer, separate from the one that built them, worked out the numbers again from the client files and read the stories. What it found is fixed |
-| Real screens | Key steps of the White Belt were clicked through on real screens: ERPNext 16.64 (wizard, bill, payment, credit note, opening entry, roles), the till, Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
+| Real screens | Key steps of the White Belt were clicked through on real screens (wizard, bill, payment, credit note, opening entry, roles), and so were the till, Frappe CRM and Helpdesk. The menu map is in [site-facts.md](skill/dojo/references/site-facts.md). The rest was entered by script, through the same checks on the server |
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 710 checks on every page and button, on saving with a lost connection or two devices at once, on eight screen widths in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus 4,500 random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague: a colleague saves in a place of their own and cannot read yours. A real colleague has not used it yet |
-| dojo skill | Done: cases, gradings, kata, randori, site checks and the Library |
+| Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 840 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
+| dojo skill | Done, and optional: for people who want to work in a normal Claude chat |
 
 <details>
 <summary><b>All 39 cases and 5 gradings</b></summary>
@@ -147,29 +152,24 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 
 ## Set it up
 
-**Did a colleague share the app with you?** Open the link, type your name, and follow the short list on the screen. You need nothing from this repo.
+**Did a colleague share the app with you?** Open the link and type your name. That is all. Your first client is waiting.
 
-**Do you want your own copy?** Full steps are in **[SETUP.md](SETUP.md)**. In short:
+**Do you want your own copy?** Five minutes, in [SETUP.md](SETUP.md). In short: give Claude the one file [`dist/dojo-app.html`](dist/dojo-app.html), ask it to make an artifact of it, open the link and type your name.
 
-1. Create a Claude project called **Learn** and add the five files in [`project/`](project).
-2. Add the skill: [`dist/dojo.skill`](dist/dojo.skill).
-3. Paste [`project/INSTRUCTIONS.md`](project/INSTRUCTIONS.md) into the project instructions.
-4. Optional: turn [`dist/dojo-app.html`](dist/dojo-app.html) into your own Dojo app.
-5. For a case: add its client pack and coach notes to the project, create a fresh Frappe Cloud site, and ask Sensei to start the case. Don't read the coach notes yourself.
+Don't read the coach notes in `course/cases/`. They hold the answers. Sensei reads them for you.
 
 ## What you need
 
-- A Claude account with Projects and skills.
-- A fresh practice site on Frappe Cloud for each case. Never practise on a live company.
-- For the app: Claude artifacts that can keep data and use AI inside the page. Without them, everything still works in chat.
+- A Claude account with artifacts that can keep data and use AI inside the page. Every answer from Sensei counts toward your own Claude usage.
+- A fresh practice site on Frappe Cloud for each client. Never practise on a live company.
 
 ## Be aware
 
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
-- **Facts change.** The cases were tried on ERPNext 16.64, Frappe HR 16.62, Frappe CRM 1.92 and Helpdesk 1.32 on 25 December 2026. What a fresh site really does stands in [site-facts.md](skill/dojo/references/site-facts.md). Menus move between versions. Sensei trusts your screen over its memory.
-- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). The first learner who does it should write down what differs.
-- **Sensei is an AI.** It can be wrong.
+- **Facts change.** The course is made for version **16.60** of Frappe and ERPNext. What a fresh 16.60 site really does, and what newer versions do differently, stands in [site-facts.md](skill/dojo/references/site-facts.md). Frappe CRM (1.92) and Helpdesk (1.32) have version numbers of their own. Sensei trusts your screen over its memory.
+- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). And nobody has taken a client from kickoff to score in the client room yet. The first learner who does it should write down what differs.
+- **Sensei is an AI.** It can be wrong. It sees only what you send it, never your site.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
 - **This is not an official Frappe project.** It is my own course, shared as is.
 
@@ -178,11 +178,11 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | Path | What it is |
 |---|---|
 | [`course/`](course) | The plan, the research, the build prompt, the cases, the kata and the randori bank |
-| [`project/`](project) | The Library files for your Claude project, plus the instructions to paste |
-| [`skill/dojo/`](skill/dojo) | The dojo skill: how Sensei teaches, checks and saves |
+| [`project/`](project) | The Library: stations, levels, tickets and the practice company |
+| [`skill/dojo/`](skill/dojo) | The dojo skill, for a normal Claude chat, and the [facts about a 16.60 site](skill/dojo/references/site-facts.md) that Sensei uses everywhere |
 | [`src/`](src) | The Dojo app source: page, styles, code and icons |
 | [`app/`](app) | The built app: `index.html`, the font, the icon and the data it reads |
-| [`dist/`](dist) | Ready files: `dojo.skill`, the one-file app `dojo-app.html` and one zip of files per client |
+| [`dist/`](dist) | Ready files: the one-file app `dojo-app.html`, `dojo.skill` and one zip of files per client |
 | [`tests/`](tests) | The checks for the app. `python3 tests/test_pages.py` and friends, with Playwright |
 | [`docs/`](docs) | How the course and the Library work, and the design notes |
 | [`scripts/`](scripts) | `build.py` rebuilds `app/` and `dist/` and checks the content; `draw_icon.py` draws the icon |
