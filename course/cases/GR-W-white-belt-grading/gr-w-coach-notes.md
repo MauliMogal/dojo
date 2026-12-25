@@ -27,7 +27,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 | H7 | He wants a warning when 5 purifiers or fewer are left. Then he orders 10 | Low stock |
 | H8 | He dreams of an app where customers book a service visit | Wishes |
 
-If he asks for HSN codes (the site refuses an item without one), Sanjay sends his CA's list: purifier 84212120, filter kit and membrane 84219900, installation 998739, service visit 998719. Practice values, VERIFY. No points for this.
+If he asks for HSN codes (the site refuses an item without one), Sanjay sends his CA's list: purifier 84212190, filter kit and membrane 84219900, installation 998739, service visit 998719. Practice values, VERIFY. No points for this.
 
 Discovery (15 points): 2 points per fact, cap 15.
 Baskets: As Is: buying, stock, billing, GST, advances, users, numbering, low stock. Minor Tweak: a yearly reminder to call customers for the filter kit. Code or later: a booking app. A plain web form for service requests is possible: check on the site before promising.
