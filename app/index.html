@@ -1801,7 +1801,7 @@ DO.fc=d=>{F.clients=d.v;F.cq='';paint()};DO.fapp=d=>{F.capp=d.v;paint()};
 const APPS={ERPNext:'ERPNext',HR:'Frappe HR',CRM:'Frappe CRM',Helpdesk:'Helpdesk'},appOf=c=>c.app||'ERPNext'; // what the client's site runs
 function vClients(){
   const q=F.cq.trim(),f=q?'all':F.clients,is={all:()=>true,open:c=>['active','paused'].includes(cstat(c)),todo:c=>['new','lock'].includes(cstat(c)),done:c=>cstat(c)=='done'};
-  const ap=c=>!F.capp||appOf(c)==F.capp,nowB=beltNow().b.id;const cnt=k=>CR.cases.filter(c=>is[k](c)&&ap(c)).length;let shown=0;
+  const ap=c=>!F.capp||appOf(c)==F.capp,nowB=beltNow().b.id;const cnt=k=>CR.cases.filter(c=>is[k](c)&&ap(c)&&(k!='todo'||!isGrading(c))).length;let shown=0;
   const groups=CR.belts.map(b=>{const x=beltInfo(b.id);const l=x.all.filter(c=>is[f](c)&&ap(c)&&(!q||words(q,c.id,clientName(c),c.about,c.teaches,c.data,c.type,APPS[appOf(c)])));if(!l.length)return'';shown+=l.length;
     const open=q||f!='all'||F.capp?true:'c-'+b.id in OPEN?OPEN['c-'+b.id]:b.id==nowB||x.all.some(is.open);
     return `<details class="group" data-g="c-${b.id}" data-k="c-${b.id}" ${open?'open':''}><summary>${icon('chevron-right','chev')}${beltMark(b.id)}<b>${esc(b.id)} Belt</b><span class="mut tt hm">${esc(b.title)}</span><span class="r"><span class="hm">${day(x.p.from)} to ${day(x.p.to)}</span><span class="tn">${x.earned?'Earned':x.done+' of '+x.core.length+' core'}</span></span></summary>
