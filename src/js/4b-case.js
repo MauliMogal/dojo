@@ -79,7 +79,7 @@ const HELPBY={White:'White Belt: show, then coach. For each milestone show where
 const OWN={'Frappe HR':'HR','Frappe CRM':'CRM',Helpdesk:'Helpdesk'};
 function factsFor(c,b){const site=(b.pack.match(/\*\*Your site:\*\*.*/)||[''])[0],erp=!['CRM','Helpdesk'].includes(appOf(c))||/ERPNext/.test(site),[top,...parts]=BOOK.facts.split(/^(?=## )/m);
   return(erp?top:top.split(/^\*\*What newer sites have/m)[0].trim()+'\n\n')+parts.filter(p=>{const own=Object.keys(OWN).find(k=>p.startsWith('## '+k));
-    return own?OWN[own]==appOf(c):p.startsWith('## Rules without code')||erp&&(!p.startsWith('## By topic')||!['White','Yellow'].includes(c.belt))}).join('')}
+    return own?OWN[own]==appOf(c):/^## (Rules without code|Frappe Cloud)/.test(p)||erp&&(!p.startsWith('## By topic')||!['White','Yellow'].includes(c.belt))}).join('')}
 function caseSys(c,b){const facts=factsFor(c,b);
   return[CASE_RULES,isGrading(c)?GRADE_RULES:isTry(c)?TRY_RULES:'HELP LEVEL. '+helpOf(c),`THE LEARNER: ${PROF.name?'They want to be called '+PROF.name+'. ':''}${PROF.about?stop(PROF.about):'They may not be a developer.'}`,'SITE FACTS\n'+facts,'CLIENT PACK: '+c.id+'\n'+b.pack,'COACH NOTES, for you alone\n'+b.notes].filter(Boolean).join('\n\n')}
 function caseState(ses){const c=CC(ses.id),r=kc(c.id),bz=K.belts[c.belt]||{},redo=isGrading(c)&&bz.grading=='failed'&&bz.redo?bz:null,n=nextMs(c),open=(r.inbox||[]).map((x,i)=>({...x,i:i+1})).filter(x=>!x.done),note=noteOf(c.id).trim(),h=hrs(K.hours.filter(x=>x.c==c.id));

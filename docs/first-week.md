@@ -29,7 +29,7 @@ Open Dojo, press **First week**, then **Try it**, and choose an app. It is the s
 
 **1. Add a customer in Dojo.** Choose the app. Paste your kickoff notes, without names. Claude picks the jobs and writes the messages so that they sound like this business. You can also choose everything by hand: which jobs never happen there, and the language. A customer with two apps gets two weeks: in the menu of the customer, press **Same customer, another app**. The notes come along.
 
-**2. Make a practice copy of their site.** On Frappe Cloud: a new empty site. Then, on their site, take a backup and use **Restore Backup on another Site**. Do it after their own data is in. Never use the live site: practice bills would be in their books.
+**2. Make a practice copy of their site.** On Frappe Cloud: a new empty site. Then, on their site, take a backup and use **Restore Backup on another Site**. On the new Frappe Cloud, where the customer has a server of their own: make the new site on the same server, open the backup's menu on their site, press **Restore…** and choose the new site under **Restore into**. Do it after their own data is in. Never use the live site: practice bills would be in their books.
 
 **3. Cut the copy off.** A copy still has the settings of the real site. A practice bill could go to a real customer by email. A real lead or a real mail could land in the copy, where nobody sees it. On the copy, untick:
 
@@ -53,7 +53,7 @@ The page looks at these when you open it with a System Manager login, and says w
 
 **7. Read the result.** The champion presses **Copy the result** and sends it to you. Paste it in Dojo. You get what they can do alone, what to change in the setup, and where they got stuck. Sensei can plan the last call from it.
 
-**8. Drop the copy on go-live day.** Otherwise somebody types a real bill into it by mistake. On Frappe Cloud: the copy, **Actions**, **Drop site**.
+**8. Drop the copy on go-live day.** Otherwise somebody types a real bill into it by mistake. On Frappe Cloud: the copy, **Actions**, **Drop site**. On the new one: **Settings**, **Danger**, **Drop**.
 
 ## What happens in the week
 

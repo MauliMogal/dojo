@@ -6,6 +6,7 @@ Source: all 413 published articles in Frappe's public support knowledge base (su
 - Draw tickets by the draw weights in weights.md, not by case count. A case's tier comes from its node's track in weights.md.
 - Sensei plays the customer. It shows only "Customer says". Everything else is hidden until the learner diagnoses it.
 - The learner must ask questions first, then name the root cause, then fix it (on the practice site where the case says it is safe), then write the reply.
+- Tickets on Frappe Cloud (C78 to C101, and C123) are about Classic: shared and private benches, a plan for each site. On the new Frappe Cloud a customer has a server of their own. Ask first which one it is.
 - A case unlocks when its node is at level 1 or higher. Level 1 cases first.
 - Grading and XP: see the dojo skill, section "Support Desk".
 - Sources are KB article titles with their ID. To read one, search the title at support.frappe.io/help.

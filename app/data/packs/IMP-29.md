@@ -24,7 +24,7 @@ You read this file. Don't open `imp-29-nirmiti-coach-notes.md`: it holds the hid
 
 ## Your site
 1. Make a fresh site on Frappe Cloud, version 16.60, with ERPNext and India Compliance.
-2. Restore the client's database into it: file `nirmiti-messy-database.sql.gz`. It was saved on version 16.60. A backup goes into the same version or a newer one, never into an older one. In the Frappe Cloud dashboard, open the site and look for restoring from a file. (VERIFY the exact place. Trust the screen.)
+2. Restore the client's database into it: file `nirmiti-messy-database.sql.gz`. It was saved on version 16.60. A backup goes into the same version or a newer one, never into an older one. On the new Frappe Cloud: the site, Settings, Danger, Restore, "Upload files". On Classic: open the site in the dashboard and look for restoring from a file. (From the docs, not tried. Trust the screen.)
 3. Log in as Administrator through the dashboard. No password from the old site works. That is on purpose.
 4. **If the restore doesn't work:** don't lose an evening. Take `Reports from the messy site.xlsx`. All that you need for the report and the decision is in it. Then do the repair as a fresh start on an empty site, and tell Sensei.
 

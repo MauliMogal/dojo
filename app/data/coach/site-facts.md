@@ -19,6 +19,23 @@ The first half is for every case with ERPNext. **"By topic"** below is for Green
 
 **How to use this file.** The learner is stuck, or a check shows a strange number: look here before you guess. Follow the help rule of the belt: first ask them to read the message aloud, then ask what it could mean, then point to the place. Don't recite this list. When the learner's site does something that is not here: write it down in the progress doc, with the message word for word.
 
+## Frappe Cloud: Classic and the new one
+There are two now. This part comes from Frappe's docs, read on 26 December 2026. It was not tried, so the learner's screen wins. Ask once which one they use.
+
+| | Classic: the dashboard at cloud.frappe.io | The new one: a server of your own, with Pilot on it |
+|---|---|---|
+| What costs money | Each site has a plan | The server has a monthly plan. More sites on it cost nothing extra: one server can hold every practice site |
+| A new site | Sites, New Site: apps, version, region, name | The server, "Open Pilot", Sites, "New site": "Site name", "Choose apps", "Create Site". Then "Setup site" opens the wizard |
+| Another app | The site, Apps, Install App | Marketplace. "Choose apps" shows only what is on the bench. All sites of a bench have the same versions |
+| In as Administrator | From the page of the site | The site, the actions menu, "Login as admin" |
+| Backup | The site, Backups | The site, Backups, "Back up now". Automatic ones start only after "Enable". All stay on that server until a storage is connected |
+| Copy one site into another | Backups, the three dots, "Restore Backup on another Site" | Backups, the actions menu, "Restore…", then "Restore into". Only on the same bench |
+| Bring in a backup file | Look for restoring from files on the page of the site | The site, Settings, Danger, Restore, "Upload files". It replaces what is there |
+| Drop a site | The site, Actions, Drop site | The site, Settings, Danger, Drop, then type its name |
+
+- **A free trial of the new one** is one site with the app of one product, without Pilot. That is not enough for several clients.
+- **These words belong to Classic:** shared and private bench, a site plan with a daily CPU limit, server scripts only on a private bench. For the new one, look into docs.frappe.io/cloud/new before you promise anything.
+
 ## Story dates (every case)
 The story is in the past, and the site fills in the real today. This causes most of the strange numbers.
 

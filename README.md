@@ -192,14 +192,14 @@ Don't read the coach notes in `course/cases/`. They hold the answers. Sensei rea
 ## What you need
 
 - A Claude account with artifacts that can keep data and use AI inside the page. Every answer from Sensei counts toward your own Claude usage.
-- A fresh practice site on Frappe Cloud for each client. Never practise on a live company.
+- A fresh practice site on Frappe Cloud for each client. On the new Frappe Cloud, one server can hold all of them. Never practise on a live company.
 
 ## Be aware
 
 - **Built for India first.** GST, TDS, Tally, Busy and Marg are part of the path. A few cases are international.
 - **Practice values.** Tax rates, codes and legal limits in the cases are marked VERIFY where they were not checked against a primary source. Check them before advising a real client.
 - **Facts change.** The course is made for version **16.60** of Frappe and ERPNext. What a fresh 16.60 site really does, and what newer versions do differently, stands in [site-facts.md](skill/dojo/references/site-facts.md). Frappe CRM and Helpdesk have version numbers of their own (16.1 and 16.2 at the time). Sensei trusts your screen over its memory.
-- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). And nobody has taken a client from kickoff to score in the client room yet, or used First week with a real customer. The first one who does it should write down what differs.
+- **Not proven yet:** Frappe Cloud itself was not part of the test (sign-up, plans, restoring the IMP-29 site there). What the course says about it comes from Frappe's docs, for Classic and for the new Frappe Cloud. And nobody has taken a client from kickoff to score in the client room yet, or used First week with a real customer. The first one who does it should write down what differs.
 - **Sensei is an AI.** It can be wrong. It sees only what you send it, never your site.
 - **All companies, people and figures are made up.** The research cites real public Frappe stories as background only.
 - **This is not an official Frappe project.** It is my own course, shared as is.
