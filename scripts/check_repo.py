@@ -44,6 +44,8 @@ def check(root=ROOT):
             rows = list(csv.reader(io.StringIO(p.read_text(encoding='utf-8'), newline=''), strict=True))
             if len({len(r) for r in rows}) > 1:
                 bad.append(f'{name}: rows with different numbers of cells {sorted({len(r) for r in rows})}. Write it with caselib.write_csv')
+            if p.stat().st_size > 512 * 1024:
+                bad.append(f'{name}: over 512 KB. GitHub shows no table then. Make it an Excel file, or split it')
         elif ext == '.json':
             json.loads(p.read_text(encoding='utf-8'))
         elif ext == '.md':
