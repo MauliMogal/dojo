@@ -74,7 +74,7 @@ function md(t){const L=esc(t).split('\n'),n=L.length;let out='',i=0;
   while(i<n){const l=L[i];
     if(/^\s*```/.test(l)){const c=[];i++;while(i<n&&!/^\s*```/.test(L[i]))c.push(L[i++]);i++;out+='<pre class="tw"><code>'+c.join('\n')+'</code></pre>';continue}
     if(item(i)){out+=list();continue}
-    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<n&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++].trim().slice(1,-1).split('|').map(x=>x.trim()));const h=r.length>1&&r[1].every(x=>/^:?-+:?$/.test(x));const b=h?r.slice(2):r;out+='<div class="tw"><table>'+(h?'<thead><tr>'+r[0].map(x=>'<th>'+inl(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+b.map(x=>'<tr>'+x.map(y=>`<td${/^[\d,.₹ -]+$/.test(y)?' class="tn"':''}>`+inl(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<n&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++].trim().slice(1,-1).split('|').map(x=>x.trim()));const h=r.length>1&&r[1].every(x=>/^:?-+:?$/.test(x));const b=h?r.slice(2):r;out+='<div class="tw"><table>'+(h?'<thead><tr>'+r[0].map(x=>'<th>'+inl(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+b.map(x=>'<tr>'+x.map(y=>`<td${/^[\d,.₹ -]+$/.test(y)?' class="tn"':/^\d+ of \d+$/.test(y)?' class="nw"':''}>`+inl(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
     if(/^\s*&gt; ?/.test(l)){const q=[];while(i<n&&/^\s*&gt; ?/.test(L[i]))q.push(inl(L[i++].replace(/^\s*&gt; ?/,'')));out+='<blockquote>'+q.join('<br>')+'</blockquote>';continue}
     if(l.trim()&&!/^\s*([-*_])\1{2,}\s*$/.test(l))out+=/^#{1,6} /.test(l)?'<p><b>'+inl(l.replace(/^#+ /,'').replace(/\*\*/g,''))+'</b></p>':'<p>'+inl(l)+'</p>';i++}
   return out}
@@ -85,13 +85,16 @@ const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[
 const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
 const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
 const inits=n=>{const w=n.replace(/^(CA|Dr\.?|Col\.?|Mr\.?|Mrs\.?|Ms\.?)\s+/,'').split(' ');return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
+// in a role-play the other person speaks, until you step out. Then Sensei grades
+function actor(s,x){const n=s.mode=='farah'?'Farah':s.mode=='randori'&&CR?(((CR.randori.find(r=>r.id==s.id)||{}).who||'').match(/^(?:(?:Mrs?|Ms|Dr)\. )?[^,.]+/)||[''])[0]:'';if(!n)return'';
+  const end=s.msgs.findIndex((m,k)=>k&&(m.role=='user'?/^\W*(?:step )?out\W*$/i.test(m.content||''):/\[\[(?:randori|xp)\b/i.test(m.content||'')));return end>=0&&s.msgs.indexOf(x)>=end?'':n}
 function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   if(x.role=='user')return `<div class="msg me" data-k="${k}">${meAv()}<div class="mb"><b class="who">You</b><div class="txt">${esc(x.content)}</div>${fileChips(x)}</div></div>`;
   const form=x===last&&F0&&F0.kind!='offer',noList=t=>form?t.split('\n').filter(l=>!/^\s*\d{1,2}[.)]\s+\S/.test(l)).join('\n'):t; // the form shows the list
   const sen=(b,j='')=>`<div class="msg ${x.err?'err':''}" data-k="${k}${j}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${b}</div>`;
   if(x.err)return sen(`<p class="note amber">${icon('triangle-alert')}<span>${esc(clean(x.content))}</span></p>`)+'</div></div>';
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
-  if(s.mode!='case'){const t=noList(clean(x.content));return sen(t?md(t):think)+evList(x)+'</div></div>'}
+  if(s.mode!='case'){const t=noList(clean(x.content)),b=t?md(t):think,n=actor(s,x);return(n?`<div class="msg them" data-k="${k}"><span class="av t${n.length%4}" aria-hidden="true">${esc(inits(n))}</span><div class="mb"><b class="who">${esc(n)}</b><div class="txt">${b}</div>`:sen(b))+evList(x)+'</div></div>'}
   const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
   return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
@@ -109,6 +112,7 @@ function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#fe
   morph(f,h+(F0?formHtml(F0):'')+(os?`<div class="opts" id="opts">${os}</div>`:'')+(c&&!s.busy?liveCard(c):'')); // the choices stand right under the question
   const b=$('#send');sendLook();b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',!!s.busy);
   document.querySelectorAll('#sess .helps button,#wrapB').forEach(x=>{x.disabled=!!s.busy});
+  if(c){const r=kc(c.id).score,z=beltInfo(c.belt).rec;$('#sess .helps').hidden=isGrading(c)?!!z.grading&&!z.redo:!!r&&!r.critical} // scored: nothing left to hint at or to check
   const n=$('#atts');n.hidden=!ATT.length;morph(n,ATT.map((a,i)=>`<li>${a.u?`<img src="${a.u}" alt="">`:icon(/\.(xlsx|csv|tsv)$/i.test(a.n)?'file-spreadsheet':'file-text')}<span>${esc(a.n)}</span><button class="btn ghost icon sm" data-do="noatt" data-i="${i}" aria-label="Remove ${esc(a.n)}">${icon('x')}</button></li>`).join(''));
   const tg=$('#stTag');if(tg)tg.textContent=sessMeta().tag;
   const sb=$('#siteB');if(sb){const u=kc(s.id).site;sb.hidden=!u;if(u)sb.href='https://'+u}

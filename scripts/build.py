@@ -82,6 +82,21 @@ def rows(text, start):
     return out
 
 
+def site_apps(ptext):
+    """Which apps the practice site needs, in words, from the line "Your site" of a client pack. Empty: the client has no site."""
+    m = re.search(r"^- \*\*(?:Your site|Site):\*\*(.*)$", ptext, re.M)
+    if not m:
+        return ""
+    line = m.group(1).replace("*", "")
+    if "not empty" in line:
+        return "backup"
+    without = re.search(r"\bno India Compliance", line)
+    line = line.replace("no India Compliance", "")
+    apps = [a for a in ("ERPNext", "Frappe HR", "India Compliance", "Education", "Frappe CRM", "Helpdesk") if a in line]
+    text = " and ".join(filter(None, [", ".join(apps[:-1]), apps[-1]])) if apps else ""
+    return text + (" only" if len(apps) == 1 and " only" in line and not without else "") + (", without India Compliance" if without else "")
+
+
 plan = check_text(COURSE / "PLAN.md")
 PHASES = [  # the dates from PLAN.md. The hours are counted below
     {"n": 1, "belt": "White", "from": "2026-12-26", "to": "2026-12-27"},
@@ -115,6 +130,9 @@ for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phas
             (APP / "data" / "coach" / f"{cid}.md").write_text(ntext, encoding="utf-8")
             data[f"data/coach/{cid}.md"] = ntext
             c["pack"] = REPO + pack.relative_to(ROOT).as_posix().replace(" ", "%20")
+            c["site"] = site_apps(ptext)
+            if not c["site"] and "**No site.**" not in ptext:
+                problems.append(f"{cid}: the client pack does not say which apps the site needs")
             c["ms"] = [{"id": a, "t": b, "done": d} for a, b, d in (r[:3] for r in rows(ptext, r"M\d"))]
             ck = re.search(r"Checkpoints: the coach checks your site after (.+?)\.", ptext)
             c["checks"] = re.findall(r"M\d", ck.group(1)) if ck else []

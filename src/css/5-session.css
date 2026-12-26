@@ -28,9 +28,10 @@
 .txt .mk{margin-right:6px;vertical-align:1px}
 .tw{overflow-x:auto}
 .tw table{border-collapse:collapse;font-size:14px}
+.tw td,.tw th{overflow-wrap:break-word} /* a column is as wide as its longest word */
 .tw th,.tw td{padding:5px 14px 5px 0;border-bottom:1px solid var(--outline-gray-1);text-align:left;font-weight:420}
 .tw th{color:var(--ink-gray-6)}
-.tw .tn{text-align:right}
+.tw .tn{text-align:right}.tw .nw{white-space:nowrap}
 .think{display:inline-flex;align-items:center;gap:4px;color:var(--ink-gray-6)}
 .think i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:pulse .7s ease-in-out infinite alternate}
 .think i:nth-of-type(2){animation-delay:.2s}.think i:nth-of-type(3){animation-delay:.4s}
