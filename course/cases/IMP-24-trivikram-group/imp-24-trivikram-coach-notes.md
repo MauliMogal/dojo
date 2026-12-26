@@ -24,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Swapnali Jagtap, Valves | Careful, curious | Doing it right once | Three books on her desk |
 | Hiral Shah, Flow Systems | Friendly, a bit hurt | Her place | One site means one accountant |
 | Pote kaka, Ventures | 68, by letter if he could | Quiet | The word "cloud" |
+| CA Milind Phadnis, auditor | Dry, exact, asks for the working | A consolidation he can sign | To sign what he can't explain |
 
 ## 3. Hidden facts (release only when asked)
 

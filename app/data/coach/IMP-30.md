@@ -32,7 +32,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H2 | Shops refuse strips with less than 3 months of life. Suresh sends them anyway and hopes | Near the end, returns |
 | H3 | Expired strips come back at the price to the shop. The maker pays the purchase price, and only up to 6 months after the date | Expired goods, claims |
 | H4 | Mukesh gives his best shops 10+2 and writes it on the paper slip. Vinod knows it, Hemlata doesn't | Who gives a scheme |
-| H5 | The licence of Palasika ended on 30 November. They "applied". Sanwerika has no licence number in Marg: "It is somewhere" | Licences |
+| H5 | The licence of Palasika ends on 30 November. They "applied". Sanwerika has no licence number in Marg: "It is somewhere" | Licences |
 | H6 | "Rajwadika Medical (old)" is the same shop before its new licence. One bill still stands there | Names that look alike |
 | H7 | N4470 minus 40: Suresh took from N4485 and Marg wrote N4470. In the rack there are 40 less of N4485 | A quantity below zero |
 | H8 | Syringes are counted in boxes of 100 in Marg, and sold by piece | Units |

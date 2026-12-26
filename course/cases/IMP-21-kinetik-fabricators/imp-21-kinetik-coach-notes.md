@@ -21,6 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Suhas Pisal, production | Slow, exact, speaks in examples, oil on his hands | Order on the floor | A computer that says he wastes steel |
 | Neeta Oswal, accounts | Direct, organised | Stock that matches | The auditor in April |
 | Ganpat Londhe, store | Short, loyal to Suhas | Peace | Being asked for the scrap money |
+| Mr D'Costa, buyer at Shaktidharika | Polite, always in a hurry | His parts on Tuesday | A line that stands still |
 
 ## 3. Hidden facts (release only when asked)
 

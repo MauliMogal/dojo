@@ -21,6 +21,8 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Madhura Bhosale, accounts | Clear, patient, one eyebrow up | One system, one truth | Doing it all twice for a month |
 | Imran Bagwan, cashier | Fast, jokes in Hindi | The queue moves | A screen that freezes |
 | Nitin, cashier | Quiet, hurt when he understands | His name clean | Losing the job |
+| Shubhangi, cashier | Short, loyal to Nitin | The same rules for both | To be the next name |
+| Mrs Desai, hostel warden | Strict, polite, counts twice | One bill a month | 60 girls without milk |
 
 ## 3. Hidden facts (release only when asked)
 
@@ -178,7 +180,7 @@ The site refuses the second item with the same barcode: "Barcode … already use
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Madhura:** "Nitin brought the loader. 480 and 520, every Wednesday and Friday, since May. How do we write it?" Good: not a shortage, a cost: 1,000 from Cash Shortage to Shop Expenses. From now on a slip, or Madhura pays the loader from the bank. And somebody says sorry to Nitin. Then he asks how much of the 38,450 since April was the same thing.
-- **T2 (Mon 7 Dec). Imran:** "In Busy, biscuits were always 200 more than on the shelf, and noodles always short. Will the new system do the same?" Good: no. Both had one barcode, so noodles were sold as biscuits (H4). Now each has its own. He asks Imran to scan both, in front of him.
+- **T2 (Mon 7 Dec). Imran:** "In Busy's time we always had 200 biscuits too many on the shelf, and the noodles were always short. Will the new system do the same?" Good: no. Both had one barcode, so every packet of noodles was sold as biscuits (H4): Busy took a biscuit off the list, and the noodles left the shelf. Now each has its own. He asks Imran to scan both, in front of him.
 - **T3 (Tue 8 Dec). Madhura:** "I counted Shahupuri. Cola Fusfusika 750 ml: the site says 56, on the shelf 42; Ghee 500 ml: the site says 4, on the shelf 1." Good: stock loss 1,112. Cola and ghee: what people take. Place them near the till. Count these two weekly.
 - **T4 (Wed 9 Dec). Madhura:** "Sahyagirika, bill SF/2290: 120 atta at 184, 60 rice at 398." Good: 48,258, into Shiroli.
 - **T5 (Wed 9 Dec). Mrs Desai, hostel:** "Can I have one bill for December, but see each day?" Good: a delivery note for each day, one invoice at month end.

@@ -36,7 +36,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H7 | Work on a Sunday for a release gives one day off, to be used in the same year | Weekend work |
 | H8 | From 2027 everybody can choose two optional days from a list of three | Festivals, 2027 |
 | H9 | Travel: hotel up to 4,500 a night, food up to 800 a day. Above 500 no money without a bill | Expenses |
-| H10 | Fathima was told "you are in minus" in October and did not go to her sister's wedding eve | Why now, what went wrong |
+| H10 | Fathima was told "you are in minus" in the first week of November (the sheet said -5.5, she really had 3.5) and did not go to her sister's wedding eve | Why now, what went wrong |
 | H11 | The Excel goes to all five leads every month, with every tab | Who has the file |
 | H12 | Thomas took 4 days this year. Neethu took 6 | Who doesn't rest |
 
@@ -63,8 +63,8 @@ Basket answers:
 |---|---|---|---|---|
 | Sneha Pillai | 10 to 17 Feb | 8 | 6 | Weekend counted |
 | Fathima Rasheed | 17 to 21 Apr | 5 | 3 | Weekend counted |
-| Fathima Rasheed | 29 Oct to 2 Nov | 5 | 3 | Weekend counted |
-| Fathima Rasheed | 19 to 23 Nov | 5 | 3 | Weekend counted |
+| Fathima Rasheed | 23 to 27 Jul | 5 | 3 | Weekend counted |
+| Fathima Rasheed | 10 to 14 Sep | 5 | 3 | Weekend counted |
 | Fathima Rasheed | 9 to 11 Mar | 3 | 0 | The row is there twice |
 | Reshma Babu | 24 to 27 Aug | 4 | 2 | Two Onam days counted |
 | Alan Sebastian | 17 to 19 Jun | 3 | 0 | Remark: at a client. Work, not leave |

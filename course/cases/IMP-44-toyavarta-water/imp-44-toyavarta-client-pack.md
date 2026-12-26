@@ -28,7 +28,7 @@ You read this file. Don't open `imp-44-toyavarta-coach-notes.md`: it holds the h
 - **Promised date:** the sales team starts on Monday 7 December.
 
 ## Client brief
-Mehul started with one truck and a softener. Today a plant from Toyavarta stands in 700 buildings. On the 28th of each month he prints the quotation log and reads the total aloud. This month it was good: 62 lakh. "So why does Bhupendra have nothing to bill?"
+Mehul started with one truck and a softener. Today a plant from Toyavarta stands in 700 buildings. On the 25th of each month he prints the quotation log and reads the total aloud. This month it was good: 62 lakh. "So why does Bhupendra have nothing to bill?"
 
 In their words:
 - Mehul: "I have a machine for everything in this company. Only sales is a notebook."

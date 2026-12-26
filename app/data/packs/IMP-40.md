@@ -27,7 +27,7 @@ You read this file. Don't open `imp-40-taralipi-coach-notes.md`: it holds the hi
 - **Target:** from Tuesday 1 December 2026 nobody asks for leave on WhatsApp.
 
 ## Client brief
-Thomas and Neethu started Taralipi in 2014 in a rented flat. Sneha came as office manager when they were nine. Now she keeps the leave of 46 people in a sheet that she opens forty times a day, because the question is always the same: "Sneha, how many days do I have?" In October a design lead wanted three days for her sister's wedding. The sheet said she was in minus. She stayed at work. Last week she counted herself, and she thinks the sheet is wrong.
+Thomas and Neethu started Taralipi in 2014 in a rented flat. Sneha came as office manager when they were nine. Now she keeps the leave of 46 people in a sheet that she opens forty times a day, because the question is always the same: "Sneha, how many days do I have?" In the first week of November a design lead wanted three days for her sister's wedding. The sheet said she was in minus. She stayed at work. Last week she counted herself, and she thinks the sheet is wrong.
 
 In their words:
 - Sneha: "I know the sheet has mistakes. I just don't know where. That is worse."

@@ -182,9 +182,9 @@ Basket answers:
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
 - **Mon 7 Dec, Kiran:** "Two farmers have the same name, and one got the other's slip." (Number first, name second. He shows how to find by number, and moves the bill.)
-- **Tue 8 Dec, the mill:** "Stones in lot SOY-0112. Whose is it?" (Four slips, four names, one minute. Not "guilty": the talk is Shobhatai's.)
+- **Tue 8 Dec, a woman at the counter:** "My husband died. He was M-119. He sold in November." (Slowly. No screen talk. Shobhatai takes over. Mauli finds out what is open, and changes nothing in names or bank accounts without her paper.)
 - **Wed 9 Dec:** No internet since six, 40 tractors. (Paper slips with numbers from a second book, typed in the evening. That book should exist since M4.)
-- **Thu 10 Dec, a woman at the counter:** "My husband died. He was M-119. He sold in November." (Slowly. No screen talk. Shobhatai takes over. Mauli finds out what is open, and changes nothing in names or bank accounts without her paper.)
+- **Thu 10 Dec, the mill:** "Stones in lot SOY-0112, that came yesterday. Whose is it?" (Four slips, four names, one minute. Not "guilty": the talk is Shobhatai's.)
 - **Fri 11 Dec, Arvind:** "The yearly meeting is on the 20th. They want to see what each member sold." (Purchase report by supplier. For all 412? Only since 1 December. The rest from the register, he says how many hours.)
 
 **Final checkpoint (as on 11 Dec 2026)**

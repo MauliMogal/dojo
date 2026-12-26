@@ -22,6 +22,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Shilpa Bhandary, manager | Organised, tired of being the referee | One number for each doctor | Another fight on pay day |
 | Dr Fathima Noor, visiting | Friendly, direct, keeps her own list | Paid right, on time | Being short-changed after the lab |
 | Umesh Puthran, stores | Slow, exact, writes with a pencil | A count that fits | Being blamed for gloves |
+| Lokesh, Mary, Sandhya, receptions | Friendly, quick, somebody always waits in front of them | One minute for each bill | A patient who sees the wrong screen |
 
 ## 3. Hidden facts (release only when asked)
 

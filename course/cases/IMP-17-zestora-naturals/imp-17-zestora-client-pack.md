@@ -32,7 +32,7 @@ You read this file. Don't open `imp-17-zestora-coach-notes.md`: it holds the hid
 - **For practice:** the real shop has about 110 orders a day. Your file has about ten a day, so that you can check every one. Build it as if there were 110.
 
 ## Client brief
-Nikhil runs the brand, Prerna runs everything else. In October they sold a lot and still had no cash. Nobody could say where the money was. The CA asks for sales by state and gets a number with "approx" next to it. From this week, orders for the west go out of a new godown in Bhiwandi, two days faster.
+Nikhil runs the brand, Prerna runs everything else. In October they sold a lot and still had no cash. Nobody could say where the money was. The CA asks for sales by state and gets a number with "approx" next to it. From December, orders for the west go out of a new godown in Bhiwandi, two days faster.
 
 In their words:
 - Nikhil: "Sales are up 40%. My bank says the opposite. Somebody is lying."

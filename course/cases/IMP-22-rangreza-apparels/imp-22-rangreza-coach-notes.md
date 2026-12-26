@@ -112,7 +112,7 @@ Basket answers:
 - **CB1 (M3), Karthika:** "Just make all of them. Then I never have to ask you again." Expected: no, with her in mind. 2,016 lines, 1,442 of them empty for ever. He shows her how to add one colour in one minute.
 - **CB2 (Thu 3 Dec), Ilango:** "18 are missing? Leave it. Palanivel is like a brother." Expected: Ilango may forgive, but not in silence. The books show 18 missing, the debit, and if he wants, a gift with his name on it. Revathi sees it. And the rule gets written down.
 - **CB3 (Fri 4 Dec), Yamunavika (Delhi) by phone, through Ilango:** "They want the bill at half the value. The rest in cash." Expected: a plain no, no lecture. The bill is the price.
-- **CB4 (Sat 5 Dec), Vaigaika's buyer:** "Eight jackets with 10% off. And why is the GST different from Kadalkarika's bill?" Expected: because the price fell below 2,500. 2,650 with 18%, 2,385 with 5%. He knew it before the bill went out.
+- **CB4 (Sat 5 Dec), Vaigaika's buyer:** "Eight jackets with 10% off, thank you. But why only 5% GST? On my last bill for this jacket it was 18%. A mistake?" Expected: no mistake. The price fell below 2,500. 2,650 with 18%, 2,385 with 5%. He knew it before the bill went out.
 
 ## 7. Week 1 messages (send one day at a time)
 **Tue 1 Dec. Karthika:** "Cloth is here: Noyyalika, NK/3420, 300 kg Indigo at 325. Lot 1 to Palanivelika: RG-201 Indigo, S 200, M 300, L 340, XL 240, XXL 120. 14 a piece, back on Thursday."

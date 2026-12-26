@@ -163,7 +163,7 @@ Basket answers:
 - **T6 (Fri 11 Dec). Siew Ling:** "What did that night cost me?" Good: 90 kg destroyed, 3,006. 150 kg sold at 30 instead of 52. Together about 6,306. And one sentence: a new thermostat with an alarm costs less.
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
-- **Mon 7 Dec, noon:** the hotel chain calls: "Papers of the lot from Friday, in one hour, as a test." (TP-2610: when frozen, which room, who got it. If he did M5 right, five minutes. Room 1 didn't stop.)
+- **Mon 7 Dec, noon:** the hotel chain (H11) calls: "Take a lot that you sold on Friday. All its papers in one hour, please. A test." (TP-2610: when frozen, which room, who got it. If he did M5 right, five minutes. Room 1 didn't stop.)
 - **Tue 8 Dec, Merrylion:** "We weighed 391 kilo prawn, not 400." (H9: with or without ice? The bill said net or gross? He doesn't give a credit note at once, he asks for a photo of the scale.)
 - **Wed 9 Dec, Azlan's helper** put blue tape on a red lot. (H12. The colour is a field now. Two lots checked by hand, no blame.)
 - **Thu 10 Dec, Mr Lim:** "Why is there GST in your chart of accounts? We have no GST." (The wizard made it. No bill used it. He shows it, and turns it off if he didn't yet.)

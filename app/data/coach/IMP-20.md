@@ -28,7 +28,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 |---|---|---|
 | H1 | Vayuveg has not opted to pay GST itself. So registered customers pay 5% under reverse charge. For the government the choice counts for a whole year | GST on freight |
 | H2 | A bill goes out only with the signed LR copy (proof of delivery). That is the day the truck is back | When a bill can be sent |
-| H3 | Waiting time: 1,500 a day after 24 hours. Prakash forgets to bill it. In November: six days | Waiting, extra charges |
+| H3 | Waiting time: 1,500 a day after 24 hours. Prakash forgets to bill it. In October: six days | Waiting, extra charges |
 | H4 | Tapimatika cuts 2% TDS. Vayuveg has fewer than ten trucks and could give a declaration. Nobody did | Money that customers keep back |
 | H5 | Diesel is on credit at Palsanika. One slip book for all trucks. Litres are written by the driver | Diesel |
 | H6 | Bhestanika Packers owes 47,500 since March. They closed in June | Old dues |

@@ -46,7 +46,8 @@ You read this file. Don't open `imp-33-suvarnabhoomi-coach-notes.md`: it holds t
 | Mon 23 to Thu 26 Nov | Fit-gap (M2), risks (M3) |
 | Mon 30 Nov | Partner chosen (M4) |
 | Thu 3 Dec | Your document, one day early (M5) |
-| Mon 7 to Wed 9 Dec | Handoff to the partner (M6, M7) |
+| Fri 4 and Mon 7 Dec | Handoff to the partner: the document (M6), then the call (M7) |
+| Tue 8 to Wed 16 Dec | Questions and surprises from all sides |
 | Mon 14 Dec | You present to the board (M8) |
 | Fri 18 Dec | Their decision (M9) |
 
@@ -84,7 +85,7 @@ Don't read these out like a form.
 - **To the servers:** whose wish is that, and what is the fear behind it?
 
 ## Scoring (100 points)
-There is no site here, so the points are split another way: Discovery 15. Requirements and scoping 30. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 20.
+The same six areas as always: Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10. There is no site here, so "Configuration correctness" is your fit-gap: is each line in the right basket, and can you say where it is in the product?
 
 A critical failure caps the score at 60: a promise that isn't true, a fixed price or a fixed date from you, or Frappe as the one who writes the code.
 

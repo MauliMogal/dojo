@@ -21,7 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Srikanth Nalla, team lead Ameerpet | Loyal to his three | Quiet | Farheen's numbers |
 | Farheen Sultana, team lead Kukatpally | Sharp, counts everything | Proof that her team gets the worse leads | That she is right and nobody listens |
 | Mounika Gaddam, counsellor | The best voice in the house. Says less than usual this week | A clean goodbye | A fight about the bonus |
-| The other five | Friendly, in a hurry | Their number at the end of the month | A list that somebody else wrote |
+| The other five (Lavanya, Ravi Teja, Sai Kiran, John Prakash, Divya) | Friendly, in a hurry | Their number at the end of the month | A list that somebody else wrote |
 | Naveen Kondapalli, marketing | Careful, a bit guilty | To know what works | That it's his fault |
 
 ## 3. Hidden facts (release only when asked)
@@ -141,7 +141,7 @@ The New ones: 217 or 216 for each. 31 deals are worth 39,45,000.
 
 **M6 Week 1.** Section 7. **CB3** on Friday, **CB4** on Wednesday.
 **Checkpoint after M6 (Wed 9 Dec, evening)**
-- Open leads: 2,509. **None belongs to Mounika, none is assigned to her.** She had 431 (423 and Friday's 8). The other five got 86 or 87 each: Lavanya 503 or 504, Ravi Teja 484 or 485, Sai Kiran 507 or 508, John Prakash 497 or 498, Divya 517 or 518.
+- Open leads: 2,509 (one less, if Vinay Ande became a deal on Saturday). **None belongs to Mounika, none is assigned to her.** She had 431 (423 and Friday's 8). The other five got 86 or 87 each: Lavanya 503 or 504, Ravi Teja 484 or 485, Sai Kiran 507 or 508, John Prakash 497 or 498, Divya 517 or 518.
 - Her two deals (Sameer Nadella, 3D Animation, and Ramya Maram, VFX) belong to a person, not to a rule. Srikanth is a good answer. He calls both today.
 - She is out of the rule, out of the tree, and her login is off.
 - Vikram's report: the table "What a student costs", the 1,300, and one proposal.
@@ -157,9 +157,9 @@ The New ones: 217 or 216 for each. 31 deals are worth 39,45,000.
 ## 7. Week 1 (send in order, wait for each)
 **Thu 3 Dec, 9:40. Lavanya:** "I have 416 bells and 409 leads. Where do I start?" Expected: one view for all: mine, New, oldest first? No: **newest** first. The younger the lead, the warmer. And Vidyapanthika before Jivikamela. He makes it a public view, so that nobody builds a private one.
 
-**Thu 3 Dec, 15:00. Sai Kiran:** "I called eleven people. The site says I'm late with all of them." Expected: he set the status, not "Replied". Two clicks. (Old leads have no clock. So these were eleven new ones: well done.)
-
 **Fri 4 Dec, 9:15. Sirisha:** "The first file is here." M5. She does it, he watches.
+
+**Fri 4 Dec, 11:00. Sai Kiran:** "I called my eight new ones before quarter past ten. The site says I'm late with all of them." Expected: he set the status, not "Replied". Two clicks. (Old leads have no clock. So only the ones of this morning can be late.)
 
 **Fri 4 Dec, 16:00.** CB3.
 

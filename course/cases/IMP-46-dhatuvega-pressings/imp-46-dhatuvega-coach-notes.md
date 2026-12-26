@@ -24,6 +24,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Pramod Goel, accounts | "Ji", patient, old school | Five shops, five numbers | Another March |
 | R K Sharma, consultant | Friendly, vague, name-drops officers | Keep the client | Questions about past years |
 | Tej Pal, welding supervisor | Hurt when asked | His word counts | The question about the 12th, 19th and 26th |
+| Satbir, press shop supervisor | Quick, honest, forgets a line now and then | Presses that run | That his register is worth nothing now |
 
 ## 3. Hidden facts (release only when asked)
 

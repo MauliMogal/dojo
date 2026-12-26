@@ -115,6 +115,9 @@ while sum(r['kind'] == 'older' for r in Q) < 9:
     Q.append({**r, 'rev': 0, 'kind': 'older', 'net': r['net'] + 6000, 'day': r['day'] - timedelta(days=8)})
 DONE = [quote(o, 'order', 'Won', date(2026, 11, d), old=True) for o, d in zip(rnd.sample([c for c in CUST if c not in old], 3), (6, 13, 20))]
 assert len(Q) == 41, len(Q)
+for r in Q:  # Mehul reads the log aloud at the kickoff on 26 November, so nothing in it is younger than the 25th
+    if r['day'] > date(2026, 11, 25):
+        r['day'] = date(2026, 11, 25) - timedelta(days=r['day'].day - 25)
 said = lambda r: r['net'] * (1 + GST) if r['rep'] == 'Paresh Gohil' else r['net']  # he writes the price with tax
 X['log_n'], X['log_sum'] = len(Q), sum(said(r) for r in Q)
 S = lambda k: [r for r in Q if r['kind'] == k]
@@ -195,7 +198,7 @@ cu = [['Customer Name', 'Group', 'Territory', 'GSTIN', 'Address', 'City', 'State
 sheet(os.path.join(OUT, 'From their ERPNext.xlsx'), {'Items': it, 'Customers': cu})
 write_csv(os.path.join(OUT, 'imp-44-items.csv'), plain(it))
 write_csv(os.path.join(OUT, 'imp-44-customers.csv'), plain(cu))
-lg = [['#Quotation log, sales team, on 28 November 2026'], [], ['#Quote No', 'Date', 'Customer', 'City', 'What', 'Qty', 'Amount', 'Sales', 'Order expected', 'Remarks']]
+lg = [['#Quotation log, sales team, on 25 November 2026'], [], ['#Quote No', 'Date', 'Customer', 'City', 'What', 'Qty', 'Amount', 'Sales', 'Order expected', 'Remarks']]
 SAYQ = {'Quotation sent': ['sent on WhatsApp', 'sent, waiting', 'sent, committee will decide', 'mail sent'], 'Final talk': ['last meeting next week', 'wants 2% more off', 'almost done', 'advance promised'], 'Won': ['order done, in ERP', 'SO made by Bhupendrabhai', 'order in ERP']}
 for i, r in enumerate(sorted(Q, key=lambda r: (r['day'], r['no']))):
     lg.append([f"TWS/Q/{r['no']}" + (f" R{r['rev']}" if r['rev'] else ''), r['day'], short(r['o']) if r['old'] else r['o']['name'], r['o']['city'], NAME[r['item']] + ' + installation', r['qty'], said(r), r['rep'], r['close'], '' if r['kind'] == 'older' else rnd.choice(SAYQ[r['stage']])])

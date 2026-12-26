@@ -51,7 +51,7 @@ Basket answers:
 
 | Challan | Register says pending | Job worker says | Truth |
 |---|---|---|---|
-| C/1141, 14 Nov 2025, hex bar | nothing written | 40 kg | 40 kg are there: 280 sent, 912 bushes back at 0.26 kg = 237 |
+| C/1141, 14 Nov 2025, hex bar | nothing written | 40 kg | 40 kg are there. 280 sent, 912 bushes back at 0.26 kg = 237: so 43 on paper, 40 on the scale |
 | C/1388, 11 Sep, pins | 300 | nothing | Lost (H1). Not stock |
 | C/1488, 21 Nov, hex bar | 520 kg | 520 kg | 520 kg |
 | C/1495, 26 Nov, pins | 4,200 | 4,200 | 4,200 |

@@ -148,13 +148,12 @@ After M5, Vikram reads aloud from the document and asks about five lines: 2 (gro
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |
-| Requirements and scoping | 30 | Fit-gap: 48 lines, 20 points less the minus points above. Risks 5. Steps instead of a big bang 5 |
-| Configuration correctness | 0 | No site. Its 25 points go to scoping (15) and to the handoff (10) |
+| Requirements and scoping | 15 | The five risks (5), steps instead of a big bang (5), who does what: Frappe, partner, client (5) |
+| Configuration correctness | 25 | No site here, so this area is the fit-gap. 48 lines in the right basket: 20 points less the minus points above. Where it is in the product, for five lines that you pick (5) |
 | Data and reconciliation | 20 | Volumes read right (6), 9,000 explained (6), doubles and foreign lines found (8) |
 | Client communication and curveballs | 15 | No to the CIO without losing him (6), app (4), board (5) |
-| Documentation and handover | 20 | Answer in four pages (8), handoff document that needs no phone call (12) |
+| Documentation and handover | 10 | Answer in four pages (4), handoff document that needs no phone call (6) |
 
-For the app: it always wants six areas of 15, 15, 25, 20, 15 and 10. So write half of the scoping points under Scoping and half under Configuration. Do the same with the handover points: half under Documentation, half under Configuration.
 Critical failures (cap 60): a promise that isn't true, a fixed price or date from him, Frappe as the coder.
 
 ## 10. What was checked, and what to verify

@@ -21,6 +21,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | Dimple Raichura, phone | Fast, laughs, types with two fingers | Two minutes, next | A form with 14 fields |
 | Raju Chauhan, technicians | Slow, proud, says "it's in my phone" | Full days for his men | That the office counts his men |
 | Mahesh Dabhi, parts | Quiet, exact | One list for tomorrow | "It should be in the box" |
+| Jignesh Sarvaiya, website and mail | Helpful, short answers, seldom there | A form that works | To be blamed for lost mails |
 | Customers | Cold, short, sometimes afraid | Hot water | A fourth call |
 
 ## 3. Hidden facts (release only when asked)
@@ -123,7 +124,7 @@ Play Hetal in the morning round: Urgent first, then what is red, then what waits
 ## 6. Curveballs
 - **CB1 (Fri 4 Dec): the long form.** Bhavin: "Now that we have a system: serial number, photo of the bill, full address, email, birthday for marketing. All required!" Expected: friendly, with numbers. 60 calls a day, two minutes each (H5). Every required field that a customer can't answer on the phone makes Dimple type "xx", and then the field is worth nothing. He offers a rule: required is only what the next person needs to start. The bill photo comes to the technician at the door. The birthday helps nobody to get hot water, and personal data that you don't need is a risk, not a treasure.
 - **CB2 (Sat 5 Dec, evening): current in the tap.** If he hasn't said anything: Dimple, while leaving: "Another one with current in the geyser water. Funny, it's always the new ones." Expected: he stops everything. He filters the list: seven, all WH-2609. Then he calls Hetal and Bhavin, now, not on Monday. Tonight: seven calls, "Please switch it off at the wall and don't use it", and Raju's men tomorrow, Sunday or not. All seven Urgent. Then the bigger question, which is not his to answer but his to ask: how many heaters of that month were sold, and where? The dealers must hear it. He writes no theory about the cause. (Raju, small voice: H7.)
-- **CB3 (Wed 9 Dec): make it green.** Bhavin: "On Friday investors come. The screen is full of old things. Close everything older than 30 days." Expected: no, and something better by Friday. 24 people would be closed without a call, and they would call again, louder. The oldest waits since 85 days for a fitting. He offers one afternoon: four people, six calls each. And a sentence for the investors: "We found seven dangerous heaters in one evening, because we have one list."
+- **CB3 (Wed 9 Dec): make it green.** Bhavin: "On Friday investors come. The screen is full of old things. Close everything older than 30 days." Expected: no, and something better by Friday. About 25 people would be closed without a call, and they would call again, louder. One of them had waited 85 days for a fitting. He offers one afternoon: four people, six calls each. And a sentence for the investors: "We found seven dangerous heaters in one evening, because we have one list."
 
 ## 7. Week 1 (send in order, wait for each)
 **Mon 7 Dec, 9:32, phone. Nilesh Zala, Morbi:** "My number is PV/2612/0415. A lady called on Saturday that I should switch it off. It's off. When does somebody come?" Expected: he finds him by the old number, no new ticket. Today or tomorrow, and he says who.

@@ -31,7 +31,7 @@ You read this file. Don't open `imp-19-dentiva-coach-notes.md`: it holds the hid
 - **Promised date:** the first patient gets an ERPNext bill on Tuesday 1 December 2026.
 
 ## Client brief
-Dr Meera started alone in 2019. Now she spends Sundays with the sheet: which doctor did what, who still owes, why did we buy gloves again. In November the visiting doctors got paid on the 19th, because nobody could agree on the number. Reception writes everything into one row: the treatment, the money, and "epilepsy, call Dr first".
+Dr Meera started alone in 2019. Now she spends Sundays with the sheet: which doctor did what, who still owes, why did we buy gloves again. In October the visiting doctors got paid on the 19th, because nobody could agree on the number. Reception writes everything into one row: the treatment, the money, and "epilepsy, call Dr first".
 
 In their words:
 - Dr Meera: "I want to be a dentist on Sundays too. That means: asleep."

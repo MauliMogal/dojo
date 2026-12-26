@@ -142,6 +142,11 @@ R = [r for r in R if not (r['n'] == 'Alan Sebastian' and dd('10 Jun') < r['a'] <
 add('Alan Sebastian', 'EL', '17 Jun', '19 Jun', typed=3, note='at client Bengaluru, workshop')
 R[-1]['right'] = D(0)
 errs.append(('work, not leave', R[-1]))
+# Fathima heard "you are in minus" in the first week of November. So all her leave must lie before that
+for old_a, a, b in (('29 Oct', '23 Jul', '27 Jul'), ('19 Nov', '10 Sep', '14 Sep')):
+    r, = [r for r in R if r['n'] == 'Fathima Rasheed' and r['a'] == dd(old_a)]
+    assert workdays(K, dd(a), dd(b)) == r['right'] and (dd(b) - dd(a)).days + 1 == r['typed']
+    r['a'], r['b'] = dd(a), dd(b)
 R.sort(key=lambda r: (r['a'], r['n']))
 X['rows'] = len(R)
 

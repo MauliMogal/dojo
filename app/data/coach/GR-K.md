@@ -197,5 +197,5 @@ Prices stand in his file (sheet Prices): dealers pay NP-3 8,900, NP-5 12,400, pi
 | Documentation and handover | 10 | Page with all numbers of the recall 3, cleaning log 2, ten minutes 3, last message 2 |
 
 Time: every full 30 minutes under 10 hours with 75 or more points earns 1 bonus point, at most 4.
-If he passes: Black Belt. Say it plainly. Then ask one question: "Which of the 39 clients would you call again tomorrow, and why?"
+If he passes: Black Belt. Say it plainly. Then ask one question: "Which of your clients would you call again tomorrow, and why?"
 VERIFY after the test, not during it: GST rates, e-way bill limits, LUT, port code, GST on repairs under warranty.

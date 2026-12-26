@@ -28,7 +28,7 @@ You read this file. Don't open `imp-25-ksheera-coach-notes.md`: it holds the hid
 - **Sold:** one Frappe Cloud site with ERPNext and India Compliance. No per-user fees.
 - **In scope:** milk purchase by quality, daily production, batches with a last day, cream and ghee, van sales, dues of the routes, what the centres are owed.
 - **Out of scope:** each single farmer's account (the centres keep it), the milk testing machine, van GPS, payroll, any custom code.
-- **Promised date:** the evening milk of Tuesday 1 December 2026 is the first in ERPNext.
+- **Promised date:** the morning milk of Tuesday 1 December 2026 is the first in ERPNext.
 
 ## Client brief
 At five in the morning the first cans arrive. At six the plant runs. At seven in the evening the vans leave. In between, Hetvi types yesterday. Every tenth day the centres get their money, and every tenth day there is a fight about fat. In summer the plant lost 4% of the milk and could not say where.

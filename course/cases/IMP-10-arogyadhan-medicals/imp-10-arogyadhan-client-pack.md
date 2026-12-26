@@ -31,7 +31,7 @@ The file is one shelf out of the shop: 12 products instead of 1,900. The work pe
 - **Promised date:** billing in ERPNext from Monday 7 December 2026.
 
 ## Client brief
-Rohini knows every regular by name. Her husband Amol does the distributor bills at night. Suraj has been at the counter for four years and types faster than he talks. The old computer has stopped twice this month. Rohini wants to see the shop from home, and she wants to stop throwing expired medicine away.
+Rohini knows every regular by name. Her husband Amol does the distributor bills at night. Suraj has been at the counter for four years and types faster than he talks. The old computer stopped twice in November. Rohini wants to see the shop from home, and she wants to stop throwing expired medicine away.
 
 In their words:
 - Rohini: "Last year I threw away medicines for Rs 38,000. Nobody told me they were expiring."

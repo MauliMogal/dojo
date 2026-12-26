@@ -212,7 +212,7 @@ Basket answers:
 - **T6 (Fri 11 Dec). Rustom:** "My two lines, on my phone, at 8:30. Without paper." Good: sales of yesterday and money of yesterday. Prakash shows it to him. That is the picture of this case.
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
-- **Mon 7 Dec, 8:05, dispatch:** "Eleven people can't log in!" (They used STORE1 for years. Each has an own login, nobody told them. A list on the wall, ten minutes, no return to STORE1.)
+- **Mon 7 Dec, 8:05, dispatch:** "Eleven people can't log in!" (The second team, back from a week off. They used STORE1 for years. Each has an own login, nobody told them. A list on the wall, ten minutes, no return to STORE1.)
 - **Tue 8 Dec, Prakash, to all 183 people:** "Please note that ERPNext has lost data of the order SO-54119." (It is billed and done, so it is no longer in the list of open orders. He calls Prakash first, then writes one friendly line to all with a picture.)
 - **Wed 9 Dec, the auditor:** "I need bill 231877 from March 2021 today." (SAP, read only, two named people. Five minutes. This proves the answer on history.)
 - **Thu 10 Dec, SAP's partner to Rustom:** "Stay, and we give you 40% off for next year." (Rustom asks Mauli. An honest table: cost of both for three years, what is better in SAP, what is better here. No bad word about SAP. The decision is Rustom's.)
