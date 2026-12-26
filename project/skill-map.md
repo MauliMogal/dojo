@@ -83,7 +83,7 @@ Tier: Core. Depth cap: level 4.
 
 | ID | Node | Prereqs | Mission | Check |
 |---|---|---|---|---|
-| SB-01 | Quotation and new versions | NXT-08, ERP-02 | Quote Pune Wheels. Revise the qty as a new version | Revised quotation submitted, old one inactive |
+| SB-01 | Quotation, and how to change it | NXT-08, ERP-02 | Quote Pune Wheels. Then they want another qty: cancel and amend | The amended quotation is submitted, its number ends in -1. The old one is cancelled |
 | SB-02 | Sales Order to Delivery Note | SB-01 | Order and deliver part of it | Partial delivery shows on the order |
 | SB-03 | Sales Invoice and Payment Entry | SB-02 | Invoice and receive payment | Invoice status Paid |
 | SB-04 | Pricing rules and discounts | SB-01 | Diwali scheme: 5% off on 10 scooters or more | A 10-scooter order shows the discount |

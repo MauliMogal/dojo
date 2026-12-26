@@ -1,5 +1,5 @@
 """Every page, button, dialog and kind of session. Run: python3 tests/test_pages.py"""
-import base64,re; from harness import *
+import base64,datetime,re; from harness import *
 serve(); errs=[]
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
 clip=lambda p:p.evaluate('navigator.clipboard.readText()')
@@ -122,6 +122,7 @@ with sync_playwright() as pw:
     for upto,g,opened in ((1,False,1),(1,True,0),(2,False,1),(5,False,1),(5,True,0)):
         s2=Store({S_:LIVE_STATE,C:full(upto,g)}); q=page(b,s2,errs); nav(q,'belts'); t=page_(q); ck(f'belts: {upto} done, graded {g}',t.count('The grading is open')==opened and t.count('Earned with')==(upto if g else 0),(t.count('The grading is open'),t.count('Earned with')))
         if upto==1 and not g:
+            client(q,'GR-W'); ck('before the clock: no files',q.locator('.files a').count()==0 and 'when you start the clock' in q.inner_text('.rail')); nav(q,'client-gr-w-pack'); q.wait_for_timeout(300); ck('and no links to them in the pack',q.locator('.doc a.link',has_text='Mail from').count()==0 and 'Mail from Sanjay' in page_(q)); nav(q,'today')
             do(q,'room'); q.wait_for_timeout(500); ck('the grading starts here',q.inner_text('.stop h1')=='White Belt grading' and q.locator('#clock').count()==1 and q.locator('[data-do=hint]').count()==0 and 'THIS IS A GRADING' in q.evaluate("window.__said.slice(-1)[0][0].content")); do(q,'leave'); q.wait_for_timeout(200); nav(q,'today'); ck('Today offers the grading','White Belt grading' in page_(q)); client(q,'GR-W'); ck('grading page','No hints' in page_(q) and q.locator('.files a').count()==1 and q.locator('.tabs a').count()==3); nav(q,'client-imp-01-messages'); q.wait_for_timeout(80); h=q.inner_html('#page'); client(q,'IMP-01'); h+=q.inner_html('#page'); ck('saved text never runs as code','&lt;script&gt;' in h and '<img src="x"' not in h and '<i>x</i>' not in h and '<b>x</b>' not in h); ck('score areas',q.locator('.areas li').count()==6); client(q,'GR-Y'); ck('a later grading stays locked','What opens it' in page_(q) and 'Earn the White Belt first' in page_(q) and q.locator('.files').count()==0)
         if upto==5 and g: nav(q,'today'); ck('all belts earned: Today still works',len(page_(q))>200 and 'undefined' not in page_(q)); nav(q,'clients'); nav(q,'progress'); ck('and Progress',f"{sum(c['type']=='Core' for c in CL)} of {len(CL)}" in page_(q).replace('\n',' '),page_(q)[:60])
         q.context.close()
@@ -158,5 +159,14 @@ with sync_playwright() as pw:
     q=page(b,first,errs,date='2026-12-28T09:00:00'); t=page_(q); ck('late: said once, plainly','It was planned for 26 Dec.' in t and 'Was planned until' in t,t[:500]); nav(q,'progress'); ck('the plan counts what was due','The plan has about 21 hours by now. You logged 0.' in page_(q),page_(q)[:300])
     nav(q,'preferences'); q.fill('#pFrom','2027-01-04'); q.keyboard.press('Tab'); q.wait_for_timeout(150); q.fill('#pTo','2027-04-30'); q.keyboard.press('Tab'); q.wait_for_timeout(200); nav(q,'clients'); do(q,'fc',v='todo'); q.wait_for_timeout(80); own=[re.search(r'by (\d+ \w+)',r.inner_text()) for r in q.locator('a.crow').all()]; own=[m[1] for m in own if m]
     ck('own dates move every client',len(own)==sum(c['type']=='Core' for c in CL) and own[0].endswith('Jan') and own[-1].endswith('Apr'),own); q.context.close()
+    # ---- a person you know only from a client comes after that client
+    RA=CR['randori']; seen=[]; card=lambda s:next(r for r in RA if r['who'] in s and r['says'] in s)
+    def rand(d,i):
+        q=page(b,Store({S_:{**LIVE_STATE,'nodes':{},'days':[],'log':[],'xp':0},C:d,'dojo/profile':{'name':'Mauli'}}),errs,date=str(datetime.date(2026,12,26)+datetime.timedelta(days=i))+'T09:00:00',ls={'dojo-belts':[x['id'] for x in CR['belts']]}); do(q,'randori'); q.wait_for_timeout(200); s=q.evaluate("window.__said.slice(-1)[0][0].content"); q.context.close(); return card(s),'You two know each other' in s
+    for i in range(12): seen.append(rand(LIVE_COURSE,i)[0])
+    ck('every kind has its day, and no card about a client you have not met',len({r['kind'] for r in seen})==12 and not any(r.get('after') for r in seen) and all(r['lv']==1 for r in seen),[(r['id'],r.get('after')) for r in seen])
+    d=full(5); d['randori']=[{'d':'2026-12-01','id':r['id'],'s':8} for r in RA if not r.get('after')]; got=[rand(d,i) for i in range(12)]
+    ck('and after it, both sides know each other',sum(bool(r.get('after')) for r,_ in got)>5 and all(bool(r.get('after'))==k for r,k in got),[(r['id'],r.get('after'),k) for r,k in got])
+    d=full(5); d['randori']=[{'d':'2026-12-01','id':r['id'],'s':8} for r in RA if r['lv']<3]; got=[rand(d,i)[0]['lv'] for i in range(0,12,2)]; ck('all belts earned: the hard cards come',3 in got,got)
     b.close()
 done(errs)

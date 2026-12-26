@@ -15,6 +15,8 @@ You read this file. Don't open `imp-05-tarangini-coach-notes.md`: it holds the h
 ## What is new here
 Salary is the one place where people check your work to the rupee, on their phone, the same evening. You will run one old month as a trial, compare it with what was really paid, and explain every rupee of difference before you run a real month.
 
+Frappe also has a free app for Indian payroll, **India Payroll**. It cuts PF, ESI, professional tax and the welfare fund without a formula. Here you write the two rules yourself once. Then you can check what any app does, this one too.
+
 ## The handoff from sales
 - **Client:** Tarangini Day Care, Ahmedabad. Three centres, 30 staff.
 - **Sold:** one Frappe Cloud site with Frappe HR. No per-employee fees.

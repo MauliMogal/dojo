@@ -1,6 +1,6 @@
 # Dojo research: a practice system from onboarding specialist to team lead
 
-Research report from 24 Dec 2026. **Update 25 Dec 2026:** the course now runs 3 months (25 Dec 2026 to 31 Mar 2027), implementation only. [PLAN.md](PLAN.md) replaces this report's 6-level full-year plan, weekly rhythm and leadership track (section E). Everything else here still applies. Numbers in [brackets] point to the sources list at the end. The report's own caveats apply: story counts are approximate, outcome figures in stories are marketing claims, Busy/Vyapar/Zoho/QuickBooks file layouts are guesses, and the v16 MCP server, Tally Migrator on Frappe Cloud, India Payroll install path, Frappe One, healthcare app status, eTIMS/ZATCA partner apps and some GST rules still need checking.
+Research report from 24 Dec 2026. **Update 26 Dec 2026:** the course runs from 26 December 2026 to 31 March 2027, implementation only, with 51 clients and 5 gradings. [PLAN.md](PLAN.md) replaces this report's 6-level full-year plan, weekly rhythm and leadership track (section E). Everything else here still applies. Numbers in [brackets] point to the sources list at the end. The report's own caveats apply: story counts are approximate, outcome figures in stories are marketing claims, Busy/Vyapar/Zoho/QuickBooks file layouts are guesses, and the v16 MCP server, Tally Migrator on Frappe Cloud, healthcare app status, eTIMS/ZATCA partner apps and some GST rules still need checking.
 
 ## Bottom line
 Build the 2027 practice system as **6 levels and 36 core practice implementations (plus 12 reserve cases)**. Each case is a fictional client with its own Frappe Cloud site, real-looking legacy files and planted curveballs. Claude checks every site through the **MCP server built into Frappe v16**. The case mix follows Frappe's real customer stories: mostly Indian manufacturers and traders moving off Tally and Excel. A leadership strand runs through every level and takes over in the last level.
@@ -129,7 +129,7 @@ When everything is loaded, **Temporary Opening must be zero** [45]. Never put st
 
 **India payroll**
 - In Frappe HR, PF, professional tax and income tax are salary components with formulas; income tax is "Variable Based On Taxable Salary" and needs a Payroll Period and Income Tax Slabs [55][56].
-- Frappe's India Payroll app adds PF with the ECR file, ESI, state-wise PT, labour welfare fund and old/new tax regimes (partner sources) [57][58].
+- Frappe's India Payroll app adds PF with the ECR file, ESI, state-wise PT, labour welfare fund and old/new tax regimes [57][58]. Tried on 26 Dec 2026 on version 16.60: what it does with the numbers of three clients stands in `skill/dojo/references/site-facts.md`.
 - Partners run a past month as a trial payroll and compare it with what was actually paid before go-live [59]. Good verification check to copy.
 
 **Industry methodology:** SAP Activate has six phases: Discover, Prepare, Explore, Realize, Deploy, Run. Fit-to-standard workshops show standard processes in a working system and log the gaps; hypercare follows go-live [60][61][62]. Frappe's "standard features first" is the same idea [42].
@@ -170,9 +170,7 @@ Frappe's partner model already names the pieces: a Frappe-side Customer Success 
 - **Recommendation:** on every practice site, create a "Coach" user with read-only roles and connect as that user, so the checker can never change Mauli's work. REST API is the fallback.
 - A 403 means checking that the user has Desk access and that CORS allows the origin; OAuth clients need "Enable Dynamic Client Registration" in OAuth Settings. Confirm with the Frappe Cloud team.
 
-**Frappe Cloud sites:** new Frappe Cloud hosting from $25 / Rs 2,500 a month (Starter), 7-day trial [77][78]; Frappe Cloud Classic from $10 / Rs 820 a month, 14-day trial [77]; no per-user fees [79][80][77]. Level-1 cases fit in a trial. Keep 2-4 sites live and drop each after its retrospective. Rough cost about Rs 2,000-10,000 a month (estimate). Ask internally whether employees get free demo sites. Site deletion/restore not verified.
-
-**Frappe One** (from 1 Jan 2027): no public docs found. Treat as unknown; add a case once it ships.
+**Frappe Cloud sites:** new Frappe Cloud hosting from $25 / Rs 2,500 a month (Starter), 7-day trial [77][78]; Frappe Cloud Classic from $10 / Rs 820 a month, 14-day trial [77]; no per-user fees [79][80][77]. Level-1 cases fit in a trial. Keep 2-4 sites live and drop each after its retrospective. Rough cost about Rs 2,000-10,000 a month (estimate). Site deletion/restore not verified.
 
 ## A. Levels, case counts and time plan
 
@@ -232,7 +230,7 @@ Names are invented and not collision-checked. Run a quick web search before usin
 26. * **Precisia Auto Components**: Chakan. Subcontracting (plating), ITC-04. Curveballs: scrap returned by job worker; OEM's ASN label format. MFG GST LC.
 27. * **Aushadhalaya Pharma Distributors**: Marg; schemes (free qty), near-expiry returns, drug licence fields. Curveballs: 20 reused batch IDs; Marg stock without purchase rates. MIG STK GST LC.
 28. * **Kashida Handicraft Exports**: Moradabad. USD/EUR, LUT exports, packing list. Curveballs: exchange gain/loss on advances; buyer changes the Incoterm. ACC SB GST LC.
-29. * **Ushmak Boilers**: engineer-to-order + milestone billing. Curveball: sales promised a feature that needs code (partner handoff). MFG APP IMP.
+29. * **Ushmak Boilers**: engineer-to-order + milestone billing. Curveball: sales promised a feature that is only half true. MFG APP IMP.
 30. * **Vistarak Packaging**: SAP Business One to ERPNext, 200 users. Curveballs: 8 years of history demanded; power user blocks UAT. MIG IMP MFG.
 31. * **Nirmiti Ceramics**: rescue of a half-built site left by a freelancer. Curveballs: undocumented custom fields; wrong valuation method. IMP LC STK.
 32. **Haritkranti Farmer Producer Co.**: farmer procurement, crop batches. Curveball: purchases from unregistered farmers (check reverse charge). STK GST ACC.

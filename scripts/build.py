@@ -175,7 +175,10 @@ for block in re.split(r"^### ", rand, flags=re.M)[1:]:
     f = dict(re.findall(r"^\*\*(Who|Says|Hidden|Good|Trap):\*\* (.+)$", body, re.M))
     if len(f) != 5:
         problems.append(f"randori.md: {rid} misses a field")
-    course["randori"].append({"id": rid, "kind": kind, "lv": int(lv), **{k.lower(): v for k, v in f.items()}})
+    after = re.search(r"^\*\*After:\*\* (\S+)$", body, re.M)  # the people of a client: only when that client is finished
+    if after and after[1] not in {c["id"] for c in course["cases"]}:
+        problems.append(f"randori.md: {rid} waits for a client that isn't there")
+    course["randori"].append({"id": rid, "kind": kind, "lv": int(lv), **{k.lower(): v for k, v in f.items()}, **({"after": after[1]} if after else {})})
 if len(course["randori"]) < 120 or len({r["id"] for r in course["randori"]}) != len(course["randori"]):
     problems.append("randori.md: fewer than 120 cards, or an ID appears twice")
 clients = [c for c in course["cases"] if c["type"] != "Grading"]

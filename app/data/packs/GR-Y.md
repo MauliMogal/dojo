@@ -20,7 +20,7 @@ Don't open `gr-y-coach-notes.md`. If you have read it, tell Sensei: you get a di
 1. `Mail from Subhashree.txt`
 2. `Patrankit - all data 30 Nov.xlsx`: four sheets (text copy `gr-y-all-data.csv`)
 
-Sensei gives you both when you start the clock. The rest comes from the kickoff call and her messages.
+Both open when you start the clock. The rest comes from the kickoff call and her messages.
 
 ## What you must deliver
 1. A half-page requirements note with the three baskets.

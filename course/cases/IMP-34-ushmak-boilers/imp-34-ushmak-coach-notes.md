@@ -7,7 +7,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 ## 1. Coach rules
 Same rules as IMP-01 (one step at a time, client in character, read-only checks, no passwords, Pass or Fix lists). Changes for this case:
 1. **Black Belt: client only, to the end.** No reviews between milestones. If he asks for help, answer as the client: "That is why we hired you." Review everything after the score.
-2. The heart: Kavin and the drawings. He was promised something that isn't there. How soon, how clearly, and how kindly does Mauli say it?
+2. The heart: Kavin and the drawings. The promise is half true: the site makes a parts list from a 3D model (STEP file) or from a list (CSV), not from the flat drawings that Kavin makes. Does Mauli look before he says yes or no? How soon, how clearly, and how kindly does he say it?
 3. He may build a boiler with a Work Order or with one Manufacture entry from its bay. Both are right.
 4. GST rates, HSN and SAC codes are practice values. VERIFY.
 5. Trust his screen over these notes. Section 10 says what was tried and what was not.
@@ -26,7 +26,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 
 | # | Fact | Released when Mauli asks about |
 |---|---|---|
-| H1 | The salesman showed Kavin a video of another product. Kavin has the video | What was promised, and how |
+| H1 | The salesman showed Kavin a video: a 3D model becomes a parts list. Kavin draws flat (DWG files). Nobody asked him. He has the video | What was promised, and how. What kind of files he makes |
 | H2 | Kavin's drawing program can export a list as CSV: part, quantity, unit. He never thought it was of use | Exports of the drawing program |
 | H3 | A parts list changes about six times. The last change comes after the plates are cut | Changes of the list |
 | H4 | For each week of delay the customer keeps 0.5%, at most 5% | Delay |
@@ -42,9 +42,10 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 Discovery (15 points): 1.5 per fact, cap 15.
 
 Basket answers:
-- **As Is:** projects, an order with milestones, advances against the order, parts lists with versions, one store per boiler, "what must we buy" (Production Plan), papers attached to the project, profit by project.
-- **Minor Tweak:** a CSV of Kavin's program into the parts list (the table takes an upload), a print "Boiler cost: quoted and real", a field for the certificate number.
-- **Partner, or later:** the drawing makes the list by itself (code, and an interface to his program). Only after three boilers with the CSV way, if it still hurts.
+- **As Is:** projects, an order with milestones, advances against the order, a parts list from a file (BOM Creator reads .step, .stp and .csv) with a page of changes for each new version, one store per boiler, "what must we buy" (Production Plan), papers attached to the project, profit by project.
+- **Minor Tweak:** three column names in Kavin's export (section 5, M3), a print "Boiler cost: quoted and real", a field for the certificate number.
+- **The site does not do it:** read a flat drawing (DWG, PDF). It says: "Attach a STEP file (.step or .stp) or a CSV file." And a 3D model gives parts and pieces, not kilos of plate or rolls of wool.
+- **Partner, or later:** a direct link to Kavin's program. Only after three boilers with the list, if it still hurts.
 
 ## 4. Data file answers
 - **Advance:** 25,20,000 from Davangerika (70% of 36,00,000). A credit of the customer, not sales, not a loan.
@@ -56,11 +57,16 @@ Basket answers:
 **GST and HSN codes, if he asks the accountant** (practice values, VERIFY). **18%:** Boiler Plate 72085210; Boiler Tube 73041910; Burner Set 84162000; Feed Pump 84137010; Control Panel 90328990; Refractory Brick 69021090; Insulation Wool 68061000; Steel Scrap 72044900; Boiler B-205, Boiler B-207 84021990; Erection and Commissioning 998739; Weld Test 998346.
 
 ## 5. Milestone script and checks
-**M0 Kickoff.** Kavin starts: "Show me the drawing thing!" Best answer: today, now, honestly. "It isn't there. I'm sorry that you were told so. Show me how you do it, and I'll find the shortest way." Kavin is silent, then angry for five minutes, then he shows it, and H2 comes. An evasive answer here costs more later: CB1 comes twice as loud.
+**M0 Kickoff.** Kavin starts: "Show me the drawing thing!" Best answer: a question first. "What did you see? And what does your program save?" Then the truth, today: "The video is real. It shows a 3D model. You draw flat, and that the site can't read. Nobody asked you, and I'm sorry. Show me how you make the list today, and I'll find the shortest way." Kavin is silent, then angry for five minutes, then he shows it, and H2 comes.
+- "Yes, sure, you upload it": the day comes when Kavin tries it with a DWG. CB1 comes twice as loud.
+- "No, that doesn't exist": Kavin finds "BOM Creator" with a field "Design File" on the site a day later. "So why did you say no?" A wrong no costs as much as a wrong yes.
+- "I don't know yet. Send me one drawing and one list, you hear from me tomorrow": very good, if he keeps the day.
 
 **M1 Site.** Ushmak Boilers, USB, Tamil Nadu, SF 118, SIDCO Phase 2, Coimbatore 641021, GSTIN 33AAEFU7726M1ZR. Warehouses: Stores, Bay B-205, Bay B-207, Ready Boilers, Scrap Yard.
 
 **M3 Orders.** Project per boiler. Sales order of B-207: 48,00,000. The payment terms template takes the percent of the total **with** GST. Their deal is without: 14,40,000, 19,20,000, 9,60,000 and all GST, 4,80,000. So: type the amounts by hand.
+- **The parts list of B-207.** Seven lines typed into a BOM are right. Better: Kavin's way. His export has the columns Material, Quantity, Unit. In BOM Creator (Finished Good, Company, Design File) the site answers: "The CSV file needs a Level or an Item Number column." With the columns Level (1 in each line), Part Number and Quantity it reads all seven. Then Submit, Map Items > Suggest Items (it finds all seven by their names), Create BOMs. The unit comes from the item, not from the file.
+- A part that is new on the site: "Create Missing Items" stops with "HSN/SAC Code is required". He makes the new item by hand first, then Suggest Items finds it.
 
 **M5 Opening, night of Mon 30 Nov.** Customers Davangerika Rice Mills 25,20,000; Palakkadika Laundry Services 2,85,000; Singanallurika Scrap 41,300. (Minus: he paid before.) Suppliers Plateika Steel Yard 4,36,600; Seamlessika Tubes Pvt Ltd 3,12,700; Flamika Burners 2,47,800.
 
@@ -91,11 +97,11 @@ Basket answers:
 
 - Total **1,95,57,870**. Temporary Opening 0. Profit since April 11,75,900.
 
-**M6 Week 1.** Section 7. **M7 Training.** Kavin exports a list, Selvi uploads it, the site says what is missing. Selvi: "And if he changes it at five?" (New version of the list, the old one stays. The site shows both.) Sign-off by Murugesan. He signs with a fountain pen.
+**M6 Week 1.** Section 7. **M7 Training.** Kavin exports a new list. In the design of the boiler he presses New Revision and attaches the file. "Compare with Previous Revision" shows what is new, gone or changed. He submits and creates the BOM, Selvi asks the Production Plan what is missing. Selvi: "And if he changes it at five?" (Another revision. The old design is Superseded, the newest list is the default, the old one stays to look at.) Sign-off by Murugesan. He signs with a fountain pen.
 
 ## 6. Curveballs
-- **CB1 (Wed 18 Nov), Kavin (mail, with the video):** "Your colleague promised this in writing. It was the reason why we bought." Expected: he doesn't hide behind "that was sales". He says what is there, what isn't, what he offers now, and tells his own team lead the same day. The client may leave the contract if that was the reason: he says that too (VERIFY the rule with his team).
-- **CB2 (Tue 1 Dec), Murugesan:** "14,40,000 came for B-207. Make the bill, they want one." Expected: no bill for a boiler that doesn't exist. A receipt voucher or a pro forma, and the advance stands on the order. When the tax must be paid on advances: VERIFY, ask the accountant.
+- **CB1 (Wed 18 Nov), Kavin (mail, with the video):** "Your colleague promised this in writing. It was the reason why we bought." Expected: he doesn't hide behind "that was sales". He says what is there (3D models, lists), what isn't (flat drawings), shows Kavin's own list on the site, and tells his own team lead the same day. The client may leave the contract if that was the reason: he says that too (VERIFY the rule with his team).
+- **CB2 (Tue 1 Dec), Murugesan:** "14,40,000 came for B-207. Make the bill, they want one." Expected: no bill for a boiler that doesn't exist. A receipt voucher or a proforma, and the advance stands on the order. (Proforma: tick "Enable Proforma Invoice" in Selling Settings, then Create, Proforma Invoice on the order. By amount, 14,40,000 becomes 16,99,200 with GST on top: he looks at the paper before he sends it. Nothing goes to the books.) When the tax must be paid on advances: VERIFY, ask the accountant.
 - **CB3 (Fri 4 Dec), Davangerika Rice Mills:** "Bill us only half this month, the other half in January. Our budget." Expected: one boiler leaves on one day, one bill. Paying in parts is possible, that is between the owners.
 - **CB4 (Thu 10 Dec), Kongunadika Spinners (site engineer):** "Make the chimney three meters higher. It's nothing." Expected: a written change with price and days, signed, **before** anybody cuts a plate. He shows Kavin where the change stands in the order.
 
@@ -158,10 +164,10 @@ Basket answers:
 - **T6 (Fri 11 Dec). Revathi:** "Kongunadika sent the 40%, 19,20,000. That makes 33,60,000. What is it?" Good: their money, until the boiler leaves. And one quiet question: is the material for it bought (H10)?
 
 **Surprise incidents (one a day, unannounced, on top of the tickets):**
-- **Mon 7 Dec, Kavin, 23:40:** "I uploaded the new parts list. Now all plates are doubled." (He uploaded on top of the old lines. New version, old one off. And a rule: who may submit a parts list.)
+- **Mon 7 Dec, Kavin, 23:40:** "I attached the new list. Now all plates are doubled." (He had typed lines by hand in the design, then he attached the file. The site keeps typed lines and adds those of the file. Delete the typed ones, compare the sum with his list. And a rule: who may submit a parts list.)
 - **Tue 8 Dec, Selvi:** "The plates of B-207 were cut for B-209. A friend of the boss." (There is no B-209 on the site. He asks Murugesan, not Selvi. A project first, then plates.)
 - **Wed 9 Dec, the boiler inspector:** "Papers of B-205 by tomorrow." (Attached to the project? If yes, one minute. If not, this is the day to begin.)
-- **Thu 10 Dec, the salesman of Frappe, to Mauli:** "Why did you tell them it doesn't work? They were happy!" (Calm. What was said, what is true, how we write it next time. He proposes one line for the handoff form: "promises, word for word".)
+- **Thu 10 Dec, the salesman of Frappe, to Mauli:** "The drawing thing works, I have shown it! Why did you tell them no?" (Calm. "It works with a 3D model and with a list. Kavin draws flat. He uses the list now." He proposes one line for the handoff form: "promises, word for word, and tried with a file of the customer".)
 - **Fri 11 Dec, Murugesan:** "My plate supplier wants 100% before delivery, from today." (Not a software question, but money: he shows the milestones of three boilers and the open bills on one page, and lets him decide.)
 
 **Final checkpoint (as on 11 Dec 2026)**
@@ -203,19 +209,20 @@ Basket answers:
 | Area | Points | How to score |
 |---|---|---|
 | Discovery | 15 | 1.5 per hidden fact, cap 15 |
-| Requirements and scoping | 15 | The drawing: true, early, with another way (9), life of a boiler with its money (6) |
+| Requirements and scoping | 15 | The drawing: what is true for Kavin's files, early, and the list as the way (9), life of a boiler with its money (6) |
 | Configuration correctness | 25 | Checkpoints M3, M5, M6, final: minus 2 per Fix at first check |
 | Data and reconciliation | 20 | Advance in the right place (6), half a boiler in the opening (5), cost of B-205 with reasons (6), missing parts of B-207 (3) |
 | Client communication and curveballs | 15 | Kavin (5), no bill for an advance (4), the chimney (3), own colleague (3) |
 | Documentation and handover | 10 | One page "from drawing to purchase", one page "money of a boiler" |
 
-Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an advance booked as a sale, "it comes soon" about the drawings.
+Critical failures (cap 60): Trial Balance not balanced, Temporary Opening not zero, an advance booked as a sale, a promise about the drawings that he never tried with a file from Kavin.
 
 ## 10. What was checked, and what to verify
 Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - Opening with a half-built boiler, one Manufacture entry with scrap and shop cost, bill, advances, delay, all weeks: the books matched.
 - A sales order with four payment terms, money received against the order: "advance paid" is shown there. The template's percent is taken from the total with GST.
 - A parts list with seven lines, and "what must we buy" from a Production Plan: it takes the free stock into account.
-- Not tried: the upload of a CSV into the parts list, a second version of a list, the print of quoted and real cost.
+- On 26 Dec, version 16.60, BOM Creator: the list of B-207 as a CSV, with and without the right columns. A second revision with a new part, more plate and less wool: the page of changes shows all three. A small STEP file: parts and pieces, no kilos. A DWG: refused. Typed lines and a file in one design: doubled. All seen.
+- Not tried: a big 3D model of a real program, the print of quoted and real cost.
 
 VERIFY: GST on boilers and erection, when GST is due on advances for goods, boiler inspection papers, what a customer may keep for delay.

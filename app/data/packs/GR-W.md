@@ -17,7 +17,7 @@ Don't open `gr-w-coach-notes.md`. If you have read it, tell Sensei: you get a di
 **Ambuvahini Water Purifiers**, Nagpur. A small shop that sells and installs home water purifiers. Owner: Sanjay. Three people. Sold: one Frappe Cloud site with ERPNext and India Compliance.
 
 ## What you have
-`Mail from Sanjay.txt`. That is all. The rest comes from the kickoff call and his messages.
+`Mail from Sanjay.txt`. It opens when you start the clock. That is all. The rest comes from the kickoff call and his messages.
 
 ## What you must deliver
 1. A half-page requirements note with the three baskets.

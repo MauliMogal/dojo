@@ -45,7 +45,8 @@ Discovery (15 points): 1.5 per fact, cap 15.
 
 Basket answers:
 - **As Is:** batches with a last day, picking by date, a place for expired goods, schemes, returns, dues, salesmen, a report of what ends soon, tracing one batch.
-- **Minor Tweak:** licence number and date on the shop, a list each Monday of licences that end in 60 days, a bill print with batch, expiry and MRP. A small check that stops a bill to a shop with an old licence (VERIFY if a setting is enough, or if it needs a script).
+- **Minor Tweak:** licence number and date on the shop, a list each Monday of licences that end in 60 days, a bill print with batch, expiry and MRP.
+- **Stop a bill to a shop without a licence:** the tick "Block Customer" on the shop does it (As Is). The site then says "Palasika Medicos is blocked so this transaction cannot proceed", for orders, deliveries and bills. But the tick doesn't know the licence. So: the Monday list says who, Kirti ticks. By itself, on the day the licence ends: that needs a script. He says both.
 - **Partner, or later:** an app for shops, routes, a narcotics register.
 
 ## 4. Data file answers
@@ -193,7 +194,7 @@ Bill numbers: the next ones of the series he made. The notes call the bills S1 t
 - **T1 (Mon 7 Dec). Hemlata:** "Ratlamika paid AP/7326, 1,11,590, by bank." Good: against that bill.
 - **T2 (Tue 8 Dec). Mukesh:** "Rajwadika gives 10 Vaidumol back, box torn." 252, against the bill. Good: he asks for the free strip of these ten. (Fair answer: one strip back, or leave it. Hemlata leaves it.)
 - **T3 (Wed 9 Dec). Kirti:** "Claim to Vaidurika, CLM/VL/1: 28 Zyntrel Z77 at 26. They accept it and take the goods with them." Good: a debit note 764, and the strips out of Expired Goods (728 leave the stock and go to Expired Stock: on 16.60 the returned strips came in at their old cost).
-- **T4 (Thu 10 Dec). Kirti:** "Palasika's new licence is here, valid till 30 November 2031. I saw the paper." Good: first the date on the shop, then the bill: 60 Vaimadhin + 6, 20 Nirvazith. 3,297.
+- **T4 (Thu 10 Dec). Kirti:** "Palasika's new licence is here, valid till 30 November 2031. I saw the paper." Good: first the date on the shop, the block off if there was one, then the bill: 60 Vaimadhin + 6, 20 Nirvazith. 3,297.
 - **T5 (Thu 10 Dec). Suresh:** "What must leave in the next 90 days?" Good: the list with S114, N4410, SU701, OG61, and one idea for each: a price, a shop that sells fast, back to the maker while he still takes it.
 - **T6 (Fri 11 Dec). Hemlata:** "What did the free strips cost us in these two weeks?" Good: strips by product at cost, and who paid them: the makers, in their own 10+1.
 
@@ -254,6 +255,7 @@ Tried on 25 Dec 2026 on a private test site (first ERPNext 16.64, then 16.60).
 - A batch number that exists already can't be used for a second product.
 - With picking by Expiry the site took the batch that ends first.
 - The Pricing Rule for 10+1 was accepted. For 35 strips the site gives 3.5 free, unless "Round Free Qty" is ticked on the rule.
-- Not tried: the free line in the browser, a block for old licences, the bill print.
+- On 26 Dec: "Block Customer" with and without a Release Date. Bills stop until that date, quotations don't.
+- Not tried: the free line in the browser, the bill print.
 
 VERIFY: GST on medicines, insulin and hand rub, the licence rules for wholesalers and renewals, how long makers take expired goods back and the GST on such returns, what a wholesaler's bill must show, recall rules.

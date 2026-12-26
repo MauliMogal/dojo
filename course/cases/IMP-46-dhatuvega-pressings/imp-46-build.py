@@ -34,6 +34,7 @@ assert all(r % 26 == 0 for r in RATE.values())
 SPLIT = {'Basic and DA': 70, 'House Rent Allowance': 20, 'Conveyance': 10}
 MULT = 2  # twice the rate: section 27 of the OSH Code
 LWF_CAP = 35  # Haryana, from 1 January 2026
+in_esi = lambda e: e['rate'] * SPLIT['Basic and DA'] <= 21000 * 100  # since 21 Nov 2025 ESI looks at Basic and DA (Code on Social Security, section 2(88))
 hourly = lambda job: D(RATE[job]) * 70 / 100 / 26 / 8
 M1 = 'Ajit Amar Anil Ashok Balbir Bijender Brijesh Chander Deepak Devender Dinesh Gaurav Girish Harish Hari Inder Jagdish Jitender Kamal Karan Kishan Krishan Lalit Mahesh Manoj Mohit Mukesh Naresh Naveen Om Pankaj Parveen Pradeep Rajbir Rajesh Rakesh Ram Ravi Rohtash Sanjay Satish Shyam Sonu Sube Sudhir Sunil Surender Sushil Tara Umesh Vijay Vikas Vinod Virender Yogesh Zakir'.split()
 L1 = 'Ahlawat Bhati Chauhan Dahiya Dalal Gahlot Gujjar Hooda Jangra Kadyan Kaushik Khatana Kumar Lohia Malik Nagar Nain Pal Panchal Rawat Saini Sehrawat Sharma Singh Tanwar Tewatia Tomar Tyagi Verma Yadav'.split()
@@ -205,11 +206,12 @@ def paid_days(e, bad=bad_day):
     return D(26) - D(bad.get(e['no'], 0))
 
 
-def wage(e, days, ot, lwf=True, canteen=True):
+def wage(e, days, ot, lwf=True, canteen=True, esi_old=False):
+    """esi_old: the consultant's way, 0.75% of the whole pay for a wage up to 21,000."""
     r = {k: whole(D(e['rate']) * p / 100 * days / 26) for k, p in SPLIT.items()}
     r['Overtime'] = money(ot)
     g = sum(r.values())
-    r.update(gross=g, pf=whole(min(r['Basic and DA'], D(25000)) * D('0.12')), esi=D(math.ceil(round(g * D('0.0075'), 2))) if e['rate'] <= 21000 else D(0),
+    r.update(gross=g, pf=whole(min(r['Basic and DA'], D(25000)) * D('0.12')), esi=D(math.ceil(round((g if esi_old else r['Basic and DA']) * D('0.0075'), 2))) if (e['rate'] <= 21000 if esi_old else in_esi(e)) else D(0),
              lwf=whole(min(D(LWF_CAP), g * D('0.002'))) if lwf else D(0), canteen=D(CAN.get(e['no'], 0)) if canteen else D(0))
     r['net'] = g - r['pf'] - r['esi'] - r['lwf'] - r['canteen']
     return r
@@ -222,8 +224,10 @@ T = lambda z: {k: sum(v[k] for v in z.values()) for k in KEYS}
 X['nov'] = T(nov)
 X['absent_days'] = sum(D(v) for v in bad_day.values())
 X['dept'] = {d: (sum(nov[e['no']]['gross'] for e in E if e['dept'] == d), sum(1 for e in E if e['dept'] == d)) for d in ('Press Shop', 'Welding', 'Paint Shop', 'Tool Room', 'Office')}
-X['esi_wages'] = sum(v['gross'] for n, v in nov.items() if by[n]['rate'] <= 21000)
-X['esi_er'], X['esi_n'] = whole(X['esi_wages'] * D('0.0325')), sum(e['rate'] <= 21000 for e in E)
+assert all(2 * v['Basic and DA'] >= v['gross'] for v in nov.values())  # nothing to add back: the rest is never more than half
+X['esi_wages'] = sum(v['Basic and DA'] for n, v in nov.items() if in_esi(by[n]))
+X['esi_er'], X['esi_n'] = whole(X['esi_wages'] * D('0.0325')), sum(in_esi(e) for e in E)
+X['esi_new_n'] = X['esi_n'] - sum(e['rate'] <= 21000 for e in E)
 
 # ---------------------------------------------------------------- the consultant's register, step by step
 raw_bad = Counter(bad_day)
@@ -234,12 +238,12 @@ for e, d, h, w in OT + FAKE:
     con_ot[e['no']] += h
 
 
-def register(slips=False, ot=con_ot, mult=1, lwf=False, joiner=False):
-    return {e['no']: wage(e, paid_days(e, bad_day if slips else raw_bad), money(D(ot.get(e['no'], 0)) * hourly(e['job']) * mult), lwf=lwf) for e in E if joiner or e is not J2}
+def register(slips=False, ot=con_ot, mult=1, lwf=False, joiner=False, esi_old=True):
+    return {e['no']: wage(e, paid_days(e, bad_day if slips else raw_bad), money(D(ot.get(e['no'], 0)) * hourly(e['job']) * mult), lwf=lwf, esi_old=esi_old) for e in E if joiner or e is not J2}
 
 
 steps = [('his register', register()), ('nine forgotten punches', register(slips=True)), ('three overtime entries that no punch supports', register(True, {k: v for k, v in Counter({n: con_ot[n] - (12 if n == FAKE_MAN['no'] else 0) for n in con_ot}).items() if v})),
-         ('two overtime entries that were missing', register(True, ot_h)), ('overtime at double rate', register(True, ot_h, 2)), ('the joiner of 23 November', register(True, ot_h, 2, joiner=True)), ('labour welfare fund', register(True, ot_h, 2, True, True))]
+         ('two overtime entries that were missing', register(True, ot_h)), ('overtime at double rate', register(True, ot_h, 2)), ('the joiner of 23 November', register(True, ot_h, 2, joiner=True)), ('labour welfare fund', register(True, ot_h, 2, True, True)), ('ESI on Basic and DA', register(True, ot_h, 2, True, True, False))]
 X['steps'] = [(t, T(z)['gross'], T(z)['net']) for t, z in steps]
 assert T(steps[-1][1]) == X['nov']
 X['con_gross'], X['con_net'] = X['steps'][0][1:]
@@ -270,7 +274,7 @@ X['bill_much'] = X['bill_days'] - X['contract_days']
 X['bill_rs'] = X['bill_much'] * 640
 pick = lambda c: next(e for e in workers if c(e))
 clean = lambda e: e['no'] not in bad_day and e['no'] not in ot_h and here(e, N(2)) and here(e, N(30)) and e['no'] in CAN
-X['pick'] = [('Helper, full month', pick(lambda e: clean(e) and e['job'] == 'Helper')), ('Operator, full month', pick(lambda e: clean(e) and e['job'] == 'Operator')), ('Welder, full month', pick(lambda e: clean(e) and e['job'] == 'Welder')), ('Setter, no ESI', pick(lambda e: clean(e) and e['job'] == 'Setter')),
+X['pick'] = [('Helper, full month', pick(lambda e: clean(e) and e['job'] == 'Helper')), ('Operator, full month', pick(lambda e: clean(e) and e['job'] == 'Operator')), ('Welder, full month', pick(lambda e: clean(e) and e['job'] == 'Welder')), ('Setter, full month', pick(lambda e: clean(e) and e['job'] == 'Setter')),
              ('2 days absent', pick(lambda e: bad_day.get(e['no']) == 2 and e['no'] not in ot_h)), ('half a day', pick(lambda e: bad_day.get(e['no']) == D('0.5') and e['no'] not in ot_h)), ('double shift on the 18th', DOUBLE[1][0]), ('overtime that nobody punched', FAKE_MAN), ('left on the 14th', GONE), ('joined on the 16th', J1), ('joined on the 23rd', J2), ('Plant head', PLANT)]
 
 # ================================================================ client files
@@ -292,7 +296,7 @@ for e, d in sorted(SLIP, key=lambda r: r[1]):
 ctn = [['#Canteen November 2026: 30 a meal, cut from the wage'], [], ['#Code', 'Name', 'Meals', 'Amount']] + [[n, by[n]['name'], v // 30, v] for n, v in CAN.items()]
 ctn += [[], ['#TOTAL', '', sum(CAN.values()) // 30, sum(CAN.values())]]
 sheet(os.path.join(OUT, 'Dhatuvega people and registers.xlsx'), {'People': jobs, 'Shift plan': rota, 'Overtime': otr, 'Gate book': gate, 'Canteen': ctn})
-cr = [['#Wage register November 2026 - R K Consultants'], ['Computed from the machine. Overtime at single rate. PF 12% of basic. ESI 0.75%'], ['#Code', 'Name', 'Wage', 'Days paid', 'OT hours', 'Basic and DA', 'HRA', 'Conveyance', 'Overtime', 'Gross', 'PF', 'ESI', 'Canteen', 'Net']]
+cr = [['#Wage register November 2026 - R K Consultants'], ['Computed from the machine. Overtime at single rate. PF 12% of basic. ESI 0.75% of the gross, for wages up to 21,000'], ['#Code', 'Name', 'Wage', 'Days paid', 'OT hours', 'Basic and DA', 'HRA', 'Conveyance', 'Overtime', 'Gross', 'PF', 'ESI', 'Canteen', 'Net']]
 for e in E:
     if e is J2:
         continue

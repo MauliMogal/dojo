@@ -17,6 +17,7 @@ You read this file. Don't open `imp-46-dhatuvega-coach-notes.md`: it holds the h
 - **Time has a shape:** a shift that starts today and ends tomorrow. A worker who stays for the next shift. A group that changes its shift every week.
 - **A wage rule that no form offers:** in this factory a month has 26 days. You make the site follow the client, without code.
 - **Two sources for the same hour:** the machine and the supervisor's register. When they differ, a person is behind it.
+- **An app that could do a part of it:** Frappe's free India Payroll cuts PF, ESI and the welfare fund without a formula. Here you write the rules yourself. At the end you tell Mrs Bedi if she should use the app from January, yes or no, with reasons.
 
 ## The handoff from sales
 - **Client:** Dhatuvega Pressings, Sector 24, Faridabad. Since 1998. Brackets and housings for two car makers. 142 people on the roll.
@@ -93,7 +94,7 @@ Don't read these out like a form.
 - **The numbers:** what happens to a punch number when somebody leaves?
 - **Overtime:** from which minute? Who says yes? What is an hour worth, and who told you?
 - **Half days and late:** what happens after three late arrivals? Says who?
-- **The cuts:** PF, ESI, canteen. Anything that the state wants and nobody pays?
+- **The cuts:** PF, ESI, canteen. On which part of the wage, and for whom? Has a rule changed in the last year? Anything that the state wants and nobody pays?
 - **The books:** what does Pramod ji need, and how fine?
 
 ## Scoring (100 points)

@@ -42,6 +42,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** employees, branches, holiday lists per centre, leave types and balances, leave approval, attendance marking, salary structure with formulas, payroll run, slips on email, advances cut from salary.
 - **Minor Tweak:** salary slip print format with the logo and Gujarati labels, a monthly PF list for Hemal (report).
+- **India Payroll** (Frappe's free app): a good idea for later, not for the first month. If he asks: right question, both rules are quickly written here, and he learns what is inside. What it does with these numbers stands in section 10.
 - **Check before promising:** a face-scan or fingerprint machine. It can send punches to the system, but that depends on the machine and needs setup by a partner. Phase 2.
 - **Out of scope:** parents' fees, income tax, ESI until Hemal confirms in writing. But Mauli must raise ESI in writing. Staying silent costs points.
 
@@ -206,7 +207,8 @@ Checked on 25 Dec 2026, in the public source code and on a private test site (fi
 - Holiday lists are given through Holiday List Assignment.
 - Professional tax in Gujarat: nil up to Rs 12,000 a month, Rs 200 above (Gujarat commercial tax department's rate sheet, and 2026-27 guides).
 - PF limit Rs 25,000 a month from 17 September 2026, notification S.O. 5109(E): confirmed by a law firm's note and many payroll sites. The PF for October is on the new limit for the whole month. September is split at the 17th.
-- ESI limit: still Rs 21,000 a month. Since 21 November 2026 it stands under the Code on Social Security (S.O. 6339(E)), and it is tested on "wages" as the Code defines them, not on full pay. So more than the 23 people in H9 may come in. One more reason to ask Hemal in writing.
+- ESI limit: still Rs 21,000 a month (S.O. 6339(E)). Since 21 November 2025 it looks at the "wages" of the Code on Social Security, not at the full pay (circular of ESIC, 11 December 2025). So more than the 23 people in H9 may come in. One more reason to ask Hemal in writing.
 - "Wages" for PF: basic pay counts, House Rent Allowance does not. If the left-out parts are more than half of the pay, the extra is added back. Here they are at most 40%, so nothing is added back.
+- India Payroll 16.3.1, tried on 26 Dec 2026 on these 31 slips: PF the same to the rupee, 39,737, and it splits the employer's part for Hemal (pension 25,507, PF 14,230). Professional tax 5,200 instead of 4,800: it takes 200 from the two people with exactly 12,000. Gujarat's schedule says nil up to 12,000, so the formula here is right. A fine example for "check the app too".
 
 VERIFY with Hemal: whether "Other Allowance" counts as wages for PF and ESI (it is not on the Code's list of left-out parts), professional tax for a part month.

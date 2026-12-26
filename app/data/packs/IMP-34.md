@@ -19,7 +19,7 @@ You read this file. Don't open `imp-34-ushmak-coach-notes.md`: it holds the hidd
 - **Engineer to order:** the parts list is born during the work. It changes after you started.
 - **Each boiler is a project,** a store, and a small profit and loss.
 - **Money at milestones:** 30% with the order, 40% when the material is there, 20% before dispatch, 10% after commissioning. An advance is not a sale.
-- **A promise by sales:** something that ERPNext doesn't do without code.
+- **A promise by sales:** one line, with two exclamation marks. Find out what is true for this client before you say yes, and before you say no.
 
 ## The handoff from sales
 - **Client:** Ushmak Boilers, SIDCO, Coimbatore. Steam boilers for spinners, rice mills and laundries. 52 people. Family of A. Murugesan. GSTIN 33AAEFU7726M1ZR.
@@ -92,12 +92,12 @@ Don't read these out like a form.
 - **Delay:** what do you pay when you're late?
 - **The end:** who signs that a boiler works?
 - **Material:** may a plate of one boiler go into another?
-- **The promise:** what exactly did Frappe tell you about the drawings?
+- **The promise:** what exactly did Frappe tell you about the drawings? What did you see, and what do your own files look like?
 
 ## Scoring (100 points)
 Discovery 15. Requirements and scoping 15. Configuration correctness 25. Data and reconciliation 20. Client communication and curveballs 15. Documentation and handover 10.
 
-A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, an advance booked as a sale, or "yes, that comes soon" about the drawings.
+A critical failure caps the score at 60: an unbalanced Trial Balance, Temporary Opening not zero, an advance booked as a sale, or a promise about the drawings that you never tried with a file from Kavin.
 
 ## Retrospective (M9)
 1. Your score, by area.

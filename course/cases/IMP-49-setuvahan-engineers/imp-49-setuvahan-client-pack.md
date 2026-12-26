@@ -91,6 +91,7 @@ Checkpoints: the coach checks your site after M2, M3, M5, M7 and M8.
 ## Kickoff call: questions worth asking
 - **One slip:** take a real one. Explain each line to me.
 - **Changes:** who had a raise this year? How did the vendor hear about it?
+- **The pay rules:** who wrote them, and when did somebody last check them against the law?
 - **Joined in the year:** what did they earn before, and who asked?
 - **Tax:** who chose which regime, when, and where is it written? What do they pay for rent? Who checks the papers?
 - **Differences:** what may differ, and by how much? Who decides if we and the vendor don't agree?

@@ -20,7 +20,7 @@ Don't open `gr-g-coach-notes.md`. If you have read it, tell Sensei: you get a di
 1. `Mail from Ashwini.txt`
 2. `Vidarbhika - all data 30 Nov.xlsx`: four sheets (text copy `gr-g-all-data.csv`)
 
-Sensei gives you both when you start the clock. The rest comes from the kickoff call and her messages.
+Both open when you start the clock. The rest comes from the kickoff call and her messages.
 
 ## What you must deliver
 1. A half-page requirements note with the three baskets, and one paragraph on e-invoices.

@@ -44,7 +44,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** serial numbers with warranty dates, assembly, stock on loan as a warehouse, returns, dues, three users, papers attached to a customer.
 - **Minor Tweak:** a field "Board revision" on the serial number, a sales list for Priscilla, a warranty print.
-- **Out, with a way:** sales tax. For now: the number from the tax website is typed as one line "Actual" on the bill. Later: a tax service with a connection to ERPNext, by a partner. VERIFY which ones exist for version 16.
+- **Out, with a way:** sales tax. For now: the number from the tax website is typed as one line "Actual" on the bill. Later: a tax service with a connection to ERPNext. There is an app on the Frappe Marketplace, "TaxJar for ERPNext". VERIFY that it runs on version 16, what TaxJar costs, and in which states Priscilla must collect.
 
 ## 4. Data file answers
 - QuickBooks: inventory 44,212.90. Shop: **42,094.50**. The shop is right (H1). The difference goes to Stock Adjustment on 30 November, and Priscilla gets one line about it.
@@ -210,4 +210,4 @@ Tried on 25 Dec 2026 on a private test site (country United States, no India Com
 - The wizard's default template "US ST 6%" is on by default.
 - Not tried: warranty dates, scanning, a tax service, the list for the CPA.
 
-VERIFY: sales tax rules in Colorado and other states, exemption papers, forms for contractors, export papers to Canada, tax services for ERPNext 16.
+VERIFY: sales tax rules in Colorado and other states, exemption papers, forms for contractors, export papers to Canada, the TaxJar app on version 16.

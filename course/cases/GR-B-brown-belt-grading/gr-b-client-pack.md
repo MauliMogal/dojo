@@ -20,7 +20,7 @@ Don't open `gr-b-coach-notes.md`. If you have read it, tell Sensei: you get a di
 1. `Mail from Sunetra.txt`
 2. `Karveerika - all data 30 Nov.xlsx`: five sheets (text copy `gr-b-all-data.csv`)
 
-Sensei gives you both when you start the clock. The rest comes from the kickoff call and her messages.
+Both open when you start the clock. The rest comes from the kickoff call and her messages.
 
 ## What you must deliver
 1. A half-page requirements note with the three baskets, and the way of one desk through the shed.

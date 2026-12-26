@@ -20,7 +20,7 @@ Don't open `gr-k-coach-notes.md`. If you have read it, tell Sensei: you get a di
 1. `Mail from Hansaben.txt`
 2. `Nirjharika - all data 30 Nov.xlsx`: seven sheets (text copy `gr-k-all-data.csv`)
 
-Sensei gives you both when you start the clock. The rest comes from the kickoff call and from what happens.
+Both open when you start the clock. The rest comes from the kickoff call and from what happens.
 
 ## What you must deliver
 **Sitting 1 (4 hours)**

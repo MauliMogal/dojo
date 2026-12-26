@@ -46,7 +46,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 Discovery (15 points): 1.5 per fact, cap 15.
 
 Basket answers:
-- **As Is:** several companies on one site, parent and children, shared items and customers, bills between companies, users limited to one company, a consolidated financial statement.
+- **As Is:** several companies on one site, parent and children, shared items and customers, bills between companies, users limited to one company, a consolidated financial statement, one list of what each customer owes to all companies (Consolidated Accounts Receivable, new in 16.60).
 - **Minor Tweak:** a group price list, a monthly page with what must be taken out for the group.
 - **Say it plainly:** the consolidated report adds the companies. It does not take out sales to each other or the profit in unsold stock. That is a small journal or sheet with rules, once a month. The CA signs it, not the software.
 

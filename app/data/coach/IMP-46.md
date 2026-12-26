@@ -39,7 +39,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H7 | A punch number is given to the next man when somebody leaves | Punch numbers of leavers |
 | H8 | Kavita exports the file at midnight of the last day. The C shift is still working then | Until when the file goes |
 | H9 | The gate book is not known to the consultant. For him one punch means absent | Forgotten punches |
-| H10 | The welfare fund of Haryana (0.2% of the wage, at most 35 rupees) was never cut or paid | Other cuts |
+| H10 | The welfare fund of Haryana (0.2% of the wage, at most 35 rupees) was never cut or paid. And the consultant still takes ESI on the whole pay. Since 21 November 2025 it counts on Basic and DA, so 32 more people are in. He knows it, his software doesn't | Other cuts. ESI: on which part of the wage, since when |
 | H11 | "Three times late is half a day" is an old custom. Kavita does it by feeling, and not to everybody | Late arrivals |
 | H12 | Two men left in summer. Both said the same: "The slip is a lottery" | Why now |
 
@@ -48,6 +48,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** shifts over midnight, weekly change of groups, attendance from punches, late marks, absent and half day by hours, wages by formula, overtime slips, slips on the phone, the wage entry split by cost centre.
 - **Minor Tweak:** a slip in Hindi, a saved report "long days without an entry".
+- **India Payroll** (Frappe's free app for Indian payroll): it can take over PF and ESI. Not the 26 days, not the overtime. For the welfare fund of Haryana it takes 34 from everybody, but the rule is 0.2% and at most 35. So both answers are good, if the reason is right. The numbers stand in section 10. The trap: his own component "ESI" stays in the structure beside the app's "Employee State Insurance", and everybody pays twice. Own lines out first.
 - **Check before promising:** punches that arrive by themselves. That needs a small program on a computer in the factory and somebody who looks after it. Start with a file each Monday.
 - **The site does not do it by itself:** overtime from 30 minutes on, rounding, a yes from the supervisor, half a day after three late arrivals. He says so early.
 - **Out of scope:** wages of the contractor's men, a new machine.
@@ -57,7 +58,7 @@ Basket answers:
 - Roshan Lohia (D118) left on 12 September. His punch number 1141 now belongs to Bijender Bhati (D341, joined 16 November). The site refuses the same number twice: a message with "Duplicate entry '1141'". Leave Roshan out, or import him as Left **without** the number.
 - Departments and capitals typed in several ways, dates in two styles, day first.
 - Sube Kumar (D218) left on 14 November. He still gets ten days.
-- 100 people earn 21,000 or less: ESI. Setters (21,840) and the staff don't pay it.
+- **ESI:** the consultant takes it from the 100 people who earn 21,000 or less. But the limit looks at Basic and DA now, 70% of the wage. So 132 people are in: setters, supervisors and clerks too. Only the nine engineers and the plant head are out.
 
 **Punches: 7,374 rows until midnight of 30 November, 39 more for the last night**
 - 1,040 rows are Balaji Manpower's men (9001 to 9024). Not on the roll. He takes them out before the import, and counts them (T3).
@@ -103,7 +104,7 @@ November then has 23 working days, and the client wants 26. The way without code
 | Conveyance | base * 0.10 * PD / 26 | No |
 | Overtime | from the overtime slip | No |
 | Provident Fund | min(BD, 25000) * 0.12 | No |
-| ESI | only if base is 21,000 or less: ceil(round(gross_pay * 0.0075, 2)) | No |
+| ESI | only if base * 0.70 is 21,000 or less: ceil(round(BD * 0.0075, 2)) | No |
 | Labour Welfare Fund | min(35, gross_pay * 0.002) | No |
 | Canteen | Additional Salary | No |
 
@@ -143,10 +144,10 @@ The ready method "Salary Component Based" divides by the paid days of the month 
 | Overtime (273 hours) | 33,589.50 |
 | **Gross** | **28,95,769.50** |
 | PF, staff share | 2,36,414 |
-| ESI, staff share | 13,222 |
+| ESI, staff share | 12,963 |
 | Labour welfare fund | 4,810 |
 | Canteen | 32,340 |
-| **Net to the bank** | **26,08,983.50** |
+| **Net to the bank** | **26,09,242.50** |
 
 | Shop | People | Gross |
 |---|---|---|
@@ -167,6 +168,7 @@ The ready method "Salary Component Based" divides by the paid days of the month 
 | Overtime at double rate | 28,90,169.50 | 26,08,705.50 |
 | Anil Malik, joined on 23 November, not on his list | 28,95,769.50 | 26,13,793.50 |
 | Labour welfare fund | 28,95,769.50 | 26,08,983.50 |
+| ESI on Basic and DA, for 132 people | 28,95,769.50 | 26,09,242.50 |
 
 He may take the steps in another order. The amounts of single steps then change by a few rupees. First and last line don't.
 
@@ -174,35 +176,36 @@ He may take the steps in another order. The amounts of single steps then change 
 
 | Who | Paid days | Gross | PF | ESI | Net |
 |---|---|---|---|---|---|
-| D214 Zakir Kaushik (Helper, full) | 26 | 16,640 | 1,398 | 125 | 14,544 |
-| D225 Devender Kumar (Operator, full) | 26 | 18,200 | 1,529 | 137 | 16,079 |
-| D263 Umesh Yadav (Welder, full) | 26 | 20,800 | 1,747 | 156 | 18,472 |
-| D247 Rakesh Singh (Setter, no ESI) | 26 | 21,840 | 1,835 | 0 | 19,430 |
-| D207 Zakir Malik (2 days absent) | 24 | 15,360 | 1,290 | 116 | 13,593 |
-| D285 Amar Tyagi (half a day) | 25.5 | 20,400 | 1,714 | 153 | 18,018 |
-| D246 Zakir Saini (12 hours overtime) | 26 | 19,670 | 1,529 | 148 | 17,958 |
-| D254 Jitender Dahiya (CB4, nothing for it) | 26 | 16,640 | 1,398 | 125 | 14,904 |
-| D218 Sube Kumar (left on the 14th) | 10 | 6,400 | 538 | 48 | 5,801 |
-| D341 Bijender Bhati (joined on the 16th) | 13 | 8,320 | 699 | 63 | 7,541 |
-| D342 Anil Malik (joined on the 23rd) | 7 | 5,600 | 470 | 42 | 5,077 |
+| D214 Zakir Kaushik (Helper, full) | 26 | 16,640 | 1,398 | 88 | 14,581 |
+| D225 Devender Kumar (Operator, full) | 26 | 18,200 | 1,529 | 96 | 16,120 |
+| D263 Umesh Yadav (Welder, full) | 26 | 20,800 | 1,747 | 110 | 18,518 |
+| D247 Rakesh Singh (Setter, new in ESI) | 26 | 21,840 | 1,835 | 115 | 19,315 |
+| D207 Zakir Malik (2 days absent) | 24 | 15,360 | 1,290 | 81 | 13,628 |
+| D285 Amar Tyagi (half a day) | 25.5 | 20,400 | 1,714 | 108 | 18,063 |
+| D246 Zakir Saini (12 hours overtime) | 26 | 19,670 | 1,529 | 96 | 18,010 |
+| D254 Jitender Dahiya (CB4, nothing for it) | 26 | 16,640 | 1,398 | 88 | 14,941 |
+| D218 Sube Kumar (left on the 14th) | 10 | 6,400 | 538 | 34 | 5,815 |
+| D341 Bijender Bhati (joined on the 16th) | 13 | 8,320 | 699 | 44 | 7,560 |
+| D342 Anil Malik (joined on the 23rd) | 7 | 5,600 | 470 | 30 | 5,089 |
 | D339 Ranbir Dagar (plant head) | 26 | 78,000 | 3,000 | 0 | 74,965 |
 
 The net also has the canteen and the welfare fund in it.
 
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 7 Dec). Karan Sehrawat:** "I was there on Friday 13 November. The slip says 25 days." Good: one punch at the start, none at the end, nothing in the gate book, and Satbir says he went out for tea. He tells Karan what he sees and who can sign for him. No signature, no day. If Satbir signs later, it comes with December.
-- **T2 (Mon 7 Dec). Zakir Saini:** "735 rupees more than I counted. Did you make a mistake?" Good: 12 hours, 61.25 an hour, twice. He counted single. It is right, and it stays.
+- **T2 (Mon 7 Dec). Zakir Saini:** "735 rupees more than I counted. Did you make a mistake?" Good: 12 hours, 61.25 an hour, twice. He counted single. It is right, and it stays. PF and ESI don't count on overtime.
 - **T3 (Tue 8 Dec). Pramod Goel:** "Balaji Manpower sent the bill. 24 men, 552 man-days, 640 a day. Can your machine say something about it?" Good: it can. The punches show **520** days with a start and an end. 552 is 24 men times 23 working days: he bills everybody for every day. 32 days, **20,480** rupees. A list by man and day goes to Pramod ji, not to the contractor.
 - **T4 (Wed 9 Dec). Satbir:** "The app knows when they come and go. Let it count the overtime. Then I throw my register away." Good: the numbers from section 7: 2,438 days, 99,697 instead of 33,589.50, and the Sunday men get nothing. A machine sees presence, not work.
 - **T5 (Thu 10 Dec). Kavita:** "Om Gahlot cut his hand at press 2 on 24 November. Satbir's brother drove him to the doctor, and nobody told me. Ranbir sir has signed the day. I added the punch and pressed Mark Attendance. He is still absent." Good: first, how is the hand? And an accident at work must go to ESI, so Kavita tells the consultant today. Then the site: the day had an attendance already, so the new punch got the tick "Skip Auto Attendance". Cancel the attendance first, then add the punch (or take the tick off the punch), then mark again. Money comes with December, because November is submitted.
 - **T6 (Fri 11 Dec). Kavita:** "Three men were late three times. I cut half a day, as always?" Good: the report Shift Attendance shows who. But pay is cut for time that was not worked, and 15 minutes are not half a day. That custom needs a look by R K Sharma (VERIFY). What works: Ranbir talks to the three.
-- **T7 (Mon 14 Dec). R K Sharma:** "Send PF, ESI and welfare fund. Wages and both shares." Answer: PF wages 19,70,086, both shares **4,72,828** (12% each, how the employer's part splits is his file). ESI wages 17,57,711.50 for 100 people, staff 13,222, employer 3.25% **57,126**. Welfare fund 4,810 from staff, 9,620 from the employer.
+- **T7 (Mon 14 Dec). R K Sharma:** "Send PF, ESI and welfare fund. Wages and both shares." Answer: PF wages 19,70,086, both shares **4,72,828** (12% each, how the employer's part splits is his file). ESI wages (Basic and DA) 17,20,586 for 132 people, staff 12,963, employer 3.25% **55,919**. Welfare fund 4,810 from staff, 9,620 from the employer. And a list of the 32 who are new in ESI: they need a number, and a word before the next slip.
 
 **Final checkpoint (14 Dec)**
 - November submitted, 142 slips, totals as above, the wage entry split over five cost centres.
 - 510 minutes on three shifts, "Allow Overtime" off, December's shift plan in.
 - A one-page monthly plan for Kavita: file on the 1st **after** 15:00, gate book, register, long days without an entry, wages, total, submit.
 - The question about overtime of past months is with Mrs Bedi and the consultant, in writing.
+- Mrs Bedi has a yes or no about India Payroll, with a reason.
 
 ## 9. Scoring guide
 
@@ -224,8 +227,12 @@ Tried on 25 Dec 2026 on a private 16.60 test site (Frappe HR 16.60).
 - 142 slips in one Payroll Entry, each equal to these notes in every line, and the five cost centres in the wage entry.
 - "Allow Overtime": 2,438 days and the amounts above, counted from the site's own attendance.
 - The reused punch number, the overtime import, the repaired punch: messages and behaviour as written.
+- On 26 Dec again, with ESI on Basic and DA: 142 slips, each equal to these notes, and the wage entry too.
+- India Payroll 16.3.1 on the same 142 slips: PF the same to the rupee. ESI for the same 132 people, but with paise: 12,904.43 instead of 12,963, because it doesn't round each person up. Welfare fund 4,828 instead of 4,810.
 - Not tried: the phone app, a live connection to a machine, the bank file.
 
 Checked on the web on 25 Dec 2026: overtime at twice the rate, section 27 of the OSH Code (in force since 21 November 2025, central rules since 8 May 2026). Haryana's welfare fund: 0.2%, at most 35 rupees from 1 January 2026, the employer pays double. No professional tax in Haryana.
 
-VERIFY with the consultant: minimum wages in Haryana for each post, how minutes of overtime are rounded and how many hours a quarter are allowed (the state may differ from the central rules), whether ESI is due on overtime under the new code, a free day for Sunday work, whether conveyance counts as wages.
+Checked on the web on 26 Dec 2026: ESI counts on the wage of section 2(88) of the Code on Social Security since 21 November 2025 (circular of ESIC, 11 December 2025). Basic, DA and retaining allowance are in. House rent, conveyance and overtime are out, as long as they are not more than half of the pay. Here they never are.
+
+VERIFY with the consultant: minimum wages in Haryana for each post, how minutes of overtime are rounded and how many hours a quarter are allowed (the state may differ from the central rules), ESI on overtime (the Code leaves it out, some guides still count it), a free day for Sunday work.

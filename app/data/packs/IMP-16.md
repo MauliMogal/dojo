@@ -20,6 +20,7 @@ Payroll is the one job where everybody checks your work, on the same morning, on
 - **A start in December of a tax year that began in April:** the site must know what was paid before it came.
 - **450 people:** nothing is typed one by one. An import file with one wrong column is 450 mistakes.
 - **A list you don't trust yet:** every name on it takes money home.
+- **An app that could do a part of it:** Frappe's free India Payroll cuts PF, ESI and professional tax without a formula. Here you write the rules yourself. At the end you tell the Colonel if he should use the app from January, yes or no, with reasons.
 
 ## The handoff from sales
 - **Client:** Prabal Security Services, Karvenagar, Pune. Since 2009. Guards for factories, housing societies, a hospital, a mall. Head office in Pune, branch in Belagavi.
@@ -89,7 +90,7 @@ Don't read these out like a form.
 - **A guard's month:** how many days is a month? Is the weekly off paid? What is a double duty worth?
 - **Who is on the list:** who adds a guard? Who sees him before the first salary?
 - **The states:** what is cut in Pune, what in Belagavi? Who told you?
-- **The limits:** PF, ESI. When did the consultant change the Excel last?
+- **The limits:** PF, ESI: on which part of the pay, up to what limit? When did the consultant change the Excel last?
 - **Income tax:** who pays it? How much has been cut since April?
 - **The muster:** who writes it, who checks it, when does it arrive?
 - **Cash:** does any money go to guards outside the register?

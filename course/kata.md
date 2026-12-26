@@ -7,7 +7,7 @@ A kata is 10 minutes, once a day. Three sources:
 
 **How Sensei runs a quick look:** show the question only. The learner names the place and what they expect to see there. Then show the answer. 2 points: right place 1, right reason 1.
 
-Report and form names were checked against the public source on 25 Dec 2026 (ERPNext 16, Frappe HR 16, CRM 1.92, Helpdesk 1.32). If your screen shows another name, the screen wins.
+Report and form names were checked against the public source on 26 Dec 2026 (ERPNext and Frappe HR 16.60, Frappe CRM 16.1, Helpdesk 16.2). If your screen shows another name, the screen wins.
 
 | ID | A client says | Best first look | Why |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Report and form names were checked against the public source on 25 Dec 2026 (ERP
 | Q27 | "Salary is less than last month." | The Salary Slip's payment days | Leave without pay or joining date |
 | Q28 | "One person has no salary slip." | Salary Structure Assignment of that person | No assignment, no slip |
 | Q29 | "Holiday is counted as absent." | The employee's holiday list | Wrong or missing list |
-| Q30 | "Who came in late this month?" | Monthly Attendance Sheet | Day by day for each person |
+| Q30 | "Who came in late this month?" | Shift Attendance | One line for each person and day, with "Late Entry By" |
 | Q31 | "New leads don't reach anyone." | Assignment Rule for leads | Off, wrong day, or a condition that never matches |
 | Q32 | "The CRM will not let me mark this deal as lost." | The lost reason on the deal | It is required |
 | Q33 | "How many leads came from Instagram?" | Leads list, filtered by source | Works only if the source is filled |
@@ -59,3 +59,7 @@ Report and form names were checked against the public source on 25 Dec 2026 (ERP
 | Q46 | "Salary slips are ready, but Payroll Entry will not submit. Something with the account." | The account Payroll Payable, its account type | It must be Payable |
 | Q47 | "Our dollar customer: the bill says Overseas is disabled." | GST Settings | Overseas transactions are off on a new site |
 | Q48 | "The ticket target says 1 day, but it is due after three days." | The working hours in the SLA | Targets count working time: 1 day is 24 working hours |
+| Q49 | "In Tally I pressed D for the Day Book. Where is it?" | Day Book | All vouchers of a day. "Detailed" opens each one |
+| Q50 | "This screw gets dearer. Which products have it inside?" | Item Where Used | Every parts list that has this item |
+| Q51 | "The customer wants a proforma before he pays." | The submitted Sales Order, Create, Proforma Invoice | Switch it on in Selling Settings first. It posts nothing |
+| Q52 | "This dealer gets nothing more until he has paid." | The customer, "Block Customer" | Orders, deliveries and bills are refused. A date can end it |

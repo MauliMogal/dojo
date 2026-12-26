@@ -68,9 +68,9 @@ function kataToday(){const n=dayNo();const hc=CR.hypercare.filter(h=>cstat(CC(h.
   if(k==1){const c=ticketOfDay();if(c)return{id:'T:'+c.id,t:'One support ticket',s:'“'+c.say+'”'}}
   if(k==2&&hc.length){const h=hc[n%hc.length];return{id:'H:'+h.id,t:'A ticket from '+CC(h.case).name,s:h.who+' is back with a question.'}}
   const f=(n*5)%CR.quick.length;return{id:'Q:'+f,t:'Five quick looks',s:'A client says one line. You say where you look first.'}}
-function randoriToday(){const kinds=[...new Set(CR.randori.map(r=>r.kind))];const kind=kinds[(dayNo()*5)%kinds.length];const i=Math.max(0,CR.belts.findIndex(b=>!beltInfo(b.id).earned));const max=[1,1,2,3,3][i];
+function randoriToday(){const kinds=[...new Set(CR.randori.map(r=>r.kind))];const kind=kinds[(dayNo()*5)%kinds.length];const i=CR.belts.findIndex(b=>!beltInfo(b.id).earned);const max=[1,1,2,3,3][i]||3; // all belts earned: the hard ones
   const did=new Set(K.randori.filter(r=>r.d!=today()).map(r=>r.id));const t=K.randori.find(r=>r.d==today());if(t){const c=CR.randori.find(r=>r.id==t.id);if(c)return c}
-  const pool=CR.randori.filter(r=>r.kind==kind&&r.lv<=max);return pool.find(r=>!did.has(r.id))||pool[dayNo()%pool.length]||CR.randori[0]}
+  const pool=CR.randori.filter(r=>r.kind==kind&&r.lv<=max&&(!r.after||cstat(CC(r.after))=='done'));return pool.find(r=>!did.has(r.id))||pool[dayNo()%pool.length]||CR.randori[0]}
 const doneToday=l=>(K[l]||[]).find(x=>x.d==today());
 // days with any practice: Library days, kata, randori, hours, milestones
 function practiceDays(){const m=new Map();const add=(d,k,v)=>{if(!d)return;const o=m.get(d)||{h:0,k:0,r:0,x:0};o[k]+=v;m.set(d,o)};

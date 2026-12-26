@@ -43,6 +43,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** leads, deals, statuses, sources, assignment rules, tasks, notes, email templates, saved views, lost reasons, dashboard, use on the phone browser.
 - **Minor Tweak:** custom fields (Budget, Home Type, Start), a shared view per person, a "not called yet" view.
+- **For month two:** the site reminds by itself. A Workflow Automation (Settings, Automation & Rules): a lead comes in, wait five days, if the status is still New, ring the bell for Ishita. No code. First the people learn to call, then the site reminds them.
 - **Check before promising:** WhatsApp inside the CRM. It needs a second app on the site and a WhatsApp Business account from Meta, with Meta's own charges and approval. For the CRM of his site (16.1) that app is "Frappe WhatsApp", made by a community developer. Since December 2026 Frappe has an app of its own, for newer versions of the CRM. Getting leads straight from the Meta form also needs setup with their Facebook page. Both are phase 2.
 - **Code or out of scope:** an incentive calculator, a client portal with 3D views.
 

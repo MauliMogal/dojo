@@ -43,7 +43,7 @@ Discovery (15 points): 1.5 per fact.
 
 Basket answers:
 - **As Is:** statuses and reasons, own fields, a phone number that can exist only once, leads in turn, nobody gets a lead who is marked as away, a team lead sees his team, a promise for the first call, import, views, deals with a fee, a dashboard.
-- **Minor Tweak:** a message to Sirisha when a lead has had no call for three days.
+- **As Is, but somebody must build it:** a bell for Sirisha when a new lead has had no call for three days. One Workflow Automation (Settings, Automation & Rules): Record is created, wait three days, if the status is still New, Notify in CRM. No code. It starts with an import too, so it is switched on after the old leads are in.
 - **Check before promising:** leads that come in by themselves from the ads (the CRM has Lead Syncing, it needs the academy's own account there) and from the portals (each one needs a connection), calls and recordings inside the CRM.
 - **The site does not do it:** know that two phones are one family, join two leads into one, call by itself, tell a cheap lead from a good one.
 
@@ -210,6 +210,7 @@ Tried on 26 Dec 2026 on two private test sites: CRM 16.1.0 on Frappe 16.60, and 
 - The import of 3,480 leads, 31 deals, the counts by status, source and person, who sees what, Friday's file with its 14 refused rows, Mounika's 431 leads: all numbers as written above, on both.
 - On 16.1 also: people who are away, a login that is off and still gets leads, the order of the handover, the promise for the first call and what stops it.
 - All messages in quotes are copied from these sites.
+- On 26 Dec, CRM 16.1 on 16.60: that automation with two new leads. The one that nobody touched rang after three days. The one with the status Contacted did not.
 - Not tried: calls, WhatsApp, Lead Syncing, real emails.
 
 VERIFY: (1) The data protection law (DPDP Act 2023, Rules of November 2025): most duties, also a parent's consent for people under 18, are due from May 2027. The dates and the exceptions for schools are for the client's lawyer. (2) The telecom regulator wants promotional calls to come from numbers that start with 140, from registered callers. If a call to somebody who asked through a portal is a promotional call, and what a portal's consent is worth, is a question for the client's telecom provider. Prices, contracts and bonuses here are invented.

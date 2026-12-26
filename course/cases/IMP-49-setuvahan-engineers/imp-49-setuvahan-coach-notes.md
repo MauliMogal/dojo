@@ -37,13 +37,16 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H8 | The director's salary is known to Mr Kelkar and the MD. Anagha gets "that one on paper" | Who may see whose salary |
 | H9 | Last March three people had no papers for what they had claimed. Their tax for the whole year came in one month | Who checks the papers |
 | H10 | The day without pay: the vendor always counts 30 days. The letter of appointment says "days of the month" | What a day without pay costs |
+| H11 | "No ESI, everybody earns more" was right until November 2025. Since then the limit of 21,000 looks at Basic and special allowance, here three quarters of the gross. Five people are in: Ajinkya Agashe, Madhura Khare, Ketaki Upasani, Vinayak Upadhya, Vidya Hegde. PF counts on the special allowance too: 20 people, 13,665 a month more from them, and the same from the firm. Nobody has told Mr Kelkar | Why nobody is in ESI. On which part of the pay PF and ESI count, since when |
 
-Discovery (15 points): 1.5 per fact.
+Discovery (15 points): 1.5 per fact, cap 15.
+
+**What he does with H11:** he doesn't change the rule alone. The firm has no ESI number yet, and PF is the consultant's call. He writes it down on the day he finds it, with the five names and the two sums, and asks for an answer before January's salary. All numbers in these notes stay on the firm's own rule. Who silently "repairs" it, has 20 slips that nobody expected.
 
 Basket answers:
 - **As Is:** both regimes, rent exemption, opening figures of the tax year, professional tax by office and gender in one formula, February with 300, gratuity, leave encashment, full and final statement, late raises (Arrear), a day that was no absence (Payroll Correction), slips on the phone, the entry for the books.
 - **Minor Tweak:** a slip with the firm's own look, a bank file in the bank's format (a report, exported).
-- **Check before promising:** the forms for the tax and PF offices, people entering their own rent papers on the phone.
+- **Check before promising:** the forms for the tax and PF offices, and people entering their own papers. Frappe's free app India Payroll has them: a file for the PF portal, the quarterly tax return and Form 16 (through an outside service, Sandbox), and a page where people compare both regimes. He tries three people by hand before he promises it (section 10).
 - **The site does not do it:** know that the law has changed. Know what somebody earned elsewhere. Give tax advice.
 
 ## 4. Data file answers
@@ -198,6 +201,8 @@ Tried on 26 Dec 2026 on a private test site with Frappe HR 16.60.0 and ERPNext 1
 - The way back: both trial months cancelled, the second import of the opening figures.
 - Gratuity, leave encashment, full and final statement, Payroll Correction, Arrear, professional tax in February for three offices: done, with these results.
 - All messages in quotes are copied from this site.
+- India Payroll 16.3.1 with November's 60 people: professional tax the same, 11,200. PF 13,665 more for 20 people and ESI for five, because it counts the special allowance (H11).
+- India Payroll, its page "Tax Regime Selector", with the 14 people of the old regime: the new regime comes out the same for all. The old one is 499 or 749 too high, because it leaves out professional tax. And it takes the base of the assignment as Basic. Here the base is the gross, so the rent exemption is wrong for Deekshith Acharya, Anirudh Paranjape and Omkar Gadgil. The first two would get the wrong advice.
 - Not tried: slips on a phone, the forms for the offices, a newer version of Frappe HR.
 
-VERIFY with the client's consultant: (1) Income-tax Rules 2026: 50% of salary for rent in Bengaluru, Hyderabad, Pune and Ahmedabad since 1 April 2026, and what has to be said about the landlord. (2) If somebody may change the regime for the monthly tax in the middle of the year. (3) The PF limit of 25,000 from September 2026. (4) Professional tax: Maharashtra 200 and 300 in February, women up to 25,000 free. Karnataka from 25,000, 300 in February. Telangana 150 and 200. (5) Wages within two working days after the last day (Code on Wages). (6) Tax on gratuity and leave days at the end of service: treated here as free, below the limits.
+VERIFY with the client's consultant: (1) Income-tax Rules 2026: 50% of salary for rent in Bengaluru, Hyderabad, Pune and Ahmedabad since 1 April 2026, and what has to be said about the landlord. (2) If somebody may change the regime for the monthly tax in the middle of the year. (3) The PF limit of 25,000 from September 2026. (4) Professional tax: Maharashtra 200 and 300 in February, women up to 25,000 free. Karnataka from 25,000, 300 in February. Telangana 150 and 200. (5) Wages within two working days after the last day (Code on Wages). (6) Tax on gratuity and leave days at the end of service: treated here as free, below the limits. (7) If the special allowance counts for PF and ESI (H11). It is not on the list of what stays out (section 2(88) of the Code on Social Security), and everybody gets it.

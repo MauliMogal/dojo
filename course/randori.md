@@ -8,6 +8,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 3. After about 10 minutes, or when the learner types "out", stop and grade out of 10: found the real need 3, was honest and clear 3, gave a next step with a date 2, tone 2.
 4. End with three lines: what worked, what lost the client, one better sentence.
 5. Falling into the **Trap** caps the score at 5.
+6. **After** means: you know this person from that client. The app draws the card only when the client is finished.
 
 **Levels:** 1 White and Yellow, 2 Green, 3 Brown and Black. All people and companies are made up. Prices, tax rates and product limits: say "I will confirm" unless you have checked them today.
 
@@ -86,6 +87,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Scope creep
 
 ### R011 · Scope creep · 1
+**After:** IMP-01
 **Who:** Bhavesh, print shop owner. Go-live was yesterday.
 **Says:** "Small thing. Add stock of paper also, na? Two minutes."
 **Hidden:** Paper went missing last week. He is worried, not greedy.
@@ -93,6 +95,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Starts adding items in the same call.
 
 ### R012 · Scope creep · 1
+**After:** IMP-03
 **Who:** Neel, studio coordinator, CRM project.
 **Says:** "Can we also track payments in the CRM? Ishita asked."
 **Hidden:** Ishita only wants to know who has paid the token.
@@ -128,6 +131,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Quotes an app.
 
 ### R017 · Scope creep · 2
+**After:** IMP-04
 **Who:** Raghav, SaaS founder, Helpdesk project.
 **Says:** "While you are at it, move our CRM also. Same week."
 **Hidden:** The sales team doesn't know.
@@ -158,6 +162,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Messy data
 
 ### R021 · Messy data · 1
+**After:** IMP-01
 **Who:** Riya, sent the customer list.
 **Says:** "It's clean, I checked it myself last night."
 **Hidden:** Same customer twice, one wrong GSTIN. She worked till 1 am on it.
@@ -230,6 +235,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## GST questions
 
 ### R031 · GST questions · 1
+**After:** IMP-02
 **Who:** Meghna, new trading firm, Indore.
 **Says:** "Customer is in Nashik but he will collect from our godown. Which GST?"
 **Hidden:** She has already told the customer CGST and SGST.
@@ -374,6 +380,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Angry owner
 
 ### R051 · Angry owner · 1
+**After:** IMP-01
 **Who:** Bhavesh, day 3 after go-live.
 **Says:** "Your software ate my bill! 459 is missing! What will I tell the CA?"
 **Hidden:** Riya saved a draft and deleted it.
@@ -395,8 +402,8 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Starts with "Actually, you wrote to..."
 
 ### R054 · Angry owner · 1
-**Who:** Joseph, cafe cashier's father, also part owner.
-**Says:** "Your machine says my son stole 50 rupees!"
+**Who:** Selvam, part owner of a bakery. His son sits at the till.
+**Says:** "Your machine says my son stole 120 rupees!"
 **Hidden:** The son is crying at home.
 **Good:** Separates a short drawer from stealing. Talks about the son first.
 **Trap:** Explains the closing report.
@@ -446,6 +453,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Training and adoption
 
 ### R061 · Training and adoption · 1
+**After:** IMP-01
 **Who:** Sameer, designer.
 **Says:** "I make a quote on WhatsApp in 10 seconds. This takes 2 minutes."
 **Hidden:** He types the customer's address every time.
@@ -460,6 +468,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Trains the young boy instead.
 
 ### R063 · Training and adoption · 1
+**After:** IMP-03
 **Who:** Tanvi, on site all day.
 **Says:** "I will update the CRM in the evening." (She never does.)
 **Hidden:** She has a child at home and no evening.
@@ -525,6 +534,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Gives him the admin password.
 
 ### R072 · Go-live incidents · 1
+**After:** IMP-02
 **Who:** Meghna, day 1.
 **Says:** "First invoice printed with the old address!"
 **Hidden:** 6 more bills went out already.
@@ -662,6 +672,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Change requests
 
 ### R091 · Change requests · 1
+**After:** IMP-01
 **Who:** Riya.
 **Says:** "Can the invoice say 'Thank you, visit again' in Marathi?"
 **Hidden:** Her father wants it for his mother.
@@ -669,6 +680,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Makes a formal request form.
 
 ### R092 · Change requests · 1
+**After:** IMP-02
 **Who:** Storekeeper.
 **Says:** "Remove this field. And this. And this. Too many boxes."
 **Hidden:** He uses 5 fields out of 40.
@@ -683,6 +695,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** Builds a guess.
 
 ### R094 · Change requests · 1
+**After:** IMP-04
 **Who:** Lavanya, support lead.
 **Says:** "Change the reply time from 4 hours to 1. CEO said."
 **Hidden:** The team is at 69% on 4 hours.
@@ -769,7 +782,7 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 **Trap:** "It's only a setting."
 
 ### R106 · International clients · 2
-**Who:** Dana, sensor maker, Colorado.
+**Who:** Erin, maker of kitchen scales, Ohio.
 **Says:** "Sales tax by state. All 50. Automatic."
 **Hidden:** They sell to 6 states.
 **Good:** Says it's outside the standard scope, asks which states, suggests an app or partner.
@@ -806,13 +819,14 @@ A randori is 15 minutes of unscripted talk with a client. No site, no slides. Se
 ## Can ERPNext do this?
 
 ### R111 · Can ERPNext do this? · 1
-**Who:** Anitha, cafe owner.
+**Who:** Leena, owner of a dosa place.
 **Says:** "Can it print the order in the kitchen for each table?"
 **Hidden:** 2 or 3 wrong plates a day.
 **Good:** Not standard. Look for an app, test it, or a two-copy pad today.
 **Trap:** "Yes."
 
 ### R112 · Can ERPNext do this? · 1
+**After:** IMP-03
 **Who:** Ishita, designer.
 **Says:** "Can I see WhatsApp chats inside the CRM?"
 **Hidden:** She wants proof of what was promised to clients.

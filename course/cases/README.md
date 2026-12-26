@@ -79,7 +79,7 @@
 | [IMP-31 Vistarak Packaging, Daman](IMP-31-vistarak-packaging) | ERPNext | SAP Business One to ERPNext, 200 users, "we want 8 years of history", a power user blocks UAT | Core | 18 |
 | [IMP-32 Sahil Crest General Trading, Dubai](IMP-32-sahil-crest) | ERPNext | UAE VAT, AED and USD, QuickBooks export, a designated-zone question for a partner | Core | 12 |
 | [IMP-33 Suvarnabhoomi Foods, 6 plants](IMP-33-suvarnabhoomi-foods) | ERPNext | Enterprise scoping: fit-gap in three baskets and a partner handoff document | Core | 10 |
-| [IMP-34 Ushmak Boilers, Coimbatore](IMP-34-ushmak-boilers) | ERPNext | Engineer-to-order, milestone billing, a feature sales promised that needs code | Stretch | 15 |
+| [IMP-34 Ushmak Boilers, Coimbatore](IMP-34-ushmak-boilers) | ERPNext | Engineer-to-order, milestone billing, a promise by sales that is only half true | Stretch | 15 |
 | [IMP-35 Mlima Fresh Exporters, Nairobi](IMP-35-mlima-fresh) | ERPNext | Horticulture exports, QuickBooks, Kenya e-invoicing needs a partner app (verify) | Stretch | 12 |
 | [IMP-36 Ridgeway Sensorworks, Colorado](IMP-36-ridgeway-sensorworks) | ERPNext | QuickBooks Online plus inventory sheet, US sales tax out of scope | Stretch | 12 |
 | [IMP-37 Haritkranti Farmer Producer Co., Latur](IMP-37-haritkranti-fpc) | ERPNext | Farmer procurement, crop batches, purchases from unregistered farmers (verify reverse charge) | Stretch | 10 |

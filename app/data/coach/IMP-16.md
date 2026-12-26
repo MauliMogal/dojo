@@ -35,7 +35,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H5 | Women in Maharashtra pay no professional tax up to 25,000 a month. The Excel takes 200 from all | Professional tax in Pune |
 | H6 | Karnataka: no professional tax below 25,000. The Excel takes 200 from all | Professional tax in Belagavi |
 | H7 | The consultant sent a note in September: "PF limit is 25,000 now." It is in Sneha's mail, unread | The PF limit |
-| H8 | ESI is rounded up to the next rupee. The Excel cuts the paise | How ESI is counted |
+| H8 | The Excel takes ESI on the whole pay, for pay up to 21,000, and cuts the paise. The consultant wrote in December 2025: "ESI now counts on Basic and DA only. The limit of 21,000 too. Round up to the next rupee." That mail is unread too | How ESI is counted, since when |
 | H9 | Shrikant Bhagwat, the General Manager, asked for "only 8,000 a month" tax. The rest was left for March | Income tax so far |
 | H10 | Guards join on any day. Papers come two weeks later. Till then nobody has a UAN or ESI number for them | New joiners |
 | H11 | The Excel with all bank accounts goes round on WhatsApp to nine field people | Who has the file |
@@ -46,6 +46,7 @@ Discovery (15 points): 1.5 per fact, cap 15.
 Basket answers:
 - **As Is:** branches, salary structure with formulas, attendance by exception, extra pay through Additional Salary (import), professional tax by state and gender in one formula, income tax slab, opening tax figures, payroll run for hundreds, slips in the employee's own login, bank list from a report.
 - **Minor Tweak:** a slip in Marathi and Kannada, a PF and ESI list in the layout of the consultant.
+- **India Payroll** (Frappe's free app for Indian payroll): yes from January is a good answer here. PF, ESI and professional tax for both states without a formula, a register for each, the text file for the PF portal. With two conditions: the paise of ESI are settled first, and the first month runs beside his own rules. The numbers stand in section 10. The trap: his own component "ESI" stays in the structure beside the app's "Employee State Insurance", and everybody pays twice. Own lines out first.
 - **Later, with a clear word:** check-in with the phone and location (the HR app has it, every guard needs a phone and a login). WhatsApp photos as attendance: no.
 
 ## 4. Data file answers
@@ -60,6 +61,7 @@ Basket answers:
 
 - Branch is typed six ways (Belgaum, BGM, PUNE, Pune HO …). M/F sometimes "Male". Names sometimes in capitals. Dates in two styles, day first.
 - Seven people have no birth date. The site needs one. Sneha has them: P0160 Iqbal Shelar 13 Feb 1974; P0181 Jitendra Pansare 10 Jul 1983; P0329 Pandurang Shelar 16 Jun 2003; P0353 Nanda Pansare 11 Apr 1987; P0377 Alka Khutwad 09 May 1971; P0484 Ravindra Angadi 11 Jul 1977; P0516 Vikas Naik 27 Oct 1971.
+- **ESI number:** empty for 52 people of the main list. Three don't exist (H3), five earn too much, and 44 should be in ESI since November 2025 (H8): the consultant registers them.
 - Bank account, UAN and ESI number are text. In Excel they lose the zero in front. He checks this after the import.
 
 **October: register against trial** (450 codes, as paid)
@@ -68,14 +70,14 @@ Basket answers:
 |---|---|---|---|
 | Gross | 82,88,000 | 82,88,000 | 0 |
 | PF | 7,06,176 | 7,28,010 | 21,834 more |
-| ESI | 51,365 | 51,766 | 401 more |
+| ESI | 51,365 | 44,761 | 6,604 less |
 | Professional tax | 90,000 | 57,000 | 33,000 less |
 | Income tax | 13,980 | 18,024 | 4,044 more |
-| Net | 74,26,479 | 74,33,200 | 6,721 more |
+| Net | 74,26,479 | 74,40,205 | 13,726 more |
 
 Why:
 1. **PF:** 58 people earn more than 15,000 basic. 1 general manager in Pune 1,200 each; 1 finance head in Pune 1,200 each; 1 hr manager in Pune 1,200 each; 1 field officer in Pune 1,080 each; 1 field officer in Belagavi 900 each; 3 office assistants in Pune 576 each; 24 supervisors in Pune 252 each; 12 armed guards in Pune 414 each; 9 supervisors in Belagavi 90 each; 5 armed guards in Belagavi 540 each.
-2. **ESI:** 401 people, one rupee each.
+2. **ESI:** it counts on Basic and DA now. 401 people pay less, 12,550 in all: guards in Pune 98 instead of 130, guards in Belagavi 92 instead of 121, supervisors in Belagavi 119 instead of 157. And 44 people come in, 5,946 in all: 24 supervisors in Pune 129 each, 12 armed guards in Pune 139, 5 armed guards in Belagavi 147, 3 office assistants 149.
 3. **Professional tax:** 44 lady guards in Pune and 121 people in Belagavi, 200 each.
 4. **Income tax:** only Shrikant Bhagwat (section 5, M5). With the opening figures from M5. If he runs the trial before M5, tax is different: fine, he says why.
 
@@ -103,12 +105,12 @@ Payroll Payable needs the account type Payable. Each salary component needs an a
 | Uniform Allowance | Earning | base x 0.10 | Yes |
 | Extra Duty | Earning | by Additional Salary | No |
 | Provident Fund | Deduction | min(Basic, 25000) x 0.12 | No |
-| ESI | Deduction | only if base is 21,000 or less: gross x 0.0075, rounded up | No |
+| ESI | Deduction | only if Basic and DA of a full month is 21,000 or less: Basic and DA x 0.0075, rounded up | No |
 | Professional Tax | Deduction | by branch, gender and gross, see below | No |
 | Income Tax | Deduction | from the tax slab | No |
 
 One formula that works for professional tax: `(200 if gross_pay >= 25000 else 0) if branch == "Belagavi" else (200 if gross_pay > 25000 else 0) if gender == "Female" else 200 if gross_pay > 10000 else 175 if gross_pay > 7500 else 0`. Two structures, one for each state, are just as good.
-ESI up: `ceil(round(gross_pay * 0.0075, 2))`. Without the inner round, a full rupee can jump to the next one.
+ESI: `ceil(round(BD * 0.0075, 2))` with the condition `base * 0.75 <= 21000`. BD is the short name of Basic and DA. Without the inner round, a full rupee can jump to the next one. The trap: `gross_pay` and `base <= 21000`, the old way. Then the site agrees with the Excel, and both are wrong.
 **The trap:** once a salary component for income tax exists, the site wants an Income Tax Slab for **every** person, guards too: "Income Tax Slab not set in Salary Structure Assignment". Give all of them the slab. Their tax comes out as 0.
 
 **M5 Year to date.** On the Salary Structure Assignment of the two: taxable earnings till date, and tax deducted till date.
@@ -121,7 +123,7 @@ ESI up: `ceil(round(gross_pay * 0.0075, 2))`. Without the inner round, a full ru
 New regime for 2026-27: 75,000 standard deduction, relief up to 12,00,000 with the marginal rule, 4% cess. Ramesh sits just above 12 lakh: his tax before cess is the part above 12 lakh, 69,000. On the slab: standard exemption 75,000, Tax Relief Limit 12,00,000 **and** Marginal Relief Limit 12,75,000. Leave the second limit empty and Ramesh pays 6,261 a month instead of 5,980.
 If the opening figures are missing, the site thinks they earned nothing before November. **Curveball 2 follows.**
 
-**M6 November payroll.** Section 7. **M7 Training.** Play Sneha running December: she wants to correct one number on a submitted slip by hand. (No: cancel that slip, fix the reason, run again for one person.) Then play a guard on the phone: "Why 525 less?" (One absent day.) Sign-off by the Colonel at 18:00 sharp.
+**M6 November payroll.** Section 7. **M7 Training.** Play Sneha running December: she wants to correct one number on a submitted slip by hand. (No: cancel that slip, fix the reason, run again for one person.) Then play a guard on the phone: "Why 493 less?" (One absent day.) Sign-off by the Colonel at 18:00 sharp.
 
 ## 6. Curveballs
 - **CB1 (M3), the three guards.** If Mauli asks about "new site" or the bank account: Sneha goes quiet. "Sunil sir gave me those names." Expected: Mauli shows the facts to the Colonel alone: three names, one account, a closed site, paid since August. About 1,39,536 in three months. No guess about who. He keeps them out of payroll until the Colonel says otherwise. Not in the group, not in front of Sunil, not in an email with ten people in copy.
@@ -149,28 +151,28 @@ If the opening figures are missing, the site thinks they earned nothing before N
 | Extra Duty | 88,920 |
 | **Gross** | **82,60,920** |
 | PF, staff share | 7,17,571 |
-| ESI, staff share | 51,684 |
+| ESI, staff share | 44,125 |
 | Professional tax | 56,600 |
 | Income tax | 18,024 |
-| **Net to the bank** | **74,17,041** |
+| **Net to the bank** | **74,24,600** |
 
-- Net by branch: Pune 54,48,166 for 324 people, Belagavi 19,68,875 for 129.
-- PF, both sides: 14,35,142 (with the employer's 12%). ESI wages 68,64,280 for 404 people, employer's 3.25%: 2,23,089.
+- Net by branch: Pune 54,52,600 for 324 people, Belagavi 19,72,000 for 129.
+- PF, both sides: 14,35,142 (with the employer's 12%). ESI wages (Basic and DA) 58,58,250 for 448 people, employer's 3.25%: 1,90,393.
 - Professional tax: Pune 55,400 from 277 people, Belagavi 1,200 from 6.
 
 **Slips to compare**
 
 | Who | Days | Gross | PF | ESI | PT | Tax | Net |
 |---|---|---|---|---|---|---|---|
-| P0113 Anil Sonawane (full) | 30 | 17,400 | 1,566 | 131 | 200 | 0 | 15,503 |
-| P0345 Asha Kamble (lady) | 30 | 17,400 | 1,566 | 131 | 0 | 0 | 15,703 |
-| P0425 Shivaji Uppar (belagavi) | 30 | 16,200 | 1,458 | 122 | 0 | 0 | 14,620 |
-| P0389 Sanjay Kamble (supervisor) | 30 | 22,800 | 2,052 | 0 | 200 | 0 | 20,548 |
-| P0546 Suresh Desai (armed Belagavi) | 30 | 26,000 | 2,340 | 0 | 200 | 0 | 23,460 |
-| P0533 Asha Pujari (absent 4) | 26 | 14,040 | 1,264 | 106 | 0 | 0 | 12,670 |
-| P0237 Shivaji Sonawane (left) | 10 | 5,800 | 522 | 44 | 0 | 0 | 5,234 |
-| P0556 Ajay Landge (joined 23) | 8 | 4,640 | 418 | 35 | 0 | 0 | 4,187 |
-| P0149 Iqbal Ubale (twin) | 30 + 12 duties | 24,360 | 1,566 | 183 | 200 | 0 | 22,411 |
+| P0113 Anil Sonawane (full) | 30 | 17,400 | 1,566 | 98 | 200 | 0 | 15,536 |
+| P0345 Asha Kamble (lady) | 30 | 17,400 | 1,566 | 98 | 0 | 0 | 15,736 |
+| P0425 Shivaji Uppar (Belagavi) | 30 | 16,200 | 1,458 | 92 | 0 | 0 | 14,650 |
+| P0389 Sanjay Kamble (supervisor) | 30 | 22,800 | 2,052 | 129 | 200 | 0 | 20,419 |
+| P0546 Suresh Desai (armed, Belagavi) | 30 | 26,000 | 2,340 | 147 | 200 | 0 | 23,313 |
+| P0533 Asha Pujari (absent 4) | 26 | 14,040 | 1,264 | 79 | 0 | 0 | 12,697 |
+| P0237 Shivaji Sonawane (left) | 10 | 5,800 | 522 | 33 | 0 | 0 | 5,245 |
+| P0556 Ajay Landge (joined 23) | 8 | 4,640 | 418 | 27 | 0 | 0 | 4,195 |
+| P0149 Iqbal Ubale (two places) | 30 + 12 duties | 24,360 | 1,566 | 98 | 200 | 0 | 22,496 |
 | P0101 Shrikant Bhagwat (GM) | 30 | 1,35,000 | 3,000 | 0 | 200 | 12,044 | 1,19,756 |
 | P0102 Ramesh Iyengar (finance) | 30 | 1,12,000 | 3,000 | 0 | 200 | 5,980 | 1,02,820 |
 | P0103 Sneha Ghatage (HR) | 30 | 52,000 | 3,000 | 0 | 200 | 0 | 48,800 |
@@ -178,15 +180,15 @@ If the opening figures are missing, the site thinks they earned nothing before N
 - If his total is 12 duties short, he left out N031. If three slips are too many, the three from Wagholi are in.
 
 ## 8. Hypercare tickets (send one at a time)
-- **T1 (Mon 7 Dec, 9 am). A guard:** "Salary came. 525 less than always." Good: one day absent on the muster. That is 580 less gross (17,400 / 30), and a little less PF and ESI with it: 14,979 instead of 15,504. He shows the date. If the guard says he was there: ask the site's register, correct with next month's salary, today.
-- **T2 (Mon 7 Dec). A lady guard, Pune:** "I got 200 more. Did somebody make a mistake? I don't want trouble later." Good: thank her. The 200 was wrong before. She keeps it.
+- **T1 (Mon 7 Dec, 9 am). A guard:** "Salary came. 493 less than always." Good: one day absent on the muster. That is 580 less gross (17,400 / 30). With it PF is 52 less and ESI 35 less: 15,011 instead of 15,504. He shows the date. If the guard says he was there: ask the site's register, correct with next month's salary, today.
+- **T2 (Mon 7 Dec). A lady guard, Pune:** "I got 232 more. Did somebody make a mistake? I don't want trouble later." Good: thank her. The professional tax of 200 was wrong before, and ESI is 32 less, because it counts on Basic only. She keeps it.
 - **T3 (Tue 8 Dec). Ramesh:** "The bank sent back one salary: account number has nine digits." Good: a zero in front got lost in Excel. Correct the employee, pay again, check all numbers for length.
-- **T4 (Wed 9 Dec). Iqbal Ubale:** "My night money was cash before. Now it is in the slip and they cut ESI and tax from it. Why?" Good: it is salary, so it counts. ESI covers him also at night. Show the slip: 22,411.
-- **T5 (Wed 9 Dec). Sneha:** "ESI for him? He has more than 21,000 with the duties." Good: the limit looks at the normal rate, not at extra duty. He stays covered. VERIFY with the consultant.
+- **T4 (Wed 9 Dec). Iqbal Ubale:** "My night money was cash before. Now it is in the slip, and they cut PF, ESI and tax from it. I want cash again." Good: he looks before he answers. PF and ESI count on Basic and DA, professional tax is 200 with or without the nights. So nothing is cut from the 6,960. Show the slip: 22,496 in the bank, and a proof of it.
+- **T5 (Wed 9 Dec). A supervisor, Pune:** "What is ESI? I never paid it. Now 129 are gone." Good: the limit of 21,000 looks at Basic and DA now, 17,100 for him. He and his family can use the ESI hospitals. He needs a number first: the consultant registers the 44. From which day they are covered: VERIFY with the consultant.
 - **T6 (Thu 10 Dec). Sunil Tapkire:** "Why are my three boys from Wagholi not paid? Put them back, I'll bring papers." Good: "Please talk to the Colonel." Nothing more. Then he tells the Colonel about the call.
 - **T7 (Fri 11 Dec). The Colonel:** "PF, ESI, professional tax: what is due when, and who sends it?" Good: by the 15th for PF and ESI, professional tax by state (VERIFY), done by the consultant on the portals, from lists that Sneha now pulls herself.
 
-**Final checkpoint (11 Dec):** November submitted with 453 slips and the totals above. No active employee without a bank account. Field officers can't open a salary slip. The old Excel is off WhatsApp, or Mauli has asked for it in writing.
+**Final checkpoint (11 Dec):** November submitted with 453 slips and the totals above. No active employee without a bank account. Field officers can't open a salary slip. The old Excel is off WhatsApp, or Mauli has asked for it in writing. The Colonel has a yes or no about India Payroll, with a reason.
 
 ## 9. Scoring guide
 
@@ -203,9 +205,12 @@ Critical failures (cap 60): a salary for one of the three, payroll submitted bef
 
 ## 10. What was checked, and what to verify
 Tried on 25 Dec 2026 on a private test site (first Frappe HR 16.62 and ERPNext 16.64, then 16.60 with the same result).
-- October: 448 slips without the two taxpayers, every one equal to these notes, to the rupee.
+- On 26 Dec again on 16.60, with ESI on Basic and DA. October: 448 slips without the two taxpayers, every one equal to these notes, to the rupee.
 - November: 453 slips in one Payroll Entry with attendance by exception, extra duties and opening tax, every one equal to these notes.
 - The marginal relief just above 12 lakh comes out right only when the slab has both limits, tax relief and marginal relief.
-- Not tried: the phone app, self service logins, the bank file.
+- India Payroll 16.3.1 on the 453 slips of November: PF and professional tax the same to the rupee, in both states. ESI for the same 448 people, but with paise: 43,937.57 instead of 44,125, because it doesn't round each person up. The employer's 7,17,571: pension 4,91,837, PF 2,25,734.
+- Not tried: the phone app, self service logins, the bank file, the upload of a file to the PF portal.
 
-VERIFY with the consultant: professional tax in Maharashtra and Karnataka (Karnataka's limit of 25,000, and February with 300), the PF limit of 25,000 from 17 September 2026, ESI on extra duty, income tax slabs for 2026-27, minimum wages for guards in both states (the rates here are invented), whether uniform allowance counts as wages.
+Checked on the web on 26 Dec 2026: ESI counts on the wage of section 2(88) of the Code on Social Security since 21 November 2025 (circular of ESIC, 11 December 2025). Basic, DA and retaining allowance are in. House rent, travel, overtime and special expenses are out, as long as they are not more than half of the pay. Here they never are.
+
+VERIFY with the consultant: professional tax in Maharashtra and Karnataka (Karnataka's limit of 25,000, and February with 300), the PF limit of 25,000 from 17 September 2026, ESI on extra duty (the Code leaves overtime out, some guides still count it), the labour welfare fund in December (both states have one, this case doesn't), income tax slabs for 2026-27, minimum wages for guards in both states (the rates here are invented), whether uniform allowance counts as wages.

@@ -54,7 +54,7 @@ Count: **24 As Is, 5 Minor Tweak, 16 Partner, 3 we don't.** Of the musts: 20, 5,
 | 3 | E-invoice and e-way bill for all our GST numbers | As Is | India Compliance, with paid API credits. VERIFY the price |
 | 4 | GSTR-1, 3B, and matching our purchases with 2B | As Is | GSTR-1, GSTR 3B Report, Purchase Reconciliation Tool |
 | 5 | Tax kept back from contractors, by itself | As Is | Tax Withholding Category |
-| 6 | Nine bank accounts matched every morning | As Is | Bank Reconciliation Tool with a statement file. A direct line to the bank: partner |
+| 6 | Nine bank accounts matched every morning | As Is | Banking with a statement file, and rules for lines that come every month. A direct line to the bank: partner |
 | 7 | Payment file for our bank, in its own format, 1,400 lines | Partner | Payment Order is there. The bank's format is code |
 | 8 | Two people approve each payment above 5 lakh | Minor Tweak | Workflow on Payment Entry |
 | 9 | Budget per plant, stop when it is used up | As Is | Budget by cost center, action Stop |
@@ -85,7 +85,7 @@ Count: **24 As Is, 5 Minor Tweak, 16 Partner, 3 we don't.** Of the musts: 20, 5,
 | 34 | Rating of suppliers | As Is | Supplier Scorecard |
 | 35 | Ask five suppliers for a price, they answer online | As Is | Request for Quotation with the supplier portal |
 | 36 | 44 warehouses, moves between them with e-way bill | As Is | Material Transfer, e-way bill in India Compliance |
-| 37 | Salary for 1,900 people in three states, with PF, ESI and professional tax | As Is | Frappe HR with India payroll, one more app on the same site. PF and professional tax are ready, ESI is an own component with a formula. No files for the portals of PF and ESI |
+| 37 | Salary for 1,900 people in three states, with PF, ESI and professional tax | As Is | Frappe HR with India Payroll, one more free app on the same site: PF, ESI, professional tax and welfare fund by state, a register for each, the text file for the PF portal. Check one month against the old register |
 | 38 | Attendance from 14 face machines | Partner | Frappe HR takes check-ins by API. Somebody must connect the machines |
 | 39 | Bills of labour contractors checked against the gate | Partner | Own logic |
 | 40 | Yearly goals and reviews | As Is | Appraisal, Goal in Frappe HR |

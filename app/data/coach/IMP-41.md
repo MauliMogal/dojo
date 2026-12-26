@@ -45,9 +45,10 @@ Discovery (15 points): 1.5 per fact, cap 15.
 
 Basket answers:
 - **As Is:** their own stages with a chance each, companies, people, deals with value and currency, enquiries, sources, reasons for a loss, notes, tasks, each person sees the own deals, a coordinator sees those of the team, a board with a forecast, saved views, a promise for first answers.
+- **As Is, but somebody must build it:** the chance follows the stage. The site sets the chance once, when a deal is new. From then on one Workflow Automation does it (Settings, Automation & Rules): when Status changes, set Probability. No code.
 - **Minor Tweak:** two more fields on a deal (Old Deal ID, First Enquiry On), one tick on an enquiry (From The Old Tool), export off for the team, texts for emails.
 - **Check before promising:** WhatsApp (needs a number approved by Meta), the emails of five years, a link to the accounts program.
-- **The site does not do it:** change the chance when a deal moves to the next stage, find the same company under another spelling.
+- **The site does not do it:** find the same company under another spelling.
 
 ## 4. Data file answers
 
@@ -193,7 +194,7 @@ Ask: "Who reads these notes now?" On CRM 16.1 **every** login reads **every** no
 ## 8. Hypercare tickets (send one at a time)
 - **T1 (Mon 14 Dec). Vinay:** "The board says that we win a deal in minus 28 days. Are we that fast?" (He reads the number that the site shows. It is below zero.) Good: the site counts from the day the record was made, and that is the day of the import. True for new deals only. From the files, first enquiry to order: **52 days** on average. He has First Enquiry On on every deal, so he can show it. The same cause makes "Sales trend" show the whole year on one day.
 - **T2 (Mon 14 Dec). Harleen:** "The blue line says we expected 48,96,920 in October. We sold 21,54,740. We never expected that." Good: on this version the forecast line of past months also counts the deals that were lost, with their full value. Read it from this month on. Newer versions leave them out. Say it before she shows it to Vinay. (Skip this ticket if his CRM is newer than 16.1. The version stands in the Desk under Help, About.)
-- **T3 (Tue 15 Dec). Tarun:** "Sorry. I moved a deal to the next stage and back, to practise. The chance never changed. Did I break it?" Good: no. The site sets the chance only once, when the deal is new. So: when you move a deal, change the chance too. He shows where, writes it on Harleen's page, and checks all deals that moved last week. (A small script could do it. That is a Minor Tweak, after a month of practice.)
+- **T3 (Tue 15 Dec). Tarun:** "Sorry. I moved a deal to the next stage and back, to practise. The chance never changed. Did I break it?" Good: no. The site sets the chance only once, when the deal is new. So: when you move a deal, change the chance too. He shows where, writes it on Harleen's page, and checks all deals that moved last week. (Or he builds a Workflow Automation: when Status changes to Quotation, set Probability to 50, one for each stage. Full marks, if he tries it with one deal first and tells the team.)
 - **T4 (Wed 16 Dec). Harleen:** "A college of Rakesh now buys through one of Nafisa's dealers. I made Nafisa the owner. Rakesh still opens the deal, with her price in it." Good: the owner changed, the assignment didn't. Rakesh stands under "Assigned To". Take him off there, then he doesn't see it. Same thing when somebody leaves.
 - **T5 (Wed 16 Dec). Sunita:** "I found our own Mr Gambhir among my customers. I nearly sent him a price list." Good: every login has a contact. If you delete it, it comes back when the login is saved the next time. A saved view with "Company Name is set" hides all seven.
 - **T6 (Thu 17 Dec). Vinay:** "A customer showed me a mail from Deepak. Our own price from last week was in it." Good: calm first. What can he still open? The old tool: his login goes off now, today, by phone if needed. On the new site he never had one. Then the six open deals that were his: Harleen calls these customers today. Who wrote what to whom is a question for a lawyer, not for us.
@@ -224,6 +225,7 @@ Tried on 25 Dec 2026 on two private test sites: Frappe CRM 16.1.0 with Frappe 16
 - All messages in quotes are copied from these sites.
 - Different on the newer one: notes and tasks follow the rights of their deal, the forecast line of past months leaves lost deals out, and the board can be built anew with Insights.
 - The rate for the dollar came from a stand-in, because the test sites have no way to the internet.
+- On 26 Dec, CRM 16.1 on 16.60: a Workflow Automation that sets the chance. A deal moved from Enquiry to Quotation, and the chance went from 10 to 50. Back again: 10.
 - Not tried: emails, the phone view, the guided first setup.
 
 VERIFY: what the client's real old tool exports (here the columns are a guess), its notice period, today's price of Frappe Cloud on the price page, and with a lawyer what a former employee may use.

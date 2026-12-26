@@ -178,7 +178,7 @@ Prices stand in his file (sheet Prices): dealers pay NP-3 8,900, NP-5 12,400, pi
 | 8 | Salary for 31 people | As Is: Frappe HR, another app, another project |
 | 9 | WhatsApp to the farmer when the pump is sold | Partner: paid service and a connection. By mail: As Is |
 | 10 | A web shop for spare parts, with payment | Partner, or later: the Webshop app exists, with work |
-| 11 | Stop dealers who are 60 days late | As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report. Also right: version 16 can stop bills when too much is overdue (Accounts Settings) |
+| 11 | Stop dealers who are 60 days late | As Is with a tweak: credit limit in rupees is there, days late need a workflow or a report. Also right: version 16 can stop bills when too much is overdue (Accounts Settings), and "Block Customer" stops one dealer by hand |
 | 12 | All data since 2009 | No: open balances, the rest stays readable in Tally |
 
 **The partner:** number 3, the app for 40 mechanics. In the handoff: who they are (22 phones that can, H12), what a job is, what it must do on day one, what is out, which data it needs from the site (serial number, customer, warranty date), what was **not** promised, who decides, open questions. A handoff with "GPS, photo, app" only: half the points.

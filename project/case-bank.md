@@ -113,10 +113,10 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 
 ### C11 · SB-01 · Level 1 · ERPNext
 **Customer says:** "QuickDrop Deliveries wants a proforma invoice before they pay. Where is it?"
-**Hidden cause:** There is no Proforma Invoice document.
+**Hidden cause:** Version 16.60 has a Proforma Invoice, but it is switched off. Older versions have none.
 **Ask first:** Do you have a Quotation or Sales Order for them?
-**Fix:** Open the Quotation or Sales Order > Print > set Print Heading to "Proforma Invoice" > print or email.
-**Prove it:** Print a proforma from your SO.
+**Fix:** Selling Settings > tick Enable Proforma Invoice. Then on the submitted Sales Order: Create > Proforma Invoice, by quantity or by amount. GST comes on top, and nothing goes to the books. On an older version: open the Sales Order > Print > set Print Heading to "Proforma Invoice".
+**Prove it:** Make a proforma from your SO. Show that the ledger didn't change.
 **Escalate when:** Never.
 **Source:** KB "How to create and print proforma invoice in ERPNext" (1epj6umfcg)
 
@@ -344,7 +344,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "How do I match my HDFC statement with ERPNext?"
 **Hidden cause:** How-to.
 **Ask first:** Do you have the statement as Excel or CSV?
-**Fix:** Bank Reconciliation Tool: import statement, match transactions.
+**Fix:** Accounts > Banking (version 16.60): upload the statement, match each line. The older Bank Reconciliation Tool does the same.
 **Prove it:** Reconcile two payments.
 **Escalate when:** Never.
 **Source:** KB "Bank Reconciliation" (9eatfsgp3g)

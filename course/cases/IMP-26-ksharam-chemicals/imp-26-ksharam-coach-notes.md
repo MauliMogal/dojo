@@ -78,7 +78,7 @@ Basket answers:
 - Softener KS-40: Active 39.0 to 41.0 %; pH 4.5 to 5.5; Look: milky, no lumps
 - Inhibitor CI-12: Active 12.0 to 13.0 %; pH 8.0 to 9.0; Look: clear
 - The gate: Item, "Inspection Required before Delivery". The site then refuses a bill or delivery without an inspection, and also with a rejected one (Stock Settings: both on Stop).
-- Customer's powder: Item, "Is Customer Provided Item". For that "Allow Purchase" must be off.
+- Customer's powder: Item, "Is Customer Provided Item". For that "Allow Purchase" must be off. (There is also a Subcontracting Inward Order, for firms that live from work on other people's material. Not tried here, and more than one small job needs.)
 
 **Curveball 1 (during M3), Paresh.** See section 6.
 

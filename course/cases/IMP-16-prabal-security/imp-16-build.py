@@ -22,6 +22,8 @@ PUNE, BEL = 'Pune', 'Belagavi'
 RATE = {(PUNE, 'Guard'): 17400, (PUNE, 'Lady Guard'): 17400, (PUNE, 'Supervisor'): 22800, (PUNE, 'Armed Guard'): 24600, (BEL, 'Guard'): 16200, (BEL, 'Lady Guard'): 16200, (BEL, 'Supervisor'): 21000, (BEL, 'Armed Guard'): 26000,
         (PUNE, 'Field Officer'): 32000, (BEL, 'Field Officer'): 30000, (PUNE, 'Office Assistant'): 26400, (PUNE, 'HR Manager'): 52000, (PUNE, 'Finance Head'): 112000, (PUNE, 'General Manager'): 135000}
 PF_OLD, PF_CAP, ESI_LIMIT = 15000, 25000, 21000
+in_esi = lambda e: e['rate'] * SPLIT['Basic and DA'] <= ESI_LIMIT * 100  # since 21 Nov 2025 ESI looks at Basic and DA (Code on Social Security, section 2(88))
+old_esi = lambda e: e['rate'] <= ESI_LIMIT  # the way before: the whole pay
 whole = lambda x: D(x).quantize(D(1), rounding=ROUND_HALF_EVEN)
 
 
@@ -48,7 +50,7 @@ def slip(e, days, total, extra=0, cap=PF_CAP, tds=0):
     r = {k: whole(D(e['rate']) * p / 100 * D(days) / total) for k, p in SPLIT.items()}
     r['Extra Duty'] = D(extra)
     g = sum(r.values())
-    r.update(gross=g, pf=whole(min(r['Basic and DA'], D(cap)) * D('0.12')), esi=D(math.ceil(g * D('0.0075'))) if e['rate'] <= ESI_LIMIT else D(0), pt=pt(e['branch'], e['sex'], g), tds=D(tds))
+    r.update(gross=g, pf=whole(min(r['Basic and DA'], D(cap)) * D('0.12')), esi=D(math.ceil(r['Basic and DA'] * D('0.0075'))) if in_esi(e) else D(0), pt=pt(e['branch'], e['sex'], g), tds=D(tds))
     r['net'] = g - r['pf'] - r['esi'] - r['pt'] - r['tds']
     return r
 
@@ -113,10 +115,10 @@ TDS = {k: whole((TAX[k] - 7 * TDS_OLD[k]) / 5) for k in TAX}
 
 
 def old_slip(e):
-    """How the consultant's Excel does it: PF up to 15,000, Maharashtra's 200 for everybody, ESI cut to the rupee below."""
+    """How the consultant's Excel does it: PF up to 15,000, Maharashtra's 200 for everybody, ESI on the whole pay and cut to the rupee below."""
     r = slip(e, 31, 31, cap=PF_OLD, tds=TDS_OLD.get(e['no'], 0))
     r['pt'] = D(200)
-    r['esi'] = D(math.floor(r['gross'] * D('0.0075'))) if e['rate'] <= ESI_LIMIT else D(0)
+    r['esi'] = D(math.floor(r['gross'] * D('0.0075'))) if old_esi(e) else D(0)
     r['net'] = r['gross'] - r['pf'] - r['esi'] - r['pt'] - r['tds']
     return r
 
@@ -130,7 +132,10 @@ for k in ('gross', 'pf', 'esi', 'pt', 'tds', 'net'):
 W = lambda f: sum(1 for e in october if f(e))
 X['pt_women'], X['pt_bel'] = W(lambda e: old[e['no']]['pt'] > new[e['no']]['pt'] and e['branch'] == PUNE), W(lambda e: old[e['no']]['pt'] > new[e['no']]['pt'] and e['branch'] == BEL)
 X['pf_people'] = Counter((e['branch'], e['job'], new[e['no']]['pf'] - old[e['no']]['pf']) for e in october if new[e['no']]['pf'] != old[e['no']]['pf'])
-X['esi_people'] = W(lambda e: new[e['no']]['esi'] != old[e['no']]['esi'])
+X['esi_groups'] = Counter((e['branch'], e['job'], old[e['no']]['esi'], new[e['no']]['esi']) for e in october if new[e['no']]['esi'] or old[e['no']]['esi'])
+X['oct_esi_less'] = -sum(new[e['no']]['esi'] - old[e['no']]['esi'] for e in october if old_esi(e))
+X['oct_esi_more'] = sum(new[e['no']]['esi'] for e in october if in_esi(e) and not old_esi(e))
+X['esi_new_people'] = W(lambda e: in_esi(e) and not old_esi(e))
 
 # ---------------------------------------------------------------- November
 JOIN = []
@@ -166,7 +171,8 @@ for k in (*SPLIT, 'Extra Duty', 'gross', 'pf', 'esi', 'pt', 'tds', 'net'):
     X['nov_' + k] = T(nov, k)
 X['abs_days'], X['abs_people'], X['xd_n'], X['xd_people'] = sum(map(len, ABS.values())), len(ABS), sum(XD.values()), len(XD)
 by = {e['no']: e for e in E + JOIN}
-esi_w = {k: v['gross'] for k, v in nov.items() if by[k]['rate'] <= ESI_LIMIT}
+assert all(2 * v['Basic and DA'] >= v['gross'] for v in nov.values())  # nothing to add back: the rest is never more than half
+esi_w = {k: v['Basic and DA'] for k, v in nov.items() if in_esi(by[k])}
 X['esi_wages'], X['esi_n'] = sum(esi_w.values()), len(esi_w)
 X['esi_er'] = whole(X['esi_wages'] * D('0.0325'))
 X['pf_wages'] = sum(min(v['Basic and DA'], D(PF_CAP)) for v in nov.values())
@@ -189,7 +195,7 @@ NO_DOB = [e['no'] for e in rnd.sample(cand, 7)]
 rows = [['#Prabal Security Services, staff master as on 31 Oct 2026'], [], ['#Code', 'Name', 'M/F', 'Branch', 'Site', 'Post', 'Gross rate', 'Joined', 'Born', 'UAN', 'ESI No', 'Bank A/c', 'Remark']]
 X['dob_missing'] = [(k, by[k]['name'], by[k]['dob']) for k in sorted(NO_DOB)]
 for i, e in enumerate(E):
-    rows.append([e['no'], e['name'] if i % 7 else e['name'].upper(), {'M': 'M', 'F': 'F'}[e['sex']] if i % 11 else {'M': 'Male', 'F': 'Female'}[e['sex']], SITE_BR[e['branch']][i % 3], e['site'], e['job'], e['rate'], dt(e['doj'], i), '' if e['no'] in NO_DOB else dt(e['dob'], i + 1), e['uan'], e['ip'], e['bank'],
+    rows.append([e['no'], e['name'] if i % 7 else e['name'].upper(), {'M': 'M', 'F': 'F'}[e['sex']] if i % 11 else {'M': 'Male', 'F': 'Female'}[e['sex']], SITE_BR[e['branch']][i % 3], e['site'], e['job'], e['rate'], dt(e['doj'], i), '' if e['no'] in NO_DOB else dt(e['dob'], i + 1), e['uan'], e['ip'] if old_esi(e) else '', e['bank'],
                  'new site' if e in ghosts else ''])
 a, b = twin['name'].split()
 rows.append(['N031', f'{a[0]}. {b}', 'M', 'Pune', X['sites'][3], 'Guard', twin['rate'], '01/07/2026', '', twin['uan'], '', twin['bank'], 'night duty'])
@@ -202,7 +208,7 @@ octr = [['#Salary register October 2026 (31 days). Paid 7 Nov'], [], ['#' + cols
 for e in october:
     v = old[e['no']]
     octr.append([e['no'], e['name'], 31, *[v[k] for k in (*SPLIT, 'gross', 'pf', 'esi', 'pt', 'tds', 'net')]])
-octr += [[], ['#TOTAL', '', '', *[T(old, k) for k in (*SPLIT, 'gross', 'pf', 'esi', 'pt', 'tds', 'net')]], ['PF 12% of basic, max 1,800. ESI 0.75%. PT 200 for all.']]
+octr += [[], ['#TOTAL', '', '', *[T(old, k) for k in (*SPLIT, 'gross', 'pf', 'esi', 'pt', 'tds', 'net')]], ['PF 12% of basic, max 1,800. ESI 0.75% of gross, for gross up to 21,000. PT 200 for all.']]
 ytd = [['#April to October 2026, staff with income tax'], [], ['#Code', 'Name', 'Taxable salary 7 months', 'Tax deducted 7 months', 'Regime']] + [[e['no'], e['name'], YTD[e['no']], 7 * TDS_OLD[e['no']], 'New'] for e in (GM, FH)] + [[HR['no'], HR['name'], 7 * HR['rate'], 0, 'New']]
 X['ytd'] = [(e['name'], D(YTD[e['no']]), D(7 * TDS_OLD[e['no']]), TAX[e['no']], TDS[e['no']]) for e in (GM, FH)]
 ab = [['#Muster November 2026: absent days (all other days present, weekly off is paid)'], [], ['#Code', 'Name', 'Branch', 'Absent on', 'Days']]
