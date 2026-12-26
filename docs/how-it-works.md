@@ -189,7 +189,7 @@ Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves
 
 **Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei reads them. It never writes them. **First week** keeps one document for each customer, `dojo/weeks/items/<id>`: the settings and the results, never a real name. The address of a practice site stays in your browser only.
 
-**A backup.** In Settings, **Copy a backup** gives you one text with everything in it: a part you can read, and one line for the app. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
+**A backup.** In Settings, **Copy a backup** gives you one text with your clients, belts, hours, notes and Library in it: a part you can read, and one line for the app. The chats are not in it. Paste it under **Restore a backup** in any other copy of the app. Restoring only adds: levels, scores and hours never go down.
 
 Library sessions are saved too. Every answer and reply goes into the app's database as you go. Press Back and the session waits on Today, under **Pick up where you stopped**. Starting the same station again resumes it. **Wrap up** closes it and adds a summary to your log.
 

@@ -60,12 +60,13 @@ async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf),td=new
   return async n=>{const f=F[n];if(!f)return null;const t=f.m?await new Response(new Blob([f.d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(f.d);return new DOMParser().parseFromString(t,'application/xml')}}
 async function sheetText(buf){const get=await unzip(buf),all=(d,t)=>d?[...d.getElementsByTagNameNS('*',t)]:[],wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels'),st=await get('xl/styles.xml');if(!wb)throw new Error('no workbook');
   const strs=all(await get('xl/sharedStrings.xml'),'si').map(x=>all(x,'t').map(t=>t.textContent).join(''));
-  const own=new Map(all(st,'numFmt').map(x=>[+x.getAttribute('numFmtId'),x.getAttribute('formatCode')||''])),xfs=all(all(st,'cellXfs')[0],'xf').map(x=>+x.getAttribute('numFmtId')||0),isDate=i=>{const f=xfs[i]||0;return f>=14&&f<=22||own.has(f)&&/[ymd]/i.test(own.get(f).replace(/"[^"]*"|\[[^\]]*\]/g,''))};
+  const own=new Map(all(st,'numFmt').map(x=>[+x.getAttribute('numFmtId'),x.getAttribute('formatCode')||''])),xfs=all(all(st,'cellXfs')[0],'xf').map(x=>+x.getAttribute('numFmtId')||0),kind=i=>{const f=xfs[i]||0,c=(own.get(f)||'').replace(/"[^"]*"|\[(?![hms]+\])[^\]]*\]/gi,'');return f>=18&&f<=21||f>=45&&f<=47||/[hs]/i.test(c)&&!/[yd]/i.test(c)?'time':f>=14&&f<=22||/[ymd]/i.test(c)?'date':''},
+    hms=v=>{const s=Math.round(v*86400);return[s/3600,s/60%60,s%60].map(x=>pad(Math.floor(x))).join(':')};
   const col=r=>[...(r||'').replace(/\d+/g,'')].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1,out=[];
   for(const s of all(wb,'sheet').slice(0,6)){const id=[...s.attributes].find(a=>a.localName=='id'&&a.name!='sheetId'),t=(all(rel,'Relationship').find(x=>id&&x.getAttribute('Id')==id.value)||{getAttribute:()=>''}).getAttribute('Target')||'';
     const d=await get(t[0]=='/'?t.slice(1):'xl/'+t);if(!d)continue;const rows=[];
     for(const r of all(d,'row').slice(0,1500)){const c=[];for(const x of all(r,'c')){const k=x.getAttribute('t'),v=(all(x,'v')[0]||{}).textContent;let y=k=='s'?strs[+v]||'':k=='inlineStr'?all(x,'t').map(q=>q.textContent).join(''):v??'';
-        if(v&&!k&&isDate(+x.getAttribute('s')))y=new Date(Math.round((+v-25569)*864e5)).toISOString().replace('T',' ').replace(/ 00:00:00.*|\.\d+Z$/,'');const i=col(x.getAttribute('r'));c[i<0?c.length:i]=String(y).replace(/[\t\n]+/g,' ')}
+        const f=v&&!k?kind(+x.getAttribute('s')):'';if(f=='time')y=hms(+v);else if(f)y=new Date(Math.round((+v-25569)*864e5)).toISOString().replace('T',' ').replace(/ 00:00:00.*|\.\d+Z$/,'');const i=col(x.getAttribute('r'));c[i<0?c.length:i]=String(y).replace(/[\t\n]+/g,' ')}
       const line=Array.from(c,q=>q??'').join('\t').trimEnd();if(line)rows.push(line)}
     out.push((all(wb,'sheet').length>1?'Sheet '+s.getAttribute('name')+'\n':'')+rows.join('\n'))}
   return out.join('\n\n')}
