@@ -6,6 +6,7 @@ const cj=o=>JSON.stringify(o===undefined?null:o,(k,v)=>v&&typeof v=='object'&&!A
 const eq=(a,b)=>cj(a)===cj(b);
 const isO=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
 const copy=o=>JSON.parse(JSON.stringify(o));
+const UTF=new TextEncoder(),bytes=o=>UTF.encode(typeof o=='string'?o:JSON.stringify(o)).length;
 function merge3(b,l,r,key){
   if(eq(l,b)||eq(l,r))return r;if(eq(r,b))return l;
   if(key=='score'&&isO(l)&&isO(r))return(r.d||'')>(l.d||'')?r:l; // one score, never a mix of two
@@ -52,8 +53,8 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
       const o=copy(cur());if(s.exists&&same(o,s.data()))continue;
       if(s.exists)o.rev=Math.max(o.rev||0,(s.data().rev||0)+1);
       await db.doc(path()).set(o);keep(o)}while(again);
-      setSync('Saved',true)}
-    catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
+      saved(key)}
+    catch(e){notYet(key);clearTimeout(t);t=setTimeout(write,8000)}
     run=false}
   return{
     push(){if(!db){setSync('Saved in this browser only',false);return}if(!isLive){early=true;setSync('Your change waits until the save file loads',false);return}setSync('Saving',true);clearTimeout(t);t=setTimeout(write,400)},
@@ -65,21 +66,29 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
         const was=isLive;isLive=true;let mine=false;
         if(s.exists){const r=copy(s.data()),news=!base||!eq(r,base);if(news||!was)mine=pull(r);if(was&&news&&!first&&!mine&&!run)setSync('Updated from another window',true)}
         else mine=(cur().rev||0)>0;
-        if(!was)ok(s.exists);if(mine)this.push();else if(!was)setSync('Saved',true)};
+        if(!was)ok(s.exists);if(mine)this.push();else if(!was)saved(key)};
       const p=db.doc(path()).get().then(s=>on(s,true));
       if(!uns)uns=db.doc(path()).onSnapshot(s=>on(s,false),()=>{uns=null;setSync('Connection lost. Reload to go on',false)});
       return p}}}
 
 let SYNC={t:'Loading',ok:false};
 function setSync(t,ok){if(SYNC.t==t&&SYNC.ok==!!ok)return;SYNC={t,ok:!!ok};paintSync()}
+// Many documents, one light: it says Saved only when none of them waits any more
+const WAITS=new Set(),saved=k=>{WAITS.delete(k);if(WAITS.size)notYet();else setSync('Saved',true)};
+function notYet(k){if(k)WAITS.add(k);setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false)}
 
 // the Library: stations, tickets, XP
 function save(){S.rev=(S.rev||0)+1;S.at=new Date().toISOString();store.set('dojo-state',S);DS.push();paint()}
 function adoptCustom(){(S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY[n.id]=n}})}
 function adopt(remote){S=Object.assign(blank(),copy(remote));adoptCustom();store.set('dojo-state',S);paint()}
 // the course: clients, belts, hours, kata, randori
-function saveCourse(){K.rev=(K.rev||0)+1;K.at=new Date().toISOString();store.set('dojo-course',K);DC.push();sendCard();paint()}
-function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint();seeBelts()}
+// The store takes documents up to 256 KB. Before that, the messages of finished clients get shorter, oldest first: the talk keeps them whole
+function slim(k){if(bytes(k)<150000)return;
+  const L=Object.values(k.cases).filter(r=>r.score&&(r.inbox||[]).length).sort((a,b)=>(a.score.d||'')<(b.score.d||'')?-1:1);
+  for(const max of [160,50])for(const r of L){for(const x of r.inbox)if(String(x.t).length>max+20)x.t=x.t.slice(0,max).trimEnd()+'…';if(bytes(k)<130000)return}
+  for(const r of L){if(bytes(k)<220000)return;r.inbox=[]}}
+function saveCourse(){slim(K);K.rev=(K.rev||0)+1;K.at=new Date().toISOString();store.set('dojo-course',K);DC.push();sendCard();paint()}
+function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));slim(K);store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint();seeBelts()}
 const DS=shared(()=>BASE+'/state','dojo-state',()=>S,adopt),DC=shared(()=>BASE+'/course','dojo-course',()=>K,adoptCourse);
 
 // Sensei changed something in a chat: say what, once. Not on the first load, when everything is new.
@@ -94,22 +103,23 @@ function tellNews(a,b){
 // ---------- open sessions: saved while you talk, so you can stop at any time ----------
 let LIVE={},liveT={},liveUnsub=null;
 const keepLive=()=>store.set('dojo-live',LIVE);
-// Texts of files stay with the last three messages that had one. Pictures are never saved, only their names.
-function packMsgs(L){let keep=3;return L.slice().reverse().map(m=>{const fs=(m.files||[]).length?m.files:null,k=fs&&fs.some(f=>f.t)&&keep-->0;
-  return{role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,err:!!m.err,...(m.img?{img:true}:{}),...(m.at?{at:m.at}:{}),...(m.ev&&m.ev.length?{ev:m.ev}:{}),...(fs?{files:fs.map(f=>f.i?{n:f.n,i:1}:k&&f.t?{n:f.n,t:f.t.slice(0,20000)}:{n:f.n})}:{})}}).reverse()}
+// Texts of files stay with the last three messages that had one, until the client is scored. Pictures are never saved, only their names.
+function packMsgs(L,keep=3){return L.slice().reverse().map(m=>{const fs=(m.files||[]).length?m.files:null,k=fs&&fs.some(f=>f.t)&&keep-->0;
+  return{role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,err:!!m.err,...(m.cut?{cut:true}:{}),...(m.img?{img:true}:{}),...(m.at?{at:m.at}:{}),...(m.ev&&m.ev.length?{ev:m.ev}:{}),...(fs?{files:fs.map(f=>f.i?{n:f.n,i:1}:k&&f.t?{n:f.n,t:f.t.slice(0,20000)}:{n:f.n})}:{})}}).reverse()}
 // what a client's chat carries beside the messages: Sensei's notes, its short memory, the clock, the number of archived parts
 const KEEP=['mem','sum','sumTo','arch','work','last','spent'];
-function packLive(s){const m=sessMeta(s),cs=s.mode=='case',x={};for(const k of KEEP)if(cs&&s[k]!=null)x[k]=s[k];return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:m.title,tag:String(m.tag||''),...x,msgs:packMsgs(cs?s.msgs:s.msgs.slice(-150))}}
-function fitLive(rec){while(rec.msgs.length>6&&JSON.stringify(rec).length>180000){const n=Math.ceil(rec.msgs.length/8);rec.msgs.splice(0,n);if(rec.sumTo)rec.sumTo=Math.max(0,rec.sumTo-n)}return rec}
+function packLive(s){const m=sessMeta(s),cs=s.mode=='case',x={};for(const k of KEEP)if(cs&&s[k]!=null)x[k]=s[k];return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:m.title,tag:String(m.tag||''),...x,msgs:packMsgs(cs?s.msgs:s.msgs.slice(-150),cs&&(kc(s.id).score||0).critical===false?0:3)}}
+function fitLive(rec){while(rec.msgs.length>6&&bytes(rec)>190000){const n=Math.ceil(rec.msgs.length/8);rec.msgs.splice(0,n);if(rec.sumTo)rec.sumTo=Math.max(0,rec.sumTo-n)}return rec}
 const putLive=r=>{LIVE[r.sid]=r;keepLive();if(db&&loaded)db.doc(BASE+'/live/items/'+r.sid).set(copy(r)).catch(()=>{})};
 function saveLive(s,now){if(!s||s.done||!s.sid)return;
   const rec=fitLive(packLive(s));LIVE[s.sid]=rec;keepLive();if(!SES)paint();
   if(!db||!loaded)return;clearTimeout(liveT[s.sid]);
   const put=async()=>{const at=db.doc(BASE+'/live/items/'+s.sid);
     try{if(s.fresh){const g=await at.get(),r=g.exists&&g.data();if(r&&r.started!=s.started&&(r.msgs||[]).length){s.msgs=copy(r.msgs).concat(s.msgs);for(const k of KEEP)if(r[k]!=null&&s[k]==null)s[k]=copy(r[k]);LIVE[s.sid]=fitLive(packLive(s));keepLive();if(SES===s)paintSess()}s.fresh=false} // a talk from another device that had not loaded yet: keep both
-      await at.set(LIVE[s.sid]||rec)}catch(e){}};
+      const o=LIVE[s.sid];if(o)await at.set(o);if(WAITS.has(s.sid))saved(s.sid)}
+    catch(e){notYet(s.sid);clearTimeout(liveT[s.sid]);if(!VIEWONLY)liveT[s.sid]=setTimeout(put,8000)}};
   if(now)put();else liveT[s.sid]=setTimeout(put,800)}
-function endLive(sid){clearTimeout(liveT[sid]);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
+function endLive(sid){clearTimeout(liveT[sid]);if(WAITS.has(sid))saved(sid);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
 const answered=r=>(r.msgs||[]).some(m=>m.role=='user'&&!m.hidden);
 // the same client open on two screens: the talk that moved on last shows on both
 function adoptTalk(r){const s=SES,l=LIVE[r.sid];if(r.mode!='case'||s.busy||!l||(r.updated||0)<=(l.updated||0))return;LIVE[r.sid]=r;keepLive();s.msgs=copy(r.msgs||[]);for(const k of KEEP)if(r[k]!=null&&k!='last')s[k]=copy(r[k]);paintSess()}
@@ -134,7 +144,7 @@ let NOTES={},noteT={};
 const noteOf=id=>(NOTES[id]||{}).t||'';
 function setNote(id,t){NOTES[id]={t:String(t).slice(0,20000),at:Date.now()};store.set('dojo-notes',NOTES);if(db&&loaded)setSync('Saving',true);clearTimeout(noteT[id]);noteT[id]=setTimeout(()=>pushNote(id),700)}
 async function pushNote(id){delete noteT[id];if(!db||!loaded)return;const n=NOTES[id];
-  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
+  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));saved('note-'+id)}catch(e){notYet('note-'+id);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
 function takeNotes(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=NOTES[d.id];if(!r||typeof r.t!='string'||noteT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){NOTES[d.id]={t:r.t,at:r.at||0};ch=true}}if(ch){store.set('dojo-notes',NOTES);paint()}}
 async function loadNotes(){if(!db)return;const at=BASE+'/notes/items';
   try{const q=await db.collection(at).get();takeNotes(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,n] of Object.entries(NOTES))if((n.at||0)>(far.get(id)??-1)&&(n.t||far.has(id)))pushNote(id)}

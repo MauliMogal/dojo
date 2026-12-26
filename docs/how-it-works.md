@@ -183,6 +183,8 @@ The Dojo app keeps your progress in its own database, in two documents: `dojo/co
 
 **The chats** with your clients are documents too: `dojo/live/items/c-<ID>`, and older parts in `dojo/talk/items/`. Pictures are never stored, only their names.
 
+One document holds 256 KB at most, and one question to Claude too. The app stays below both by itself. A long chat moves its old part to a document of its own. The messages of finished clients get shorter in the course document, oldest first: the chat keeps them whole. When you send big files, the oldest words of the talk stay out of that one question.
+
 Older saves lived under `naval/`. The app copies them once to `dojo/` and leaves them as a backup.
 
 **Your notes** on a client are small documents of their own, `dojo/notes/items/<ID>`. Sensei reads them. It never writes them. **First week** keeps one document for each customer, `dojo/weeks/items/<id>`: the settings and the results, never a real name. The address of a practice site stays in your browser only.

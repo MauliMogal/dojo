@@ -1138,6 +1138,7 @@ const cj=o=>JSON.stringify(o===undefined?null:o,(k,v)=>v&&typeof v=='object'&&!A
 const eq=(a,b)=>cj(a)===cj(b);
 const isO=x=>!!x&&typeof x=='object'&&!Array.isArray(x);
 const copy=o=>JSON.parse(JSON.stringify(o));
+const UTF=new TextEncoder(),bytes=o=>UTF.encode(typeof o=='string'?o:JSON.stringify(o)).length;
 function merge3(b,l,r,key){
   if(eq(l,b)||eq(l,r))return r;if(eq(r,b))return l;
   if(key=='score'&&isO(l)&&isO(r))return(r.d||'')>(l.d||'')?r:l; // one score, never a mix of two
@@ -1184,8 +1185,8 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
       const o=copy(cur());if(s.exists&&same(o,s.data()))continue;
       if(s.exists)o.rev=Math.max(o.rev||0,(s.data().rev||0)+1);
       await db.doc(path()).set(o);keep(o)}while(again);
-      setSync('Saved',true)}
-    catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);clearTimeout(t);t=setTimeout(write,8000)}
+      saved(key)}
+    catch(e){notYet(key);clearTimeout(t);t=setTimeout(write,8000)}
     run=false}
   return{
     push(){if(!db){setSync('Saved in this browser only',false);return}if(!isLive){early=true;setSync('Your change waits until the save file loads',false);return}setSync('Saving',true);clearTimeout(t);t=setTimeout(write,400)},
@@ -1197,21 +1198,29 @@ function shared(path,key,cur,take){let base=null,first0=null,early=false,run=fal
         const was=isLive;isLive=true;let mine=false;
         if(s.exists){const r=copy(s.data()),news=!base||!eq(r,base);if(news||!was)mine=pull(r);if(was&&news&&!first&&!mine&&!run)setSync('Updated from another window',true)}
         else mine=(cur().rev||0)>0;
-        if(!was)ok(s.exists);if(mine)this.push();else if(!was)setSync('Saved',true)};
+        if(!was)ok(s.exists);if(mine)this.push();else if(!was)saved(key)};
       const p=db.doc(path()).get().then(s=>on(s,true));
       if(!uns)uns=db.doc(path()).onSnapshot(s=>on(s,false),()=>{uns=null;setSync('Connection lost. Reload to go on',false)});
       return p}}}
 
 let SYNC={t:'Loading',ok:false};
 function setSync(t,ok){if(SYNC.t==t&&SYNC.ok==!!ok)return;SYNC={t,ok:!!ok};paintSync()}
+// Many documents, one light: it says Saved only when none of them waits any more
+const WAITS=new Set(),saved=k=>{WAITS.delete(k);if(WAITS.size)notYet();else setSync('Saved',true)};
+function notYet(k){if(k)WAITS.add(k);setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false)}
 
 // the Library: stations, tickets, XP
 function save(){S.rev=(S.rev||0)+1;S.at=new Date().toISOString();store.set('dojo-state',S);DS.push();paint()}
 function adoptCustom(){(S.custom||[]).forEach(n=>{if(!BY[n.id]){NODES.push(n);BY[n.id]=n}})}
 function adopt(remote){S=Object.assign(blank(),copy(remote));adoptCustom();store.set('dojo-state',S);paint()}
 // the course: clients, belts, hours, kata, randori
-function saveCourse(){K.rev=(K.rev||0)+1;K.at=new Date().toISOString();store.set('dojo-course',K);DC.push();sendCard();paint()}
-function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint();seeBelts()}
+// The store takes documents up to 256 KB. Before that, the messages of finished clients get shorter, oldest first: the talk keeps them whole
+function slim(k){if(bytes(k)<150000)return;
+  const L=Object.values(k.cases).filter(r=>r.score&&(r.inbox||[]).length).sort((a,b)=>(a.score.d||'')<(b.score.d||'')?-1:1);
+  for(const max of [160,50])for(const r of L){for(const x of r.inbox)if(String(x.t).length>max+20)x.t=x.t.slice(0,max).trimEnd()+'…';if(bytes(k)<130000)return}
+  for(const r of L){if(bytes(k)<220000)return;r.inbox=[]}}
+function saveCourse(){slim(K);K.rev=(K.rev||0)+1;K.at=new Date().toISOString();store.set('dojo-course',K);DC.push();sendCard();paint()}
+function adoptCourse(r){const old=K;K=Object.assign(blankCourse(),copy(r));slim(K);store.set('dojo-course',K);if(told&&CR)tellNews(old,K);paint();seeBelts()}
 const DS=shared(()=>BASE+'/state','dojo-state',()=>S,adopt),DC=shared(()=>BASE+'/course','dojo-course',()=>K,adoptCourse);
 
 // Sensei changed something in a chat: say what, once. Not on the first load, when everything is new.
@@ -1226,22 +1235,23 @@ function tellNews(a,b){
 // ---------- open sessions: saved while you talk, so you can stop at any time ----------
 let LIVE={},liveT={},liveUnsub=null;
 const keepLive=()=>store.set('dojo-live',LIVE);
-// Texts of files stay with the last three messages that had one. Pictures are never saved, only their names.
-function packMsgs(L){let keep=3;return L.slice().reverse().map(m=>{const fs=(m.files||[]).length?m.files:null,k=fs&&fs.some(f=>f.t)&&keep-->0;
-  return{role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,err:!!m.err,...(m.img?{img:true}:{}),...(m.at?{at:m.at}:{}),...(m.ev&&m.ev.length?{ev:m.ev}:{}),...(fs?{files:fs.map(f=>f.i?{n:f.n,i:1}:k&&f.t?{n:f.n,t:f.t.slice(0,20000)}:{n:f.n})}:{})}}).reverse()}
+// Texts of files stay with the last three messages that had one, until the client is scored. Pictures are never saved, only their names.
+function packMsgs(L,keep=3){return L.slice().reverse().map(m=>{const fs=(m.files||[]).length?m.files:null,k=fs&&fs.some(f=>f.t)&&keep-->0;
+  return{role:m.role,content:String(m.content||'').slice(0,12000),hidden:!!m.hidden,err:!!m.err,...(m.cut?{cut:true}:{}),...(m.img?{img:true}:{}),...(m.at?{at:m.at}:{}),...(m.ev&&m.ev.length?{ev:m.ev}:{}),...(fs?{files:fs.map(f=>f.i?{n:f.n,i:1}:k&&f.t?{n:f.n,t:f.t.slice(0,20000)}:{n:f.n})}:{})}}).reverse()}
 // what a client's chat carries beside the messages: Sensei's notes, its short memory, the clock, the number of archived parts
 const KEEP=['mem','sum','sumTo','arch','work','last','spent'];
-function packLive(s){const m=sessMeta(s),cs=s.mode=='case',x={};for(const k of KEEP)if(cs&&s[k]!=null)x[k]=s[k];return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:m.title,tag:String(m.tag||''),...x,msgs:packMsgs(cs?s.msgs:s.msgs.slice(-150))}}
-function fitLive(rec){while(rec.msgs.length>6&&JSON.stringify(rec).length>180000){const n=Math.ceil(rec.msgs.length/8);rec.msgs.splice(0,n);if(rec.sumTo)rec.sumTo=Math.max(0,rec.sumTo-n)}return rec}
+function packLive(s){const m=sessMeta(s),cs=s.mode=='case',x={};for(const k of KEEP)if(cs&&s[k]!=null)x[k]=s[k];return{sid:s.sid,mode:s.mode,id:s.id||null,ids:s.ids||null,started:s.started||Date.now(),updated:Date.now(),title:m.title,tag:String(m.tag||''),...x,msgs:packMsgs(cs?s.msgs:s.msgs.slice(-150),cs&&(kc(s.id).score||0).critical===false?0:3)}}
+function fitLive(rec){while(rec.msgs.length>6&&bytes(rec)>190000){const n=Math.ceil(rec.msgs.length/8);rec.msgs.splice(0,n);if(rec.sumTo)rec.sumTo=Math.max(0,rec.sumTo-n)}return rec}
 const putLive=r=>{LIVE[r.sid]=r;keepLive();if(db&&loaded)db.doc(BASE+'/live/items/'+r.sid).set(copy(r)).catch(()=>{})};
 function saveLive(s,now){if(!s||s.done||!s.sid)return;
   const rec=fitLive(packLive(s));LIVE[s.sid]=rec;keepLive();if(!SES)paint();
   if(!db||!loaded)return;clearTimeout(liveT[s.sid]);
   const put=async()=>{const at=db.doc(BASE+'/live/items/'+s.sid);
     try{if(s.fresh){const g=await at.get(),r=g.exists&&g.data();if(r&&r.started!=s.started&&(r.msgs||[]).length){s.msgs=copy(r.msgs).concat(s.msgs);for(const k of KEEP)if(r[k]!=null&&s[k]==null)s[k]=copy(r[k]);LIVE[s.sid]=fitLive(packLive(s));keepLive();if(SES===s)paintSess()}s.fresh=false} // a talk from another device that had not loaded yet: keep both
-      await at.set(LIVE[s.sid]||rec)}catch(e){}};
+      const o=LIVE[s.sid];if(o)await at.set(o);if(WAITS.has(s.sid))saved(s.sid)}
+    catch(e){notYet(s.sid);clearTimeout(liveT[s.sid]);if(!VIEWONLY)liveT[s.sid]=setTimeout(put,8000)}};
   if(now)put();else liveT[s.sid]=setTimeout(put,800)}
-function endLive(sid){clearTimeout(liveT[sid]);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
+function endLive(sid){clearTimeout(liveT[sid]);if(WAITS.has(sid))saved(sid);const rec=LIVE[sid];delete LIVE[sid];keepLive();paint();if(db&&loaded)db.doc(BASE+'/live/items/'+sid).delete().catch(()=>{});return rec}
 const answered=r=>(r.msgs||[]).some(m=>m.role=='user'&&!m.hidden);
 // the same client open on two screens: the talk that moved on last shows on both
 function adoptTalk(r){const s=SES,l=LIVE[r.sid];if(r.mode!='case'||s.busy||!l||(r.updated||0)<=(l.updated||0))return;LIVE[r.sid]=r;keepLive();s.msgs=copy(r.msgs||[]);for(const k of KEEP)if(r[k]!=null&&k!='last')s[k]=copy(r[k]);paintSess()}
@@ -1266,7 +1276,7 @@ let NOTES={},noteT={};
 const noteOf=id=>(NOTES[id]||{}).t||'';
 function setNote(id,t){NOTES[id]={t:String(t).slice(0,20000),at:Date.now()};store.set('dojo-notes',NOTES);if(db&&loaded)setSync('Saving',true);clearTimeout(noteT[id]);noteT[id]=setTimeout(()=>pushNote(id),700)}
 async function pushNote(id){delete noteT[id];if(!db||!loaded)return;const n=NOTES[id];
-  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
+  try{await db.doc(BASE+'/notes/items/'+id).set(copy(n));saved('note-'+id)}catch(e){notYet('note-'+id);if(!noteT[id])noteT[id]=setTimeout(()=>pushNote(id),8000)}}
 function takeNotes(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=NOTES[d.id];if(!r||typeof r.t!='string'||noteT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){NOTES[d.id]={t:r.t,at:r.at||0};ch=true}}if(ch){store.set('dojo-notes',NOTES);paint()}}
 async function loadNotes(){if(!db)return;const at=BASE+'/notes/items';
   try{const q=await db.collection(at).get();takeNotes(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,n] of Object.entries(NOTES))if((n.at||0)>(far.get(id)??-1)&&(n.t||far.has(id)))pushNote(id)}
@@ -1409,7 +1419,15 @@ const RUN={};let sample=null,ATT=[]; // ATT: the screenshots and files waiting i
 const busy=()=>!!(SES&&SES.busy);
 // what Sensei reads of one message: the words, and the text of a file that came with them
 const said=m=>(m.content||'(no reply)')+(m.img&&!m.files?'\n[a screenshot]':'')+(m.files||[]).map(f=>f.i?`\n[screenshot: ${f.n}]`:f.t?`\n\nFILE ${f.n}\n${f.t}`:`\n[file ${f.n}, read earlier]`).join('');
-const FAIL={rate_limited:'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.',not_granted:'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.',prompt_too_large:'That is too much text for one message. Send a smaller part, or a screenshot.',image_rejected:'Claude could not read that picture. Send it as a PNG or JPG.',session_expired:'You are signed out of Claude. Sign in again, then try again.',book:'The client’s file did not load. Check your connection, then try again.'};
+const OFF='Claude is not switched on for this account, so Sensei can’t answer. Ask the admin of your Claude organization.';
+const FAIL={rate_limited:'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.',usage_limit:'You reached the usage limit of your Claude plan. Your work is saved. Go on here when the limit resets.',not_granted:'Dojo needs your permission to use Claude. Close Dojo, open it again, and choose Allow when Claude asks.',sampling_disabled:OFF,capability_disabled:OFF,
+  prompt_too_large:'That is too much text for one message. Send a smaller part, or a screenshot.',image_rejected:'Claude could not read that picture. Send it as a PNG or JPG.',images_unavailable:'This window can’t send screenshots. Send the report as Excel or CSV, or paste the text.',refused:'Claude did not want to answer that. Write it in other words, then send it again.',empty_completion:'Claude sent an empty answer. Ask for one thing at a time, or try again.',session_expired:'You are signed out of Claude. Sign in again, then try again.',book:'The client’s file did not load. Check your connection, then try again.'};
+const failText=e=>e?FAIL[e.reason]||FAIL[e.code]:'';
+// the same words would fail again: they go back into the answer box, to be changed
+const BACK=['refused','prompt_too_large','image_rejected','images_unavailable'];
+function giveBack(text,files){ATT=files.map(f=>f.b?{...f,u:URL.createObjectURL(f.b)}:f);setDraft(text);store.set('dojo-draft',{sid:SES.sid,t:text})}
+// Claude reads at most 256 KB at once. Older words go first, the new message stays whole
+const ROOM=244000,weight=t=>t.reduce((n,x)=>n+bytes(x.content),0);
 async function ask(text,opt={}){
   if(!SES||SES.busy)return;const ses=SES,cs=ses.mode=='case',files=opt.files||[];ses.busy=true;ses.away=false;let okay=false;
   if(ses.msgs.length&&ses.msgs[ses.msgs.length-1].err)ses.msgs.pop(); // the error line is not part of the talk
@@ -1424,18 +1442,20 @@ async function ask(text,opt={}){
     let msgs;
     if(cs)try{msgs=await caseTurns(ses)}catch(e){throw{code:'book'}}
     else{const sys=RULES+'\n\n'+whoBrief()+'\n\n'+stateBrief()+'\n\n'+modeBrief(ses)+'\n\nWORLD BIBLE:\n'+WB;
-      msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
-      for(const m of ses.msgs.slice(0,-1).slice(-24)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+said(m);else msgs.push({role:m.role,content:said(m)})}}
+      for(let k=24;;k=Math.ceil(k/2)){msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
+        for(const m of ses.msgs.slice(0,-1).slice(-k)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+said(m);else msgs.push({role:m.role,content:said(m)})}
+        if(k<2||weight(msgs)<ROOM)break}}
     const o={cache:false,signal:ctl.signal,onText:({text})=>{if(ctl.signal.aborted)return;reply.content=text;if(SES===ses)paintSess()}};
     const pics=files.filter(f=>f.b);let lim=null;if(pics.length||cs)try{lim=await sample.limits()}catch(e){}
     if(pics.length){const n=lim&&lim.images?lim.images.maxCount||1:0;if(n)o.images=pics.slice(0,n).map(f=>f.b);if(pics.length>n)msgs[msgs.length-1].content+=`\n(The app could send only ${n} of ${pics.length} screenshots. Ask for the rest in the next message, or for the report as text.)`}
     if(cs){const t=files.length||opt.deep||isGrading(CC(ses.id))?'complex':lim&&(lim.modelTiers||[]).includes('inherit')?'inherit':'';if(t)o.modelTier=t} // proof gets the strongest model, talk the one you use
     const res=await sample(msgs,o);if(ctl.signal.aborted)throw new Error('stopped');if(!res||!String(res.text||'').trim())throw new Error('empty');
-    reply.content=res.text;reply.at=Date.now();ses.busy=false;okay=true;const ev=cs?applyCase(res.text,ses):applyTags(res.text,ses);if(ev.length)reply.ev=ev;
+    reply.content=res.text;reply.at=Date.now();if(res.truncated)reply.cut=true;ses.busy=false;okay=true;const ev=cs?applyCase(res.text,ses):applyTags(res.text,ses);if(ev.length)reply.ev=ev;
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
-      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses){ATT=files;setDraft(text)}}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=FAIL[e&&e.code]||(opt.hiddenUser?'That did not go through. Press Try again.':'That did not go through. Your answer is still here.');reply.err=true}}
+      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses)giveBack(text,files)}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
+    else if(SES===ses&&!opt.hiddenUser&&BACK.includes(e&&e.code)){ses.msgs.splice(-2);ses.msgs.push({role:'assistant',content:failText(e),err:true,back:true});giveBack(text,files)}
+    else{reply.content=failText(e)||(opt.hiddenUser?'That did not go through. Press Try again.':'That did not go through. Your answer is still here.');reply.err=true}}
   clearTimeout(wait);delete reply.slow;ses.stop=null;delete RUN[ses.sid];if(cs)clockOn(ses);saveLive(ses);
   if(SES===ses)paintSess();
   if(okay&&cs)remember(ses);
@@ -1569,11 +1589,12 @@ function caseState(ses){const c=CC(ses.id),r=kc(c.id),bz=K.belts[c.belt]||{},red
     r.score?`Score already given: ${r.score.total}, areas ${(r.score.areas||[]).join(' ')}${r.score.critical?', with a critical failure that is not repaired yet':''}.`:'',note?'The learner’s own notes on this client:\n'+note.slice(0,3000):'',
     (ses.mem||[]).length?'YOUR PRIVATE NOTES\n- '+ses.mem.join('\n- '):'',ses.sum?'EARLIER IN THIS TALK, IN SHORT\n'+ses.sum:''].filter(Boolean).join('\n')}
 
-// the talk Sensei reads: all of it since the last short memory, newest first when it gets too long
-const talkFrom=(ses,max)=>{const L=ses.msgs;let i=L.length,n=0;const from=ses.sumTo||0;while(i>from&&n<max)n+=said(L[--i]).length;return i};
-async function caseTurns(ses){const c=CC(ses.id),b=await loadBook(ses.id),L=ses.msgs.slice(0,-1),turns=[{role:'user',content:caseSys(c,b)+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
-  for(const m of L.slice(Math.min(talkFrom(ses,90000),L.length-1))){const l=turns[turns.length-1];if(l.role==m.role)l.content+='\n'+said(m);else turns.push({role:m.role,content:said(m)})}
-  const l=turns[turns.length-1];l.content=caseState(ses)+'\n\nTHE LEARNER SAYS\n'+l.content;return turns}
+// the talk Sensei reads: the new message whole, and before it all since the last short memory, newest first when it gets too long
+const talkFrom=(ses,max,end=ses.msgs.length)=>{const L=ses.msgs;let i=end,n=0;const from=ses.sumTo||0;while(i>from&&n<max)n+=said(L[--i]).length;return i};
+async function caseTurns(ses){const c=CC(ses.id),b=await loadBook(ses.id),L=ses.msgs.slice(0,-1),sys=caseSys(c,b),now=caseState(ses);
+  for(let max=90000;;max/=2){const turns=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
+    for(const m of L.slice(Math.min(talkFrom(ses,max,L.length-1),L.length-1))){const l=turns[turns.length-1];if(l.role==m.role)l.content+='\n'+said(m);else turns.push({role:m.role,content:said(m)})}
+    const l=turns[turns.length-1];l.content=now+'\n\nTHE LEARNER SAYS\n'+l.content;if(max<2000||weight(turns)<ROOM)return turns}}
 // A long talk becomes a short memory, so a client can take weeks. One extra call after about 25 long messages.
 async function remember(ses){const L=ses.msgs,from=ses.sumTo||0;if(ses.summing||L.slice(from).reduce((n,m)=>n+said(m).length,0)<48000)return;
   const to=Math.max(from+2,talkFrom(ses,18000));ses.summing=true;
@@ -1581,7 +1602,7 @@ async function remember(ses){const L=ses.msgs,from=ses.sumTo||0;if(ses.summing||
     if(r&&String(r.text||'').trim()){ses.sum=clean(r.text).slice(0,6000);ses.sumTo=to;await archive(ses);saveLive(ses)}}catch(e){}
   ses.summing=false}
 // Old parts of the talk move to documents of their own. "Show earlier messages" brings them back.
-async function archive(ses){let size=JSON.stringify(ses.msgs).length;if(size<130000||!db||!loaded)return;let k=0;const lim=ses.sumTo||0;while(k<lim&&size>70000)size-=JSON.stringify(ses.msgs[k++]).length;
+async function archive(ses){let size=bytes(ses.msgs);if(size<130000||!db||!loaded)return;let k=0;const lim=ses.sumTo||0;while(k<lim&&size>70000)size-=bytes(ses.msgs[k++]);
   if(!k||busy()&&SES===ses&&k>=ses.msgs.length-1)return;const no=ses.arch||0;
   try{await db.doc(BASE+'/talk/items/'+ses.id+'-'+no).set({id:ses.id,n:no,at:Date.now(),msgs:packMsgs(ses.msgs.slice(0,k))});const cut=ses.msgs.splice(0,k);ses.sumTo=lim-k;ses.arch=no+1;if(ses.old)ses.old.push(...cut);else ses.oldAt=no+1;if(SES===ses)paintSess()}catch(e){}}
 
@@ -1975,7 +1996,7 @@ function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHel
       <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open&&x.rec.grading!='failed'?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(tryTwo(x)||x.g):''}</div>`:''}</div></section>`};
   return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
     <div class="wall">${CR.belts.map(row).join('')}</div>
-    <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}
+    <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice, and a better score there takes the place of your weakest core score. The last plate is the grading, one unseen client on your own.</p>`}}
 
 // The one big moment. Shown once on this device, also when it happened in a chat while the app was closed.
 function seeBelts(){if(!CR||BOOT!='ready'||SES||$('#dlg').open||$('#pal').open)return;
@@ -2007,8 +2028,10 @@ function weekText(){const a=addDays(-6),inw=d=>d>=a&&d<=today(),av=l=>Math.round
   if(am.n)L.push('Weakest area: '+[...am.rows].sort((x,y)=>x.v-y.v)[0].a.toLowerCase());L.push('In all: '+plural(live().length,'client')+' live of '+clients().length+', '+num(hrs(K.hours))+' hours');return L.join('\n')}
 DO.week=async()=>{const t=weekText();if(await copyText(t))toast('Your week is copied.');else dialog(dlgHead('Your week')+`<div class="db"><textarea class="in" id="wkTxt" rows="8" readonly>${esc(t)}</textarea></div>`,'#wkTxt')};
 // the plan's hours up to yesterday
-function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end);
-  return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
+// what is left: core clients and gradings that are not done. A client in progress counts with its open milestones
+const leftHours=()=>CR.cases.filter(c=>c.type!='Stretch'&&cstat(c)!='done').reduce((h,c)=>h+c.hours*(isGrading(c)||!(c.ms||[]).length?1:1-msDone(c)/c.ms.length),0);
+function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end),todo=leftHours(),free=freeDays(plan().end),wk=left>6&&todo&&free?Math.round(todo/free*7):0;
+  return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}${wk?` What is left takes about ${num(wk)} hours a week.${wk>35?' That is a lot. You can take a later finish in Settings.':''}`:''}`}
 // one square a day, a column a week, the belts on top
 function calendar(){const P=plan(),A=P.start,Z=P.end;const m=practiceDays(),s=new Date(A+'T00:00'),off=(s.getDay()+6)%7;let d=plusDays(A,-off);const t=today(),cells=[],weeks=[];
   while(d<=Z||weeks.length*7>cells.length){if(cells.length%7==0)weeks.push(d);
@@ -2207,7 +2230,7 @@ const WLANG={English:'en',Hindi:'hi',Marathi:'mr',Gujarati:'gu',Kannada:'kn',Tam
 // ---------- saving: one small document for each customer ----------
 function putWeek(r,quiet){r.at=Date.now();WK[r.id]=r;store.set('dojo-weeks',WK);if(db&&loaded)setSync('Saving',true);clearTimeout(wkT[r.id]);wkT[r.id]=setTimeout(()=>pushWeek(r.id),700);if(!quiet)paint()}
 async function pushWeek(id){delete wkT[id];if(!db||!loaded)return;
-  try{await db.doc(BASE+'/weeks/items/'+id).set(copy(WK[id]));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!wkT[id])wkT[id]=setTimeout(()=>pushWeek(id),8000)}}
+  try{await db.doc(BASE+'/weeks/items/'+id).set(copy(WK[id]));saved('week-'+id)}catch(e){notYet('week-'+id);if(!wkT[id])wkT[id]=setTimeout(()=>pushWeek(id),8000)}}
 function takeWeeks(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=WK[d.id];if(!r||!r.id||wkT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){WK[d.id]=copy(r);ch=true}}if(ch){store.set('dojo-weeks',WK);paint()}}
 async function loadWeeks(){if(!db)return;const at=BASE+'/weeks/items';
   try{const q=await db.collection(at).get();takeWeeks(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,r] of Object.entries(WK))if((r.at||0)>(far.get(id)??-1))pushWeek(id)}
@@ -2329,7 +2352,7 @@ DO.wkclose=()=>{const b=$('#wtry');if(b)b.remove();$('#app').inert=false};
 
 // ---------- Claude reads the notes, or translates ----------
 async function wkClaude(prompt){if(!sample)try{sample=await claude.use('sample')}catch(e){}if(!sample)throw{code:'none'};const r=await sample([{role:'user',content:prompt}],{cache:false}),t=String(r&&r.text||''),a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw new Error('no json');return JSON.parse(t.slice(a,z+1))}
-const wkFail=e=>toast(e&&e.code=='none'?'This needs Claude. Open Dojo in Claude to use it.':FAIL[e&&e.code]||'That did not work. Try again in a moment.');
+const wkFail=e=>toast(e&&e.code=='none'?'This needs Claude. Open Dojo in Claude to use it.':failText(e)||'That did not work. Try again in a moment.');
 // only texts that keep every place for an item, a price or a name, and that are short
 const okWords=(o,W,max)=>{const out={};for(const [k,v] of Object.entries(isO(o)?o:{})){const t=String(v||'').replace(/\s*\u2014\s*/g,', ').replace(/\{\{/g,'{').replace(/\s+/g,' ').trim();if(W[k]&&t&&t.length<=max&&holes(t)==holes(W[k])&&t!=W[k])out[k]=t}return out};
 DO.wkai=async d=>{const r=WK[d.id],n=(r.notes||'').trim();if(WKASK)return;if(n.length<20){toast('Paste a few lines from the kickoff first.');const f=$('#wNotes');if(f)f.focus();return}
@@ -2491,6 +2514,7 @@ function md(t){const L=esc(t).split('\n'),n=L.length;let out='',i=0;
 const marks=h=>h.replace(/(<(?:p|li|td)>\s*)(?:<b>(Pass|Fix)\s*:?<\/b>\s*:?|(Pass|Fix):)/g,(m,a,x,y)=>`${a}<span class="badge mk ${(x||y)=='Pass'?'green':'amber'}">${x||y}</span>`);
 const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[{n:'Screenshot',i:1}]).map(f=>`<li>${icon(f.i?'image':/\.(xlsx|csv|tsv)$/i.test(f.n)?'file-spreadsheet':'file-text')}<span>${esc(f.n)}</span></li>`).join('')}</ul>`:'';
 const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
+const tail=(x,last)=>(x.cut&&x===last?'<p class="s mut">This answer was cut short.</p>':'')+evList(x);
 const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
 const inits=n=>{const w=n.replace(/^(CA|Dr\.?|Col\.?|Mr\.?|Mrs\.?|Ms\.?)\s+/,'').split(' ');return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
 // in a role-play the other person speaks, until you step out. Then Sensei grades
@@ -2502,9 +2526,9 @@ function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   const sen=(b,j='')=>`<div class="msg ${x.err?'err':''}" data-k="${k}${j}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${b}</div>`;
   if(x.err)return sen(`<p class="note amber">${icon('triangle-alert')}<span>${esc(clean(x.content))}</span></p>`)+'</div></div>';
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
-  if(s.mode!='case'){const t=noList(clean(x.content)),b=t?md(t):think,n=actor(s,x);return(n?`<div class="msg them" data-k="${k}"><span class="av t${n.length%4}" aria-hidden="true">${esc(inits(n))}</span><div class="mb"><b class="who">${esc(n)}</b><div class="txt">${b}</div>`:sen(b))+evList(x)+'</div></div>'}
-  const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
-  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+  if(s.mode!='case'){const t=noList(clean(x.content)),b=t?md(t):think,n=actor(s,x);return(n?`<div class="msg them" data-k="${k}"><span class="av t${n.length%4}" aria-hidden="true">${esc(inits(n))}</span><div class="mb"><b class="who">${esc(n)}</b><div class="txt">${b}</div>`:sen(b))+tail(x,last)+'</div></div>'}
+  const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+tail(x,last)+'</div></div>';
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?tail(x,last):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
   const older=c&&(s.oldAt??s.arch??0)>0;
   let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;
@@ -2516,7 +2540,7 @@ function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#fe
   if(o){const q=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(q))o=null}
   if(F0&&F0.kind!='offer')o=null;
   const gap=c&&last&&last.role=='assistant'&&!last.err&&!s.busy&&s.away;
-  const os=last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:[...(gap?['Where were we?']:[]),...(o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5):[])].map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+  const os=last&&last.back&&!s.busy?'':last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:[...(last&&last.cut&&!s.busy&&!s.done?['Go on from where you stopped.']:[]),...(gap?['Where were we?']:[]),...(o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5):[])].map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('');
   morph(f,h+(F0?formHtml(F0):'')+(os?`<div class="opts" id="opts">${os}</div>`:'')+(c&&!s.busy?liveCard(c):'')); // the choices stand right under the question
   const b=$('#send');sendLook();b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',!!s.busy);
   document.querySelectorAll('#sess .helps button,#wrapB').forEach(x=>{x.disabled=!!s.busy});

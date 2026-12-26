@@ -20,7 +20,7 @@ Report and form names were checked against the public source on 26 Dec 2026 (ERP
 | Q07 | "Why does this bill show IGST?" | The place of supply and the addresses on the invoice | The state decides the tax type |
 | Q08 | "New item will not save. It asks for HSN." | GST Settings, HSN/SAC check, and the item's HSN field | The check is on by default for items you sell |
 | Q09 | "Staff can't see the Buy menu." | The user's roles, and the module settings of the user | No role, no menu |
-| Q10 | "User can open it but can't submit." | Role Permission Manager for that document | Submit is a separate right |
+| Q10 | "User can open it but can't submit." | Role Permissions Manager for that document | Submit is a separate right |
 | Q11 | "What changed in this invoice, and who did it?" | The timeline at the bottom of the document, and Version | Keeps who, when and what |
 | Q12 | "Import failed for 12 rows." | The Data Import record, its log | Each row shows its own error |
 | Q13 | "Email is not going out." | Email Queue, then Email Account | See if it is waiting, failed, or never made |

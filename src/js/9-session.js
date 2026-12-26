@@ -83,6 +83,7 @@ function md(t){const L=esc(t).split('\n'),n=L.length;let out='',i=0;
 const marks=h=>h.replace(/(<(?:p|li|td)>\s*)(?:<b>(Pass|Fix)\s*:?<\/b>\s*:?|(Pass|Fix):)/g,(m,a,x,y)=>`${a}<span class="badge mk ${(x||y)=='Pass'?'green':'amber'}">${x||y}</span>`);
 const fileChips=m=>(m.files||[]).length||m.img?`<ul class="fchips">${(m.files||[{n:'Screenshot',i:1}]).map(f=>`<li>${icon(f.i?'image':/\.(xlsx|csv|tsv)$/i.test(f.n)?'file-spreadsheet':'file-text')}<span>${esc(f.n)}</span></li>`).join('')}</ul>`:'';
 const evList=x=>x.ev&&x.ev.length?`<ul class="evs">${x.ev.map(e=>/^(To revisit|Review missed)/.test(e)?`<li class="re">${icon('repeat')}${tx(e.replace(/^To revisit: (?=\d+ points? to fix)/,''))}</li>`:`<li>${icon('check')}${tx(e)}</li>`).join('')}</ul>`:'';
+const tail=(x,last)=>(x.cut&&x===last?'<p class="s mut">This answer was cut short.</p>':'')+evList(x);
 const tint=(n,ses)=>{const p=(BOOK[ses.id]||{}).people||[],i=p.findIndex(x=>x==n||x.split(' ')[0]==n.split(' ')[0]);return 't'+((i<0?n.length:i)%4)};
 const inits=n=>{const w=n.replace(/^(CA|Dr\.?|Col\.?|Mr\.?|Mrs\.?|Ms\.?)\s+/,'').split(' ');return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase()};
 // in a role-play the other person speaks, until you step out. Then Sensei grades
@@ -94,9 +95,9 @@ function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   const sen=(b,j='')=>`<div class="msg ${x.err?'err':''}" data-k="${k}${j}"><span class="av sen">${LOGO}</span><div class="mb"><b class="who">Sensei</b><div class="txt">${b}</div>`;
   if(x.err)return sen(`<p class="note amber">${icon('triangle-alert')}<span>${esc(clean(x.content))}</span></p>`)+'</div></div>';
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
-  if(s.mode!='case'){const t=noList(clean(x.content)),b=t?md(t):think,n=actor(s,x);return(n?`<div class="msg them" data-k="${k}"><span class="av t${n.length%4}" aria-hidden="true">${esc(inits(n))}</span><div class="mb"><b class="who">${esc(n)}</b><div class="txt">${b}</div>`:sen(b))+evList(x)+'</div></div>'}
-  const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
-  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+  if(s.mode!='case'){const t=noList(clean(x.content)),b=t?md(t):think,n=actor(s,x);return(n?`<div class="msg them" data-k="${k}"><span class="av t${n.length%4}" aria-hidden="true">${esc(inits(n))}</span><div class="mb"><b class="who">${esc(n)}</b><div class="txt">${b}</div>`:sen(b))+tail(x,last)+'</div></div>'}
+  const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+tail(x,last)+'</div></div>';
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?tail(x,last):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
   const older=c&&(s.oldAt??s.arch??0)>0;
   let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;
@@ -108,7 +109,7 @@ function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#fe
   if(o){const q=clean(last.content).trim().split(/\n\s*\n/).pop();if(/\b(why|explain|reasons?|in your own words|describe|walk me through|teach|write|list|steps|how would you|how do you|what would you|each)\b/i.test(q))o=null}
   if(F0&&F0.kind!='offer')o=null;
   const gap=c&&last&&last.role=='assistant'&&!last.err&&!s.busy&&s.away;
-  const os=last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:[...(gap?['Where were we?']:[]),...(o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5):[])].map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+  const os=last&&last.back&&!s.busy?'':last&&last.err&&!s.busy?`<button class="btn solid" data-do="retry">Try again</button>`:[...(last&&last.cut&&!s.busy&&!s.done?['Go on from where you stopped.']:[]),...(gap?['Where were we?']:[]),...(o&&!s.busy?o.split('|').map(x=>x.trim()).filter(Boolean).slice(0,5):[])].map(x=>`<button class="btn outline" data-do="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('');
   morph(f,h+(F0?formHtml(F0):'')+(os?`<div class="opts" id="opts">${os}</div>`:'')+(c&&!s.busy?liveCard(c):'')); // the choices stand right under the question
   const b=$('#send');sendLook();b.innerHTML=icon(s.busy?'square':'arrow-up');b.setAttribute('aria-label',s.busy?'Stop':'Send');b.classList.toggle('stopb',!!s.busy);
   document.querySelectorAll('#sess .helps button,#wrapB').forEach(x=>{x.disabled=!!s.busy});

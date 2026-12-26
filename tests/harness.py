@@ -7,13 +7,14 @@ from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 SRC=str(ROOT/'app'); PORT=int(os.environ.get('DOJO_PORT','8123')) # another port lets two tests run side by side
 class Store:
-    def __init__(s,docs=None): s.d=copy.deepcopy(docs or {}); s.v={k:1 for k in s.d}; s.log=[]; s.fail=set(); s.delay=0
+    def __init__(s,docs=None): s.d=copy.deepcopy(docs or {}); s.v={k:1 for k in s.d}; s.log=[]; s.fail=set(); s.refuse=set(); s.delay=0
     def call(s,op,path,data=None):
         if 'all' in s.fail or op in s.fail: return {'err':'unavailable'}
         if s.delay: time.sleep(s.delay)
         if op=='get': return {'ok':1,'exists':path in s.d,'data':copy.deepcopy(s.d.get(path)),'v':s.v.get(path,0)}
         if op=='set':
-            if len(json.dumps(data))>256*1024: return {'err':'invalid_argument'}
+            if path in s.refuse: return {'err':'unavailable'}
+            if len(json.dumps(data,ensure_ascii=False).encode())>256*1024: return {'err':'invalid_argument'}
             s.d[path]=copy.deepcopy(data); s.v[path]=s.v.get(path,0)+1; s.log.append((path,data.get('rev'))); return {'ok':1}
         if op=='delete': s.d.pop(path,None); s.v[path]=s.v.get(path,0)+1; return {'ok':1}
         if op=='list': return {'ok':1,'docs':[[k,copy.deepcopy(v)] for k,v in s.d.items() if k.startswith(path+'/') and k.count('/')==path.count('/')+1]}
@@ -28,7 +29,7 @@ const doc=p=>{if(p.split('/').length%2)throw new TypeError('odd '+p);return{id:p
 const coll=p=>({get:async()=>{const r=await call('list',p);return{docs:r.docs.map(([k,v])=>snap(k.split('/').pop(),{exists:true,data:v})),metadata:{fromCache:false}}},onSnapshot(n,e){let last=null;const t=async()=>{try{const r=await call('list',p);const k=JSON.stringify(r.docs);if(k!==last){last=k;n({docs:r.docs.map(([k,v])=>snap(k.split('/').pop(),{exists:true,data:v})),metadata:{fromCache:false}})}}catch(x){}setTimeout(t,150)};t();return()=>{}}});
 const db={doc,collection:coll};
 window.__said=[];window.__replies=opt.replies||[];
-const sample=async(msgs,o)=>{window.__said.push(msgs);window.__opts=o;if(window.__sampleErr){const c=window.__sampleErr;throw E(c)}const t=window.__replies.length?window.__replies.shift():'Good. **Next**: what is a `Customer`?\n[[options Master|Transaction]]';for(let i=1;i<=3;i++){await new Promise((r,no)=>{setTimeout(r,window.__slow||15);if(o.signal)o.signal.addEventListener('abort',()=>no(E('cancelled')),{once:true})});if(!window.__mute&&o.onText)o.onText({text:t.slice(0,Math.ceil(t.length*i/3))})}return{text:t}};
+const sample=async(msgs,o)=>{window.__said.push(msgs);window.__opts=o;if(window.__sampleErr){const c=window.__sampleErr;throw Object.assign(E(c),window.__why?{reason:window.__why}:{})}const t=window.__replies.length?window.__replies.shift():'Good. **Next**: what is a `Customer`?\n[[options Master|Transaction]]';for(let i=1;i<=3;i++){await new Promise((r,no)=>{setTimeout(r,window.__slow||15);if(o.signal)o.signal.addEventListener('abort',()=>no(E('cancelled')),{once:true})});if(!window.__mute&&o.onText)o.onText({text:t.slice(0,Math.ceil(t.length*i/3))})}return{text:t,truncated:!!window.__cut}};
 sample.limits=async()=>({maxPromptBytes:262144,images:{maxCount:opt.pics||5,maxInputBytes:2e7,mediaTypes:['image/png','image/jpeg']},modelTiers:['default','complex','quick','inherit']});
 const assets={upload:async b=>({id:'blob1'}),delete:async()=>{}};
 let dcb={};const dict={onPartial:f=>dcb.p=f,onFinal:f=>dcb.f=f,onState:f=>dcb.s=f,start:async()=>{dcb.s({state:'starting'});dcb.s({state:'listening'});dcb.f({text:'hello from the mic'})},stop:async()=>{dcb.s({state:'idle',reason:'stopped'})}};

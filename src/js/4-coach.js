@@ -103,7 +103,15 @@ const RUN={};let sample=null,ATT=[]; // ATT: the screenshots and files waiting i
 const busy=()=>!!(SES&&SES.busy);
 // what Sensei reads of one message: the words, and the text of a file that came with them
 const said=m=>(m.content||'(no reply)')+(m.img&&!m.files?'\n[a screenshot]':'')+(m.files||[]).map(f=>f.i?`\n[screenshot: ${f.n}]`:f.t?`\n\nFILE ${f.n}\n${f.t}`:`\n[file ${f.n}, read earlier]`).join('');
-const FAIL={rate_limited:'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.',not_granted:'Dojo needs your permission to use Claude. Allow it when Claude asks, then try again.',prompt_too_large:'That is too much text for one message. Send a smaller part, or a screenshot.',image_rejected:'Claude could not read that picture. Send it as a PNG or JPG.',session_expired:'You are signed out of Claude. Sign in again, then try again.',book:'The client’s file did not load. Check your connection, then try again.'};
+const OFF='Claude is not switched on for this account, so Sensei can’t answer. Ask the admin of your Claude organization.';
+const FAIL={rate_limited:'Claude can’t answer right now. Too many questions at once, or your usage limit is reached. Try again in a while.',usage_limit:'You reached the usage limit of your Claude plan. Your work is saved. Go on here when the limit resets.',not_granted:'Dojo needs your permission to use Claude. Close Dojo, open it again, and choose Allow when Claude asks.',sampling_disabled:OFF,capability_disabled:OFF,
+  prompt_too_large:'That is too much text for one message. Send a smaller part, or a screenshot.',image_rejected:'Claude could not read that picture. Send it as a PNG or JPG.',images_unavailable:'This window can’t send screenshots. Send the report as Excel or CSV, or paste the text.',refused:'Claude did not want to answer that. Write it in other words, then send it again.',empty_completion:'Claude sent an empty answer. Ask for one thing at a time, or try again.',session_expired:'You are signed out of Claude. Sign in again, then try again.',book:'The client’s file did not load. Check your connection, then try again.'};
+const failText=e=>e?FAIL[e.reason]||FAIL[e.code]:'';
+// the same words would fail again: they go back into the answer box, to be changed
+const BACK=['refused','prompt_too_large','image_rejected','images_unavailable'];
+function giveBack(text,files){ATT=files.map(f=>f.b?{...f,u:URL.createObjectURL(f.b)}:f);setDraft(text);store.set('dojo-draft',{sid:SES.sid,t:text})}
+// Claude reads at most 256 KB at once. Older words go first, the new message stays whole
+const ROOM=244000,weight=t=>t.reduce((n,x)=>n+bytes(x.content),0);
 async function ask(text,opt={}){
   if(!SES||SES.busy)return;const ses=SES,cs=ses.mode=='case',files=opt.files||[];ses.busy=true;ses.away=false;let okay=false;
   if(ses.msgs.length&&ses.msgs[ses.msgs.length-1].err)ses.msgs.pop(); // the error line is not part of the talk
@@ -118,18 +126,20 @@ async function ask(text,opt={}){
     let msgs;
     if(cs)try{msgs=await caseTurns(ses)}catch(e){throw{code:'book'}}
     else{const sys=RULES+'\n\n'+whoBrief()+'\n\n'+stateBrief()+'\n\n'+modeBrief(ses)+'\n\nWORLD BIBLE:\n'+WB;
-      msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
-      for(const m of ses.msgs.slice(0,-1).slice(-24)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+said(m);else msgs.push({role:m.role,content:said(m)})}}
+      for(let k=24;;k=Math.ceil(k/2)){msgs=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
+        for(const m of ses.msgs.slice(0,-1).slice(-k)){const last=msgs[msgs.length-1];if(last.role==m.role)last.content+='\n'+said(m);else msgs.push({role:m.role,content:said(m)})}
+        if(k<2||weight(msgs)<ROOM)break}}
     const o={cache:false,signal:ctl.signal,onText:({text})=>{if(ctl.signal.aborted)return;reply.content=text;if(SES===ses)paintSess()}};
     const pics=files.filter(f=>f.b);let lim=null;if(pics.length||cs)try{lim=await sample.limits()}catch(e){}
     if(pics.length){const n=lim&&lim.images?lim.images.maxCount||1:0;if(n)o.images=pics.slice(0,n).map(f=>f.b);if(pics.length>n)msgs[msgs.length-1].content+=`\n(The app could send only ${n} of ${pics.length} screenshots. Ask for the rest in the next message, or for the report as text.)`}
     if(cs){const t=files.length||opt.deep||isGrading(CC(ses.id))?'complex':lim&&(lim.modelTiers||[]).includes('inherit')?'inherit':'';if(t)o.modelTier=t} // proof gets the strongest model, talk the one you use
     const res=await sample(msgs,o);if(ctl.signal.aborted)throw new Error('stopped');if(!res||!String(res.text||'').trim())throw new Error('empty');
-    reply.content=res.text;reply.at=Date.now();ses.busy=false;okay=true;const ev=cs?applyCase(res.text,ses):applyTags(res.text,ses);if(ev.length)reply.ev=ev;
+    reply.content=res.text;reply.at=Date.now();if(res.truncated)reply.cut=true;ses.busy=false;okay=true;const ev=cs?applyCase(res.text,ses):applyTags(res.text,ses);if(ev.length)reply.ev=ev;
   }catch(e){ses.busy=false;
     if(ctl.signal.aborted){ // stopped by the learner: keep what was written, or give the answer back
-      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses){ATT=files;setDraft(text)}}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
-    else{reply.content=FAIL[e&&e.code]||(opt.hiddenUser?'That did not go through. Press Try again.':'That did not go through. Your answer is still here.');reply.err=true}}
+      if(!clean(reply.content)){ses.msgs.pop();if(!opt.hiddenUser){ses.msgs.pop();if(SES===ses)giveBack(text,files)}else ses.msgs.push({role:'assistant',content:'Stopped. Press Try again to go on.',err:true})}}
+    else if(SES===ses&&!opt.hiddenUser&&BACK.includes(e&&e.code)){ses.msgs.splice(-2);ses.msgs.push({role:'assistant',content:failText(e),err:true,back:true});giveBack(text,files)}
+    else{reply.content=failText(e)||(opt.hiddenUser?'That did not go through. Press Try again.':'That did not go through. Your answer is still here.');reply.err=true}}
   clearTimeout(wait);delete reply.slow;ses.stop=null;delete RUN[ses.sid];if(cs)clockOn(ses);saveLive(ses);
   if(SES===ses)paintSess();
   if(okay&&cs)remember(ses);

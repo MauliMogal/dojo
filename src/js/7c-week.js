@@ -12,7 +12,7 @@ const WLANG={English:'en',Hindi:'hi',Marathi:'mr',Gujarati:'gu',Kannada:'kn',Tam
 // ---------- saving: one small document for each customer ----------
 function putWeek(r,quiet){r.at=Date.now();WK[r.id]=r;store.set('dojo-weeks',WK);if(db&&loaded)setSync('Saving',true);clearTimeout(wkT[r.id]);wkT[r.id]=setTimeout(()=>pushWeek(r.id),700);if(!quiet)paint()}
 async function pushWeek(id){delete wkT[id];if(!db||!loaded)return;
-  try{await db.doc(BASE+'/weeks/items/'+id).set(copy(WK[id]));setSync('Saved',true)}catch(e){setSync(VIEWONLY?'Not saved: you can only view':'Not saved yet. Trying again',false);if(!wkT[id])wkT[id]=setTimeout(()=>pushWeek(id),8000)}}
+  try{await db.doc(BASE+'/weeks/items/'+id).set(copy(WK[id]));saved('week-'+id)}catch(e){notYet('week-'+id);if(!wkT[id])wkT[id]=setTimeout(()=>pushWeek(id),8000)}}
 function takeWeeks(q){let ch=false;for(const d of q.docs||[]){const r=d.data(),l=WK[d.id];if(!r||!r.id||wkT[d.id])continue;if(!l||(r.at||0)>(l.at||0)){WK[d.id]=copy(r);ch=true}}if(ch){store.set('dojo-weeks',WK);paint()}}
 async function loadWeeks(){if(!db)return;const at=BASE+'/weeks/items';
   try{const q=await db.collection(at).get();takeWeeks(q);if(!(q.metadata&&q.metadata.fromCache)){const far=new Map((q.docs||[]).map(d=>[d.id,(d.data()||{}).at||0]));for(const [id,r] of Object.entries(WK))if((r.at||0)>(far.get(id)??-1))pushWeek(id)}
@@ -134,7 +134,7 @@ DO.wkclose=()=>{const b=$('#wtry');if(b)b.remove();$('#app').inert=false};
 
 // ---------- Claude reads the notes, or translates ----------
 async function wkClaude(prompt){if(!sample)try{sample=await claude.use('sample')}catch(e){}if(!sample)throw{code:'none'};const r=await sample([{role:'user',content:prompt}],{cache:false}),t=String(r&&r.text||''),a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw new Error('no json');return JSON.parse(t.slice(a,z+1))}
-const wkFail=e=>toast(e&&e.code=='none'?'This needs Claude. Open Dojo in Claude to use it.':FAIL[e&&e.code]||'That did not work. Try again in a moment.');
+const wkFail=e=>toast(e&&e.code=='none'?'This needs Claude. Open Dojo in Claude to use it.':failText(e)||'That did not work. Try again in a moment.');
 // only texts that keep every place for an item, a price or a name, and that are short
 const okWords=(o,W,max)=>{const out={};for(const [k,v] of Object.entries(isO(o)?o:{})){const t=String(v||'').replace(/\s*\u2014\s*/g,', ').replace(/\{\{/g,'{').replace(/\s+/g,' ').trim();if(W[k]&&t&&t.length<=max&&holes(t)==holes(W[k])&&t!=W[k])out[k]=t}return out};
 DO.wkai=async d=>{const r=WK[d.id],n=(r.notes||'').trim();if(WKASK)return;if(n.length<20){toast('Paste a few lines from the kickoff first.');const f=$('#wNotes');if(f)f.focus();return}

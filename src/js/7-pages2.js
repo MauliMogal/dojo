@@ -10,7 +10,7 @@ function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHel
       <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open&&x.rec.grading!='failed'?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(tryTwo(x)||x.g):''}</div>`:''}</div></section>`};
   return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
     <div class="wall">${CR.belts.map(row).join('')}</div>
-    <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}
+    <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice, and a better score there takes the place of your weakest core score. The last plate is the grading, one unseen client on your own.</p>`}}
 
 // The one big moment. Shown once on this device, also when it happened in a chat while the app was closed.
 function seeBelts(){if(!CR||BOOT!='ready'||SES||$('#dlg').open||$('#pal').open)return;
@@ -42,8 +42,10 @@ function weekText(){const a=addDays(-6),inw=d=>d>=a&&d<=today(),av=l=>Math.round
   if(am.n)L.push('Weakest area: '+[...am.rows].sort((x,y)=>x.v-y.v)[0].a.toLowerCase());L.push('In all: '+plural(live().length,'client')+' live of '+clients().length+', '+num(hrs(K.hours))+' hours');return L.join('\n')}
 DO.week=async()=>{const t=weekText();if(await copyText(t))toast('Your week is copied.');else dialog(dlgHead('Your week')+`<div class="db"><textarea class="in" id="wkTxt" rows="8" readonly>${esc(t)}</textarea></div>`,'#wkTxt')};
 // the plan's hours up to yesterday
-function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end);
-  return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
+// what is left: core clients and gradings that are not done. A client in progress counts with its open milestones
+const leftHours=()=>CR.cases.filter(c=>c.type!='Stretch'&&cstat(c)!='done').reduce((h,c)=>h+c.hours*(isGrading(c)||!(c.ms||[]).length?1:1-msDone(c)/c.ms.length),0);
+function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end),todo=leftHours(),free=freeDays(plan().end),wk=left>6&&todo&&free?Math.round(todo/free*7):0;
+  return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}${wk?` What is left takes about ${num(wk)} hours a week.${wk>35?' That is a lot. You can take a later finish in Settings.':''}`:''}`}
 // one square a day, a column a week, the belts on top
 function calendar(){const P=plan(),A=P.start,Z=P.end;const m=practiceDays(),s=new Date(A+'T00:00'),off=(s.getDay()+6)%7;let d=plusDays(A,-off);const t=today(),cells=[],weeks=[];
   while(d<=Z||weeks.length*7>cells.length){if(cells.length%7==0)weeks.push(d);

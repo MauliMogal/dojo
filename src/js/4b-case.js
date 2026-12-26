@@ -93,11 +93,12 @@ function caseState(ses){const c=CC(ses.id),r=kc(c.id),bz=K.belts[c.belt]||{},red
     r.score?`Score already given: ${r.score.total}, areas ${(r.score.areas||[]).join(' ')}${r.score.critical?', with a critical failure that is not repaired yet':''}.`:'',note?'The learner’s own notes on this client:\n'+note.slice(0,3000):'',
     (ses.mem||[]).length?'YOUR PRIVATE NOTES\n- '+ses.mem.join('\n- '):'',ses.sum?'EARLIER IN THIS TALK, IN SHORT\n'+ses.sum:''].filter(Boolean).join('\n')}
 
-// the talk Sensei reads: all of it since the last short memory, newest first when it gets too long
-const talkFrom=(ses,max)=>{const L=ses.msgs;let i=L.length,n=0;const from=ses.sumTo||0;while(i>from&&n<max)n+=said(L[--i]).length;return i};
-async function caseTurns(ses){const c=CC(ses.id),b=await loadBook(ses.id),L=ses.msgs.slice(0,-1),turns=[{role:'user',content:caseSys(c,b)+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
-  for(const m of L.slice(Math.min(talkFrom(ses,90000),L.length-1))){const l=turns[turns.length-1];if(l.role==m.role)l.content+='\n'+said(m);else turns.push({role:m.role,content:said(m)})}
-  const l=turns[turns.length-1];l.content=caseState(ses)+'\n\nTHE LEARNER SAYS\n'+l.content;return turns}
+// the talk Sensei reads: the new message whole, and before it all since the last short memory, newest first when it gets too long
+const talkFrom=(ses,max,end=ses.msgs.length)=>{const L=ses.msgs;let i=end,n=0;const from=ses.sumTo||0;while(i>from&&n<max)n+=said(L[--i]).length;return i};
+async function caseTurns(ses){const c=CC(ses.id),b=await loadBook(ses.id),L=ses.msgs.slice(0,-1),sys=caseSys(c,b),now=caseState(ses);
+  for(let max=90000;;max/=2){const turns=[{role:'user',content:sys+'\n\nWait for the learner.'},{role:'assistant',content:'Ready.'}];
+    for(const m of L.slice(Math.min(talkFrom(ses,max,L.length-1),L.length-1))){const l=turns[turns.length-1];if(l.role==m.role)l.content+='\n'+said(m);else turns.push({role:m.role,content:said(m)})}
+    const l=turns[turns.length-1];l.content=now+'\n\nTHE LEARNER SAYS\n'+l.content;if(max<2000||weight(turns)<ROOM)return turns}}
 // A long talk becomes a short memory, so a client can take weeks. One extra call after about 25 long messages.
 async function remember(ses){const L=ses.msgs,from=ses.sumTo||0;if(ses.summing||L.slice(from).reduce((n,m)=>n+said(m).length,0)<48000)return;
   const to=Math.max(from+2,talkFrom(ses,18000));ses.summing=true;
@@ -105,7 +106,7 @@ async function remember(ses){const L=ses.msgs,from=ses.sumTo||0;if(ses.summing||
     if(r&&String(r.text||'').trim()){ses.sum=clean(r.text).slice(0,6000);ses.sumTo=to;await archive(ses);saveLive(ses)}}catch(e){}
   ses.summing=false}
 // Old parts of the talk move to documents of their own. "Show earlier messages" brings them back.
-async function archive(ses){let size=JSON.stringify(ses.msgs).length;if(size<130000||!db||!loaded)return;let k=0;const lim=ses.sumTo||0;while(k<lim&&size>70000)size-=JSON.stringify(ses.msgs[k++]).length;
+async function archive(ses){let size=bytes(ses.msgs);if(size<130000||!db||!loaded)return;let k=0;const lim=ses.sumTo||0;while(k<lim&&size>70000)size-=bytes(ses.msgs[k++]);
   if(!k||busy()&&SES===ses&&k>=ses.msgs.length-1)return;const no=ses.arch||0;
   try{await db.doc(BASE+'/talk/items/'+ses.id+'-'+no).set({id:ses.id,n:no,at:Date.now(),msgs:packMsgs(ses.msgs.slice(0,k))});const cut=ses.msgs.splice(0,k);ses.sumTo=lim-k;ses.arch=no+1;if(ses.old)ses.old.push(...cut);else ses.oldAt=no+1;if(SES===ses)paintSess()}catch(e){}}
 

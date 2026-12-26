@@ -187,7 +187,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "Lithium cells went below the reorder level and no material request was made."
 **Hidden cause:** Projected qty already covers it: an open PO or a pending Material Request. Or auto-reorder is off.
 **Ask first:** Is there an open PO or MR? Is auto material request on in Stock Settings?
-**Fix:** Check the Projected Quantity report and Stock Settings.
+**Fix:** Check the report Stock Projected Qty, and Auto Material Request in Stock Settings.
 **Prove it:** Explain projected qty = actual + ordered + planned - reserved (VERIFY full formula in the report).
 **Escalate when:** Projected qty is below reorder level and still nothing runs.
 **Source:** KB "Material Request Not Created at Re-Order Level" (0rd4rrumk2)
@@ -530,19 +530,19 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 
 ### C56 · GST-05 · Level 1 · India Compliance
 **Customer says:** "Where is the ITC report?"
-**Hidden cause:** No report named that.
-**Ask first:** For which return?
-**Fix:** GST Purchase Register and GSTR-3B report.
-**Prove it:** Open both.
+**Hidden cause:** There are three, and none has just that name.
+**Ask first:** For which return, monthly or yearly? Do you want totals or each bill?
+**Fix:** GST Purchase Register for each bill, GSTR 3B Report for the monthly return, Summary of ITC Availed for the totals by kind.
+**Prove it:** Open all three.
 **Escalate when:** Never.
 **Source:** KB "How to get Input Tax Credit (ITC) report in ERPNext?" (1v6bm3tuhh)
 
 ### C57 · GST-08 · Level 2 · ERPNext
 **Customer says:** "TDS got deducted on Chakan Machine Services' small bill. I didn't select anything."
-**Hidden cause:** The supplier has a Tax Withholding Category. Threshold crossed on cumulative amount ("Consider Entire Party Ledger Amount").
-**Ask first:** Category on supplier? Total billed this year?
-**Fix:** Explain threshold. Fix category if wrong.
-**Prove it:** Find the setting.
+**Hidden cause:** The supplier has a Tax Withholding Category. The category has two limits: one for a single bill, one for the whole year. All bills of this year together crossed the yearly limit, so even a small bill is cut.
+**Ask first:** Which category does the supplier have? How much did they bill this year?
+**Fix:** Explain the two limits (Transaction Threshold and Cumulative Threshold, in the rates of the category). Fix the category if it is the wrong one.
+**Prove it:** Find both limits in one category.
 **Escalate when:** Never.
 **Source:** KB "Why is Tax Withholding Category applied in the invoice?" (mgglfglh8o)
 
@@ -550,8 +550,8 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "How do I see how much TDS I owe this month?"
 **Hidden cause:** How-to.
 **Ask first:** Per section or total?
-**Fix:** TDS Payable report (and TDS Computation Summary).
-**Prove it:** Open it.
+**Fix:** Tax Withholding Details shows each bill, TDS Computation Summary one line for each supplier. Older versions have TDS Payable Monthly.
+**Prove it:** Open both.
 **Escalate when:** Never.
 **Source:** KB "TDS payable report" (hamloc2bb5)
 
@@ -675,7 +675,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "The accountant can't see the Bank Account field on Supplier."
 **Hidden cause:** The field is at a higher permission level.
 **Ask first:** Which field? Which role?
-**Fix:** Role Permission Manager: give the role that perm level.
+**Fix:** Role Permissions Manager: give the role that perm level.
 **Prove it:** Set a field to level 1 and test.
 **Escalate when:** Never.
 **Source:** KB "Not able to see or edit a field" (7dbb9gsoc6)
@@ -977,10 +977,10 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 
 ### C103 · MFG-03 · Level 2 · ERPNext
 **Customer says:** "We issued 1,414 cells for 10 battery packs, but 14 failed testing. ERPNext wants all 1,414 used."
-**Hidden cause:** The cell loss is not set as process loss (or scrap) in the BOM.
-**Ask first:** Is the loss normal every batch?
-**Fix:** Set process loss in the BOM (new version). Record the actual qty in the manufacture entry.
-**Prove it:** Build one batch of battery packs with loss and check the cost per pack.
+**Hidden cause:** ERPNext is right. All 1,414 cells are gone, and the 14 that fail are a normal cost of 10 good packs. "% Process Loss" in the BOM is for finished packs that fail, not for cells.
+**Ask first:** Do about 1% fail in every batch? Do the failed cells go to scrap, or back to the supplier?
+**Fix:** Put the loss in a new BOM: quantity 10 packs, 1,414 cells. (141.4 cells for one pack is refused: Nos must be whole.) To see the 14 in the Rejected store, add them under Secondary Items, type Scrap. If the supplier takes them back, move 14 cells back to the store first.
+**Prove it:** Build 10 packs with 1,414 cells and with 1,400. Explain the difference in the cost of one pack.
 **Escalate when:** Never.
 **Source:** KB category "Manufacturing"
 
