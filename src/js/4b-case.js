@@ -131,7 +131,7 @@ function applyCase(text,ses){const c=CC(ses.id),ev=[];let ch=false,mk=false;cons
       ev.push(fix?'To revisit: '+plural(fix,'point')+' to fix after '+id:'Site check passed: '+id)}
     else if(x=p.match(/^facts\s+(\d+)$/i)){const n=Math.min(+x[1],40);if(n>(r().facts||0)){r().facts=n;ch=true}}
     else if(/^handled\b/i.test(p)){for(const n of p.match(/\d+/g)||[]){let y=r().inbox[+n-1];if(!y||y.done)y=seen[+n-1]; // counted among the open ones, not by its number
-      if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: the '+(y.kind=='ticket'?'ticket':y.kind=='curveball'&&!isGrading(c)&&!isTry(c)?'curveball':'message')+' from '+(y.from||'the client'))}}}
+      if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: the '+(y.kind=='ticket'?'ticket':y.kind=='curveball'&&!isGrading(c)&&!isTry(c)?'curveball':'message')+' from '+(y.from||'the client')+(y.on?', '+y.on:''))}}}
     else if(x=p.match(/^memo\s+([\s\S]+)$/i))ses.mem=(ses.mem||[]).concat([x[1].replace(/\s+/g,' ').slice(0,400)]).slice(-70);
     else if((x=p.match(/^site\s+(\S+)$/i))&&SITE_RE.test(x[1])&&r().site!=x[1].match(SITE_RE)[1].toLowerCase()){r().site=x[1].match(SITE_RE)[1].toLowerCase();ch=true;ev.push('Site saved: '+r().site)}
     else if((x=p.match(/^hours\s+(\d+(?:\.\d+)?)$/i))&&+x[1]>0&&+x[1]<=16){K.hours.push({d:today(),h:+x[1],c:c.id});ch=true;ev.push(num(+x[1])+' h logged')}
