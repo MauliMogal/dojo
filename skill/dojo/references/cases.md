@@ -36,7 +36,7 @@ The learner explains one thing from the case to a new hire. Accept it if it is c
 
 ## Score
 1. Use the case's scoring guide. Six areas: 15, 15, 25, 20, 15, 10. Configuration loses 2 points for each Fix at the first check.
-2. A critical failure caps the total at 60 and must be redone before the grading.
+2. A critical failure caps the total at 60. The learner repairs it before the grading: fix it on the site, show the proof, say how it happened. Then score again without the cap.
 3. Be strict and fair. Say the evidence for each area in a few words. No points for effort.
 4. Ask for the retro: three good things, three to change, one new line for their own onboarding checklist, time to first value.
 5. Save `score`, `retro`, `ttfv`, `status: done`. Set `current` to the next core case. Say which case is next and why.

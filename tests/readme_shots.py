@@ -25,8 +25,8 @@ with sync_playwright() as pw:
     p=page(b,store(),errs,ctx=ctx(1280,800),date='2027-01-06T09:30:00',names=names,wait=2600)
     save(shot(p),'today.png'); nav(p,'belts'); p.wait_for_timeout(1700); save(shot(p,900),'belts.png'); nav(p,'client-imp-08-pack'); p.wait_for_timeout(300); p.evaluate("window.scrollTo(0,0)"); save(shot(p,800),'client.png'); nav(p,'team'); save(shot(p,900),'team.png')
     nav(p,'today'); p.set_viewport_size({'width':1280,'height':800}); do(p,'room'); p.wait_for_timeout(500); do(p,'rt',v='steps'); p.wait_for_timeout(200); save(shot(p),'room.png'); do(p,'leave'); p.wait_for_timeout(300)
-    p.evaluate("window.__replies=['Good morning. Sort these. Which are a **Master**, which are a **Transaction**?\\n1. Customer\\n2. Sales Invoice\\n3. Item\\n4. Payment Entry\\n[[pick Master|Transaction]]']"); p.locator('.lib[data-do=node]').click(); do(p,'learn'); p.wait_for_timeout(500)
-    for i,v in ((0,'Master'),(1,'Transaction'),(2,'Master')): p.locator(f'[data-do=pick][data-i="{i}"][data-v="{v}"]').click()
+    p.evaluate("window.__replies=['Good morning. Kranti Motors sells one scooter at three prices. Where does each of these belong: in the **Price List** or on the **Invoice**?\\n1. What a dealer pays\\n2. A discount for one late delivery\\n3. The new price from 1 April\\n4. The posting date\\n[[pick Price List|Invoice]]']"); p.locator('.lib[data-do=node]').click(); do(p,'learn'); p.wait_for_timeout(500)
+    for i,v in ((0,'Price List'),(1,'Invoice'),(2,'Price List')): p.locator(f'[data-do=pick][data-i="{i}"][data-v="{v}"]').click()
     save(shot(p),'session.png'); p.context.close()
     ims=[]
     for v,s in (('today','light'),('room','light'),('belts','dark'),('progress','dark')):

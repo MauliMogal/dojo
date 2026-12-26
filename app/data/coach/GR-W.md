@@ -1,6 +1,6 @@
 # GR-W White Belt grading: coach notes (coach only)
 
-Mauli: don't read this file. If you did, tell Sensei. He will use IMP-06 as your grading instead, solo and timed.
+Mauli: don't read this file. If you did, tell Sensei. Then IMP-06 is your grading instead, alone and without hints.
 
 Sensei (Claude): this is a test, not a lesson. Every number below was computed in code (`gr-w-build.py`). All data is fictional.
 
@@ -9,7 +9,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 2. Start the clock when he says "start the grading". Tell him the time at 60 and 100 minutes. At 120 minutes, stop. Score what is there.
 3. Send the messages in section 4 in order. Next message when he says the last one is done, or after 5 minutes.
 4. Check the site once, at the end, read only. Then score, then teach. Go through every mistake after the score, not before.
-5. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, one kata on each for 3 days, then a second try with IMP-06 solo in 3 hours. If he has already done IMP-06, ask Claude to build a new unseen case. Never repeat this one.
+5. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, and one thing to practise for each. The second try is another client that he has not seen: IMP-06 Kesarvan Cafe and Bakery, alone and without hints. The app opens it by itself. If he has already done that one: the next one that the plan names below the belt.
 6. Save `dojo-progress-gr-w.md` with the score by area.
 
 ## 2. The client

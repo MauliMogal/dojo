@@ -94,7 +94,8 @@ course = {"start": PHASES[0]["from"], "end": PHASES[-1]["to"], "core_hours": 0, 
           "hypercare": [], "quick": [], "randori": []}
 for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phase \d\n(.*?)(?=^### |^## )", plan, re.M | re.S):
     belt, title, body = m.group(1), re.sub(r"\s*\(.*\)$", "", m.group(2)), m.group(3)
-    course["belts"].append({"id": belt, "title": title})
+    tries = re.search(r"^\*\*Second try, if the grading is not passed:\*\* (.+)$", body, re.M)  # which client comes after a grading that was not passed
+    course["belts"].append({"id": belt, "title": title, "again": re.findall(r"IMP-\d+", tries.group(1)) if tries else []})
     for cid, client, teaches, data_, typ, hrs, app_ in rows(body, r"(?:IMP-\d+|GR-[A-Z])"):
         name, _, about = client.partition(", ")
         c = {"id": cid, "belt": belt, "name": name, "about": about, "teaches": teaches, "data": data_,
@@ -133,6 +134,9 @@ every = sum(c["hours"] for c in course["cases"])
 said = re.search(r"Core work: about (\d+) hours\. Everything including stretch cases: about (\d+) hours", plan)
 if not said or abs(int(said[1]) - course["core_hours"]) > 5 or abs(int(said[2]) - every) > 10:
     problems.append(f"PLAN.md: the hours in the text don't fit the tables: core {course['core_hours']}, all {every}")
+for b in course["belts"]:
+    if not b["again"] or any(not any(c["id"] == i and c["belt"] == b["id"] and c["type"] == "Stretch" for c in course["cases"]) for i in b["again"]):
+        problems.append(f"PLAN.md: {b['id']} Belt: the second try must be a stretch client of that belt: {b['again']}")
 
 def calendar():
     """A date for every core client and grading. The app does the same sum: whenOf() in src/js/2-course.js."""

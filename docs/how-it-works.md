@@ -24,7 +24,7 @@ Every case has a client pack (you read it), coach notes (only Sensei reads them)
 
 One chat per client, from the first call to the score. It waits for you on every device.
 
-- **Voices.** Every person has a name, and a line that says how they reach you: call, WhatsApp, email. What you must act on is also filed under **Messages**, until it is handled.
+- **Voices.** Every person has a name, and a line that says how they reach you: call, WhatsApp, email. What you must act on is also filed under **Messages**, with its story date, until it is handled. That is the date for your documents.
 - **Beside the talk:** Steps, Pack, Messages, Notes. On a phone they sit behind the **Client** button.
 - **Hint** (White to Green), **Done**, and **Check my site** are one tap away.
 - **Files.** Sensei reads screenshots, Excel, CSV and text files. Drop them anywhere in the room. In ERPNext you export a report with the three dots, and a list with Actions, after you tick the rows.
@@ -43,6 +43,13 @@ Discovery 15, requirements 15, configuration 25, data 20, communication 15, docu
 ## Earning a belt
 
 Score every core case, average 75 or more, no critical failure, then pass the grading with 75 or more. The grading is an unseen case, solo and timed.
+
+When something goes wrong, there is a way on:
+
+- **The grading is not passed.** You get a second try with another client of the same belt that you haven't seen, alone and without hints. The app opens it on Today. Which one it is stands in the plan, below each belt.
+- **A critical failure.** You repair it: fix it on the site, send Sensei the proof, and say how it happened. Then the score counts without the cap.
+- **An average under 75.** Take a stretch client. A better score there takes the place of your weakest core score.
+- **A client went wrong, or you had a long break.** The menu of the client has **Start again from zero**. Your hours and notes stay.
 
 ## Kata and randori
 

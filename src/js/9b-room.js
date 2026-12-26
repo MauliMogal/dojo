@@ -5,6 +5,7 @@ function openRoom(id,say){const c=CC(id);if(!c)return;closeDlg();closePal();if(c
   const sid=caseSid(id);
   if(SES&&SES.sid==sid){if(say&&!SES.busy)ask(say);return}
   if(!isGrading(c)&&cstat(c)!='done'){const r=K.cases[id];if(!r||r.status!='active'||K.current!=id){kcw(id).status='active';K.current=id;saveCourse()}}
+  {const x=beltInfo(c.belt);if(x.rec.grading=='failed'&&tryTwo(x)===c&&x.rec.again!=id){K.belts[c.belt].again=id;saveCourse()}} // from now on this client is the second try
   if(RUN[sid])SES=RUN[sid];
   else if(LIVE[sid]){const r=LIVE[sid];SES={sid,mode:'case',id,started:r.started,msgs:copy(r.msgs||[])};for(const k of KEEP)if(r[k]!=null)SES[k]=copy(r[k]);cutOff(SES)}
   else SES={sid,mode:'case',id,msgs:[],started:Date.now(),fresh:true};
@@ -16,7 +17,7 @@ function openRoom(id,say){const c=CC(id);if(!c)return;closeDlg();closePal();if(c
 function cutOff(s){const l=s.msgs[s.msgs.length-1];if(l&&l.role=='assistant'&&!l.content){l.content='This reply was cut off. Your answer is still here.';l.err=true}}
 function enterRoom(){const s=SES,l=s.msgs[s.msgs.length-1];s.away=!!(l&&l.at&&Date.now()-l.at>216e5);clockIn(s);showSession();
   loadBook(s.id).then(()=>{if(SES===s)paintSess()}).catch(()=>{})}
-DO.room=d=>openRoom(d.id,d.m?'Check my site for '+d.m+'.':'');
+DO.room=d=>openRoom(d.id,d.m?'Check my site for '+d.m+'.':d.fix?'I want to repair the critical failure. What do I have to show you?':'');
 DO.rt=d=>{RT=d.v;paintInfo();$('#sinfo').scrollTop=0};
 DO.older=async()=>{const s=SES;if(!s)return;const n=(s.oldAt??s.arch??0)-1;if(n<0)return;
   try{const r=await db.doc(BASE+'/talk/items/'+s.id+'-'+n).get(),f=$('#feed'),was=f.scrollHeight-f.scrollTop;if(r.exists)s.old=(r.data().msgs||[]).map(copy).concat(s.old||[]);s.oldAt=n;if(SES===s){paintSess();f.scrollTop=f.scrollHeight-was}}
@@ -30,8 +31,9 @@ function roomPanel(c){const r=kc(c.id),s=cstat(c),g=isGrading(c),mail=openMail(c
   if(RT=='pack'&&!PACKS[c.id])loadPack(c.id);
   return `<div class="rtabs" role="group" aria-label="About this client">${T.map(([v,t,n])=>`<button type="button" data-do="rt" data-v="${v}" aria-pressed="${RT==v}">${t}${n?`<span class="badge amber">${n}</span>`:''}</button>`).join('')}<button class="btn ghost icon sm rx" data-do="info" aria-label="Close">${icon('x')}</button></div><div class="rbody" data-k="rb-${RT}">${body}</div>`}
 // the plate, when the client is live or the belt is earned: the end of the road, seen once in the talk
-function liveCard(c){const r=kc(c.id),g=isGrading(c),x=g?beltInfo(c.belt):null;if(g?!x.rec.grading:!r.score)return'';const n=heroCase(),t=g?x.rec.score:r.score.total,ok=g?x.earned:!r.score.critical;
-  return `<div class="livec" data-k="live">${plate(c,'show')}<div><h2>${g?ok?esc(c.belt)+' Belt earned':'Not passed yet':ok?esc(c.name)+' is live':'Done, with a critical failure'}</h2><p class="mut tn">${esc(t)} of 100${ok?'':g?'. You pass with 75 or more.':'. Do it once more before the grading.'}</p><div class="acts"><button class="btn sm" data-do="go" data-to="belts">See the wall</button>${n.id!=c.id?`<button class="btn sm" data-do="go" data-to="client-${slug(n.id)}">Next: ${esc(clientName(n))}</button>`:''}</div></div></div>`}
+function liveCard(c){const r=kc(c.id),g=isGrading(c),x=beltInfo(c.belt),two=!g&&x.rec.by==c.id;if(g?!x.rec.grading||x.rec.redo||x.rec.by:!r.score)return'';
+  const n=heroCase(),t=g?x.rec.score:r.score.total,ok=g||two?x.earned:!r.score.critical,crit=!g&&r.score.critical&&!two;
+  return `<div class="livec" data-k="live">${plate(c,'show')}<div><h2>${g||two?ok?esc(c.belt)+' Belt earned':'Not passed yet':ok?esc(c.name)+' is live':'Live, with a critical failure'}</h2><p class="mut tn">${esc(t)} of 100${ok?two?', on the second try.':'':g||two?'. You pass with 75 or more.':'. Repair it, and the score counts without the cap.'}</p><div class="acts">${crit?`<button class="btn sm solid" data-do="room" data-id="${esc(c.id)}" data-fix="1">Repair it now</button>`:''}<button class="btn sm" data-do="go" data-to="belts">See the wall</button>${n.id!=c.id?`<button class="btn sm" data-do="go" data-to="client-${slug(n.id)}">${tryTwo(beltInfo(n.belt))===n?'Second try':'Next'}: ${esc(clientName(n))}</button>`:''}</div></div></div>`}
 DO.notesend=d=>{const t=noteOf(d.c).trim();if(!t){toast('Write something first.');const j=$('.jot');if(j)j.focus();return}openRoom(d.c,'My notes on '+clientName(CC(d.c))+':\n\n'+t.slice(0,8000))};
 // a fresh talk for this client: the old one moves away, everything you reached stays
 DO.newtalk=d=>dialog(dlgHead('Start a new chat with this client?')+`<div class="db"><p>Your milestones, checks, messages, notes and hours stay. Sensei keeps its own notes too. Only the talk starts fresh.</p></div><div class="df"><button class="btn" data-do="close">Keep this chat</button><button class="btn solid" data-do="newtalkyes" data-id="${esc(d.id)}">Start a new chat</button></div>`,'.df [data-do=close]');

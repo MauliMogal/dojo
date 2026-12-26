@@ -91,14 +91,14 @@ assert PRINTING | DESIGN == set(SERVICES) and not PRINTING & DESIGN
 # ---------------------------------------------------------------- customer diary (Riya's Excel)
 DIARY = [
     # Sr, Customer, Contact person, Mobile, City, GST No, Type, Credit, Remarks
-    (1, 'Vistorra Tech Solutions Pvt Ltd', 'Ankita Rao (Admin)', '98201 45567', 'Pune', G['vistorra'], 'Company', '30 days', 'Always sends PO. Pays by NEFT.'),
-    (2, 'Annavi Organics LLP', 'Rohan Mehta', '+91-9765012230', 'PUNE', G['annavi_typo'], 'Company', '30 days', 'Brochures every month'),
-    (3, 'Sandeep Kale', '', '9922334455', 'Pimpri', '', 'Individual', 'Cash', 'Wedding in Dec, cards order'),
-    (4, 'Gyanjyot Coaching Classes', 'Prof. Deshpande', '9890011223', 'Pune', '', 'Institute', '7 days', 'Banners every admission season'),
-    (5, 'Hotel Nivantara', 'Mr. Shetty / Mrs. Shetty', '020-24451234, 9881100220', 'pune', '', 'Hotel', '15 days', 'Menu cards, standees'),
-    (6, 'Utsavika Events LLP', 'Kavya N', '9845098450', 'Bengaluru', G['utsavika'], 'Company', '30 days', 'Orders on WhatsApp, we courier'),
-    (7, 'Vistorra Technology Solutions', 'Ankita', '9820145567', 'pune', G['vistorra'], '', '', ''),
-    (8, 'Dr. Meera Joshi Clinic', 'Dr. Meera Joshi', '9767001122', 'Kothrud, Pune', '', 'Clinic', 'Cash', 'Prescription pads'),
+    (1, 'Vistorra Tech Solutions Pvt Ltd', 'Ankita Rao (Admin)', '55201 45567', 'Pune', G['vistorra'], 'Company', '30 days', 'Always sends PO. Pays by NEFT.'),
+    (2, 'Annavi Organics LLP', 'Rohan Mehta', '+91-5565012230', 'PUNE', G['annavi_typo'], 'Company', '30 days', 'Brochures every month'),
+    (3, 'Sandeep Kale', '', '5522334455', 'Pimpri', '', 'Individual', 'Cash', 'Wedding in Dec, cards order'),
+    (4, 'Gyanjyot Coaching Classes', 'Prof. Deshpande', '5590011223', 'Pune', '', 'Institute', '7 days', 'Banners every admission season'),
+    (5, 'Hotel Nivantara', 'Mr. Shetty / Mrs. Shetty', '020-55551234, 5581100220', 'pune', '', 'Hotel', '15 days', 'Menu cards, standees'),
+    (6, 'Utsavika Events LLP', 'Kavya N', '5545098450', 'Bengaluru', G['utsavika'], 'Company', '30 days', 'Orders on WhatsApp, we courier'),
+    (7, 'Vistorra Technology Solutions', 'Ankita', '5520145567', 'pune', G['vistorra'], '', '', ''),
+    (8, 'Dr. Meera Joshi Clinic', 'Dr. Meera Joshi', '5567001122', 'Kothrud, Pune', '', 'Clinic', 'Cash', 'Prescription pads'),
     (9, 'Walk-in', '', '', '', '', '', 'Cash', 'for counter customers'),
 ]
 CUSTOMERS = {  # clean answer: name -> (gst category, state, credit days)
@@ -298,7 +298,7 @@ red = (176, 40, 40)
 d.rectangle([40, 40, W - 40, H - 40], outline=red, width=3)
 d.text((W // 2, 95), 'PRAMUKH PRINT STUDIO', font=font('DejaVuSerif-Bold.ttf', 50), fill=red, anchor='mm')
 d.text((W // 2, 150), 'Visiting Cards  |  Letterheads  |  Flex  |  Wedding Cards  |  Design', font=font('DejaVuSans.ttf', 22), fill=red, anchor='mm')
-d.text((W // 2, 185), 'Shop 4, Kesar Chambers, Laxmi Road, Pune 411030   Ph: 98220 41178', font=font('DejaVuSans.ttf', 20), fill=red, anchor='mm')
+d.text((W // 2, 185), 'Shop 4, Kesar Chambers, Laxmi Road, Pune 411030   Ph: 55220 41178', font=font('DejaVuSans.ttf', 20), fill=red, anchor='mm')
 d.line([60, 215, W - 60, 215], fill=red, width=2)
 d.text((W // 2, 245), 'CASH / CREDIT MEMO', font=font('DejaVuSans-Bold.ttf', 26), fill=red, anchor='mm')
 d.text((80, 290), 'No.', font=font('DejaVuSans-Bold.ttf', 28), fill=red)

@@ -11,7 +11,7 @@ Sensei (Claude): this is a test, not a lesson. Every number below was computed i
 4. Check the site twice, read only: after sitting 1 and after sitting 2. Say nothing about what you see.
 5. Sitting 3 is talk and paper. Play the family for ten minutes, and the partner for five.
 6. Then score, then teach. Take an hour for it. Go through every mistake.
-7. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, one stretch case that trains them, and a new final after two weeks. Never repeat this one.
+7. Pass: 75 or more, no critical failure. Below that: name the 3 weakest points, and one thing to practise for each. The second try is another client that he has not seen: IMP-37 Haritkranti Farmer Producer Co., alone and without hints. The app opens it by itself. If he has already done that one: the next one that the plan names below the belt.
 8. Save `dojo-progress-gr-k.md` with the score by area.
 
 ## 2. The family

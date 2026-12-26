@@ -20,6 +20,10 @@
 .txt ul,.txt ol{display:grid;gap:4px;padding-left:22px}
 .txt ul{list-style:disc}.txt ol{list-style:decimal}
 .txt li::marker{color:var(--ink-gray-5)}
+.txt li>ul,.txt li>ol{margin-top:4px}
+.txt blockquote{padding-left:12px;border-left:3px solid var(--outline-gray-2);color:var(--ink-gray-7)}
+.txt pre{padding:10px 12px;border-radius:8px;background:var(--surface-gray-2);font-size:13px;line-height:1.5}.txt pre code{padding:0;background:none}
+.them .txt pre{background:var(--surface-base)}
 .txt .note{font-size:14px}
 .txt .mk{margin-right:6px;vertical-align:1px}
 .tw{overflow-x:auto}
@@ -103,8 +107,8 @@
 .rbody .chk{display:none}
 .rbody .ms li:not(.now,.on) .t>.mut{display:none}
 .rbody .ms li:not(.now,.on){padding-bottom:14px}
-.rbody .inbox li{grid-template-columns:28px minmax(0,1fr)}
-.rbody .inbox li>.btn{grid-column:2;justify-self:start}
+.rbody .inbox>li{grid-template-columns:28px minmax(0,1fr)}
+.rbody .inbox>li>.btn{grid-column:2;justify-self:start}
 .doc.small{font-size:14px;line-height:1.6}
 .doc.small h2{font-size:15px}
 .doc.small .stackt thead{display:none}

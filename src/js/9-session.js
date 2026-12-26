@@ -14,14 +14,14 @@ function resumeSession(sid){const r=LIVE[sid];if(!r)return;if(r.mode=='case')ret
     if(['lesson','boss'].includes(SES.mode)&&!BY[SES.id]||SES.mode=='ticket'&&!BYC[SES.id]||!MODES[SES.mode]){SES=null;endLive(sid);toast('That topic is no longer in the Library, so the session is closed.');if(location.hash=='#session')location.replace('#'+lastPage);return}
     cutOff(SES)}
   showSession()}
-function showSession(){ATT=[];FORM=null;$('#toasts').innerHTML='';store.set('dojo-open',SES.sid);const m=sessMeta(),o=MODES[SES.mode],c=m.k,g=c&&isGrading(c),hint=c?!g&&['White','Yellow','Green'].includes(c.belt):o.hint;
+function showSession(){ATT=[];FORM=null;$('#toasts').innerHTML='';store.set('dojo-open',SES.sid);const m=sessMeta(),o=MODES[SES.mode],c=m.k,g=c&&isGrading(c),solo=g||c&&isTry(c),hint=c?!solo&&['White','Yellow','Green'].includes(c.belt):o.hint;
   $('#sess').className='sess'+(c?' room':'');$('#sess').setAttribute('aria-label',c?clientName(c):'Session with Sensei');
   $('#sess').innerHTML=`<header class="stop"><button class="btn ghost icon" data-do="leave" aria-label="Back to the Dojo">${icon('arrow-left')}</button><div class="st"><h1>${esc(m.title)}</h1><p class="s mut" id="stTag">${esc(m.tag)}</p></div>${o.time||g?'<span class="s mut tn" id="clock" role="timer" aria-label="Time in this session"></span>':''}${c?`<a class="btn hm" id="siteB" target="_blank" rel="noopener" hidden>${icon('external-link')}Open site</a><button class="btn" data-do="info" aria-expanded="false" id="infoB">Client</button>`:`<button class="btn ghost icon" data-do="info" aria-label="About this session" aria-expanded="false" id="infoB">${icon('info')}</button><button class="btn" data-do="wrap" id="wrapB">Wrap up</button>`}</header>
   <div class="sbody"><div class="chat"><div class="feed" id="feed" tabindex="-1"></div>
     <div class="comp">
       <div class="ed" id="ed"><textarea id="inp" rows="1" placeholder="${c?'Write to the client or to Sensei':'Write your answer'}" aria-label="${c?'Your message':'Your answer'}"></textarea><ul class="atts" id="atts" hidden></ul><p class="s mut mnote" id="micNote" role="status" hidden></p>
         <div class="tools"><button class="btn ghost icon sm" data-do="shot" aria-label="Attach screenshots or files" data-tip="Attach screenshots, Excel or CSV files">${icon('paperclip')}</button><button class="btn ghost icon sm" data-do="mic" id="mic" aria-label="Voice typing" data-tip="Voice typing">${icon('mic')}</button>
-          <span class="helps">${c?`${hint?'<button class="btn ghost sm" data-do="hint">Hint</button>':''}<button class="btn ghost sm" data-do="stepdone">Done</button>${g?'':'<button class="btn ghost sm" data-do="check">Check my site</button>'}`:`${hint?`<button class="btn ghost sm" data-do="hint">Hint</button>`:''}${o.out?`<button class="btn ghost sm" data-do="stepout" data-tip="Ends the role-play. Sensei grades it.">Step out</button>`:'<button class="btn ghost sm" data-do="idk">I don’t know</button>'}${o.check?'<button class="btn ghost sm" data-do="check" data-tip="Send a screenshot of your site. Sensei checks it.">Check my work</button>':''}`}</span>
+          <span class="helps">${c?`${hint?'<button class="btn ghost sm" data-do="hint">Hint</button>':''}<button class="btn ghost sm" data-do="stepdone">Done</button>${solo?'':'<button class="btn ghost sm" data-do="check">Check my site</button>'}`:`${hint?`<button class="btn ghost sm" data-do="hint">Hint</button>`:''}${o.out?`<button class="btn ghost sm" data-do="stepout" data-tip="Ends the role-play. Sensei grades it.">Step out</button>`:'<button class="btn ghost sm" data-do="idk">I don’t know</button>'}${o.check?'<button class="btn ghost sm" data-do="check" data-tip="Send a screenshot of your site. Sensei checks it.">Check my work</button>':''}`}</span>
           <span class="sp"></span><button class="btn solid icon" id="send" data-do="send" aria-label="Send">${icon('arrow-up')}</button></div></div>
       <div id="after" hidden></div></div></div>
     <aside class="sinfo" id="sinfo" aria-label="${c?'The client: steps, pack, messages and notes':'About this session'}"></aside></div>`;
@@ -60,13 +60,23 @@ $('#sess').addEventListener('keydown',e=>{if(e.target.id=='inp'&&e.key=='Enter'&
 $('#sess').addEventListener('input',e=>{if(e.target.id=='inp'){fit(e.target);sendLook();store.set('dojo-draft',{sid:SES.sid,t:e.target.value})}});
 $('#sess').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]];if(f.length&&SES&&!(e.clipboardData.getData('text/plain')||'').trim()){e.preventDefault();takeFiles(f)}});
 
-// plain text from Sensei: bold, code, lists and small tables
-function md(t){const il=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');const L=esc(t).split('\n');let out='',i=0;
-  while(i<L.length){const l=L[i];
-    if(/^\s*[-*] /.test(l)){out+='<ul>';while(i<L.length&&/^\s*[-*] /.test(L[i]))out+='<li>'+il(L[i++].replace(/^\s*[-*] /,''))+'</li>';out+='</ul>';continue}
-    if(/^\s*\d{1,2}[.)] /.test(l)){out+=`<ol start="${l.match(/\d+/)[0]}">`;while(i<L.length&&/^\s*\d{1,2}[.)] /.test(L[i]))out+='<li>'+il(L[i++].replace(/^\s*\d{1,2}[.)] /,''))+'</li>';out+='</ol>';continue}
-    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++].trim().slice(1,-1).split('|').map(x=>x.trim()));const h=r.length>1&&r[1].every(x=>/^:?-+:?$/.test(x));const b=h?r.slice(2):r;out+='<div class="tw"><table>'+(h?'<thead><tr>'+r[0].map(x=>'<th>'+il(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+b.map(x=>'<tr>'+x.map(y=>`<td${/^[\d,.₹ -]+$/.test(y)?' class="tn"':''}>`+il(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
-    if(l.trim())out+=/^#{1,4} /.test(l)?'<p><b>'+il(l.replace(/^#+ /,''))+'</b></p>':'<p>'+il(l)+'</p>';i++}
+// Sensei's text: bold, italic, code, links, lists inside lists, small tables, quotes
+const inl=s=>s.split(/(`[^`]+`)/).map((p,i)=>i%2?'<code>'+p.slice(1,-1)+'</code>':p.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a class="link" href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(;>])([*_])(?![\s*_])((?:(?!\2).)*[^\s*_])\2(?=$|[\s).,:;!?&<])/g,'$1<em>$3</em>')).join('');
+function md(t){const L=esc(t).split('\n'),n=L.length;let out='',i=0;
+  const item=k=>k<n?L[k].match(/^(\s*)(?:[-*•]|(\d{1,2})[.)])\s+(.*)$/):null,next=k=>{while(k<n&&!L[k].trim())k++;return k};
+  const list=()=>{const m=item(i),ind=m[1].length,ol=m[2];let o=ol?`<ol start="${+ol}">`:'<ul>';
+    for(;;){const k=next(i),x=item(k);if(!x||x[1].length<ind)break;
+      if(x[1].length>ind+1){i=k;o=o.slice(0,-5)+list()+'</li>';continue} // a list inside the last point
+      if(!!x[2]!=!!ol)break;
+      i=k+1;let y=inl(x[3].replace(/^\[ \] /,'☐ ').replace(/^\[x\] /i,'☑ '));while(i<n&&/^\s{2,}\S/.test(L[i])&&!item(i))y+='<br>'+inl(L[i++].trim());o+='<li>'+y+'</li>'}
+    return o+(ol?'</ol>':'</ul>')};
+  while(i<n){const l=L[i];
+    if(/^\s*```/.test(l)){const c=[];i++;while(i<n&&!/^\s*```/.test(L[i]))c.push(L[i++]);i++;out+='<pre class="tw"><code>'+c.join('\n')+'</code></pre>';continue}
+    if(item(i)){out+=list();continue}
+    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<n&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++].trim().slice(1,-1).split('|').map(x=>x.trim()));const h=r.length>1&&r[1].every(x=>/^:?-+:?$/.test(x));const b=h?r.slice(2):r;out+='<div class="tw"><table>'+(h?'<thead><tr>'+r[0].map(x=>'<th>'+inl(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+b.map(x=>'<tr>'+x.map(y=>`<td${/^[\d,.₹ -]+$/.test(y)?' class="tn"':''}>`+inl(y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+    if(/^\s*&gt; ?/.test(l)){const q=[];while(i<n&&/^\s*&gt; ?/.test(L[i]))q.push(inl(L[i++].replace(/^\s*&gt; ?/,'')));out+='<blockquote>'+q.join('<br>')+'</blockquote>';continue}
+    if(l.trim()&&!/^\s*([-*_])\1{2,}\s*$/.test(l))out+=/^#{1,6} /.test(l)?'<p><b>'+inl(l.replace(/^#+ /,'').replace(/\*\*/g,''))+'</b></p>':'<p>'+inl(l)+'</p>';i++}
   return out}
 
 // the lines of a site check: a green Pass or an amber Fix in front
@@ -83,7 +93,7 @@ function msgHtml(x,i,last,F0,s){const k='m'+(x.at||0)+'-'+i;
   const think=`<p class="think">${x.slow?'Still thinking. A careful check can take a minute':'Thinking'}<i></i><i></i><i></i></p>`;
   if(s.mode!='case'){const t=noList(clean(x.content));return sen(t?md(t):think)+evList(x)+'</div></div>'}
   const P=parts(x.content,s);if(!P.length)return sen(x===last&&s.busy?think:'<p class="mut">Saved.</p>')+evList(x)+'</div></div>';
-  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch?` <small>${esc(p.ch)}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
+  return P.map((p,j)=>(p.who?`<div class="msg them" data-k="${k}p${j}"><span class="av ${tint(p.who,s)}" aria-hidden="true">${esc(inits(p.who))}</span><div class="mb"><b class="who">${esc(p.who)}${p.ch||p.on?` <small>${esc([p.ch,p.on].filter(Boolean).join(', '))}</small>`:''}</b><div class="txt">${md(p.t)}</div>`:sen(marks(md(noList(p.t))),'p'+j))+(j==P.length-1?evList(x):'')+'</div></div>').join('')}
 function paintSess(force){if(!SES||$('#sess').hidden)return;const s=SES,f=$('#feed'),near=force||f.scrollHeight-f.scrollTop-f.clientHeight<160,last=s.msgs[s.msgs.length-1],m=MODES[s.mode],c=s.mode=='case'?CC(s.id):null;
   const older=c&&(s.oldAt??s.arch??0)>0;
   let h=c?`${older?`<p class="older"><button class="btn sm" data-do="older">Show earlier messages</button></p>`:''}`:`<p class="how s mut">${esc(m.how)}</p>`;

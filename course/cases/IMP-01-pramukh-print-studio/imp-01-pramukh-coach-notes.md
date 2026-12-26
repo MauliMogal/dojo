@@ -34,7 +34,7 @@ Sensei (Claude): you are the coach for this case. Read the client pack `imp-01-p
 | H3 | Wedding cards: 50% advance before printing. Other individuals pay on delivery | Advances, payment terms, when customers pay |
 | H4 | Credit: 30 days for Vistorra, Annavi and Utsavika; 15 days Hotel Nivantara; 7 days Gyanjyot; others pay immediately | Credit, how long customers take to pay |
 | H5 | Payments: cash; UPI on an HDFC QR; NEFT into the same HDFC current account. One bank account only | How customers pay, bank |
-| H6 | Flex banners are printed by Shivankur Flex Printers, Bhosari. They bill Rs 10 per sq ft plus GST. GSTIN 27CQWPS3368L1ZO, contact Amol 98501 23456 | Vendors, purchases, outsourcing, costs |
+| H6 | Flex banners are printed by Shivankur Flex Printers, Bhosari. They bill Rs 10 per sq ft plus GST. GSTIN 27CQWPS3368L1ZO, contact Amol 55501 23456 | Vendors, purchases, outsourcing, costs |
 | H7 | Users: Riya runs the system. Sameer and Pooja (designers) make quotes and must not see bank balances or profit. Bhavesh wants everything but mostly dues. CA Nilesh checks the books monthly. Machine operators don't need logins | Who will use it, roles, access |
 | H8 | There are a few unpaid paper bills. If asked now, Bhavesh says "keep them in the notebook for now" (he changes his mind later, Curveball 1) | Old dues, opening balances, pending payments |
 | H9 | Companies want a quotation first, then send a purchase order. Walk-ins don't | Selling process, quotations, orders |
@@ -79,7 +79,7 @@ Basket answers for the requirements note:
 - C1 merged title row, blank row, footer "Total customers: 9": not data.
 - C2 duplicate: row 7 "Vistorra Technology Solutions" has the same GSTIN and phone as row 1.
 - C3 Annavi's GSTIN is wrong: two digits swapped (27ABMFA0293N1ZY), so the check digit fails and India Compliance should reject it. If Mauli asks Riya, she checks with Rohan and sends the correct one: **27ABMFA2093N1ZY**.
-- C4 mixed phone formats; Hotel Nivantara has two people and two numbers in one cell: make two contacts (Mr. Shetty 9881100220, Mrs. Shetty, landline 020-24451234).
+- C4 mixed phone formats; Hotel Nivantara has two people and two numbers in one cell: make two contacts (Mr. Shetty 5581100220, Mrs. Shetty, landline 020-55551234).
 - C5 cities "PUNE", "pune", "Kothrud, Pune": city Pune. State missing: Maharashtra for all except Utsavika (Karnataka).
 - C6 credit column becomes payment terms (H4).
 - C7 "Walk-in" becomes a customer called Walk-in Customer.

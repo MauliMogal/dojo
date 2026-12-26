@@ -7,7 +7,7 @@ function vBelts(){if(BOOT=='ready')freshPlates();const nb=beltNow(),held=beltHel
     return `<section class="brow ${cur?'cur':''} ${x.earned?'won':''}" data-k="b-${b.id}" aria-label="${esc(b.id)} Belt" style="--belt:var(--belt-${b.id.toLowerCase()});--belt0:var(--belt-${b.id.toLowerCase()})">
       <div class="bh"><h2>${esc(b.id)} Belt</h2><span class="mut">${esc(b.title)}</span><span class="r s mut">${x.earned?`<span class="stat green">Earned${x.rec.score!=null?' with '+esc(x.rec.score):''}</span>`:day(x.p.from)+' to '+day(x.p.to)}</span></div>
       <div class="rail2" aria-hidden="true"></div>
-      <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(x.g):''}</div>`:''}</div></section>`};
+      <div class="hang"><div class="plates${x.all.length>12?' many':''}">${x.all.map(c=>plate(c)).join('')}</div>${cur?`<div class="todo"><h3>${x.open&&x.rec.grading!='failed'?'The grading is open':'To earn it'}</h3>${needs(x)}${x.open?senseiBtn(tryTwo(x)||x.g):''}</div>`:''}</div></section>`};
   return{title:'Belts',sub:held?'You hold the '+held.id+' Belt':'',html:`<p class="lead">${n?`<b>${plural(n,'client')} live.</b> `:''}Every client you take live hangs here, under the belt it counts for. ${n?plural(clients().length-n,'place')+' left.':'The wall has '+clients().length+' places. Fill the first one.'}</p>
     <div class="wall">${CR.belts.map(row).join('')}</div>
     <p class="s mut foot">Tall plates are core clients: all of them count for the belt. Short plates are stretch clients: extra practice. The last plate is the grading, one unseen client on your own.</p>`}}
@@ -19,7 +19,7 @@ function seeBelts(){if(!CR||BOOT!='ready'||SES||$('#dlg').open||$('#pal').open)r
 const beltWord=x=>plural(x.core.length+x.stDone,'practice client')+' live on Frappe Cloud'+(x.avg!=null?', average score '+x.avg+' of 100':'');
 function beltDay(id){const x=beltInfo(id),nx=CR.belts[x.i+1];
   dialog(dlgHead('You earned the '+id+' Belt')+`<div class="db bday"><div class="mini-wall" style="--belt:var(--belt-${id.toLowerCase()})" aria-hidden="true"><div class="rail2"></div><div class="plates">${x.all.filter(c=>cstat(c)=='done').map((c,i)=>plate(c,'show',.25+i*.12)).join('')}</div></div>
-    <p>${plural(x.core.length+x.stDone,'client')} live${x.avg!=null?', '+x.avg+' on average':''}${x.rec.score!=null?', and '+esc(x.rec.score)+' in the grading':''}. ${nx?`Next is the ${nx.id} Belt: ${esc(nx.title)}.`:'That was the last belt. You can take a customer live on your own.'}</p></div>
+    <p>${plural(x.core.length+x.stDone,'client')} live${x.avg!=null?', '+x.avg+' on average':''}${x.rec.score!=null?', and '+esc(x.rec.score)+(x.rec.by?' on the second try':' in the grading'):''}. ${nx?`Next is the ${nx.id} Belt: ${esc(nx.title)}.`:'That was the last belt. You can take a customer live on your own.'}</p></div>
     <div class="df"><button class="btn" data-do="tell" data-id="${id}">Copy a line to share</button><button class="btn solid" data-do="go" data-to="belts">See the wall</button></div>`)}
 DO.tell=async d=>{const l='I earned the '+d.id+' Belt in Dojo: '+beltWord(beltInfo(d.id))+'.';if(await copyText(l))toast('Copied. Paste it where your team talks.');else dialog(dlgHead('Copy this line')+`<div class="db"><input class="in" id="tellTxt" readonly value="${esc(l)}" aria-label="The line to share"></div>`,'#tellTxt')};
 
@@ -119,7 +119,10 @@ function vPrefs(){const f=(id,k,lab,ph,hint='',type='text')=>`<div class="fld"><
     ${f('pName','name','Your first name','What Sensei calls you')}${f('pAbout','about','About you','I work on onboarding. I am not a developer.','One line. Sensei picks examples and words that fit you.')}</section>
   <section><h2>Your plan</h2><p class="mut">${plan().phases.map(x=>x.belt+' until '+day(x.to)).join(', ')}. Change the dates and the belts share the new days by their hours.</p>
     <div class="g2"><div class="fld"><label for="pFrom">Start</label><input class="in" id="pFrom" type="date" data-on="plan" value="${plan().start}"></div><div class="fld"><label for="pTo">Finish</label><input class="in" id="pTo" type="date" data-on="plan" value="${plan().end}"></div></div>
-    ${plan().own?'<div class="acts"><button class="btn ghost" data-do="noplan">Use the course dates</button></div>':''}</section>
+    ${plan().own?'<div class="acts"><button class="btn ghost" data-do="noplan">Use the course dates</button></div>':''}
+    <h3 class="sech" style="margin-top:12px">Days that are different</h3><p class="mut" style="margin-top:-8px">A wedding, a trip, a free week. Say how many hours you have on each of these days, and every date moves along. On all other days the plan counts 2 hours on a weekday and 7 on a weekend day.</p>
+    ${oddDays().length?`<ul class="rows">${oddDays().map((x,i)=>`<li class="row two2"><span class="t"><b>${day(x.from)}${x.to>x.from?' to '+day(x.to):''}</b><small>${+x.h?plural(+x.h,'hour')+' a day':'No time for the course'}</small></span><button class="btn ghost icon sm" data-do="dayless" data-i="${i}" aria-label="Remove ${day(x.from)}${x.to>x.from?' to '+day(x.to):''}">${icon('x')}</button></li>`).join('')}</ul>`:''}
+    <form id="oddF" class="odd"><div class="fld"><label for="oFrom">From</label><input class="in" id="oFrom" type="date" required></div><div class="fld"><label for="oTo">To</label><input class="in" id="oTo" type="date" required></div><div class="fld"><label for="oH">Hours a day</label><input class="in" id="oH" type="number" min="0" max="12" step="0.5" inputmode="decimal" required></div><button class="btn">Add</button></form></section>
   <section><h2>Library practice site</h2><p class="mut">The ERPNext site for stations and tickets. Client cases get a fresh site each.</p>
     ${f('pSite','site','Site','yoursite.frappe.cloud')}${f('pCo','company','Your company on it',COMPANY)}
     <label class="swl"><input class="switch" type="checkbox" role="switch" id="pShared" data-on="shared" ${PROF.shared?'checked':''}><span>Other people use this site too<small class="mut">Sensei then keeps you inside your own company.</small></span></label></section>
@@ -131,6 +134,12 @@ function vPrefs(){const f=(id,k,lab,ph,hint='',type='text')=>`<div class="fld"><
   <p class="s mut">Dojo is open source. <a class="link" href="${GH}" target="_blank" rel="noopener">See the course on GitHub</a></p></div>`}}
 DO.prof=(d,el)=>{const v=el.value.trim().slice(0,300),k=d.key;let x=v;if(k=='site')x=v.replace(/^https?:\/\//,'').replace(/[\/?#].*$/,'');if(k=='name')x=v.slice(0,40);el.value=x;if((PROF[k]||'')==x)return;PROF[k]=x;saveProfile();toast('Saved.')};
 DO.plan=()=>{const a=$('#pFrom').value,b=$('#pTo').value;if(!a||!b)return;if(daysBetween(a,b)<27){toast('Give yourself at least four weeks.');return}const old=PROF.plan||null;if(a==plan().start&&b==plan().end)return;PROF.plan={from:a,to:b};saveProfile();toast('New dates saved.','Undo',()=>{PROF.plan=old;saveProfile()})};
+DO.dayless=d=>{const old=copy(PROF.days||[]),l=oddDays();l.splice(+d.i,1);PROF.days=l;saveProfile();toast('Removed. The dates are back.','Undo',()=>{PROF.days=old;saveProfile()})};
+document.addEventListener('submit',e=>{if(e.target.id!='oddF')return;e.preventDefault();const a=$('#oFrom').value,b=$('#oTo').value,h=Math.min(12,Math.max(0,+$('#oH').value||0)),P=plan(),hit=oddDays().find(x=>a<=x.to&&b>=x.from);
+  if(!a||!b)return;if(b<a){toast('The last day comes before the first one.');return}if(b<P.start||a>P.end){toast('These days are outside your plan: '+day(P.start)+' to '+day(P.end)+'.');return}
+  if(hit){toast('You have '+day(hit.from)+' to '+day(hit.to)+' already. Remove it first.');return}
+  const old=copy(PROF.days||[]);PROF.days=[...oddDays(),{from:a,to:b,h}].sort((x,y)=>x.from<y.from?-1:1);saveProfile();const f=$('#oddF');if(f)f.reset();
+  toast('Saved. '+plan().phases.filter(x=>x.to>=a).slice(0,2).map(x=>x.belt+' until '+day(x.to)).join(', ')+'.','Undo',()=>{PROF.days=old;saveProfile()})});
 DO.noplan=()=>{const old=PROF.plan;PROF.plan=null;saveProfile();toast('Back to the course dates.','Undo',()=>{PROF.plan=old;saveProfile()})};
 DO.shared=(d,el)=>{PROF.shared=el.checked;saveProfile();toast('Saved.')};
 DO.showme=(d,el)=>{PROF.hide=!el.checked;saveProfile();toast(el.checked?'Your plate is on the wall.':'Your plate is off the wall.')};

@@ -83,7 +83,7 @@ const MODES={
   week:{go:'Help me plan the last training call.',how:'A plan for the last call before go-live, from the result of their first week.'},
   free:{go:'Ask me what I want to learn.',how:'Name any ERPNext or Frappe topic. Sensei finds its station, or adds one.',hint:1,check:1}};
 function sessMeta(s){s=s||SES;const n=BY[s.id],c=BYC[s.id];
-  if(s.mode=='case'){const k=CC(s.id),m=nextMs(k),r=kc(k.id);return{title:clientName(k),tag:isGrading(k)?'No hints. You pass with 75 or more.':r.score?'Live, '+r.score.total+' of 100':m?m.id+' '+m.t:'Teach-back, retro and score',k}}
+  if(s.mode=='case'){const k=CC(s.id),m=nextMs(k),r=kc(k.id);return{title:clientName(k),tag:isGrading(k)?'No hints. You pass with 75 or more.':isTry(k)?'Second try at the grading. No hints':r.score?'Live, '+r.score.total+' of 100':m?m.id+' '+m.t:'Teach-back, retro and score',k}}
   if(s.mode=='kata')return{title:s.id[0]=='T'?'Kata: ticket '+s.id.slice(2):s.id[0]=='H'?'Kata: a ticket from '+((CC(s.id.slice(2).replace(/-T\d+$/,''))||{}).name||'a client'):'Kata: five quick looks',tag:'Kata'};
   if(s.mode=='randori'){const r=CR&&CR.randori.find(x=>x.id==s.id);return{title:'Randori'+(r?': '+r.kind:''),tag:'Randori',r}}
   if(s.mode=='lesson')return{title:n?n.title:s.id,tag:'Station '+s.id,n};
