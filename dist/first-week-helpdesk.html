@@ -56,7 +56,7 @@ Object.assign(WORDS,{
   solve_open:'It runs again. Your man was here at nine. Thank you!',
   again_open:'I thanked you too early. It stopped again, with the same red light.',
   art_open:'This is the third one this month. What helps: pull the plug, wait one minute, plug it in again. Please write it down for everybody, with a title that people find.',art_title:'The red light is on: what helps',
-  reply2_open:'What can we do ourselves when it happens again?',
+  reply2_open:'What can we do ourselves when it happens again?',reply2_help:'Write to them what helps: pull the plug, wait one minute, plug it in again.',
   hask2_open:'How many tickets did we get today?',hask3_open:'Which customer has the most open tickets?',
 
   // the jobs, for the list at the end
@@ -67,14 +67,14 @@ Object.assign(WORDS,{
   faster:'Your first ticket took {a} min. Your last one took {b} min.',resBill:'A ticket took {a} min at first, {b} min at the end.',
 
   // what can be wrong
-  x_title:'The subject says too little. Write what it is about, for example “{want}”. Press it at the top to change it.',x_title2:'The title says too little. Write what it is about, for example “{want}”.',x_short:'It is nearly empty. Write one full sentence.',x_out:'That went to the customer. For colleagues only, press `Comment`.',x_in:'That is a comment. The customer does not see it. Send it as `Reply` or `Email`.',x_again:'You made a new ticket. It is the same case. Open {want} again, so that the whole story stays in one place.',x_draft:'It is still a draft, so nobody finds it. Press `Publish`.',x_state:'The status should be {want}. You have {got}.',x_into:'It went into {got}. It belongs to {want}.',x_mine:'Your name is not on it yet.',
+  x_subj:'The subject says too little. Write what it is about, for example “{want}”. Press it at the top to change it.',x_head:'The title says too little. Write what it is about, for example “{want}”.',x_short:'It is nearly empty. Write one full sentence.',x_out:'That went to the customer. For colleagues only, press `Comment`.',x_in:'That is a comment. The customer does not see it. Send it as `Reply` or `Email`.',x_again:'You made a new ticket. It is the same case. Open {want} again, so that the whole story stays in one place.',x_draft:'It is still a draft, so nobody finds it. Press `Publish`.',x_state:'The status should be {want}. You have {got}.',x_into:'It went into {got}. It belongs to {want}.',x_mine:'Your name is not on it yet.',
 
   // messages of the site, in plain words
   e_mail:'This copy can’t send mail. That belongs to the setup. Tell {coach}: `HD Settings`, `Skip e-mail workflow`.',
 
   // the steps
-  h_reply:'At the bottom, press `Reply` (or `Send a reply`). If the box shows `Email` and `Comment`, choose `Email`.',h_write:'Write to them what happens now.',h_help:'Write to them what helps: pull the plug, wait one minute, plug it in again.',h_comment:'At the bottom, press `Comment`, the speech bubble. If the box shows `Email` and `Comment`, choose `Comment`.',h_inner:'Write what your colleagues should know.',h_more:'Press the three dots at the top, then `Merge Ticket`.',h_pick:'`Select Ticket`: {v}. Press `Merge`.',h_wait:'Press the status at the top, `{btn}`, then `{item}`. The clock for this ticket stops until they answer.',
-  h_kb:'Open `Knowledge Base` on the left. Press `Create`, then `Article`.',h_text:'Below it, write what helps.',h_publish:'Press `Publish`. Choose who may read it. Press `Publish` again.',h_open:'`Status Category`, {v}.',h_group:'Press `Group`, then `Customer`. Look only at the open tickets.',
+  h_reply:'At the bottom, press `Reply` (or `Send a reply`). If the box shows `Email` and `Comment`, choose `Email`.',h_write:'Write to them what happens now.',h_comment:'At the bottom, press `Comment`, the speech bubble. If the box shows `Email` and `Comment`, choose `Comment`.',h_inner:'Write what your colleagues should know.',h_more:'Press the three dots at the top, then `Merge Ticket`.',h_pick:'`Select Ticket`: {v}. Press `Merge`.',h_wait:'Press the status at the top, `{btn}`, then `{item}`. The clock for this ticket stops until they answer.',
+  h_kb:'Open `Knowledge Base` on the left. Press `Create`, then `Article`.',h_text:'Below it, write what helps.',h_publish:'Press `Publish`. Choose who may read it. Press `Publish` again.',h_state:'`Status Category`, {v}.',h_group:'Press `Group`, then `Customer`. Look only at the open tickets.',
 });
 
 // ---------- the site. This page only reads: every call is a GET, with the login of the person in front of the screen ----------
@@ -100,7 +100,9 @@ const dayText=(s,o)=>new Date(s+'T12:00').toLocaleDateString(PLAN.lang&&PLAN.lan
 // who is there, and a list that keeps to things from before the week when there are enough of them
 async function readMe(){const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
   const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',date:def.date_format||'dd-mm-yyyy',can:boot&&boot.user?boot.user.can_create:null,wr:boot&&boot.user?boot.user.can_write:null};return def}
-const before=()=>PLAN.start?[['creation','<=',PLAN.start]]:[];
+// when this person's week began, and what they made since
+const began=()=>(store.get(key())||{}).start||siteTime(PLAN.start||Date.now()),ofWeek=d=>d.owner==X.me&&d.creation>=began();
+const before=()=>[['creation','<=',began()]];
 const older=async(dt,f,flt)=>{const b=before();let r=await soft(api.list(dt,f,[...flt,...b]),null);if(r&&!r.length&&b.length)r=await soft(api.list(dt,f,flt),null);return r};
 // what could still leave this copy, or come in: real e-invoices, emails, webhooks. A login sees only what its roles allow
 async function safety(){const b=desk.boot(),R=X.roles||b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[],names=L=>L.slice(0,4).map(m=>m.name).join(', ');
@@ -209,7 +211,7 @@ const WEEK=[
   change('prio1',0,'prio',['tick1'],c=>fresh({now:c.tick1.priority==X.urgent.name,who:cu(0,'chWa'),open:w('prio_open'),want:{on:c.tick1.name,look:['priority'],prio:X.urgent.name},how:side(c.tick1,'Priority',X.urgent.name,d=>d.priority==X.urgent.name)}),{off:()=>X.urgent?'':'lo_off'}),
   change('take1',0,'take',['tick1'],c=>fresh({now:inList(c.tick1._assign,X.me),who:own('owner','chOffice'),open:w('take_open',{org:X.c[0].org}),want:{on:c.tick1.name,look:['_assign'],take:1},how:side(c.tick1,'Assignee',X.names[X.me]||X.name,d=>inList(d._assign,X.me))})),
   {id:'reply1',day:0,job:'reply',after:['tick1'],dt:()=>'Communication',also:()=>['Comment'],off:()=>X.skip||X.mail?'':'lo_mail',oops:(x,L)=>{const d=L.find(d=>d.comment_type&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_in')],quiet:1}},go:c=>({who:cu(0,'chMail'),open:w('reply_open'),want:{ref:c.tick1.name,shown:no(c.tick1)},how:say(c.tick1,'h_write')})},
-  {id:'hask1',day:0,job:'hask',ask:'num',dt:()=>TK,go:()=>({who:own('owner','chPhone'),open:w('hask1_open'),want:{sum:'open'},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('p_count',{v:w('h_open',{v:'`Equals`, `Open`'})})}]})},
+  {id:'hask1',day:0,job:'hask',ask:'num',dt:()=>TK,go:()=>({who:own('owner','chPhone'),open:w('hask1_open'),want:{sum:'open'},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('p_count',{v:w('h_state',{v:'`Equals`, `Open`'})})}]})},
 
   newTick('tick2',1,1,'chMail','tick2_open','tick2_title'),
   change('type1',1,'type',['tick2'],c=>fresh({now:c.tick2.ticket_type==X.type.name,who:own('owner','chOffice'),open:w('type_open',{org:X.c[1].org,type:X.type.name}),want:{on:c.tick2.name,look:['ticket_type'],type:X.type.name},how:side(c.tick2,'Ticket Type',X.type.name,d=>d.ticket_type==X.type.name)}),{off:()=>X.type?'':'lo_type'}),
@@ -224,7 +226,7 @@ const WEEK=[
   change('solve1',3,'solve',['tick1'],c=>fresh({now:X.cat[c.tick1.status]=='Resolved',who:cu(0,'chWa'),open:w('solve_open'),want:{on:c.tick1.name,look:['status'],state:'Resolved',best:X.solved.name},how:state(c.tick1,X.solved.name)}),{off:()=>X.solved?'':'lo_off'}),
   change('again1',3,'again',['tick1','solve1'],c=>fresh({now:X.cat[c.tick1.status]!='Resolved',who:cu(0,'chPhone'),open:w('again_open'),want:{on:c.tick1.name,look:['status'],state:'Open',best:X.open[0]},how:state(c.tick1,X.open[0])}),{may:['solve1'],also:()=>[TK],oops:(x,L)=>{const d=L.find(d=>d.doctype==TK&&d.name!=x.on);return d&&{doc:d,miss:[w('x_again',{want:'#'+x.on})],quiet:1}}}),
   {id:'art1',day:3,job:'article',dt:()=>'HD Article',go:()=>({who:own('owner','chOffice'),open:w('art_open'),want:{art:1},how:[{t:w('h_kb'),open:{path:'/helpdesk/kb'},btn:'Create$',item:'Article',ok:d=>!!d||desk.path()[0]=='articles'},stFld('Title',w('art_title'),'',{ok:d=>(d?d.title:desk.val('Title')).length>7}),{t:w('h_text'),ed:1,ok:d=>!!d||!!desk.ed()&&desk.ed().innerText.trim().length>14},stBtn('Create$',null,{t:w('s_press',{v:'Create'})}),stBtn('Publish',d=>!!d&&d.status=='Published',{t:w('h_publish')})]})},
-  {id:'reply2',day:3,job:'reply',after:['tick1'],dt:()=>'Communication',also:()=>['Comment'],off:()=>X.skip||X.mail?'':'lo_mail',oops:(x,L)=>{const d=L.find(d=>d.comment_type&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_in')],quiet:1}},go:c=>({who:cu(0,'chMail'),open:w('reply2_open'),want:{ref:c.tick1.name,shown:no(c.tick1)},how:say(c.tick1,'h_help')})},
+  {id:'reply2',day:3,job:'reply',after:['tick1'],dt:()=>'Communication',also:()=>['Comment'],off:()=>X.skip||X.mail?'':'lo_mail',oops:(x,L)=>{const d=L.find(d=>d.comment_type&&d.reference_name==x.ref);return d&&{doc:d,miss:[w('x_in')],quiet:1}},go:c=>({who:cu(0,'chMail'),open:w('reply2_open'),want:{ref:c.tick1.name,shown:no(c.tick1)},how:say(c.tick1,'reply2_help')})},
 
   {id:'hask2',day:4,job:'hask',ask:'num',dt:()=>TK,go:()=>({who:own('owner','chPhone'),open:w('hask2_open'),want:{sum:'today'},how:[{t:w('s_open',{name:'`Tickets`'}),open:{path:'/helpdesk/tickets'}},{t:w('p_count',{v:w('p_today')})}]})},
   {id:'hask3',day:4,job:'hask',ask:'pick',dt:()=>TK,go:async()=>{const N={};(await openTicks()).forEach(t=>{if(t.customer)N[t.customer]=(N[t.customer]||0)+1});const L=Object.keys(N).sort((a,b)=>N[b]-N[a]);if(L.length<2||N[L[0]]==N[L[1]])return{gone:'dep'};
@@ -237,9 +239,9 @@ async function sums(k){if(k=='open')return[(await openTicks()).length];const L=a
 // ---------- Helpdesk: is it right? Returns the points that are wrong, in plain words. An empty list means right ----------
 const must=(m,f,got,want)=>{if(got!=want)m.push(got==null||got===''?w('x_no',{f,want}):w('x_is',{f,want,got}))};
 function judge(d,x){const m=[];
-  if(x.cust){const s=String(d.subject||'').trim();if(s.length<10||s.split(/\s+/).length<2)m.push(w('x_title',{want:x.title}));must(m,'Customer',d.customer,x.cust)}
+  if(x.cust){const s=String(d.subject||'').trim();if(s.length<10||s.split(/\s+/).length<2)m.push(w('x_subj',{want:x.title}));must(m,'Customer',d.customer,x.cust)}
   if(x.ref&&d.reference_name!=x.ref)m.push(w('x_into',{got:'#'+d.reference_name,want:'#'+x.ref}));if(x.ref&&plain(d.content).length<10)m.push(w('x_short'));
-  if(x.art){if(String(d.title||'').trim().length<8)m.push(w('x_title2',{want:w('art_title')}));if(plain(d.content).length<15)m.push(w('x_short'));if(d.status!='Published')m.push(w('x_draft'))}
+  if(x.art){if(String(d.title||'').trim().length<8)m.push(w('x_head',{want:w('art_title')}));if(plain(d.content).length<15)m.push(w('x_short'));if(d.status!='Published')m.push(w('x_draft'))}
   if(x.prio)must(m,'Priority',d.priority,x.prio);if(x.type)must(m,'Ticket Type',d.ticket_type,x.type);if(x.team)must(m,'Team',d.agent_group,x.team);if(x.take&&!inList(d._assign,X.me))m.push(w('x_mine'));
   if(x.state&&(d.status_category||X.cat[d.status])!=x.state)m.push(w('x_state',{want:x.best,got:d.status}));
   if(x.into){if(!+d.is_merged)m.push(w('x_into',{got:w('x_none'),want:'#'+x.into}));else if(d.merged_with!=x.into)m.push(w('x_into',{got:'#'+d.merged_with,want:'#'+x.into}))}
@@ -292,24 +294,30 @@ function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_)
     return{state:!replay&&(S.memo[t.uid]||{}).sign!=signOf(d,x_)?'wrong':'wait',doc:d,miss}}
   const used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]);
   let L=[dt,...(t.alt?[t.alt]:[])].flatMap(k=>[...(D[k]||new Map()).values()]).filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
-  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt)||x_.draft)&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
   if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
   L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
   if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
 // what else was made since this message came, for mistakes like a second ticket instead of a comment
 const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
 
-// after a reload, or on another computer: find the jobs that are done already
-async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
-  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
+// after a reload: go on where it stopped. On another computer the browser knows nothing, so the site has to tell.
+// There a record may look different by now (the deal is won, the number is new). Such a job counts as done when something that came later is there
+async function replay(){const far=!S.begun;let after=S.start,open=[],i=0;past=true;await pull(RUN.flatMap(typesOf));
+  const sure=()=>{open.forEach(o=>{if(!(o.t.uid in S.doc))S.ans[o.t.uid]=null});open=[]},take=(t,x,d)=>{S.doc[t.uid]=d.name;C1[d.name]=d;if(KIT.after)KIT.after(t,d);S.view[t.uid]=S.view[t.uid]||x.view};
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid])await soft(see(t.dt(),S.doc[t.uid]),null);open=[];continue}
     if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
-    if(t.ask){maybe.push(t);continue}
+    if(t.ask){open.push({t});continue}
     const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
     if(x.want.on)await soft(see(t.dt(),x.want.on),null);
-    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
-    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
-  past=false;
-  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+    const l=look(t,x,after);
+    if(l.state=='right'){if(far&&t.on)open.push({t,ok:1});else sure();take(t,x,l.doc);if(!t.on)after=l.doc.creation;continue}
+    const d=far&&!t.on&&[...(D[t.dt()]||new Map()).values()].find(d=>d.creation>=after&&!Object.values(S.doc).includes(d.name)&&like(d,x.want)>3);
+    if(!d&&!(far&&t.on))break;
+    open.push({t});if(d){take(t,x,d);after=d.creation}}
+  // nothing came after these: go back to the first one that is not right
+  const k=open.findIndex(o=>!o.ok),back=k<0?[]:open.slice(k);back.forEach(o=>{delete S.doc[o.t.uid];delete S.view[o.t.uid]});
+  past=false;S.i=back.length?RUN.indexOf(back[0].t):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
 
 async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
   if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();await soft(fetchFor(t),0);const dts=typesOf(t);S.had[t.uid]=dts.flatMap(dt=>[...(D[dt]||new Map()).values()]).filter(d=>d.docstatus!=2||t.redo).map(d=>d.name).filter(n=>n!=x.want.old);
@@ -546,7 +554,8 @@ const DO={
   again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
   copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
   askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
-  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  // a new round reads the site again: the days, prices and stock of the last round have changed it
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);keep();D={};C1={};ui.ask=false;ui.tab='talk';put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);await soft(readSite(),null);reset();await plan();keep();paint()},
   retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
 };
 const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};

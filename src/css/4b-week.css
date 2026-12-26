@@ -15,7 +15,7 @@
 .wlearn{margin:0 0 32px}.wlearn .two{margin-top:0}.wlearn .acts{margin-top:14px}
 .wbars{display:grid;gap:10px;font-size:14px}.wbars li{display:grid;grid-template-columns:minmax(0,1fr) 90px 46px;gap:12px;align-items:center}.wbars small{color:var(--ink-gray-6);font-size:13px;font-variant-numeric:tabular-nums}.wbars .wbar i{background:var(--amber-dot)}
 
-.wh{font-size:20px;font-weight:600;margin-bottom:14px}
+.wh{font-size:20px;font-weight:600;margin-bottom:14px}.wh small{margin-left:6px;font-size:14px;font-weight:420;color:var(--ink-gray-6)}
 .wform{display:grid;gap:32px;max-width:720px}
 .wform section{display:grid;gap:14px}.wform .sech{margin:0}.wform textarea.in{height:auto;padding:8px 10px;line-height:1.5;resize:vertical}
 .wwhy{padding:10px 12px;border-radius:10px;background:var(--surface-gray-1);font-size:14px}

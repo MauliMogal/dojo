@@ -21,7 +21,9 @@ const dayText=(s,o)=>new Date(s+'T12:00').toLocaleDateString(PLAN.lang&&PLAN.lan
 // who is there, and a list that keeps to things from before the week when there are enough of them
 async function readMe(){const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
   const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',date:def.date_format||'dd-mm-yyyy',can:boot&&boot.user?boot.user.can_create:null,wr:boot&&boot.user?boot.user.can_write:null};return def}
-const before=()=>PLAN.start?[['creation','<=',PLAN.start]]:[];
+// when this person's week began, and what they made since
+const began=()=>(store.get(key())||{}).start||siteTime(PLAN.start||Date.now()),ofWeek=d=>d.owner==X.me&&d.creation>=began();
+const before=()=>[['creation','<=',began()]];
 const older=async(dt,f,flt)=>{const b=before();let r=await soft(api.list(dt,f,[...flt,...b]),null);if(r&&!r.length&&b.length)r=await soft(api.list(dt,f,flt),null);return r};
 // what could still leave this copy, or come in: real e-invoices, emails, webhooks. A login sees only what its roles allow
 async function safety(){const b=desk.boot(),R=X.roles||b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[],names=L=>L.slice(0,4).map(m=>m.name).join(', ');

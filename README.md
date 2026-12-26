@@ -59,13 +59,15 @@ It looks like Frappe CRM and Helpdesk on purpose. The colours, type and spacing 
 
 Practice clients make you good. This part makes your customers good.
 
-Before go-live, the customer's champion plays their first week once, on a practice copy of their own site. People write to them, as they will next week. They do the work in the real ERPNext. One page beside it looks at every bill and says in plain words what is not right yet. At the end you know what they can do alone, and what the setup still makes hard.
+Before go-live, the customer's champion plays their first week once, on a practice copy of their own site. People write to them, as they will next week. They do the work in the real app. One page beside it looks at what they save and says in plain words what is not right yet. At the end you know what they can do alone, and what the setup still makes hard.
 
-You make the page in Dojo and paste it on their practice site. They need no Claude account. It uses their own items and customers, and it only reads.
+There is a week for **ERPNext**, one for **Frappe HR**, one for **Frappe CRM** and one for **Helpdesk**. You make the page in Dojo and paste it on their practice site. They need no Claude account. It uses their own items, people and customers, and it only reads.
 
-![First week: a customer writes on WhatsApp, the steps tick themselves, and ERPNext stands beside it](docs/img/week.webp)
+| ERPNext | Frappe CRM |
+|---|---|
+| ![First week: a customer writes on WhatsApp, the steps tick themselves, and ERPNext stands beside it](docs/img/week.webp) | ![The same page beside Frappe CRM: somebody wants to be called again](docs/img/week-crm.webp) |
 
-Press **Try it** in the app to play a made-up shop. The guide is in [docs/first-week.md](docs/first-week.md).
+Press **Try it** in the app to play it with a made-up company. The guide is in [docs/first-week.md](docs/first-week.md).
 
 ### Learn with your team
 
@@ -85,8 +87,8 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | India chart of accounts | The wizard's own suggestion for India. 13 of the first 14 cases and gradings with books were run on it too: same totals. Only account names differ |
 | Randori bank | Done: [120 client conversations](course/randori.md) |
 | Kata bank | Done: [48 quick looks](course/kata.md), plus Library and hypercare tickets |
-| Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 1,000 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on First week, on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
-| **First week**, for real customers | Built, and played from Monday to Friday on private 16.60 sites: for goods, for services, with delivery notes, and for a trader in Dubai. No real champion has played it yet |
+| Dojo app | Done: Today, the client room, Clients, Belts, Progress, Team, kata, randori and the Library. Tested in a real browser with a stand-in for Claude: about 1,250 checks on every page and button, on the client room (voices, files, checks, scores, two devices, a very long talk), on First week, on saving with a lost connection, on ten screen sizes in light and dark, and on accessibility rules (WCAG 2.2 AA, axe-core). Plus thousands of random clicks, with the save file failing now and then. Then tried in Claude's own artifact viewer, as the owner and as a colleague |
+| **First week**, for real customers | Built for four apps, and played from Monday to Friday on private sites. ERPNext 16.60: for goods, for services, with delivery notes, and for a trader in Dubai. Frappe HR 16.60. Frappe CRM 16.1 and 16.10. Helpdesk 16.2 and 16.4. No real champion has played it yet |
 | dojo skill | Done, and optional: for people who want to work in a normal Claude chat |
 
 <!-- clients: scripts/build.py writes this part -->
@@ -207,9 +209,9 @@ Don't read the coach notes in `course/cases/`. They hold the answers. Sensei rea
 | [`course/`](course) | The plan, the research, the build prompt, the cases, the kata and the randori bank |
 | [`project/`](project) | The Library: stations, levels, tickets and the practice company |
 | [`skill/dojo/`](skill/dojo) | The dojo skill, for a normal Claude chat, and the [facts about a 16.60 site](skill/dojo/references/site-facts.md) that Sensei uses everywhere |
-| [`src/`](src) | The Dojo app source: page, styles, code and icons. `src/week/` is the page for customers' sites |
+| [`src/`](src) | The Dojo app source: page, styles, code and icons. `src/week/` holds the First week pages for customers' sites |
 | [`app/`](app) | The built app: `index.html`, the font, the icon and the data it reads |
-| [`dist/`](dist) | Ready files: the one-file app `dojo-app.html`, `first-week.html`, `dojo.skill` and one zip of files per client |
+| [`dist/`](dist) | Ready files: the one-file app `dojo-app.html`, the four `first-week` pages, `dojo.skill` and one zip of files per client |
 | [`tests/`](tests) | The checks for the app. `python3 tests/test_pages.py` and friends, with Playwright |
 | [`docs/`](docs) | How the course and the Library work, the guide to First week, and the design notes |
 | [`scripts/`](scripts) | `build.py` rebuilds `app/` and `dist/` and checks the content; `draw_icon.py` draws the icon |

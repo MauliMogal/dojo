@@ -100,7 +100,9 @@ const dayText=(s,o)=>new Date(s+'T12:00').toLocaleDateString(PLAN.lang&&PLAN.lan
 // who is there, and a list that keeps to things from before the week when there are enough of them
 async function readMe(){const me=await api.user();if(!me||me=='Guest')throw Object.assign(new Error('guest'),{guest:true});
   const boot=desk.boot(),def=(boot&&boot.sysdefaults)||{};X={me,name:PLAN.name||cookie('full_name')||me.split('@')[0],cur:def.currency||'INR',date:def.date_format||'dd-mm-yyyy',can:boot&&boot.user?boot.user.can_create:null,wr:boot&&boot.user?boot.user.can_write:null};return def}
-const before=()=>PLAN.start?[['creation','<=',PLAN.start]]:[];
+// when this person's week began, and what they made since
+const began=()=>(store.get(key())||{}).start||siteTime(PLAN.start||Date.now()),ofWeek=d=>d.owner==X.me&&d.creation>=began();
+const before=()=>[['creation','<=',began()]];
 const older=async(dt,f,flt)=>{const b=before();let r=await soft(api.list(dt,f,[...flt,...b]),null);if(r&&!r.length&&b.length)r=await soft(api.list(dt,f,flt),null);return r};
 // what could still leave this copy, or come in: real e-invoices, emails, webhooks. A login sees only what its roles allow
 async function safety(){const b=desk.boot(),R=X.roles||b&&b.user&&b.user.roles,may=(...L)=>!R||L.some(r=>R.includes(r)),boss=may('System Manager'),get=(ok,f)=>ok?soft(f(),null):null,P=[],names=L=>L.slice(0,4).map(m=>m.name).join(', ');
@@ -161,24 +163,26 @@ const LD='hrms.hr.doctype.leave_application.leave_application.get_leave_details'
 const isOff=d=>X.hol.size?X.hol.has(d):new Date(d+'T12:00').getDay()==0;
 const workdays=(from,n,max=70)=>{const L=[];for(let i=from;i<from+max&&L.length<n;i++){const d=plusDays(i);if(!isOff(d))L.push(d)}return L};
 const isAway=(e,a,b=a)=>X.away.some(l=>l.employee==e&&l.from_date<=b&&l.to_date>=a),hasDays=(e,t,a,b=a)=>X.alloc.some(l=>l.employee==e&&l.leave_type==t&&l.from_date<=a&&l.to_date>=b);
-const daysLeft=async(e,t,d)=>{const r=await soft(api.ask(LD,{employee:e,date:d}),null),x=r&&r.leave_allocation&&r.leave_allocation[t];return x?+x.remaining_leaves:null};
+const daysLeft=async(e,t,d)=>{const r=await soft(api.ask(LD,{employee:e,date:d}),null),x=r&&r.leave_allocation&&r.leave_allocation[t],used=X.week.filter(l=>l.employee==e&&l.leave_type==t&&l.docstatus==1&&l.status=='Approved').reduce((s,l)=>s+(+l.total_leave_days||0),0);return x?+x.remaining_leaves+used:null};
 // somebody with enough leave, and days on which they would work. It asks the site for the balance of a few people at most
 async function leaveFor(skip,days,from,types=X.types){let tries=0;for(const a of workdays(from,24)){const b=days==2?plusDays(1,a):a;if(b!=a&&isOff(b))continue;
     for(const e of X.emps)if(!skip.includes(e.id)&&!isAway(e.id,a,b))for(const t of types)if(hasDays(e.id,t,a,b)){if(await daysLeft(e.id,t,a)>=days)return{e,t,a,b};if(++tries>9)return null}}return null}
 
 async function readSite(){
-  const def=await readMe(),EF=['name','employee_name','first_name','department','user_id','company','cell_number','relieving_date','date_of_joining'],all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
+  const def=await readMe(),EF=['name','employee_name','first_name','department','user_id','company','cell_number','relieving_date','date_of_joining','modified','modified_by'],all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
   const [co,emps,types,shifts,claims,comps,pay,alloc,away,hla]=await Promise.all([api.list('Company',['name','abbr','default_currency','country']),older('Employee',EF,[['status','=','Active']]),all('Leave Type',['name','is_lwp','is_compensatory','is_optional_leave','is_earned_leave']),all('Shift Type',['name'],[],30),all('Expense Claim Type',['name'],[],40),all('Salary Component',['name'],[['type','=','Earning'],['disabled','=',0]],80),
-    all('Salary Structure Assignment',['employee','from_date'],[['docstatus','=',1]],900),all('Leave Allocation',['employee','leave_type','from_date','to_date'],[['docstatus','=',1],['to_date','>=',today()]],900),all('Leave Application',['employee','from_date','to_date'],[['docstatus','<',2],['to_date','>=',plusDays(-10)]],500),all('Holiday List Assignment',['holiday_list','assigned_to'],[['docstatus','=',1],['applicable_for','=','Company']],20)]);
+    all('Salary Structure Assignment',['employee','from_date'],[['docstatus','=',1]],900),all('Leave Allocation',['employee','leave_type','from_date','to_date'],[['docstatus','=',1],['to_date','>=',today()]],900),all('Leave Application',['employee','from_date','to_date','leave_type','status','docstatus','total_leave_days','owner','creation'],[['docstatus','<',2],['to_date','>=',plusDays(-10)]],500),all('Holiday List Assignment',['holiday_list','assigned_to'],[['docstatus','=',1],['applicable_for','=','Company']],20)]);
   const E=emps||[],size=x=>E.filter(e=>e.company==x.name).length,c=(size(co.find(x=>x.name==def.company)||{})>2&&co.find(x=>x.name==def.company))||co.slice().sort((a,b)=>size(b)-size(a))[0];if(!c)throw new Error('no company');
   const C=await soft(api.doc('Company',c.name),{});
-  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',alloc,away,hol:new Set(),types:[]});
+  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',alloc,hol:new Set(),types:[]});
+  // on another computer: the same people again, although this week has changed their days
+  X.away=away.filter(l=>!ofWeek(l));X.week=away.filter(ofWeek);
   // holidays of the company, so that nobody asks for leave on a Sunday
   const HL=[...new Set([C.default_holiday_list,...hla.filter(h=>h.assigned_to==c.name).map(h=>h.holiday_list)].filter(Boolean))].slice(0,3);
   for(const h of await Promise.all(HL.map(n=>soft(api.doc('Holiday List',n),{}))))(h.holidays||[]).forEach(d=>X.hol.add(d.holiday_date));
   // people: first those with leave days and a salary. Not the person who plays, and nobody who leaves
   const paid=new Set(pay.filter(p=>p.from_date<=plusDays(31)).map(p=>p.employee)),given=new Set(alloc.map(a=>a.employee)),rank=e=>(given.has(e.name)?0:2)+(paid.has(e.name)?0:1);
-  X.emps=E.filter(e=>e.company==c.name&&e.user_id!=X.me&&!e.relieving_date&&e.date_of_joining<=today()).sort((a,b)=>rank(a)-rank(b)).slice(0,60).map(e=>({id:e.name,name:e.employee_name,dept:e.department||'',mob:e.cell_number||'',doj:e.date_of_joining,paid:paid.has(e.name)}));
+  X.emps=E.filter(e=>e.company==c.name&&e.user_id!=X.me&&(!e.relieving_date||e.modified_by==X.me&&e.modified>=began())&&e.date_of_joining<=today()).sort((a,b)=>rank(a)-rank(b)).slice(0,60).map(e=>({id:e.name,name:e.employee_name,dept:e.department||'',mob:e.cell_number||'',doj:e.date_of_joining,paid:paid.has(e.name)}));
   const ok=types.filter(t=>!t.is_lwp&&!t.is_compensatory&&!t.is_optional_leave),many=t=>alloc.filter(a=>a.leave_type==t.name).length;X.types=ok.sort((a,b)=>many(b)-many(a)).map(t=>t.name);
   X.give=(ok.find(t=>!t.is_earned_leave&&many(t))||ok.find(t=>!t.is_earned_leave)||{}).name||'';
   X.L=await leaveFor([],2,7)||await leaveFor([],2,2);X.L2=X.L&&await leaveFor([X.L.e.id],2,7);
@@ -224,7 +228,7 @@ const WEEK=[
     return{who:own('owner','chOffice'),open:w('alloc_open',{name:j.employee_name,n,type:X.give,to:dayText(b,{day:'numeric',month:'long',year:'numeric'})}),want:{alloc:n,emp:e,type:X.give,a,b},how:[formOpen('Leave Allocation'),whoStep(e),fld('leave_type','Leave Type',X.give,d=>d.leave_type==X.give),dateStep('from_date','From Date',a),dateStep('to_date','To Date',b),fld('new_leaves_allocated','New Leaves Allocated',n,d=>near(d.new_leaves_allocated,n,.001)),stSave(),stSubmit()]}}},
   {id:'lfix1',day:1,job:'lfix',after:['leave1'],redo:true,dt:()=>'Leave Application',go:c=>{const o=c.leave1,e=byId(o.employee)||X.L.e,a=o.from_date,old=o.name,mine=d=>d.amended_from==old;return{who:from(e,'chWa'),open:w('lfix_open',{from:dayText(a)}),want:{leave:1,emp:e,type:o.leave_type,a,b:a,status:'Approved',old},
     how:[{t:w('s_open',{name:old}),open:{dt:'Leave Application',name:old},ok:(d,n)=>n==old||d&&mine(d)},{t:w('s_cancel'),sel:'cancel',ok:d=>d.docstatus==2||mine(d)},{t:w('s_amend'),sel:'amend',ok:mine},{t:w('s_toone',{v:dmy(a)}),f:'to_date',ok:d=>mine(d)&&d.to_date==a},{...okStep('Approved'),ok:d=>mine(d)&&d.status=='Approved'},{...stSave(),ok:d=>mine(d)&&!d.__islocal&&!d.__unsaved},{...stSubmit(),ok:d=>mine(d)&&d.docstatus==1}]}}},
-  {id:'shift1',day:1,job:'shift',dt:()=>'Shift Assignment',off:()=>X.shift?'':'lo_shift',go:async(c,memo)=>{const e=X.e2;if(!memo.a){const L=await soft(api.list('Shift Assignment',['start_date','end_date'],[['employee','=',e.id],['docstatus','=',1],['status','=','Active']]),[]),W=workdays(1,30),i=W.findIndex(d=>new Date(d+'T12:00').getDay()==1),k=i<0?0:i;memo.a=W[k];memo.b=W.slice(k,k+7).filter(d=>d<plusDays(6,W[k])).pop();if(L.some(l=>l.start_date<=memo.b&&(!l.end_date||l.end_date>=memo.a)))memo.busy=1}if(memo.busy)return{gone:'lo_off'};const{a,b}=memo;
+  {id:'shift1',day:1,job:'shift',dt:()=>'Shift Assignment',off:()=>X.shift?'':'lo_shift',go:async(c,memo)=>{const e=X.e2;if(!memo.a){const L=await soft(api.list('Shift Assignment',['start_date','end_date','owner','creation'],[['employee','=',e.id],['docstatus','=',1],['status','=','Active']]),[]),W=workdays(1,30),i=W.findIndex(d=>new Date(d+'T12:00').getDay()==1),k=i<0?0:i;memo.a=W[k];memo.b=W.slice(k,k+7).filter(d=>d<plusDays(6,W[k])).pop();if(L.some(l=>!ofWeek(l)&&l.start_date<=memo.b&&(!l.end_date||l.end_date>=memo.a)))memo.busy=1}if(memo.busy)return{gone:'lo_off'};const{a,b}=memo;
     return{who:from(e,'chPhone'),open:w('shift_open',{from:dayText(a),to:dayText(b),shift:X.shift}),want:{shift:X.shift,emp:e,a,b},how:[formOpen('Shift Assignment'),whoStep(e),fld('shift_type','Shift Type',X.shift,d=>d.shift_type==X.shift),dateStep('start_date','Start Date',a),dateStep('end_date','End Date',b),stSave(),stSubmit()]}}},
 
   {id:'claim1',day:2,job:'claim',dt:()=>'Expense Claim',off:()=>X.kinds.length&&X.payable?'':'lo_claim',go:()=>{const e=X.e3,rows=X.kinds.map((k,i)=>[k,[640,320][i]]);return{who:from(e,'chDesk'),open:w('claim_open'),lines:rows.map(([k,a])=>['',k,num(a)]),close:w('claim_close'),want:{claim:rows,emp:e},
@@ -253,7 +257,7 @@ const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
 const must=(m,f,got,want,ok=got==want,shown=got,v=want)=>{if(!ok)m.push(got==null||got===''?w('x_no',{f,want:v}):w('x_is',{f,want:v,got:shown}))},mustDay=(m,f,got,want)=>must(m,f,got,want,got==want,got?dmy(got):'',dmy(want));
 const person=(m,d,x)=>{if(d.employee!=x.emp.id)m.push(w('x_party',{got:d.employee_name||d.employee||w('x_none'),want:x.emp.name}))};
 function judgeLeave(d,x){const m=[];person(m,d,x);if(x.old){const o=C1[x.old];if(d.amended_from!=x.old&&o&&o.docstatus==1)m.push(w('x_old',{old:x.old}))}
-  must(m,'Leave Type',d.leave_type,x.type);mustDay(m,'From Date',d.from_date,x.a);mustDay(m,'To Date',d.to_date,x.b);if(x.half&&!+d.half_day)m.push(w('x_half'));if(!x.half&&+d.half_day)m.push(w('x_whole'));must(m,'Status',d.status,x.status);return m}
+  must(m,'Leave Type',d.leave_type,x.type);mustDay(m,'From Date',d.from_date,x.a);mustDay(m,'To Date',d.to_date,x.b);if(x.half&&!+d.half_day)m.push(w('x_half'));if(!x.half&&+d.half_day)m.push(w('x_whole'));if(d.docstatus!=2)must(m,'Status',d.status,x.status);return m} // a leave that was cancelled later was right in its time
 function judgeDuty(d,x){const m=[];person(m,d,x);if(d.doctype=='Attendance'){mustDay(m,'Attendance Date',d.attendance_date,x.d);must(m,'Status',d.status,'Present');return m}mustDay(m,'From Date',d.from_date,x.d);mustDay(m,'To Date',d.to_date,x.d);must(m,'Reason',d.reason,'On Duty');return m}
 function judgeJoin(d,x){const m=[],n=[d.first_name,d.middle_name,d.last_name].filter(Boolean).join(' ')||d.employee_name;must(m,'Full Name',n,x.join,same(n,x.join));must(m,'Gender',d.gender,x.sex);mustDay(m,'Date of Birth',d.date_of_birth,x.dob);mustDay(m,'Date of Joining',d.date_of_joining,x.doj);if(x.dept)must(m,'Department',d.department,x.dept,d.department==x.dept,bare(d.department),bare(x.dept));return m}
 function judgeAlloc(d,x){const m=[];person(m,d,x);must(m,'Leave Type',d.leave_type,x.type);mustDay(m,'From Date',d.from_date,x.a);mustDay(m,'To Date',d.to_date,x.b);must(m,'New Leaves Allocated',d.new_leaves_allocated,x.alloc,near(d.new_leaves_allocated,x.alloc,.001),num(d.new_leaves_allocated));return m}
@@ -314,24 +318,30 @@ function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_)
     return{state:!replay&&(S.memo[t.uid]||{}).sign!=signOf(d,x_)?'wrong':'wait',doc:d,miss}}
   const used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]);
   let L=[dt,...(t.alt?[t.alt]:[])].flatMap(k=>[...(D[k]||new Map()).values()]).filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
-  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt)||x_.draft)&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
   if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
   L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
   if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
 // what else was made since this message came, for mistakes like a second ticket instead of a comment
 const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
 
-// after a reload, or on another computer: find the jobs that are done already
-async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
-  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
+// after a reload: go on where it stopped. On another computer the browser knows nothing, so the site has to tell.
+// There a record may look different by now (the deal is won, the number is new). Such a job counts as done when something that came later is there
+async function replay(){const far=!S.begun;let after=S.start,open=[],i=0;past=true;await pull(RUN.flatMap(typesOf));
+  const sure=()=>{open.forEach(o=>{if(!(o.t.uid in S.doc))S.ans[o.t.uid]=null});open=[]},take=(t,x,d)=>{S.doc[t.uid]=d.name;C1[d.name]=d;if(KIT.after)KIT.after(t,d);S.view[t.uid]=S.view[t.uid]||x.view};
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid])await soft(see(t.dt(),S.doc[t.uid]),null);open=[];continue}
     if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
-    if(t.ask){maybe.push(t);continue}
+    if(t.ask){open.push({t});continue}
     const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
     if(x.want.on)await soft(see(t.dt(),x.want.on),null);
-    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
-    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
-  past=false;
-  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+    const l=look(t,x,after);
+    if(l.state=='right'){if(far&&t.on)open.push({t,ok:1});else sure();take(t,x,l.doc);if(!t.on)after=l.doc.creation;continue}
+    const d=far&&!t.on&&[...(D[t.dt()]||new Map()).values()].find(d=>d.creation>=after&&!Object.values(S.doc).includes(d.name)&&like(d,x.want)>3);
+    if(!d&&!(far&&t.on))break;
+    open.push({t});if(d){take(t,x,d);after=d.creation}}
+  // nothing came after these: go back to the first one that is not right
+  const k=open.findIndex(o=>!o.ok),back=k<0?[]:open.slice(k);back.forEach(o=>{delete S.doc[o.t.uid];delete S.view[o.t.uid]});
+  past=false;S.i=back.length?RUN.indexOf(back[0].t):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
 
 async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
   if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();await soft(fetchFor(t),0);const dts=typesOf(t);S.had[t.uid]=dts.flatMap(dt=>[...(D[dt]||new Map()).values()]).filter(d=>d.docstatus!=2||t.redo).map(d=>d.name).filter(n=>n!=x.want.old);
@@ -568,7 +578,8 @@ const DO={
   again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
   copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
   askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
-  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  // a new round reads the site again: the days, prices and stock of the last round have changed it
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);keep();D={};C1={};ui.ask=false;ui.tab='talk';put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);await soft(readSite(),null);reset();await plan();keep();paint()},
   retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
 };
 const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};

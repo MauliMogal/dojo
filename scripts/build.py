@@ -161,6 +161,34 @@ if not own.exists():
     own.write_text('{"url": ""}\n', encoding="utf-8")
 data["data/app.json"] = '{"url": ""}'
 
+# 2b. First week: the names of the jobs and the messages of each day, for Dojo's own page about it
+W = SRC / "week"
+WEEKS = {"erp": ("first-week", "ERPNext", "desk"), "hr": ("first-week-hr", "Frappe HR", "desk"), "crm": ("first-week-crm", "Frappe CRM", "spa"), "hd": ("first-week-helpdesk", "Helpdesk", "spa")}
+WORD = re.compile(r"(\w+):'([^'\\]*)'")
+week_jobs = {}
+for kit in WEEKS:
+    texts = dict(WORD.findall(check_text(W / kit / "1-words.js")))
+    week_jobs[kit] = {"names": {k[2:]: v for k, v in texts.items() if k.startswith("j_")}}
+    if kit == "erp":  # its messages depend on how goods come in and go out: Dojo has that list by hand
+        continue
+    body = check_text(W / kit / "3-jobs.js").split("const WEEK=[", 1)[1].split("\n];", 1)[0]
+    days, belongs = [[] for _ in range(5)], {}
+    for item in re.split(r"\n(?=  [{\w])", body):
+        m = re.match(r"\s*(?:\{id:'\w+',day:(\d),job:'(\w+)'|change\('\w+',(\d),'(\w+)'|newTick\('\w+',(\d))", item)
+        if not m:
+            continue
+        d, j = next(int(x) for x in (m[1], m[3], m[5]) if x), m[2] or m[4] or "tick"
+        if j not in week_jobs[kit]["names"]:
+            problems.append(f"src/week/{kit}: the job {j} has no name")
+        for k in re.findall(r"'(\w+_(?:open|close|title|help))'", item):
+            if k in texts and k not in belongs:
+                days[d].append(k)
+                belongs[k] = j
+    lost = [k for k in texts if re.search(r"_(open|close|title|help)$", k) and k not in belongs]
+    if lost:
+        problems.append(f"src/week/{kit}: Dojo does not show these messages: " + ", ".join(lost))
+    week_jobs[kit].update(days=days, job=belongs)
+
 # 3. The page: src/ joined into one readable file
 icons = {}
 for f in sorted((SRC / "icons").glob("*.svg")):
@@ -172,19 +200,15 @@ js = "\n\n".join(check_text(f).strip() for f in sorted((SRC / "js").glob("*.js")
 for name in sorted(set(re.findall(r"icon\('([a-z0-9-]+)'", js)) - set(icons)):
     problems.append(f"src/icons: {name}.svg is missing")
 js = js.replace("/*ICONS*/{}", "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in icons.items()) + "\n}")
+js = js.replace("/*WEEKJOBS*/{}", json.dumps(week_jobs, ensure_ascii=False, separators=(",", ":")))
 html = check_text(SRC / "app.html").replace("/*CSS*/", css).replace("/*JS*/", js)
 (APP / "index.html").write_text(html, encoding="utf-8")
 
 # 3b. First week: one page for the customer's own practice site, one for each app (src/week/ joined into one file)
-W = SRC / "week"
 tokens = re.search(r":root\{\n(.*?)\n\}", check_text(SRC / "css" / "1-tokens.css"), re.S).group(1)
 tokens = ":host{\n" + "\n".join(l for l in tokens.splitlines() if not re.search(r"--(belt|wood)|/\* (belts|the name)", l)) + "\n}\n"
-WEEKS = {"erp": ("first-week", "ERPNext", "desk"), "hr": ("first-week-hr", "Frappe HR", "desk"), "crm": ("first-week-crm", "Frappe CRM", "spa"), "hd": ("first-week-helpdesk", "Helpdesk", "spa")}
-WORD = re.compile(r"(\w+):'([^'\\]*)'")
 DIST.mkdir(exist_ok=True)
 for kit, (file, app_name, beside) in WEEKS.items():
-    if not (W / kit / "3-jobs.js").exists():
-        continue
     texts = [W / "words.js", W / f"{beside}-words.js", W / kit / "1-words.js"]  # shared by all, shared by apps with the same kind of screen, the app's own
     parts = texts + [W / "site.js", W / "frame.js", W / f"{beside}.js"] + [W / kit / f for f in ("2-site.js", "3-jobs.js", "4-judge.js")] + [W / f for f in ("state.js", "ui.js", "start.js")]
     wjs = "\n\n".join(check_text(f).strip() for f in parts)

@@ -1,9 +1,9 @@
 // ---------- Helpdesk: is it right? Returns the points that are wrong, in plain words. An empty list means right ----------
 const must=(m,f,got,want)=>{if(got!=want)m.push(got==null||got===''?w('x_no',{f,want}):w('x_is',{f,want,got}))};
 function judge(d,x){const m=[];
-  if(x.cust){const s=String(d.subject||'').trim();if(s.length<10||s.split(/\s+/).length<2)m.push(w('x_title',{want:x.title}));must(m,'Customer',d.customer,x.cust)}
+  if(x.cust){const s=String(d.subject||'').trim();if(s.length<10||s.split(/\s+/).length<2)m.push(w('x_subj',{want:x.title}));must(m,'Customer',d.customer,x.cust)}
   if(x.ref&&d.reference_name!=x.ref)m.push(w('x_into',{got:'#'+d.reference_name,want:'#'+x.ref}));if(x.ref&&plain(d.content).length<10)m.push(w('x_short'));
-  if(x.art){if(String(d.title||'').trim().length<8)m.push(w('x_title2',{want:w('art_title')}));if(plain(d.content).length<15)m.push(w('x_short'));if(d.status!='Published')m.push(w('x_draft'))}
+  if(x.art){if(String(d.title||'').trim().length<8)m.push(w('x_head',{want:w('art_title')}));if(plain(d.content).length<15)m.push(w('x_short'));if(d.status!='Published')m.push(w('x_draft'))}
   if(x.prio)must(m,'Priority',d.priority,x.prio);if(x.type)must(m,'Ticket Type',d.ticket_type,x.type);if(x.team)must(m,'Team',d.agent_group,x.team);if(x.take&&!inList(d._assign,X.me))m.push(w('x_mine'));
   if(x.state&&(d.status_category||X.cat[d.status])!=x.state)m.push(w('x_state',{want:x.best,got:d.status}));
   if(x.into){if(!+d.is_merged)m.push(w('x_into',{got:w('x_none'),want:'#'+x.into}));else if(d.merged_with!=x.into)m.push(w('x_into',{got:'#'+d.merged_with,want:'#'+x.into}))}

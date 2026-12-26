@@ -30,11 +30,13 @@ A case is a folder in `course/cases/`: client pack, coach notes, build script an
 
 ## Change First week
 
-The page for customers' sites is in `src/week/`. Read [docs/first-week.md](docs/first-week.md) first.
+The pages for customers' sites are in `src/week/`: what they share, and one folder for each app. Read [docs/first-week.md](docs/first-week.md) first.
 
-- It may only read. The build stops if it finds a call that could write.
-- After a change, play the week on an empty 16.60 site, with a login that has real roles, not as Administrator.
-- Every text is in `1-words.js`, so that it can be translated. Names of ERPNext's buttons go in `backticks` and stay in English.
+- They may only read. The build stops if it finds a call that could write.
+- After a change in a shared file, play all four try-outs: `python3 tests/test_week.py` does it.
+- After a change in one app, play its week on an empty site, with a login that has real roles, not as Administrator. Use version 16.60, and for Frappe CRM and Helpdesk also the newest one: their screens change faster.
+- Every text is in a file with `words` in its name, so that it can be translated. Names of buttons and fields go in `backticks` and stay in English.
+- Give a new job a name (`j_`), and put it into a group in `src/js/7c-apps.js`.
 
 ## Add a ticket
 

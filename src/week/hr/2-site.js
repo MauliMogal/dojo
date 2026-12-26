@@ -11,24 +11,26 @@ const LD='hrms.hr.doctype.leave_application.leave_application.get_leave_details'
 const isOff=d=>X.hol.size?X.hol.has(d):new Date(d+'T12:00').getDay()==0;
 const workdays=(from,n,max=70)=>{const L=[];for(let i=from;i<from+max&&L.length<n;i++){const d=plusDays(i);if(!isOff(d))L.push(d)}return L};
 const isAway=(e,a,b=a)=>X.away.some(l=>l.employee==e&&l.from_date<=b&&l.to_date>=a),hasDays=(e,t,a,b=a)=>X.alloc.some(l=>l.employee==e&&l.leave_type==t&&l.from_date<=a&&l.to_date>=b);
-const daysLeft=async(e,t,d)=>{const r=await soft(api.ask(LD,{employee:e,date:d}),null),x=r&&r.leave_allocation&&r.leave_allocation[t];return x?+x.remaining_leaves:null};
+const daysLeft=async(e,t,d)=>{const r=await soft(api.ask(LD,{employee:e,date:d}),null),x=r&&r.leave_allocation&&r.leave_allocation[t],used=X.week.filter(l=>l.employee==e&&l.leave_type==t&&l.docstatus==1&&l.status=='Approved').reduce((s,l)=>s+(+l.total_leave_days||0),0);return x?+x.remaining_leaves+used:null};
 // somebody with enough leave, and days on which they would work. It asks the site for the balance of a few people at most
 async function leaveFor(skip,days,from,types=X.types){let tries=0;for(const a of workdays(from,24)){const b=days==2?plusDays(1,a):a;if(b!=a&&isOff(b))continue;
     for(const e of X.emps)if(!skip.includes(e.id)&&!isAway(e.id,a,b))for(const t of types)if(hasDays(e.id,t,a,b)){if(await daysLeft(e.id,t,a)>=days)return{e,t,a,b};if(++tries>9)return null}}return null}
 
 async function readSite(){
-  const def=await readMe(),EF=['name','employee_name','first_name','department','user_id','company','cell_number','relieving_date','date_of_joining'],all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
+  const def=await readMe(),EF=['name','employee_name','first_name','department','user_id','company','cell_number','relieving_date','date_of_joining','modified','modified_by'],all=(dt,f,flt=[],n=200)=>soft(api.list(dt,f,flt,{n}),[]);
   const [co,emps,types,shifts,claims,comps,pay,alloc,away,hla]=await Promise.all([api.list('Company',['name','abbr','default_currency','country']),older('Employee',EF,[['status','=','Active']]),all('Leave Type',['name','is_lwp','is_compensatory','is_optional_leave','is_earned_leave']),all('Shift Type',['name'],[],30),all('Expense Claim Type',['name'],[],40),all('Salary Component',['name'],[['type','=','Earning'],['disabled','=',0]],80),
-    all('Salary Structure Assignment',['employee','from_date'],[['docstatus','=',1]],900),all('Leave Allocation',['employee','leave_type','from_date','to_date'],[['docstatus','=',1],['to_date','>=',today()]],900),all('Leave Application',['employee','from_date','to_date'],[['docstatus','<',2],['to_date','>=',plusDays(-10)]],500),all('Holiday List Assignment',['holiday_list','assigned_to'],[['docstatus','=',1],['applicable_for','=','Company']],20)]);
+    all('Salary Structure Assignment',['employee','from_date'],[['docstatus','=',1]],900),all('Leave Allocation',['employee','leave_type','from_date','to_date'],[['docstatus','=',1],['to_date','>=',today()]],900),all('Leave Application',['employee','from_date','to_date','leave_type','status','docstatus','total_leave_days','owner','creation'],[['docstatus','<',2],['to_date','>=',plusDays(-10)]],500),all('Holiday List Assignment',['holiday_list','assigned_to'],[['docstatus','=',1],['applicable_for','=','Company']],20)]);
   const E=emps||[],size=x=>E.filter(e=>e.company==x.name).length,c=(size(co.find(x=>x.name==def.company)||{})>2&&co.find(x=>x.name==def.company))||co.slice().sort((a,b)=>size(b)-size(a))[0];if(!c)throw new Error('no company');
   const C=await soft(api.doc('Company',c.name),{});
-  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',alloc,away,hol:new Set(),types:[]});
+  Object.assign(X,{co:c.name,abbr:c.abbr,cur:c.default_currency||X.cur,india:c.country=='India',alloc,hol:new Set(),types:[]});
+  // on another computer: the same people again, although this week has changed their days
+  X.away=away.filter(l=>!ofWeek(l));X.week=away.filter(ofWeek);
   // holidays of the company, so that nobody asks for leave on a Sunday
   const HL=[...new Set([C.default_holiday_list,...hla.filter(h=>h.assigned_to==c.name).map(h=>h.holiday_list)].filter(Boolean))].slice(0,3);
   for(const h of await Promise.all(HL.map(n=>soft(api.doc('Holiday List',n),{}))))(h.holidays||[]).forEach(d=>X.hol.add(d.holiday_date));
   // people: first those with leave days and a salary. Not the person who plays, and nobody who leaves
   const paid=new Set(pay.filter(p=>p.from_date<=plusDays(31)).map(p=>p.employee)),given=new Set(alloc.map(a=>a.employee)),rank=e=>(given.has(e.name)?0:2)+(paid.has(e.name)?0:1);
-  X.emps=E.filter(e=>e.company==c.name&&e.user_id!=X.me&&!e.relieving_date&&e.date_of_joining<=today()).sort((a,b)=>rank(a)-rank(b)).slice(0,60).map(e=>({id:e.name,name:e.employee_name,dept:e.department||'',mob:e.cell_number||'',doj:e.date_of_joining,paid:paid.has(e.name)}));
+  X.emps=E.filter(e=>e.company==c.name&&e.user_id!=X.me&&(!e.relieving_date||e.modified_by==X.me&&e.modified>=began())&&e.date_of_joining<=today()).sort((a,b)=>rank(a)-rank(b)).slice(0,60).map(e=>({id:e.name,name:e.employee_name,dept:e.department||'',mob:e.cell_number||'',doj:e.date_of_joining,paid:paid.has(e.name)}));
   const ok=types.filter(t=>!t.is_lwp&&!t.is_compensatory&&!t.is_optional_leave),many=t=>alloc.filter(a=>a.leave_type==t.name).length;X.types=ok.sort((a,b)=>many(b)-many(a)).map(t=>t.name);
   X.give=(ok.find(t=>!t.is_earned_leave&&many(t))||ok.find(t=>!t.is_earned_leave)||{}).name||'';
   X.L=await leaveFor([],2,7)||await leaveFor([],2,2);X.L2=X.L&&await leaveFor([X.L.e.id],2,7);

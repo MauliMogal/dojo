@@ -41,24 +41,30 @@ function look(t,x,replay){const x_=x.want,dt=t.dt(),e=KIT.early&&KIT.early(t,x_)
     return{state:!replay&&(S.memo[t.uid]||{}).sign!=signOf(d,x_)?'wrong':'wait',doc:d,miss}}
   const used=new Set(Object.entries(S.doc).filter(([u])=>u!=t.uid).map(e=>e[1])),had=new Set(S.had[t.uid]||[]);
   let L=[dt,...(t.alt?[t.alt]:[])].flatMap(k=>[...(D[k]||new Map()).values()]).filter(d=>!used.has(d.name)&&!had.has(d.name)&&d.name!=x_.old&&(replay||d.docstatus!=2));
-  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt))&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
+  if(replay){for(const d of L.sort((a,b)=>a.creation<b.creation?-1:1))if((d.docstatus>0||isSaved(dt)||x_.draft)&&d.creation>=replay&&!judge(d,x_).length)return{state:'right',doc:d,miss:[]};return{state:'wait'}}
   if(!L.length){const oops=t.oops&&t.oops(x_,newOnes(t));return oops?{state:'wrong',...oops}:{state:'wait'}}
   L=L.map(d=>[like(d,x_),d]).sort((a,b)=>b[0]-a[0]||(a[1].creation<b[1].creation?1:-1));const d=L[0][1],miss=judge(d,x_);
   if(d.docstatus==0&&!isSaved(dt)&&!x_.draft)return{state:'draft',doc:d,miss};return{state:!miss.length?'right':miss.half?'half':'wrong',doc:d,miss}} // half: right so far, the next step is missing
 // what else was made since this message came, for mistakes like a second ticket instead of a comment
 const newOnes=t=>{const had=new Set(S.had[t.uid]||[]),used=new Set(Object.values(S.doc));return(t.also?t.also():[]).flatMap(dt=>[...(D[dt]||new Map()).values()].filter(d=>!had.has(d.name)&&!used.has(d.name)&&!d.seen))};
 
-// after a reload, or on another computer: find the jobs that are done already
-async function replay(){let after=S.start,maybe=[];past=true;await pull(RUN.flatMap(typesOf));let i=0;
-  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid]&&!C1[S.doc[t.uid]])await soft(see(t.dt(),S.doc[t.uid]),null);maybe=[];continue}
+// after a reload: go on where it stopped. On another computer the browser knows nothing, so the site has to tell.
+// There a record may look different by now (the deal is won, the number is new). Such a job counts as done when something that came later is there
+async function replay(){const far=!S.begun;let after=S.start,open=[],i=0;past=true;await pull(RUN.flatMap(typesOf));
+  const sure=()=>{open.forEach(o=>{if(!(o.t.uid in S.doc))S.ans[o.t.uid]=null});open=[]},take=(t,x,d)=>{S.doc[t.uid]=d.name;C1[d.name]=d;if(KIT.after)KIT.after(t,d);S.view[t.uid]=S.view[t.uid]||x.view};
+  for(;i<RUN.length;i++){const t=RUN[i];if(done(t)){if(S.doc[t.uid]&&C1[S.doc[t.uid]]){if(!t.on)after=C1[S.doc[t.uid]].creation}else if(S.doc[t.uid])await soft(see(t.dt(),S.doc[t.uid]),null);open=[];continue}
     if(needs(t).some(a=>!ctx(t)[a])){S.skip[t.uid]='dep';continue}
-    if(t.ask){maybe.push(t);continue}
+    if(t.ask){open.push({t});continue}
     const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;continue}
     if(x.want.on)await soft(see(t.dt(),x.want.on),null);
-    const l=look(t,x,after);if(l.state!='right'){if(t.on){maybe.push(t);continue}break} // the deal may be won by now: a later job tells
-    maybe.forEach(m=>S.ans[m.uid]=null);maybe=[];S.doc[t.uid]=l.doc.name;if(KIT.after)KIT.after(t,l.doc);S.view[t.uid]=S.view[t.uid]||x.view;if(!t.on)after=l.doc.creation}
-  past=false;
-  S.i=maybe.length?RUN.indexOf(maybe[0]):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
+    const l=look(t,x,after);
+    if(l.state=='right'){if(far&&t.on)open.push({t,ok:1});else sure();take(t,x,l.doc);if(!t.on)after=l.doc.creation;continue}
+    const d=far&&!t.on&&[...(D[t.dt()]||new Map()).values()].find(d=>d.creation>=after&&!Object.values(S.doc).includes(d.name)&&like(d,x.want)>3);
+    if(!d&&!(far&&t.on))break;
+    open.push({t});if(d){take(t,x,d);after=d.creation}}
+  // nothing came after these: go back to the first one that is not right
+  const k=open.findIndex(o=>!o.ok),back=k<0?[]:open.slice(k);back.forEach(o=>{delete S.doc[o.t.uid];delete S.view[o.t.uid]});
+  past=false;S.i=back.length?RUN.indexOf(back[0].t):i;if(S.i>0&&!S.begun)S.begun=1;keep()}
 
 async function show(){const t=T();if(!t)return;LOOK=null;const x=await build(t);if(x.gone){S.skip[t.uid]=x.gone;return next()}
   if(!S.view[t.uid]){S.view[t.uid]=x.view;S.t0[t.uid]=Date.now();await soft(fetchFor(t),0);const dts=typesOf(t);S.had[t.uid]=dts.flatMap(dt=>[...(D[dt]||new Map()).values()]).filter(d=>d.docstatus!=2||t.redo).map(d=>d.name).filter(n=>n!=x.want.old);

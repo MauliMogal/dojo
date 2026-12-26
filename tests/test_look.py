@@ -2,7 +2,7 @@
 Run: python3 tests/test_look.py. For the axe part: npm i axe-core, then AXE=node_modules/axe-core/axe.min.js"""
 import os; from harness import *
 AXE=next((p for p in (os.environ.get('AXE'),'node_modules/axe-core/axe.min.js','/tmp/axe/node_modules/axe-core/axe.min.js') if p and os.path.exists(p)),None)
-PAGES=['today','clients','client-imp-08','client-imp-08-messages','client-imp-08-pack','client-imp-08-notes','client-imp-01','client-gr-y','belts','progress','team','week','week-a1','week-a1-site','week-a1-result','week-a2','stations','tickets','preferences']
+PAGES=['today','clients','client-imp-08','client-imp-08-messages','client-imp-08-pack','client-imp-08-notes','client-imp-01','client-gr-y','belts','progress','team','week','week-a1','week-a1-site','week-a1-result','week-a2','week-a3','week-a3-site','week-a3-result','week-a4','week-a4-site','stations','tickets','preferences']
 WIDE="""()=>{const W=document.documentElement.clientWidth;const bad=[];if(document.documentElement.scrollWidth>W+1)bad.push('page '+document.documentElement.scrollWidth+'>'+W);
  for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility||!e.checkVisibility()||e.closest('.seg,.tw,.tabs,.helps,[inert]'))continue;const r=e.getBoundingClientRect();if(r.width&&r.right>W+1.5&&!e.closest('.skip,.toasts'))bad.push(e.tagName+'.'+e.className+' '+Math.round(r.right));}
  return bad.slice(0,5)}"""
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     LONGNAME='Tile and sanitaryware trader with two godowns, Rajkot west'
     RES=lambda who,**j:{'who':who,'at':1,'c':{'jobs':{k:[1,0,0,0,v] for k,v in j.items()},'bill':[6.2,2.1],'says':{'stock':4,'hsn':1},'stuck':[['ret','Where do I type that one tile was broken on the way and the customer wants the money back?']],'left':[['count','lo_perm']],'day':'2027-01-05'}}
     def store():
-        s=mid(); s.d.update({'dojo/weeks/items/a1':{'id':'a1','made':2,'at':5,'name':LONGNAME,'kind':'goods','out':'note','in':'receipt','off':['igst'],'lang':'English','words':{'sell_open':'Bhaiya, please send this today:'},'notes':'Two godowns.','why':'No customers in other states, so no IGST job. Ask who books the goods at the second godown.','copied':1799100000000,'res':[RES('Billing',sell='alone',cash='alone',igst='help',quote='alone',ret='skip'),RES('',buy='alone',move='help',count='',sell='help')]},'dojo/weeks/items/a2':{'id':'a2','made':1,'at':5,'name':'','kind':'service','off':[],'lang':'Hindi','words':{},'res':[]}}); s.d.update({'team/u2':{'belt':'White','live':7,'now':{'c':'IMP-09','d':6,'n':10},'week':6,'day':'2027-01-05'},'team/u3':{'belt':'','live':2,'now':None,'week':0,'day':''}}); return s
+        s=mid(); s.d.update({'dojo/weeks/items/a1':{'id':'a1','made':2,'at':5,'name':LONGNAME,'kind':'goods','out':'note','in':'receipt','off':['igst'],'lang':'English','words':{'sell_open':'Bhaiya, please send this today:'},'notes':'Two godowns.','why':'No customers in other states, so no IGST job. Ask who books the goods at the second godown.','copied':1799100000000,'res':[RES('Billing',sell='alone',cash='alone',igst='help',quote='alone',ret='skip'),RES('',buy='alone',move='help',count='',sell='help')]},'dojo/weeks/items/a3':{'id':'a3','made':3,'at':5,'kit':'crm','name':'Water purifiers for shops and offices, Nashik','off':['cnote'],'lang':'English','words':{},'res':[{'who':'Sales','at':1,'c':{'kit':'crm','jobs':{'lead':[3,0,0,0,'alone'],'lost':[0,1,0,0,'help'],'conv':[0,0,1,0,'skip']},'bill':[4,2],'says':{'forecast':3},'stuck':[],'left':[['amt','lo_amt'],['give','lo_who']],'day':'2027-01-05'}}]},'dojo/weeks/items/a4':{'id':'a4','made':4,'at':5,'kit':'hd','name':'Lift repair, Thane','off':[],'lang':'Marathi','words':{},'res':[]},'dojo/weeks/items/a2':{'id':'a2','made':1,'at':5,'name':'','kind':'service','off':[],'lang':'Hindi','words':{},'res':[]}}); s.d.update({'team/u2':{'belt':'White','live':7,'now':{'c':'IMP-09','d':6,'n':10},'week':6,'day':'2027-01-05'},'team/u3':{'belt':'','live':2,'now':None,'week':0,'day':''}}); return s
     for w,h,s in ((320,640,'light'),(360,740,'dark'),(390,844,'light'),(600,900,'light'),(720,900,'light'),(860,900,'dark'),(1024,768,'light'),(1280,800,'light'),(1280,800,'dark'),(1680,1000,'light')):
         p=page(b,store(),errs,w,h,s,date='2027-01-06T09:30:00',names=names,wait=2300)
         if src: p.evaluate(src)
@@ -35,12 +35,15 @@ with sync_playwright() as pw:
             t=p.evaluate(SMALL); ck(f'{w} {s} {v}: text size',not t,t) if t else None
             if w<500: t=p.evaluate(TAP); ck(f'{w} {v}: tap size',not t,t)
             if w in (390,1280): axe(p,f'{w} {s} {v}')
-        nav(p,'week'); p.locator('[data-do=wktry]').locator('visible=true').first.click(); p.wait_for_timeout(500); f=p.frames[-1]; f.locator('[data-do=begin]').click(); f.wait_for_selector('.msg.cur'); f.locator('[data-do=guide]').click(); f.locator('[data-do=demoBad]').first.click(); f.wait_for_selector('.miss li',timeout=9000)
         INSIDE="()=>{const R=document.querySelector('#first-week').shadowRoot,W=innerWidth;return [...R.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&e.checkVisibility()&&!e.closest('.pt,svg')&&(r.right>W+1.5||parseFloat(getComputedStyle(e).fontSize)<11&&e.textContent.trim())}).map(e=>e.className+' '+Math.round(e.getBoundingClientRect().right)).slice(0,5)}"
-        r=f.evaluate(INSIDE); ck(f'{w} {s} try-out: fits',not r,r)
-        for tab in ('jobs','team','talk'): f.locator(f'[data-do=tab][data-v={tab}]').click(); p.wait_for_timeout(80); r=f.evaluate(INSIDE); ck(f'{w} {s} try-out, {tab}: fits',not r,r)
-        if src and w in (390,1280): f.evaluate(src); axe(f,f'{w} {s} try-out'); axe(p,f'{w} {s} the bar above it')
-        do(p,'wkclose')
+        # the try-out of First week: all four apps on a phone and on a laptop, one of them on the other sizes
+        KITS=['ERPNext','Frappe HR','Frappe CRM','Helpdesk']; turn=globals().get('turn',-1)+1; globals()['turn']=turn
+        for app in KITS if w in (390,1280) else [KITS[turn%4]]:
+            nav(p,'week'); do(p,'wktrymenu'); p.wait_for_timeout(80); p.locator('[role=menuitem]',has_text=app).click(); p.wait_for_timeout(500); f=p.frames[-1]; f.locator('[data-do=begin]').click(); f.wait_for_selector('.msg.cur'); f.locator('[data-do=guide]').click(); f.locator('[data-do=demoBad]').first.click(); f.wait_for_selector('.miss li',timeout=9000)
+            r=f.evaluate(INSIDE); ck(f'{w} {s} try-out {app}: fits',not r,r)
+            for tab in ('jobs','team','talk'): f.locator(f'[data-do=tab][data-v={tab}]').click(); p.wait_for_timeout(80); r=f.evaluate(INSIDE); ck(f'{w} {s} try-out {app}, {tab}: fits',not r,r)
+            if src and w in (390,1280): f.evaluate(src); axe(f,f'{w} {s} try-out {app}'); axe(p,f'{w} {s} the bar above it')
+            do(p,'wkclose')
         nav(p,'today')
         for n,f in opened(p):
             f(); p.wait_for_timeout(260); r=p.evaluate(WIDE); ck(f'{w} {s} dialog {n}: fits',not r,r)

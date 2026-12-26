@@ -42,5 +42,5 @@ Object.assign(WORDS,{
 
   // the steps
   c_add:'In the tab `Activity`, press `New`, then `{item}`.',c_due:'`{label}`: {v}. Choose the day, then the time below it.',c_owner:'Press the name at the top, then choose {who}.',c_old:'Switch on `Choose Existing Organization`, so that you don’t type the same company twice.',c_done:'Open the task “{v}”.',
-  c_open:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}. Then `Closed Date`, `Timespan`, `This Month`.',
+  c_notin:'`Status`, `Not In`, then the ones for won and lost.',c_big:'Press `Columns` and add the amount, if it is not there. Then look only at the open deals.',c_won:'`Status`, {v}. Then `Closed Date`, `Timespan`, `This Month`.',
 });

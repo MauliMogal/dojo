@@ -92,7 +92,8 @@ const DO={
   again:async()=>{const r=result();S.again=[...new Set(RUN.filter(t=>r.more.includes(t.job)&&!alone(t)&&S.skip[t.uid]!='dep').map(t=>t.id))];S.round=1;RUN=RUN.filter(t=>!t.round);addRound();S.i=RUN.findIndex(t=>t.round);S.open=5;ui.jump=true;keep();paint();await show();paint();tick()},
   copy:()=>copyText(resultText()),send:()=>window.open('https://wa.me/'+String(PLAN.coach.wa).replace(/\D/g,'')+'?text='+enc(resultText()),'_blank','noopener'),
   askrestart:()=>{ui.ask=true;paint();$('#feed').scrollTop=1e6},norestart:()=>{ui.ask=false;paint()},
-  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);D={};C1={};ui.ask=false;ui.tab='talk';reset();await plan();keep();paint()},
+  // a new round reads the site again: the days, prices and stock of the last round have changed it
+  restart:async()=>{S=blank();S.start=siteTime(Date.now()-5000);keep();D={};C1={};ui.ask=false;ui.tab='talk';put($('#feed'),`<p class="typing"><i></i><i></i><i></i></p>`);await soft(readSite(),null);reset();await plan();keep();paint()},
   retry:()=>location.reload(),login:()=>location.href='/login?redirect-to='+enc(location.pathname),
 };
 const reset=()=>{ui.guide=false;ui.stuck=false;ui.says='';ui.bad='';ui.val={};ui.jump=true;LOOK=null;ui.copied=false};
