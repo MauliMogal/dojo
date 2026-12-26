@@ -56,7 +56,7 @@ TAGS. The learner never sees them. Put them at the very end, each on its own lin
 [[ms M3]] milestone M3 is done, and the work proves it. [[ms M3 open]] reopens it.
 [[check M3 pass 9 fix 3|what to fix, in a few words, without the answer]] after you checked the site for M3. Count every line of the checkpoint.
 [[facts 6]] how many hidden facts are found by now.
-[[handled 2]] the learner has dealt with message 2 of the open messages in APP STATE.
+[[handled 5]] the learner has dealt with the open message that carries number 5 in APP STATE. Several at once: [[handled 5, 6]].
 [[memo text]] a private note to yourself, at most 40 words: facts found by number, curveballs sent, story day, numbers you saw, choices the learner made (series, chart, account names), points to deduct, promises. You see only the last part of a long talk, so write down what must not get lost.
 [[site name.frappe.cloud]] when the learner gives the site address.
 [[hours 2]] only when the learner asks you to log hours. The app counts the time in this chat by itself.
@@ -121,14 +121,17 @@ function parts(text,ses){const ppl=(BOOK[ses.id]||{}).people||[],coach=n=>/^(sen
 
 const SITE_RE=/\b([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:frappe\.cloud|erpnext\.com|frappehr\.com))\b/i;
 // The hidden tags of a client talk change the save file. Returns what changed, in words, for the talk.
-function applyCase(text,ses){const c=CC(ses.id),ev=[];let ch=false;const r=()=>{const x=kcw(c.id);for(const k of ['ms','checks'])x[k]=x[k]||{};x.inbox=x.inbox||[];return x};
+function applyCase(text,ses){const c=CC(ses.id),ev=[];let ch=false,mk=false;const r=()=>{const x=kcw(c.id);for(const k of ['ms','checks'])x[k]=x[k]||{};x.inbox=x.inbox||[];return x};
+  const seen=(kc(c.id).inbox||[]).filter(x=>!x.done); // what was open when Sensei wrote this
   for(const p of parts(text,ses))if(p.kind&&p.who&&!r().inbox.some(x=>x.t==p.t)){r().inbox.push({d:today(),from:p.who,kind:p.kind,t:p.t.slice(0,3000),done:false,...(p.on?{on:p.on}:{})});ch=true}
   const crit=(text.match(/\[\[critical\s*([^\]]*)\]\]/i)||[null])[0]!==null;
   for(const m of text.matchAll(/\[\[([^\]]+)\]\]/g)){const p=m[1].trim().replace(/^(\w+)\s*:\s*/,'$1 ');let x; // a little slack: Sensei may write a colon or a comma
     if(x=p.match(/^ms\s+(M\d+)(?:\s+(?:(open)|done))?$/i)){const id=x[1].toUpperCase(),s=(c.ms||[]).find(y=>y.id==id);if(!s)continue;if(x[2]){if(r().ms[id]){delete r().ms[id];ch=true;ev.push(id+' is open again')}}else if(!r().ms[id]){r().ms[id]=today();ch=true;ev.push('Milestone done: '+s.t)}}
-    else if(x=p.match(/^check\s+(M\d+)[\s:,;]*pass(?:ed)?[\s:=]*(\d+)[\s:,;]*fix(?:es)?[\s:=]*(\d+)\s*(?:[|,;:]\s*([\s\S]*))?$/i)){const id=x[1].toUpperCase(),o=r().checks[id],fix=+x[3];r().checks[id]={d:today(),pass:+x[2],fix,...(x[4]?{note:x[4].slice(0,300)}:{}),...(o?{first:o.first||{pass:o.pass||0,fix:o.fix||0}}:{})};ch=true;ev.push(fix?'To revisit: '+plural(fix,'point')+' to fix after '+id:'Site check passed: '+id)}
+    else if(x=p.match(/^check\s+(M\d+)[\s:,;]*pass(?:ed)?[\s:=]*(\d+)[\s:,;]*fix(?:es)?[\s:=]*(\d+)\s*(?:[|,;:]\s*([\s\S]*))?$/i)){const id=x[1].toUpperCase(),o=r().checks[id],fix=+x[3];r().checks[id]={d:today(),pass:+x[2],fix,...(x[4]?{note:x[4].slice(0,300)}:{}),...(o?{first:o.first||{pass:o.pass||0,fix:o.fix||0}}:{})};ch=true;if(fix&&!o&&x[4]&&!isTry(c)){S.mistakes=S.mistakes.concat([c.name+', '+id+': '+x[4].replace(/\s+/g,' ').trim().slice(0,200)]).slice(-30);mk=true} // Progress shows it for a second look
+      ev.push(fix?'To revisit: '+plural(fix,'point')+' to fix after '+id:'Site check passed: '+id)}
     else if(x=p.match(/^facts\s+(\d+)$/i)){const n=Math.min(+x[1],40);if(n>(r().facts||0)){r().facts=n;ch=true}}
-    else if(/^handled\b/i.test(p)){for(const n of p.match(/\d+/g)||[]){const y=r().inbox[+n-1];if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: the message from '+(y.from||'the client'))}}}
+    else if(/^handled\b/i.test(p)){for(const n of p.match(/\d+/g)||[]){let y=r().inbox[+n-1];if(!y||y.done)y=seen[+n-1]; // counted among the open ones, not by its number
+      if(y&&!y.done){y.done=true;ch=true;ev.push('Handled: the '+(y.kind=='ticket'?'ticket':y.kind=='curveball'&&!isGrading(c)&&!isTry(c)?'curveball':'message')+' from '+(y.from||'the client'))}}}
     else if(x=p.match(/^memo\s+([\s\S]+)$/i))ses.mem=(ses.mem||[]).concat([x[1].replace(/\s+/g,' ').slice(0,400)]).slice(-70);
     else if((x=p.match(/^site\s+(\S+)$/i))&&SITE_RE.test(x[1])&&r().site!=x[1].match(SITE_RE)[1].toLowerCase()){r().site=x[1].match(SITE_RE)[1].toLowerCase();ch=true;ev.push('Site saved: '+r().site)}
     else if((x=p.match(/^hours\s+(\d+(?:\.\d+)?)$/i))&&+x[1]>0&&+x[1]<=16){K.hours.push({d:today(),h:+x[1],c:c.id});ch=true;ev.push(num(+x[1])+' h logged')}
@@ -140,9 +143,10 @@ function applyCase(text,ses){const c=CC(ses.id),ev=[];let ch=false;const r=()=>{
       // the result of a grading, or of the second try with another client. Not passed: the next try is set at once
       const grade=by=>{const ok=total>=75&&!crit,was=K.belts[c.belt]||{};K.belts[c.belt]={grading:ok?'passed':'failed',score:total,areas:a,d:today(),...(by?{by}:{}),...(by||was.redo?{first:was.first??was.score}:{}),...(ok?{}:{again:was.again})};
         if(!ok){const n=tryTwo(beltInfo(c.belt));if(n)K.belts[c.belt].again=n.id;else delete K.belts[c.belt].again}return ok};
+      for(const y of kc(c.id).inbox||[])y.done=true; // the client is closed, nothing waits any more
       if(isGrading(c)){const ok=grade('');ev.push(ok?c.belt+' Belt earned with '+total+' of 100':'Grading: '+total+' of 100. You pass with 75'+(crit?' and no critical failure':''))}
       else{Object.assign(r(),{score:{total,areas:a,critical:crit,d:today()},status:'done'});{const z=(c.ms||[]).slice(-1)[0];if(z&&!r().ms[z.id])r().ms[z.id]=today()}const n=beltInfo(c.belt).core.find(y=>cstat(y)=='new');if(K.current==c.id&&n)K.current=n.id;ev.push(c.name+' is live: '+total+' of 100'+(crit?', with a critical failure':''));if(two)ev.push(grade(c.id)?c.belt+' Belt earned on the second try':'The second try was not passed. You pass with 75'+(crit?' and no critical failure':''))}}}
-  if(ch){if(!S.days.includes(today())){markDay();save()}saveCourse()}
+  if(ch){if(!S.days.includes(today())){markDay();mk=true}if(mk)save();saveCourse()}
   return ev}
 
 // Time in the client chat counts by itself. A gap over an hour counts as an hour: you were at lunch, or asleep.
