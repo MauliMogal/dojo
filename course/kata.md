@@ -57,7 +57,7 @@ Report and form names were checked against the public source on 26 Dec 2026 (ERP
 | Q44 | "I corrected yesterday's stock entry. The stock value is still wrong." | Repost Item Valuation | The site corrects later entries in a job every hour |
 | Q45 | "The bill will not save. Transaction name must be 16 characters." | Document Naming Settings, the series of the invoice | GST allows 16 characters. `.FY.` is long, `.TFY.` is short |
 | Q46 | "Salary slips are ready, but Payroll Entry will not submit. Something with the account." | The account Payroll Payable, its account type | It must be Payable |
-| Q47 | "Our dollar customer: the bill says Overseas is disabled." | GST Settings | Overseas transactions are off on a new site |
+| Q47 | "Our dollar customer: the bill says Overseas is disabled." | GST Settings, "Enable SEZ / Overseas Transactions" | It is off on a new site |
 | Q48 | "The ticket target says 1 day, but it is due after three days." | The working hours in the SLA | Targets count working time: 1 day is 24 working hours |
 | Q49 | "In Tally I pressed D for the Day Book. Where is it?" | Day Book | All vouchers of a day. "Detailed" opens each one |
 | Q50 | "This screw gets dearer. Which products have it inside?" | Item Where Used | Every parts list that has this item |

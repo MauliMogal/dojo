@@ -52,7 +52,7 @@ AFTER THE SCORE the learner may come back to repair a critical failure. Say in o
 
 ${FORMS}
 
-TAGS. The learner never sees them. Put them at the very end, each on its own line, only when true. The app saves what they say. Without the tag nothing is saved.
+TAGS. The learner never sees them. Put them at the very end, each on its own line, only when true. The app saves what they say. Without the tag nothing is saved. When your last answer was cut short: go on from there, start with the voice tag if a person was speaking, and put the missing tags at the end.
 [[ms M3]] milestone M3 is done, and the work proves it. [[ms M3 open]] reopens it.
 [[check M3 pass 9 fix 3|what to fix, in a few words, without the answer]] after you checked the site for M3. Count every line of the checkpoint.
 [[facts 6]] how many hidden facts are found by now.

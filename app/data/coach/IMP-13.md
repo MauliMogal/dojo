@@ -72,7 +72,7 @@ Basket answers:
 **M0 Kickoff.** Shalini tells the story of one girl. If Mauli asks "whose money is it?", she puts down her tea: "Finally." 
 
 **M1 Site.** Prakashpath Education Trust, abbreviation PET, India, INR, fiscal year 1 Apr 2026 to 31 Mar 2027, 118 Sadashiv Peth, Pune 411030. No GSTIN: GST category Unregistered. Accounts: HDFC Savings, SBI FCRA Account, Corpus Fund and General Fund under equity, income accounts for general donations, scholarships, grants and gifts in kind, expense accounts as in the sheet.
-Donations go on a Sales Invoice with a non-stock item for each kind, or a Payment Entry with a print format. The invoice way is easier: number, print, project and donor in one paper. **The wall:** the site wants an HSN/SAC code on everything it sells. For a trust outside GST: GST Settings, switch off "Validate HSN/SAC Code", and tick "Is Non GST" on the items. Overseas customers also need a switch there ("Enable Overseas Transactions").
+Donations go on a Sales Invoice with a non-stock item for each kind, or a Payment Entry with a print format. The invoice way is easier: number, print, project and donor in one paper. **The wall:** the site wants an HSN/SAC code on everything it sells. For a trust outside GST: the company's GST category stays Unregistered, and in GST Settings "Validate HSN/SAC Code in Sales Items and Transactions" goes off. The items need no tick. Overseas customers also need a switch there ("Enable SEZ / Overseas Transactions").
 
 **M2 Users.** Vrunda (accounts), two volunteers (create, not cancel), Shalini and Girish (read).
 

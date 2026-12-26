@@ -61,7 +61,7 @@ Basket answers:
 ## 5. Milestone script and checks
 **M0 Kickoff.** Ghanshyambhai asks: "Have you ever sat in a truck?" The honest answer is the right one.
 
-**M1 Site.** Vayuveg Transport Co, VTC, Gujarat, 7 Transport Nagar, Puna Kumbharia Road, Surat 395010, GSTIN 24AAKFV6630H1Z1. Fiscal years 2025-26 and 2026-27. Nine cost centres: eight trucks and Hired Trucks. **Reverse charge:** GST Settings, "Enable Reverse Charge in Sales". Then on each freight bill tick "Is Reverse Charge". The site adds the tax and takes it away in the same bill: the customer sees 5%, the total stays the freight.
+**M1 Site.** Vayuveg Transport Co, VTC, Gujarat, 7 Transport Nagar, Puna Kumbharia Road, Surat 395010, GSTIN 24AAKFV6630H1Z1. Fiscal years 2025-26 and 2026-27. Nine cost centres: eight trucks and Hired Trucks. **Reverse charge:** GST Settings, "Enable Reverse Charge in Sales Transactions". Then on each freight bill tick "Is Reverse Charge". The site adds the tax and takes it away in the same bill: the customer sees 5%, the total stays the freight.
 Driver Advances: an account of type Receivable, party type Employee.
 
 **M3 Trucks.** Item "Truck" as fixed asset, asset category with straight line, 96 months, monthly. Eight assets as "existing", with what is written off and how many months. Vayu 8 without a schedule.

@@ -22,7 +22,7 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "I want a new invoice series for the Experience Centre. I added it in Customize Form and it throws an error."
 **Hidden cause:** Naming Series is a standard field. Series options are managed in Document Naming Settings, not Customize Form.
 **Ask first:** Which document? What did you type? What does the error say?
-**Fix:** Document Naming Settings > pick Sales Invoice > add the new prefix on a new line > Update. Use "Update Series" to set a starting number. Reload to see it.
+**Fix:** Document Naming Settings > pick Sales Invoice > add the new prefix on a new line > Update. For a starting number: "Update Series Counter", pick the prefix, type the last number used, press "Update Series Number". Reload to see it.
 **Prove it:** Add a BAN- series for Sales Invoice in your company. Make a draft invoice and pick it.
 **Escalate when:** Never. This is a how-to.
 **Source:** KB "Unable to add a new Naming Series in Customize Form." (n0s0ohinmh)
@@ -949,8 +949,8 @@ Levels: 1 = common, one cause. 2 = needs 2 or 3 questions to find the cause. 3 =
 **Customer says:** "We played with the trial site and messed it up. Can we start fresh?"
 **Hidden cause:** Easier to drop and create a new site than to clean the data. Dropping deletes all data on that site.
 **Ask first:** Anything worth keeping?
-**Fix:** Export anything needed. Drop the trial site. Create a new one. Or use Delete Company Transactions for test data on a site you keep.
-**Prove it:** Explain drop site vs Delete Company Transactions.
+**Fix:** Export anything needed. Drop the trial site. Create a new one. Or, for test data on a site you keep: open the company, Manage, Delete Transactions.
+**Prove it:** Explain drop site vs Delete Transactions.
 **Escalate when:** Never.
 **Source:** KB "FAQ - Site"
 

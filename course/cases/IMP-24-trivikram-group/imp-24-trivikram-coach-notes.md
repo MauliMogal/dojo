@@ -95,7 +95,7 @@ Both are right about the other one. That is the sentence for Anant and Ketaki.
 | Trivikram Flow Systems Private Limited | TFS | 402 Sayajika Arcade, Alkapuri, Vadodara | 24AAGCT8846Q1ZG |
 
 **M3 Masters.** Items once. **The trap:** GST templates belong to a company. Each item needs three lines in its tax table, one for each company. Forget one, and that company bills without the item's rate.
-Six internal parties: each company as customer and as supplier of the others, with "Is Internal" and the company it stands for, and the companies that may use it. **The second trap:** the button "Inter Company Purchase Invoice" wants a price list that is for buying **and** selling: "Selected Price List should have buying and selling fields checked". A list "Group Prices" does it.
+Six internal parties: each company as customer and as supplier of the others, with "Is Internal Customer" or "Is Internal Supplier", the company it stands for ("Represents Company"), and the companies that may use it ("Allowed to transact with"). **The second trap:** the button "Inter Company Purchase Invoice" wants a price list that is for buying **and** selling: "Selected Price List should have buying and selling fields checked". A list "Group Prices" does it.
 **Curveball 1 (during M3), Hiral.** See section 6.
 
 **M4 Balances between companies.** This is the day in one room (or one call). Section 4. He writes the corrections as a list with three names under it. **Curveball 2 comes here.**

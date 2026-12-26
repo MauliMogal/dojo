@@ -168,7 +168,7 @@ Desk, Automation, **Automation Flow**. The site marks it as "Experimental": try 
 - "Download JSON" for an e-way bill works without API access. The e-invoice button needs it. In the sandbox, test GSTINs replace the real ones.
 - A bill with only exempt goods gets no e-invoice: "Do Not Generate".
 - There is no "GST 40%" template on a new site.
-- Reverse charge on sales needs "Enable Reverse Charge in Sales" in GST Settings. On purchases: "Is Reverse Charge" on the bill.
+- Reverse charge on sales needs "Enable Reverse Charge in Sales Transactions" in GST Settings. On purchases: "Is Reverse Charge" on the bill.
 - "Is Ineligible for Input Tax Credit" on an item puts the GST into its cost.
 - A journal with a GST account asks for the Company GSTIN when there are two.
 
