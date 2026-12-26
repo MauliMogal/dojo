@@ -23,6 +23,7 @@ It does six things:
    rows of different lengths, tables without a line above, dead links.
 Exit code 1 if a check fails.
 """
+import datetime
 import json
 import pathlib
 import re
@@ -82,14 +83,14 @@ def rows(text, start):
 
 
 plan = check_text(COURSE / "PLAN.md")
-PHASES = [  # Mauli's calendar, from PLAN.md
-    {"n": 1, "belt": "White", "from": "2026-12-25", "to": "2026-12-27", "hours": 33},
-    {"n": 2, "belt": "Yellow", "from": "2026-12-28", "to": "2027-01-17", "hours": 48},
-    {"n": 3, "belt": "Green", "from": "2027-01-18", "to": "2027-01-31", "hours": 42},
-    {"n": 4, "belt": "Brown", "from": "2027-02-01", "to": "2027-02-28", "hours": 68},
-    {"n": 5, "belt": "Black", "from": "2027-03-01", "to": "2027-03-31", "hours": 85},
+PHASES = [  # the dates from PLAN.md. The hours are counted below
+    {"n": 1, "belt": "White", "from": "2026-12-26", "to": "2026-12-27"},
+    {"n": 2, "belt": "Yellow", "from": "2026-12-28", "to": "2027-01-24"},
+    {"n": 3, "belt": "Green", "from": "2027-01-25", "to": "2027-02-07"},
+    {"n": 4, "belt": "Brown", "from": "2027-02-08", "to": "2027-02-28"},
+    {"n": 5, "belt": "Black", "from": "2027-03-01", "to": "2027-03-31"},
 ]
-course = {"start": "2026-12-25", "end": "2027-03-31", "core_hours": 275, "phases": PHASES, "belts": [], "cases": [],
+course = {"start": PHASES[0]["from"], "end": PHASES[-1]["to"], "core_hours": 0, "phases": PHASES, "belts": [], "cases": [],
           "hypercare": [], "quick": [], "randori": []}
 for m in re.finditer(r"^### (White|Yellow|Green|Brown|Black) Belt: (.+?)\.? Phase \d\n(.*?)(?=^### |^## )", plan, re.M | re.S):
     belt, title, body = m.group(1), re.sub(r"\s*\(.*\)$", "", m.group(2)), m.group(3)
@@ -132,6 +133,36 @@ every = sum(c["hours"] for c in course["cases"])
 said = re.search(r"Core work: about (\d+) hours\. Everything including stretch cases: about (\d+) hours", plan)
 if not said or abs(int(said[1]) - course["core_hours"]) > 5 or abs(int(said[2]) - every) > 10:
     problems.append(f"PLAN.md: the hours in the text don't fit the tables: core {course['core_hours']}, all {every}")
+
+def calendar():
+    """A date for every core client and grading. The app does the same sum: whenOf() in src/js/2-course.js."""
+    out = []
+    for p in PHASES:
+        a, b = (datetime.date.fromisoformat(p[k]) for k in ("from", "to"))
+        sunday = b - datetime.timedelta((b.weekday() + 1) % 7)
+        end = sunday if sunday >= a else b
+        days = [a + datetime.timedelta(i) for i in range((end - a).days + 1)]
+        pace = [7 if d.weekday() > 4 else 2 for d in days]
+        todo = sorted((c for c in course["cases"] if c["belt"] == p["belt"] and c["type"] != "Stretch"), key=lambda c: c["type"] == "Grading")
+        done, all_ = 0, sum(c["hours"] for c in todo)
+        for c in todo:
+            done += c["hours"]
+            i = next((i for i in range(len(days)) if sum(pace[:i + 1]) / sum(pace) * all_ >= done - .01), len(days) - 1)
+            out.append((days[i], p["belt"], c))
+    return out
+
+
+cal = calendar()
+lines = ["| Done by | Client | App | Hours | Belt |", "|---|---|---|---|---|"]
+for d, belt, c in cal:
+    who = f"**{c['belt']} Belt grading**" if c["type"] == "Grading" else f"{c['id']} {c['name']}"
+    lines.append(f"| {d:%a} {d.day} {d:%b} | {who} | {c['app']} | {c['hours']} | {belt} |")
+now = re.sub(r"(<!-- calendar: [^>]*-->\n).*?(<!-- /calendar -->)", lambda m: m[1] + "\n" + "\n".join(lines) + "\n\n" + m[2], plan, count=1, flags=re.S)
+if now == plan and lines[-1] not in plan:
+    problems.append("PLAN.md: no place for the calendar")
+if now != plan:
+    (COURSE / "PLAN.md").write_text(now, encoding="utf-8")
+course["when"] = {c["id"]: d.isoformat() for d, _, c in cal}  # only for the tests: the app works it out itself
 facts = check_text(SKILL / "references" / "site-facts.md")
 (APP / "data" / "coach" / "site-facts.md").write_text(facts, encoding="utf-8")
 data["data/coach/site-facts.md"] = facts

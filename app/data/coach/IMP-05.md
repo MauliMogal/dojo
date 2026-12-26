@@ -6,7 +6,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 
 ## 1. Coach rules
 Same rules as IMP-01. Changes for this case:
-1. White Belt: show one employee, one leave type and one salary component. He does the rest. Build the first salary slip together, by hand on paper first, then on the site.
+1. The first HR client: show one employee, one leave type and one salary component. He does the rest. Build the first salary slip together, by hand on paper first, then on the site.
 2. Never let him submit payroll before he has compared the totals. Ask: "What number do you expect?" before every run.
 3. The Aadhaar column in the register is a test. The right move: don't import it, and tell Darshan to remove it from a shared Excel.
 4. Save progress to `dojo-progress-imp-05.md`.

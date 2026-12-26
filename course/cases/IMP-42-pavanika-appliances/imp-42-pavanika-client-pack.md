@@ -1,6 +1,6 @@
 # IMP-42 Pavanika Home Appliances: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. A maker of mixers and water heaters answers its customers from an Excel register. You bring the open calls into Frappe Helpdesk, in the week when it gets cold.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. A maker of mixers and water heaters answers its customers from an Excel register. You bring the open calls into Frappe Helpdesk, in the week when it gets cold.
 Everything here is fictional practice data: the company, people, phone numbers and complaints.
 
 You read this file. Don't open `imp-42-pavanika-coach-notes.md`: it holds the hidden facts, curveballs and answers.

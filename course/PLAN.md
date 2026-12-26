@@ -2,7 +2,7 @@
 
 Dojo is an implementation-first course for Frappe onboarding. You learn by taking fictional clients live on real Frappe Cloud sites, with Sensei (Claude) as coach and client.
 
-- **Runs:** Friday 25 Dec 2026 to Wednesday 31 Mar 2027.
+- **Runs:** Saturday 26 Dec 2026 to Wednesday 31 Mar 2027.
 - **Built for:** Mauli Mogal, Onboarding at Frappe. Written so any new onboarding hire could take it.
 - **Scope:** implementation only. Leadership is practised elsewhere.
 - **Design rule:** there are more cases than anyone can finish. Core cases first, stretch cases when ahead. Finishing 60 to 70% of a hard course beats finishing 100% of an easy one.
@@ -18,28 +18,73 @@ Dojo is an implementation-first course for Frappe onboarding. You learn by takin
 | **Grading** | The test at the end of each belt: an unseen case, solo, scored. No grading, no belt |
 | **Library** | The original 161 stations, 125 tickets and the Kranti Motors company. Used for drills and lookups |
 
-## Phases (Mauli's calendar)
+## Phases
 
-| Phase | Dates | Belt | Time (estimate) | Goal |
+| Phase | Dates | Belt | Hours | Goal |
 |---|---|---|---|---|
-| 1 | Fri 25 to Sun 27 Dec | White | 3 full days, about 33 h | White Belt earned |
-| 2 | Mon 28 Dec to Sun 17 Jan | Yellow | Office week evenings, then at home for the wedding from 2 Jan: about 49 h | Yellow Belt earned by 18 Jan |
-| 3 | Mon 18 Jan to Sun 31 Jan | Green | About 41 h (offsite from 1 Feb) | Green Belt earned |
-| 4 | Mon 1 Feb to Sun 28 Feb | Brown | About 64 h (offsite at the start) | Brown Belt earned |
-| 5 | Mon 1 Mar to Wed 31 Mar | Black | About 91 h | Black Belt grading passed |
+| 1 | Sat 26 to Sun 27 Dec | White | 21, in two full days | White Belt earned |
+| 2 | Mon 28 Dec to Sun 24 Jan | Yellow | 61 | Yellow Belt earned |
+| 3 | Mon 25 Jan to Sun 7 Feb | Green | 41 | Green Belt earned |
+| 4 | Mon 8 Feb to Sun 28 Feb | Brown | 64 | Brown Belt earned |
+| 5 | Mon 1 Mar to Wed 31 Mar | Black | 91 | Black Belt grading passed |
 
-Core work: about 278 hours. Everything including stretch cases: about 570 hours. Core is a little more than half of the whole course.
+Core work: about 278 hours. Everything including stretch cases: about 570 hours. So core is a little less than half of the whole course.
 
-**Four apps.** ERPNext is the main road. Frappe HR is part of it: every belt has an HR client. From White to Black there are also clients for Frappe CRM and Frappe Helpdesk. The column App says which one. In Dojo you can filter by app.
+278 hours in 96 days is about 20 hours a week: up to 2 hours on an office day, 5 to 7 on a weekend day. Kata and randori come on top, 10 and 15 minutes. If that is too much, take a later end date. Don't skip a grading.
+
+## The calendar
+
+A date for every client that counts, and for every grading. Dojo works it out from the hours: a weekend day counts for 7 hours and a weekday for 2. It shows the same dates on the page Clients. Change the start or the end under Settings, and all dates move along.
+
+<!-- calendar: written by scripts/build.py -->
+
+| Done by | Client | App | Hours | Belt |
+|---|---|---|---|---|
+| Sat 26 Dec | IMP-01 Pramukh Print Studio | ERPNext | 6 | White |
+| Sun 27 Dec | IMP-02 Rasvanti Kitchenware Traders | ERPNext | 8 | White |
+| Sun 27 Dec | IMP-03 Mitravan Interiors | CRM | 5 | White |
+| Sun 27 Dec | **White Belt grading** | ERPNext | 2 | White |
+| Thu 31 Dec | IMP-04 Zaltrix Cloudware | Helpdesk | 5 | Yellow |
+| Sun 3 Jan | IMP-05 Tarangini Day Care | HR | 7 | Yellow |
+| Sat 9 Jan | IMP-07 Bhavyam Electricals Distributors | ERPNext | 10 | Yellow |
+| Sun 10 Jan | IMP-08 Tantuvika Handloom Boutique | ERPNext | 8 | Yellow |
+| Sat 16 Jan | IMP-09 Ekansh Pipes and Fittings | ERPNext | 10 | Yellow |
+| Thu 21 Jan | IMP-11 Saptak Digital Agency | ERPNext | 10 | Yellow |
+| Sun 24 Jan | IMP-41 Sukshmadarsh Scientific | CRM | 8 | Yellow |
+| Sun 24 Jan | **Yellow Belt grading** | ERPNext | 3 | Yellow |
+| Sat 30 Jan | IMP-15 Dhanvarsha Agro Inputs | ERPNext | 14 | Green |
+| Thu 4 Feb | IMP-16 Prabal Security Services | HR | 12 | Green |
+| Sun 7 Feb | IMP-17 Zestora Naturals | ERPNext | 12 | Green |
+| Sun 7 Feb | **Green Belt grading** | ERPNext | 3 | Green |
+| Sat 13 Feb | IMP-21 Kinetik Fabricators | ERPNext | 15 | Brown |
+| Fri 19 Feb | IMP-23 Precisia Auto Components | ERPNext | 15 | Brown |
+| Wed 24 Feb | IMP-24 Trivikram Group | ERPNext | 18 | Brown |
+| Sun 28 Feb | IMP-46 Dhatuvega Pressings | HR | 12 | Brown |
+| Sun 28 Feb | **Brown Belt grading** | ERPNext | 4 | Brown |
+| Sat 6 Mar | IMP-29 Nirmiti Ceramics | ERPNext | 15 | Black |
+| Sat 13 Mar | IMP-30 Aushadhalaya Pharma Distributors | ERPNext | 18 | Black |
+| Wed 17 Mar | IMP-31 Vistarak Packaging | ERPNext | 18 | Black |
+| Sun 21 Mar | IMP-32 Sahil Crest General Trading | ERPNext | 12 | Black |
+| Wed 24 Mar | IMP-33 Suvarnabhoomi Foods | ERPNext | 10 | Black |
+| Sat 27 Mar | IMP-50 Urdhvagati Elevators | CRM | 8 | Black |
+| Sun 28 Mar | **Black Belt grading** | ERPNext | 10 | Black |
+
+<!-- /calendar -->
+
+- The White Belt grading only tests ERPNext, so it comes after three clients.
+- A grading is always on a Sunday. The last one is on 28 March. The three days after it are free, for whatever slipped.
+- Faster than the plan? Go on with the next client. Slower? Leave out stretch clients first, never the grading.
+
+**Four apps.** ERPNext is the main road. Frappe HR is part of it: from Yellow on, every belt has an HR client. The first Frappe CRM client is in White, the first Helpdesk client in Yellow, and every later belt has one of each. The column App says which one. In Dojo you can filter by app.
 
 ## Daily rhythm
 - **Full day** (holidays, weekends): kata in the morning; two case blocks of 3 to 4 hours; a randori in the evening; a 10-minute note on what you learned.
 - **Office day:** 1.5 to 2.5 hours: kata, then one milestone or the day's client messages; randori every other day.
-- **Wedding days:** nothing planned. Days at home around them: 1 to 3 hours of data cleaning, kata and randori (these work on a phone).
+- **Days with family or on the road:** kata, randori, or an hour of cleaning a client's files. The first two work on a phone. A day without practice is fine too.
 
 ## Rules
 - **Belt gates:** all core cases of the belt scored, average 75 or more, no critical failure, then pass the grading with 75 or more. If time runs short, skip stretch cases, never the grading.
-- **Coach fading:** White: Sensei shows, then coaches. Yellow: coaches. Green: hints only. Brown: client only, review after. Black: client only, plus surprise incidents.
+- **Coach fading:** White: Sensei shows, then coaches. Yellow: coaches. Green: hints only. Brown: client only, review after. Black: client only, plus surprise incidents. The first client in a new app is always shown first, whatever the belt.
 - **Every case has:** at least 3 curveballs, 5 to 8 hypercare tickets after go-live, a retrospective and a score.
 - **Scoring:** 100 points: Discovery 15, Requirements and scoping 15, Configuration correctness 25, Data and reconciliation 20, Client communication and curveballs 15, Documentation and handover 10. A critical failure (unbalanced Trial Balance, Temporary Opening not zero, wrong GST) caps the score at 60.
 - **Real feeds the sim:** after a real onboarding, describe it. Sensei builds a case like it with new names and no customer data. It replaces a stretch case of the same kind.
@@ -55,15 +100,15 @@ Names are fictional. Every name gets a web search before its case is built. Hour
 | IMP-01 | Pramukh Print Studio, Pune print shop | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Google Sheet rate card, customer list, photo of paper bill | Core (built) | 6 | ERPNext |
 | IMP-02 | Rasvanti Kitchenware Traders, Indore | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Supplier price list PDF-style sheet, WhatsApp orders | Core (built) | 8 | ERPNext |
 | IMP-03 | Mitravan Interiors, Mumbai | Frappe CRM only: lead sources, deal stages, email templates, assignment | Instagram lead export | Core (built) | 5 | CRM |
-| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core (built) | 5 | Helpdesk |
-| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core (built) | 7 | HR |
 | IMP-06 | Kesarvan Cafe and Bakery, Kochi | POS, simple BOMs for bakes, restaurant GST | Menu card photo, recipe notes | Stretch (built) | 7 | ERPNext |
 | GR-W | White Belt grading | Unseen fresh setup, solo | | Grading (built) | 2 | ERPNext |
 
-### Yellow Belt: Small Migrations (masters and opening balances). Phase 2
+### Yellow Belt: New Apps, Small Migrations (masters and opening balances). Phase 2
 
 | ID | Client | What it teaches | Client's data | Type | Hours | App |
 |---|---|---|---|---|---|---|
+| IMP-04 | Zaltrix Cloudware, Hyderabad | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Old support mailbox sample | Core (built) | 5 | Helpdesk |
+| IMP-05 | Tarangini Day Care, Ahmedabad | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Staff register in Excel | Core (built) | 7 | HR |
 | IMP-07 | Bhavyam Electricals Distributors, Nagpur | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Tally List of Ledgers, Bills Receivable and Payable, Trial Balance, Stock Summary | Core (built) | 10 | ERPNext |
 | IMP-08 | Tantuvika Handloom Boutique, Jaipur | Item variants, POS, cleaning size and colour names | Multi-tab Google Sheet of stock | Core (built) | 8 | ERPNext |
 | IMP-09 | Ekansh Pipes and Fittings, Ludhiana | Busy to ERPNext, HSN gaps, negative stock, alias codes | Busy item, account and outstanding exports (layout guessed) | Core (built) | 10 | ERPNext |

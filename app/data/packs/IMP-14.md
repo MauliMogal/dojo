@@ -1,6 +1,6 @@
 # IMP-14 Vidyankur Public School: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. A school: 60 children, three terms, and a fee register only one man can read.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. A school: 60 children, three terms, and a fee register only one man can read.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-14-vidyankur-coach-notes.md`: it holds the hidden facts, curveballs and answers.

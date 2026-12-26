@@ -16,15 +16,15 @@
 | [IMP-01 Pramukh Print Studio, Pune print shop](IMP-01-pramukh-print-studio) | ERPNext | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Core | 6 |
 | [IMP-02 Rasvanti Kitchenware Traders, Indore](IMP-02-rasvanti-kitchenware) | ERPNext | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Core | 8 |
 | [IMP-03 Mitravan Interiors, Mumbai](IMP-03-mitravan-interiors) | CRM | Frappe CRM only: lead sources, deal stages, email templates, assignment | Core | 5 |
-| [IMP-04 Zaltrix Cloudware, Hyderabad](IMP-04-zaltrix-cloudware) | Helpdesk | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Core | 5 |
-| [IMP-05 Tarangini Day Care, Ahmedabad](IMP-05-tarangini-day-care) | HR | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Core | 7 |
 | [IMP-06 Kesarvan Cafe and Bakery, Kochi](IMP-06-kesarvan-cafe) | ERPNext | POS, simple BOMs for bakes, restaurant GST | Stretch | 7 |
 | [GR-W White Belt grading](GR-W-white-belt-grading) | ERPNext | Unseen fresh setup, solo | Grading | 2 |
 
-## Yellow Belt: Small Migrations
+## Yellow Belt: New Apps, Small Migrations
 
 | Client | App | You learn | Type | Hours |
 |---|---|---|---|---|
+| [IMP-04 Zaltrix Cloudware, Hyderabad](IMP-04-zaltrix-cloudware) | Helpdesk | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Core | 5 |
+| [IMP-05 Tarangini Day Care, Ahmedabad](IMP-05-tarangini-day-care) | HR | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Core | 7 |
 | [IMP-07 Bhavyam Electricals Distributors, Nagpur](IMP-07-bhavyam-electricals) | ERPNext | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Core | 10 |
 | [IMP-08 Tantuvika Handloom Boutique, Jaipur](IMP-08-tantuvika-handloom) | ERPNext | Item variants, POS, cleaning size and colour names | Core | 8 |
 | [IMP-09 Ekansh Pipes and Fittings, Ludhiana](IMP-09-ekansh-pipes) | ERPNext | Busy to ERPNext, HSN gaps, negative stock, alias codes | Core | 10 |

@@ -24,6 +24,7 @@ with sync_playwright() as pw:
     st=owner(); p=page(b,st,errs,replies=['Your first client.\n\nHave you read the pack?\n[[options Yes, call them|Not yet]]']); do(p,'room'); wait(p); p.wait_for_timeout(900)
     ck('the room opens',p.is_visible('#sess.room') and p.inner_text('.stop h1')=='Pramukh Print Studio' and p.inner_text('#stTag')=='M0 Kickoff call and requirements',p.inner_text('.stop'))
     sy=p.evaluate("window.__said[0][0].content"); ck('Sensei reads the rules, the facts, the pack and the notes',all(x in sy for x in ('runs version 16.60','SITE FACTS','CLIENT PACK: IMP-01','COACH NOTES, for you alone','Hidden facts','White Belt: show, then coach','called Mauli')) and '## By topic' not in sy and len(sy)<120000,len(sy))
+    ck('White is shown first','HELP LEVEL. White Belt: show, then coach' in sy)
     ck('and the state of the client',all(x in last(p) for x in ('APP STATE','Now: M0 Kickoff call','No open messages','THE LEARNER SAYS\nStart IMP-01.'))); ck('the hidden start is not shown','Start IMP-01' not in feed(p)); h=p.inner_html('#sess'); ck('coach notes never reach the screen',not any(x in h for x in ('Hidden facts','coach only','Curveball','No. 456. Bhavesh')))
     ck('the client is in progress',st.d[C]['cases']['IMP-01']['status']=='active' and T in st.d); ck('the pack is open beside it','How this case works' in p.inner_text('#sinfo') and p.locator('#sinfo .files a').count()==6)
     do(p,'opt',v='Yes, call them'); wait(p)
@@ -82,5 +83,8 @@ with sync_playwright() as pw:
     for cid,yes,no in (('IMP-03','Frappe CRM','Story dates'),('IMP-04','Helpdesk','Frappe CRM'),('IMP-05','Frappe HR','Helpdesk'),('IMP-07','Story dates','By topic'),('IMP-21','By topic','Frappe HR')):
         p=page(b,owner(),errs); client(p,cid); p.locator('#main [data-do=room]').first.click(); wait(p); f=p.evaluate("window.__said[0][0].content").split('SITE FACTS\n',1)[1].split('CLIENT PACK: ')[0]; ck(f'{cid}: the facts that fit its site',f'\n## {yes}' in f and f'\n## {no}' not in f and 'The version.' in f,f[:80]); p.context.close()
     p=page(b,owner(),errs,nosample=True); do(p,'room'); p.wait_for_timeout(300); ck('outside Claude it says why','Open Dojo in Claude' in feed(p)); p.context.close()
+    # ---- the first client in an app is shown first, also in Yellow. The second one is not
+    for i,want in (('IMP-04','The first client in Helpdesk, so help as at White Belt: show, then coach'),('IMP-05','The first client in Frappe HR, so help as at White Belt: show, then coach'),('IMP-07','Yellow Belt: coach, no showing'),('IMP-41','Yellow Belt: coach, no showing'),('IMP-46','Brown Belt: be the client only')):
+        st=owner(); p=page(b,st,errs); client(p,i); p.locator('#main [data-do=room]').first.click(); p.wait_for_timeout(900); sy=p.evaluate("(window.__said[0]||[{content:''}])[0].content"); ck('help level of '+i,'HELP LEVEL. '+want in sy,sy[sy.find('HELP LEVEL'):][:160]); p.context.close()
     b.close()
 done(errs)

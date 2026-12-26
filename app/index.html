@@ -1070,6 +1070,18 @@ function plan(){const p=PROF.plan,k=p&&p.from<p.to?p.from+p.to:'';if(k===planKey
   const n=daysBetween(p.from,p.to)+1,tot=CR.phases.reduce((s,x)=>s+x.hours,0);let h=0;
   return planVal={start:p.from,end:p.to,own:true,phases:CR.phases.map(x=>{const a=Math.round(h/tot*n);h+=x.hours;const b=Math.max(a,Math.round(h/tot*n)-1);return{...x,from:plusDays(p.from,a),to:plusDays(p.from,b)}})}}
 const endDay=()=>day(plan().end,{day:'numeric',month:'long'});
+// A date for every core client and grading: the hours of a belt spread over its days. A weekend day counts for 7 hours, a weekday for 2.
+// A grading is on the last Sunday of its belt. scripts/build.py does the same sum for PLAN.md.
+const PACE=[7,2,2,2,2,2,7],paceOf=d=>PACE[new Date(d+'T00:00').getDay()];
+let whenKey='',whenVal={};
+function beltDays(p){const s=plusDays(p.to,-new Date(p.to+'T00:00').getDay()),end=s>=p.from?s:p.to,D=[];for(let d=p.from;d<=end;d=plusDays(d,1))D.push(d);return D}
+function whenOf(id){const P=plan(),k=P.start+P.end;if(k!=whenKey){whenKey=k;whenVal={};
+  for(const p of P.phases){const D=beltDays(p),W=D.reduce((a,d)=>a+paceOf(d),0),L=CR.cases.filter(c=>c.belt==p.belt&&c.type!='Stretch').sort((x,y)=>isGrading(x)-isGrading(y)),H=L.reduce((a,c)=>a+c.hours,0);let c=0;
+    for(const x of L){c+=x.hours;let s=0;whenVal[x.id]=D.find(d=>(s+=paceOf(d))/W*H>=c-.01)||D[D.length-1]}}}
+  return whenVal[id]||''}
+// the plan's hours up to and including a day
+const planHours=t=>plan().phases.reduce((h,p)=>{const D=beltDays(p),W=D.reduce((a,d)=>a+paceOf(d),0);return h+p.hours*D.filter(d=>d<=t).reduce((a,d)=>a+paceOf(d),0)/W},0);
+const whenSay=c=>{const w=whenOf(c.id);if(!w)return'';const n=daysBetween(today(),w);return n<0?`It was planned for ${day(w)}.`:n?`Planned until ${n==1?'tomorrow':day(w)}.`:'Planned for today.'};
 // one kata and one randori a day, the same all day
 const dayNo=()=>Math.max(0,daysBetween(CR.start,today()));
 function kataToday(){const n=dayNo();const hc=CR.hypercare.filter(h=>cstat(CC(h.case))=='done');const k=n%3;
@@ -1496,6 +1508,9 @@ TAGS. The learner never sees them. Put them at the very end, each on its own lin
 
 const GRADE_RULES=`THIS IS A GRADING, not a lesson. You are the client only. No hints, no "are you sure?", no Pass or Fix during the work. The clock stands in APP STATE: say the time when the notes ask for it, and stop at the end. Send the messages of the notes in order. At the end ask, as Sensei, for all the proof you need in one numbered list. Then score, then teach: every mistake comes after the score. Tag [[score ...]] with the six areas in order (15, 15, 25, 20, 15, 10). Bonus points for time go behind a plus: [[score 13 12 21 17 12 8 +3]]. There are no milestones, no teach-back and no retro in a grading. Never add options that give a hint.`;
 
+// The first client in an app is shown first, whatever its belt: nobody can coach you through screens you have never seen.
+const firstIn=c=>CR.cases.find(x=>!isGrading(x)&&appOf(x)==appOf(c))===c;
+const helpOf=c=>c.belt!='White'&&firstIn(c)?'The first client in '+APPS[appOf(c)]+', so help as at '+HELPBY.White:HELPBY[c.belt];
 const HELPBY={White:'White Belt: show, then coach. For each milestone show where it is and do the first one in words, then the learner does the rest. In the later milestones ask "where would you look?" before you give a path.',
   Yellow:'Yellow Belt: coach, no showing. Ask first. Give a path only after a try.',
   Green:'Green Belt: hints only, and only when the learner asks.',
@@ -1508,7 +1523,7 @@ function factsFor(c,b){const site=(b.pack.match(/\*\*Your site:\*\*.*/)||[''])[0
   return(erp?top:top.split(/^\*\*What newer sites have/m)[0].trim()+'\n\n')+parts.filter(p=>{const own=Object.keys(OWN).find(k=>p.startsWith('## '+k));
     return own?OWN[own]==appOf(c):p.startsWith('## Rules without code')||erp&&(!p.startsWith('## By topic')||!['White','Yellow'].includes(c.belt))}).join('')}
 function caseSys(c,b){const facts=factsFor(c,b);
-  return[CASE_RULES,isGrading(c)?GRADE_RULES:'HELP LEVEL. '+HELPBY[c.belt],`THE LEARNER: ${PROF.name?'They want to be called '+PROF.name+'. ':''}${PROF.about?stop(PROF.about):'They may not be a developer.'}`,'SITE FACTS\n'+facts,'CLIENT PACK: '+c.id+'\n'+b.pack,'COACH NOTES, for you alone\n'+b.notes].filter(Boolean).join('\n\n')}
+  return[CASE_RULES,isGrading(c)?GRADE_RULES:'HELP LEVEL. '+helpOf(c),`THE LEARNER: ${PROF.name?'They want to be called '+PROF.name+'. ':''}${PROF.about?stop(PROF.about):'They may not be a developer.'}`,'SITE FACTS\n'+facts,'CLIENT PACK: '+c.id+'\n'+b.pack,'COACH NOTES, for you alone\n'+b.notes].filter(Boolean).join('\n\n')}
 function caseState(ses){const c=CC(ses.id),r=kc(c.id),n=nextMs(c),open=(r.inbox||[]).map((x,i)=>({...x,i:i+1})).filter(x=>!x.done),note=noteOf(c.id).trim(),h=hrs(K.hours.filter(x=>x.c==c.id));
   const done=(c.ms||[]).filter(m=>(r.ms||{})[m.id]).map(m=>m.id),chk=Object.entries(r.checks||{}).map(([m,x])=>`${m}: ${x.pass||0} pass, ${x.fix||0} fix${x.first?` (first check: ${x.first.fix} fix)`:''}${x.note?': '+x.note.replace(/[.\s]+$/,''):''}`);
   return['APP STATE. The learner does not see this.',`Real date: ${today()}. Site: ${r.site||'not given yet'}.`,
@@ -1741,7 +1756,7 @@ function vToday(){
   if(isNew())return vWelcome();
   const c=heroCase(),s=cstat(c),n=nextMs(c),ms=c.ms||[],r=kc(c.id),b=beltNow(),mail=(r.inbox||[]).filter(x=>!x.done),last=mail[mail.length-1];
   const ka=kataToday(),ra=randoriToday(),kd=doneToday('kata'),rd=doneToday('randori'),d=due(),[nn,why]=pickNode(),tk=ticketOfDay();
-  const next=isGrading(c)?['One unseen client, alone',`No hints. Plan about ${plural(c.hours,'hour')}. You pass with 75 or more.`]:s=='done'?['Do it once more','This client had a critical failure. The belt needs a clean score.']:s=='new'?['Read the client pack, then start the kickoff call',`About ${plural(c.hours,'hour')} in all. You learn ${low1(c.teaches)}.`]:n?[n.t,'Done when: '+low1(stop(n.done))]:['Retrospective and score','Every milestone is done. Ask Sensei to score the client.'];
+  const next=isGrading(c)?['One unseen client, alone',`No hints. Plan about ${plural(c.hours,'hour')}. You pass with 75 or more. ${whenSay(c)}`]:s=='done'?['Do it once more','This client had a critical failure. The belt needs a clean score.']:s=='new'?['Read the client pack, then start the kickoff call',`About ${plural(c.hours,'hour')} in all. ${whenSay(c)} You learn ${low1(c.teaches)}.`.replace('  ',' ')]:n?[n.t,'Done when: '+low1(stop(n.done))]:['Retrospective and score','Every milestone is done. Ask Sensei to score the client.'];
   const left=daysBetween(today(),b.p.to),bh=beltHours(b),todo=Math.max(0,b.p.hours-bh),pace=left>1&&todo>0&&todo/(left+1)<=8?Math.round(todo/(left+1)*10)/10:0,end=daysBetween(today(),plan().end);
   const fix=Object.entries(r.checks||{}).filter(x=>x[1].fix).map(([m,x])=>({m,...x})).sort((x,y)=>(x.d||'')<(y.d||'')?1:-1)[0];
   const ses=Object.values(LIVE).filter(x=>x.mode!='case'&&answered(x)).sort((x,y)=>y.updated-x.updated);
@@ -1752,7 +1767,7 @@ function vToday(){
     <section class="now" aria-labelledby="nowH">${plate(c,'big')}
       <div class="nowb"><p class="mut">${esc(c.belt)} Belt${isGrading(c)?'':c.type=='Stretch'?', stretch client':', core client'}</p>
         <h2 id="nowH"><a href="${cHref(c)}">${esc(clientName(c))}</a></h2>${isGrading(c)?'':`<p class="mut">${esc(c.about)}</p>`}
-        ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones</span></div>`:''}
+        ${ms.length&&s!='new'?`<div class="mbits"><span class="bits" aria-hidden="true">${ms.map(m=>`<i class="${(r.ms||{})[m.id]?'on':''}"></i>`).join('')}</span><span class="s mut tn">${msDone(c)} of ${ms.length} milestones${s!='done'&&whenSay(c)?'. '+stop(whenSay(c)):''}</span></div>`:''}
         <div class="nx"><h3>${s=='active'||s=='paused'?'<span class="mut">Next:</span> ':''}${tx(next[0])}</h3><p class="mut">${tx(next[1])}</p></div>
         ${fix?`<a class="mail" href="${cHref(c)}"><span class="av amber">${icon('triangle-alert')}</span><span class="t"><b>${esc(fix.fix)} to fix after ${esc(fix.m)}.</b> ${tx(fix.note||'')}</span></a>`:''}
         ${last?`<a class="mail" href="${cHref(c)}-messages"><span class="av">${esc((last.from||'C')[0])}</span><span class="t"><b>${esc(last.from||'Your client')}</b> ${tx(last.t)}</span>${mail.length>1?`<span class="badge amber">${mail.length} open</span>`:''}</a>`:''}
@@ -1805,7 +1820,7 @@ function vClients(){
   const groups=CR.belts.map(b=>{const x=beltInfo(b.id);const l=x.all.filter(c=>is[f](c)&&ap(c)&&(!q||words(q,c.id,clientName(c),c.about,c.teaches,c.data,c.type,APPS[appOf(c)])));if(!l.length)return'';shown+=l.length;
     const open=q||f!='all'||F.capp?true:'c-'+b.id in OPEN?OPEN['c-'+b.id]:b.id==nowB||x.all.some(is.open);
     return `<details class="group" data-g="c-${b.id}" data-k="c-${b.id}" ${open?'open':''}><summary>${icon('chevron-right','chev')}${beltMark(b.id)}<b>${esc(b.id)} Belt</b><span class="mut tt hm">${esc(b.title)}</span><span class="r"><span class="hm">${day(x.p.from)} to ${day(x.p.to)}</span><span class="tn">${x.earned?'Earned':x.done+' of '+x.core.length+' core'}</span></span></summary>
-      <div class="rows">${l.map(c=>`<a class="row crow" href="${cHref(c)}" data-k="cr-${c.id}"><span class="id">${esc(c.id)}</span><span class="t"><b>${esc(clientName(c))}${c.about?`<span class="mut">, ${esc(c.about)}</span>`:''}</b><small>${tx(c.teaches)}</small></span><span class="s mut hm">${esc(appOf(c))}</span><span class="s mut hm">${esc(c.type)}</span><span class="s mut tn hm">${c.hours} h</span>${cstat(c)=='new'&&!isGrading(c)?'<span></span>':statHtml(c)}<span class="tn sc">${caseScore(c.id)??(isGrading(c)?x.rec.score??'':is.open(c)?`<span class="mut">${msDone(c)}/${(c.ms||[]).length}</span>`:'')}</span></a>`).join('')}</div></details>`}).join('');
+      <div class="rows">${l.map(c=>`<a class="row crow" href="${cHref(c)}" data-k="cr-${c.id}"><span class="id">${esc(c.id)}</span><span class="t"><b>${esc(clientName(c))}${c.about?`<span class="mut">, ${esc(c.about)}</span>`:''}</b><small>${tx(c.teaches)}</small></span><span class="s mut hm">${esc(appOf(c))}</span><span class="s mut hm">${esc(c.type)}</span><span class="s mut tn hm">${c.hours} h</span>${cstat(c)=='new'&&!isGrading(c)?`<span class="s mut">${c.type=='Core'?'by '+day(whenOf(c.id)):''}</span>`:statHtml(c)}<span class="tn sc">${caseScore(c.id)??(isGrading(c)?x.rec.score??'':is.open(c)?`<span class="mut">${msDone(c)}/${(c.ms||[]).length}</span>`:'')}</span></a>`).join('')}</div></details>`}).join('');
   return{title:'Clients',sub:live().length+' of '+clients().length+' live',html:`<div class="bartool">${find('cFind',F.cq,'Search clients')}${seg('fc',[['all','All'],['open','In progress',cnt('open')],['todo','To do',cnt('todo')],['done','Done',cnt('done')]],f,'Show clients')}${seg('fapp',[['','All apps'],...Object.keys(APPS).map(a=>[a,a,clients().filter(c=>appOf(c)==a).length])],F.capp,'Show clients by app')}</div>
     ${groups||`<div class="empty"><b>${q?'No '+(F.capp?esc(F.capp)+' ':'')+'client matches “'+esc(q)+'”.':'No '+(F.capp?esc(F.capp)+' ':'')+(f=='open'?'client is in progress.':'client here yet.')}</b>${F.capp?'Look at all apps, or take the filter off.':q?'Try a city, a trade or a topic, such as “payroll”.':f=='open'?'Start one from Today.':'Finish your first client and it shows here.'}</div>`}
     ${shown&&!q&&f=='all'&&!F.capp?'<p class="s mut foot">Core clients count for the belt. Stretch clients are extra practice. Skip them first when time is short, and never skip the grading.</p>':''}`}}
@@ -1837,7 +1852,7 @@ function vClient(id,tab){const c=CC(id);if(!c)return vClients();
     ${heads.length?`<section class="wide toc"><h2 class="sech">In this pack</h2><ul>${heads.map((t,i)=>`<li><button data-do="sect" data-to="ps${i}" ${i==SECT?'aria-current="true"':''}>${tx(t)}</button></li>`).join('')}</ul></section>`:''}
     ${sc&&tab!='pack'?`<section><h2 class="sech">Score</h2><p class="big">${esc(sc.total)}<span class="mut"> of 100</span></p>${(sc.areas||[]).length==6?`<ul class="areas">${AREAS.map(([a,m],i)=>`<li><span>${a}</span><span class="mut tn">${esc(sc.areas[i])} of ${m}</span><span class="bar"><i style="width:${Math.min(100,sc.areas[i]/m*100)}%"></i></span></li>`).join('')}</ul>`:''}${r.retro?`<p class="s" style="white-space:pre-wrap">${tx(r.retro)}</p>`:''}${r.ttfv?`<p class="s mut">First value after ${esc(r.ttfv)} hours.</p>`:''}</section>`:''}
     ${(c.files||[]).length?`<section><h2 class="sech">Files from the client</h2>${filesHtml(c)}</section>`:''}
-    ${tab=='pack'?'':`<section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>App</dt><dd>${esc(APPS[appOf(c)])}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
+    ${tab=='pack'?'':`<section><h2 class="sech">Details</h2><dl class="nums"><div><dt>Belt</dt><dd>${esc(c.belt)}</dd></div><div><dt>App</dt><dd>${esc(APPS[appOf(c)])}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div><div><dt>Planned</dt><dd>${c.hours} h${whenOf(c.id)&&s!='done'?', by '+day(whenOf(c.id)):''}</dd></div><div><dt>Logged</dt><dd>${h} h</dd></div>${r.started?`<div><dt>Started</dt><dd>${day(r.started)}</dd></div>`:''}${r.facts?`<div><dt>Facts found</dt><dd>${esc(r.facts)}</dd></div>`:''}</dl>
       <button class="btn sm" data-do="hours" data-id="${c.id}" aria-haspopup="menu">Log hours</button></section>
     ${siteBox(c,r,s)}`}
   </aside></div>`}}
@@ -1927,8 +1942,8 @@ function weekText(){const a=addDays(-6),inw=d=>d>=a&&d<=today(),av=l=>Math.round
   if(ka.length)L.push('Kata: '+ka.length+', average '+av(ka)+' of 10');if(ra.length)L.push('Randori: '+ra.length+', average '+av(ra)+' of 10');
   if(am.n)L.push('Weakest area: '+[...am.rows].sort((x,y)=>x.v-y.v)[0].a.toLowerCase());L.push('In all: '+plural(live().length,'client')+' live of '+clients().length+', '+num(hrs(K.hours))+' hours');return L.join('\n')}
 DO.week=async()=>{const t=weekText();if(await copyText(t))toast('Your week is copied.');else dialog(dlgHead('Your week')+`<div class="db"><textarea class="in" id="wkTxt" rows="8" readonly>${esc(t)}</textarea></div>`,'#wkTxt')};
-// the plan's hours up to yesterday, spread evenly over each belt's days
-function planLine(tot){const t=plusDays(today(),-1);let h=0;for(const p of plan().phases){const n=daysBetween(p.from,p.to)+1,d=Math.max(0,Math.min(n,daysBetween(p.from,t)+1));h+=p.hours*d/n}h=Math.round(h);const left=daysBetween(today(),plan().end);
+// the plan's hours up to yesterday
+function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end);
   return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
 // one square a day, a column a week, the belts on top
 function calendar(){const P=plan(),A=P.start,Z=P.end;const m=practiceDays(),s=new Date(A+'T00:00'),off=(s.getDay()+6)%7;let d=plusDays(A,-off);const t=today(),cells=[],weeks=[];

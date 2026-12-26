@@ -1,6 +1,6 @@
 # IMP-51 Yatranika Holidays: client pack
 
-Dojo, Black Belt (Architect), stretch case. A travel desk that never closes moves from another helpdesk to Frappe Helpdesk, nine days before Christmas. 353 people are on the road that morning.
+Dojo, Black Belt (Real World), stretch case. A travel desk that never closes moves from another helpdesk to Frappe Helpdesk, nine days before Christmas. 353 people are on the road that morning.
 Everything here is fictional practice data: the company, people, bookings, phone numbers and mails.
 
 You read this file. Don't open `imp-51-yatranika-coach-notes.md`: it holds the hidden facts, curveballs and answers.

@@ -1,6 +1,6 @@
 # IMP-09 Ekansh Pipes and Fittings: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. From Busy to ERPNext, with goods on the road on cutover night.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. From Busy to ERPNext, with goods on the road on cutover night.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts. The Busy file layout is a guess: real exports look different from one Busy version to the next.
 
 You read this file. Don't open `imp-09-ekansh-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -58,7 +58,7 @@ In their words:
 The files are the final export of 30 November. You may use them from the first day.
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Busy - Item Master.xlsx`, with stock and prices (text copy `imp-09-busy-items.csv`)
 2. `Busy - Account Master.xlsx`, with balances (text copy `imp-09-busy-accounts.csv`)
 3. `Busy - Outstanding.xlsx` (text copy `imp-09-busy-outstanding.csv`)

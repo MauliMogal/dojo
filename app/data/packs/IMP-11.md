@@ -1,6 +1,6 @@
 # IMP-11 Saptak Digital Agency: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. A service firm: no stock, but hours, dollars and monthly fees.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. A service firm: no stock, but hours, dollars and monthly fees.
 Everything here is fictional practice data: the company, people, GSTINs and amounts. The exchange rates are made up. The Zoho file layout is a guess: a real export has more columns.
 
 You read this file. Don't open `imp-11-saptak-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -57,7 +57,7 @@ In their words:
 The files are the final export of 30 November. You may use them from the first day.
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. Text copies with the same names are in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Zoho - Contacts.csv`
 2. `Zoho - Items.csv`
 3. `Zoho - Invoices.csv`

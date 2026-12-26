@@ -1,6 +1,6 @@
 # IMP-07 Bhavyam Electricals Distributors: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. Your first Tally migration, in the middle of the year.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. Your first Tally migration, in the middle of the year.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts.
 
 You read this file. Don't open `imp-07-bhavyam-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -62,7 +62,7 @@ In their words:
 The files below are the final export from the night of 30 November. You may use them from the first day: the parties and items are the same.
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Tally - List of Ledgers.xlsx` (text copy `imp-07-tally-ledgers.csv`)
 2. `Tally - Bills Receivable.xlsx` (text copy `imp-07-tally-bills-receivable.csv`)
 3. `Tally - Bills Payable.xlsx` (text copy `imp-07-tally-bills-payable.csv`)

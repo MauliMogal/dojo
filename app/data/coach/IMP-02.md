@@ -29,7 +29,7 @@ Same rules as IMP-01 (one step at a time, client in character, read-only checks,
 | H3 | A full box gets the box rate. Loose pieces get the piece rate. Even if someone says "10 tawa", that is a full box | Pricing, box and piece |
 | H4 | Box size is different for each item (4 to 48 pieces) | Packing, units |
 | H5 | Credit: Shrivalli 15 days, Mahakosh 30 days. New parties pay half or a fixed advance, rest on delivery. Shop customers pay at once | Credit, payment terms |
-| H6 | Money so far: Devendra put in Rs 8,40,000 and Meghna Rs 5,00,000. They paid a Rs 1,20,000 godown deposit and bought second-hand racks for Rs 60,000. Bank of Baroda has Rs 11,40,000, cash Rs 20,000 | Capital, what is already spent, bank |
+| H6 | Money so far: Devendra put in Rs 8,40,000 and Meghna Rs 5,00,000. They paid a Rs 1,20,000 godown deposit and bought second-hand racks for Rs 60,000. Bank of Baroda has Rs 11,40,000, cash Rs 20,000. Nothing else is spent yet: the first salaries and the rent are due on 10 December | Capital, what is already spent, bank |
 | H7 | Dhatukosh gives 30 days. Polyvarna wants full payment on delivery | Supplier terms |
 | H8 | "Running low" means 2 boxes or less in the Godown. Then order 5 boxes. For water bottles in the Shop: at 24 pieces, bring one more box | Reorder, stock control |
 | H9 | Balram must not see buying prices or profit. The two shop boys only make bills. Vaidehi only reads reports | Who uses it, what they may see |

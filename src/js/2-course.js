@@ -50,6 +50,18 @@ function plan(){const p=PROF.plan,k=p&&p.from<p.to?p.from+p.to:'';if(k===planKey
   const n=daysBetween(p.from,p.to)+1,tot=CR.phases.reduce((s,x)=>s+x.hours,0);let h=0;
   return planVal={start:p.from,end:p.to,own:true,phases:CR.phases.map(x=>{const a=Math.round(h/tot*n);h+=x.hours;const b=Math.max(a,Math.round(h/tot*n)-1);return{...x,from:plusDays(p.from,a),to:plusDays(p.from,b)}})}}
 const endDay=()=>day(plan().end,{day:'numeric',month:'long'});
+// A date for every core client and grading: the hours of a belt spread over its days. A weekend day counts for 7 hours, a weekday for 2.
+// A grading is on the last Sunday of its belt. scripts/build.py does the same sum for PLAN.md.
+const PACE=[7,2,2,2,2,2,7],paceOf=d=>PACE[new Date(d+'T00:00').getDay()];
+let whenKey='',whenVal={};
+function beltDays(p){const s=plusDays(p.to,-new Date(p.to+'T00:00').getDay()),end=s>=p.from?s:p.to,D=[];for(let d=p.from;d<=end;d=plusDays(d,1))D.push(d);return D}
+function whenOf(id){const P=plan(),k=P.start+P.end;if(k!=whenKey){whenKey=k;whenVal={};
+  for(const p of P.phases){const D=beltDays(p),W=D.reduce((a,d)=>a+paceOf(d),0),L=CR.cases.filter(c=>c.belt==p.belt&&c.type!='Stretch').sort((x,y)=>isGrading(x)-isGrading(y)),H=L.reduce((a,c)=>a+c.hours,0);let c=0;
+    for(const x of L){c+=x.hours;let s=0;whenVal[x.id]=D.find(d=>(s+=paceOf(d))/W*H>=c-.01)||D[D.length-1]}}}
+  return whenVal[id]||''}
+// the plan's hours up to and including a day
+const planHours=t=>plan().phases.reduce((h,p)=>{const D=beltDays(p),W=D.reduce((a,d)=>a+paceOf(d),0);return h+p.hours*D.filter(d=>d<=t).reduce((a,d)=>a+paceOf(d),0)/W},0);
+const whenSay=c=>{const w=whenOf(c.id);if(!w)return'';const n=daysBetween(today(),w);return n<0?`It was planned for ${day(w)}.`:n?`Planned until ${n==1?'tomorrow':day(w)}.`:'Planned for today.'};
 // one kata and one randori a day, the same all day
 const dayNo=()=>Math.max(0,daysBetween(CR.start,today()));
 function kataToday(){const n=dayNo();const hc=CR.hypercare.filter(h=>cstat(CC(h.case))=='done');const k=n%3;

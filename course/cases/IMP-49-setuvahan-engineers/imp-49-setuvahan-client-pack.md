@@ -1,6 +1,6 @@
 # IMP-49 Setuvahan Consulting Engineers: client pack
 
-Dojo, Black Belt (Architect), stretch case. A payroll that has worked for nine years moves to Frappe HR in the middle of the tax year. Sixty engineers will compare their slip with last month's slip. To the rupee.
+Dojo, Black Belt (Real World), stretch case. A payroll that has worked for nine years moves to Frappe HR in the middle of the tax year. Sixty engineers will compare their slip with last month's slip. To the rupee.
 Everything here is fictional practice data: the company, people, salaries, account numbers and papers.
 
 You read this file. Don't open `imp-49-setuvahan-coach-notes.md`: it holds the hidden facts, curveballs and answers.

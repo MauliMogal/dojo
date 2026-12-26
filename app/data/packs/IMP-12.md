@@ -1,6 +1,6 @@
 # IMP-12 Vajrabandh Hardware: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. The Tally Migrator app: let it carry the boxes, then check every box.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. The Tally Migrator app: let it carry the boxes, then check every box.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-12-vajrabandh-coach-notes.md`: it holds the hidden facts, curveballs and answers.

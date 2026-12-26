@@ -64,6 +64,9 @@ TAGS. The learner never sees them. Put them at the very end, each on its own lin
 
 const GRADE_RULES=`THIS IS A GRADING, not a lesson. You are the client only. No hints, no "are you sure?", no Pass or Fix during the work. The clock stands in APP STATE: say the time when the notes ask for it, and stop at the end. Send the messages of the notes in order. At the end ask, as Sensei, for all the proof you need in one numbered list. Then score, then teach: every mistake comes after the score. Tag [[score ...]] with the six areas in order (15, 15, 25, 20, 15, 10). Bonus points for time go behind a plus: [[score 13 12 21 17 12 8 +3]]. There are no milestones, no teach-back and no retro in a grading. Never add options that give a hint.`;
 
+// The first client in an app is shown first, whatever its belt: nobody can coach you through screens you have never seen.
+const firstIn=c=>CR.cases.find(x=>!isGrading(x)&&appOf(x)==appOf(c))===c;
+const helpOf=c=>c.belt!='White'&&firstIn(c)?'The first client in '+APPS[appOf(c)]+', so help as at '+HELPBY.White:HELPBY[c.belt];
 const HELPBY={White:'White Belt: show, then coach. For each milestone show where it is and do the first one in words, then the learner does the rest. In the later milestones ask "where would you look?" before you give a path.',
   Yellow:'Yellow Belt: coach, no showing. Ask first. Give a path only after a try.',
   Green:'Green Belt: hints only, and only when the learner asks.',
@@ -76,7 +79,7 @@ function factsFor(c,b){const site=(b.pack.match(/\*\*Your site:\*\*.*/)||[''])[0
   return(erp?top:top.split(/^\*\*What newer sites have/m)[0].trim()+'\n\n')+parts.filter(p=>{const own=Object.keys(OWN).find(k=>p.startsWith('## '+k));
     return own?OWN[own]==appOf(c):p.startsWith('## Rules without code')||erp&&(!p.startsWith('## By topic')||!['White','Yellow'].includes(c.belt))}).join('')}
 function caseSys(c,b){const facts=factsFor(c,b);
-  return[CASE_RULES,isGrading(c)?GRADE_RULES:'HELP LEVEL. '+HELPBY[c.belt],`THE LEARNER: ${PROF.name?'They want to be called '+PROF.name+'. ':''}${PROF.about?stop(PROF.about):'They may not be a developer.'}`,'SITE FACTS\n'+facts,'CLIENT PACK: '+c.id+'\n'+b.pack,'COACH NOTES, for you alone\n'+b.notes].filter(Boolean).join('\n\n')}
+  return[CASE_RULES,isGrading(c)?GRADE_RULES:'HELP LEVEL. '+helpOf(c),`THE LEARNER: ${PROF.name?'They want to be called '+PROF.name+'. ':''}${PROF.about?stop(PROF.about):'They may not be a developer.'}`,'SITE FACTS\n'+facts,'CLIENT PACK: '+c.id+'\n'+b.pack,'COACH NOTES, for you alone\n'+b.notes].filter(Boolean).join('\n\n')}
 function caseState(ses){const c=CC(ses.id),r=kc(c.id),n=nextMs(c),open=(r.inbox||[]).map((x,i)=>({...x,i:i+1})).filter(x=>!x.done),note=noteOf(c.id).trim(),h=hrs(K.hours.filter(x=>x.c==c.id));
   const done=(c.ms||[]).filter(m=>(r.ms||{})[m.id]).map(m=>m.id),chk=Object.entries(r.checks||{}).map(([m,x])=>`${m}: ${x.pass||0} pass, ${x.fix||0} fix${x.first?` (first check: ${x.first.fix} fix)`:''}${x.note?': '+x.note.replace(/[.\s]+$/,''):''}`);
   return['APP STATE. The learner does not see this.',`Real date: ${today()}. Site: ${r.site||'not given yet'}.`,

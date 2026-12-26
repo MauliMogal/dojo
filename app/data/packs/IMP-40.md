@@ -1,6 +1,6 @@
 # IMP-40 Taralipi Software: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. Leave, closed days, work from home and expenses for 46 people. No payroll.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. Leave, closed days, work from home and expenses for 46 people. No payroll.
 Everything here is fictional practice data: the company, people, email addresses and amounts.
 
 You read this file. Don't open `imp-40-taralipi-coach-notes.md`: it holds the hidden facts, curveballs and answers.

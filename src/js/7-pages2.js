@@ -41,8 +41,8 @@ function weekText(){const a=addDays(-6),inw=d=>d>=a&&d<=today(),av=l=>Math.round
   if(ka.length)L.push('Kata: '+ka.length+', average '+av(ka)+' of 10');if(ra.length)L.push('Randori: '+ra.length+', average '+av(ra)+' of 10');
   if(am.n)L.push('Weakest area: '+[...am.rows].sort((x,y)=>x.v-y.v)[0].a.toLowerCase());L.push('In all: '+plural(live().length,'client')+' live of '+clients().length+', '+num(hrs(K.hours))+' hours');return L.join('\n')}
 DO.week=async()=>{const t=weekText();if(await copyText(t))toast('Your week is copied.');else dialog(dlgHead('Your week')+`<div class="db"><textarea class="in" id="wkTxt" rows="8" readonly>${esc(t)}</textarea></div>`,'#wkTxt')};
-// the plan's hours up to yesterday, spread evenly over each belt's days
-function planLine(tot){const t=plusDays(today(),-1);let h=0;for(const p of plan().phases){const n=daysBetween(p.from,p.to)+1,d=Math.max(0,Math.min(n,daysBetween(p.from,t)+1));h+=p.hours*d/n}h=Math.round(h);const left=daysBetween(today(),plan().end);
+// the plan's hours up to yesterday
+function planLine(tot){const h=Math.round(planHours(plusDays(today(),-1))),left=daysBetween(today(),plan().end);
   return `${left>0?plural(left,'day')+' to go. ':''}${h?`The plan has about ${num(h)} hours by now. You logged ${num(tot)}.`:'The plan starts now.'}`}
 // one square a day, a column a week, the belts on top
 function calendar(){const P=plan(),A=P.start,Z=P.end;const m=practiceDays(),s=new Date(A+'T00:00'),off=(s.getDay()+6)%7;let d=plusDays(A,-off);const t=today(),cells=[],weeks=[];

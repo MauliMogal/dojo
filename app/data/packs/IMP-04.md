@@ -1,13 +1,13 @@
 # IMP-04 Zaltrix Cloudware: client pack
 
-Dojo, White Belt (First Live), core case. Frappe Helpdesk only.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. Frappe Helpdesk only.
 Everything here is fictional practice data: the company, people, emails and messages.
 
 You read this file. Don't open `imp-04-zaltrix-coach-notes.md`: it holds the hidden facts, curveballs and answers.
 
 ## How this case works
 - **Your site:** a fresh Frappe Cloud site for this client with **Frappe Helpdesk** only.
-- **Your coach:** Sensei plays the client (Raghav, Lavanya, Arif, Joel) and the angry customers of the client.
+- **Your coach:** Sensei plays the client (Raghav, Lavanya, Arif, Joel) and the angry customers of the client. It is your first Helpdesk client, so Sensei shows first, then you do it.
 - **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Email:** don't connect a real mailbox to this practice site. Create tickets by hand in the name of the customer's contact. Explain in words how you would connect the mailbox for a real client.
 - **Story dates:** 2 to 18 December 2026. Helpdesk stamps the real time on new tickets. That is fine.

@@ -1,13 +1,13 @@
 # IMP-05 Tarangini Day Care: client pack
 
-Dojo, White Belt (First Live), core case. Frappe HR basics: staff, holidays, leave, attendance and a simple payroll.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. Frappe HR basics: staff, holidays, leave, attendance and a simple payroll.
 Everything here is fictional practice data: the company, people, phone numbers and salaries.
 
 You read this file. Don't open `imp-05-tarangini-coach-notes.md`: it holds the hidden facts, curveballs and answers.
 
 ## How this case works
 - **Your site:** a fresh Frappe Cloud site for this client with **Frappe HR** (it needs ERPNext, so both are installed).
-- **Your coach:** Sensei plays the client (Ranjanben, Darshan, Hemal and some staff) and coaches you.
+- **Your coach:** Sensei plays the client (Ranjanben, Darshan, Hemal and some staff) and coaches you. It is your first HR client, so Sensei shows first, then you do it.
 - **Checks:** press "Check my site" in the chat. Sensei says what it wants to see: an export, a pasted report or a screenshot. Never send a password or an API key.
 - **Story dates:** 16 November to 9 December 2026. Use the story dates on leave, attendance and payroll.
 - **Time:** about 7 hours, in 3 sittings.

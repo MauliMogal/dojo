@@ -1,6 +1,6 @@
 # IMP-08 Tantuvika Handloom Boutique: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. Clothes: one design, many sizes and colours.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. Clothes: one design, many sizes and colours.
 Everything here is fictional practice data: the company, people, GSTINs, phone numbers and amounts.
 
 You read this file. Don't open `imp-08-tantuvika-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -59,7 +59,7 @@ In their words:
 **About dates:** try the POS screen in M4 with a test bill, open and close the till once, then cancel it. For the story days, make normal Sales Invoices with "Include Payment (POS)" and "Update Stock" ticked, and the story date, so that the books fall on the right day.
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. A text copy is in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Tantuvika stock - Google Sheet export.xlsx`: four tabs (text copy `imp-08-stock-sheet.csv`).
 2. `CA mail - balances 5 Dec.txt`: the opening balances.
 

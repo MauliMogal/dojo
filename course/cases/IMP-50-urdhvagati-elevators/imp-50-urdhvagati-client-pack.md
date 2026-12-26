@@ -1,6 +1,6 @@
 # IMP-50 Urdhvagati Elevators: client pack
 
-Dojo, Black Belt (Architect), core case. A company has Frappe CRM for fourteen months, and nobody opens it. On 31 December the owner decides if he pays again.
+Dojo, Black Belt (Real World), core case. A company has Frappe CRM for fourteen months, and nobody opens it. On 31 December the owner decides if he pays again.
 Everything here is fictional practice data: the company, people, phone numbers, deals and mails.
 
 You read this file. Don't open `imp-50-urdhvagati-coach-notes.md`: it holds the hidden facts, curveballs and answers.

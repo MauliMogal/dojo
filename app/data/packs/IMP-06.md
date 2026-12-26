@@ -56,7 +56,7 @@ In their words:
 | Wed 9 to Wed 16 Dec | Hypercare (M8) |
 
 ## Dates in POS
-The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why.
+The POS screen bills with the real date, so do two things. First, a practice round: open the day on the POS screen, ring up two bills, close the day, then cancel those bills. Second, the story: enter every bill from Joseph as a Sales Invoice with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For the story days, close each day with a short cash note: what should be in the drawer, what is there, and why. A story day has five or six bills, to save you typing. A real Sunday at Kesarvan has eighty.
 
 ## What the client sent you
 Download these from the case page in the Dojo app, or from the course repo.

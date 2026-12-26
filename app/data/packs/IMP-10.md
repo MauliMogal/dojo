@@ -1,6 +1,6 @@
 # IMP-10 Arogyadhan Medicals: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. A pharmacy: batches, expiry dates and loose tablets.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. A pharmacy: batches, expiry dates and loose tablets.
 Everything here is fictional practice data: the company, people, medicine brands, batches, GSTINs and amounts. No brand here is a real medicine. Nothing here is medical advice.
 
 You read this file. Don't open `imp-10-arogyadhan-coach-notes.md`: it holds the hidden facts, curveballs and answers.
@@ -61,7 +61,7 @@ In their words:
 **About dates:** try the POS screen in M4 with a test bill, then cancel it. For the story days, make Sales Invoices with "Include Payment (POS)" and "Update Stock" ticked, and the story date. For customers on account, tick only "Update Stock".
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Marg - Batch Stock 06-12-2026.xlsx` (text copy `imp-10-marg-batch-stock.csv`)
 2. `Marg - Party Outstanding 06-12-2026.xlsx` (text copy `imp-10-marg-outstanding.csv`)
 3. `Purchase rates from bills - Amol.csv`: only for what is still on this shelf.

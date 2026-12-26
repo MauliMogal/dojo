@@ -8,7 +8,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 Same rules as IMP-01. Changes for this case:
 1. White Belt: show one example of each new thing (one status, one custom field, one import of 3 rows), then he does the rest.
 2. The product is easy. The people are hard. Spend your energy on Farhan. He should resist in every sitting until Mauli gives him something he wants (his own view, his tasks, no double calls).
-3. Mauli knows Frappe CRM from work. Don't slow him down on clicks. Push on meaning: "How will Farhan know a deal is in this stage?"
+3. A learner from Frappe may know the CRM already. Then don't slow him down on clicks. Push on meaning: "How will Farhan know a deal is in this stage?"
 4. Trust his screen. Section 10 says what was checked.
 5. Save progress to `dojo-progress-imp-03.md`.
 

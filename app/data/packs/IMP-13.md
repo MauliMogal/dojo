@@ -1,6 +1,6 @@
 # IMP-13 Prakashpath Education Trust: client pack
 
-Dojo, Yellow Belt (Small Migrations), stretch case. An NGO: many donors, few projects, and money that must never mix.
+Dojo, Yellow Belt (New Apps, Small Migrations), stretch case. An NGO: many donors, few projects, and money that must never mix.
 Everything here is fictional practice data: the company, people, tax numbers, phone numbers and amounts.
 
 You read this file. Don't open `imp-13-prakashpath-coach-notes.md`: it holds the hidden facts, curveballs and answers.

@@ -27,7 +27,7 @@ Stock. You buy goods, keep them in two places, sell them by the box and by the p
 - **Target:** first supplier delivery booked in ERPNext on Tuesday 24 November 2026.
 
 ## Client brief
-Devendra Rathore sold utensils for other people for 18 years. Now he has his own firm with his sister Meghna. They buy steel, aluminium and plastic kitchenware from factories and sell to shops and hotel suppliers in Madhya Pradesh. They have a godown on Sanwer Road and a small shop in Siyaganj market. Ten people work there.
+Devendra Rathore sold utensils for other people for 18 years. Now he has his own firm with his sister Meghna. They buy steel, aluminium and plastic kitchenware from factories and sell to shops and hotel suppliers in Madhya Pradesh. They have a godown on Sanwer Road and a small shop in Siyaganj market. Ten people start work there with the go-live.
 
 They have not sold anything yet. The first order is ready to go to the suppliers. Customers are already asking, and orders will come in on WhatsApp before the goods do.
 
@@ -58,7 +58,7 @@ In their words:
 | Mon 30 Nov to Wed 9 Dec | Hypercare (M8) |
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. Text copies are in the project files.
+Download these from the case page in the Dojo app, or from the course repo.
 1. `Dhatukosh price list Nov 2026.pdf`: steel and aluminium supplier (text copy in `imp-02-price-lists.csv`).
 2. `Polyvarna rate sheet.xlsx`: plastic and kettle supplier (same text copy).
 3. `First order plan - Meghna.xlsx`: what they want to buy first, and their selling prices (text copy `imp-02-first-order-plan.csv`).

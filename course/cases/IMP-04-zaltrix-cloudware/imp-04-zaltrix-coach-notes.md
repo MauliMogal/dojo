@@ -6,7 +6,7 @@ Sensei (Claude): read the client pack first, then follow these notes. Every numb
 
 ## 1. Coach rules
 Same rules as IMP-01. Changes for this case:
-1. White Belt: solve deadline A together, out loud. He does D, E and F alone, then B and C after Curveball 2.
+1. The first Helpdesk client: show, then coach. Solve deadline A together, out loud. He does D, E and F alone, then B and C after Curveball 2.
 2. Play the customers too. Short, angry, badly typed. Label them, e.g. **Shabana, Nizamora (email):**.
 3. After each day of week 1, ask: "Which customer is most unhappy right now, and what will you do about it?"
 4. Save progress to `dojo-progress-imp-04.md`.

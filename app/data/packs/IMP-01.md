@@ -50,8 +50,7 @@ Riya started this project. She wants the shop to look professional and to stop d
 
 | Date (2026) | What happens |
 |---|---|
-| Fri 4 Dec | Kickoff call (M0) |
-| Sat 5 Dec | The last paper bill is written (No. 456) |
+| Sat 5 Dec | The last paper bill is written (No. 456). In the evening: the kickoff call (M0) |
 | Sun 6 Dec | You set up the site (M1 to M5) |
 | Mon 7 Dec | Go-live: the first bill comes out of ERPNext |
 | Mon 7 to Sat 12 Dec | Week 1: Riya sends you what happens each day (M6) |
@@ -59,7 +58,7 @@ Riya started this project. She wants the shop to look professional and to stop d
 | 14 to 24 Dec | Hypercare: support requests come in (M8) |
 
 ## What the client sent you
-Download these from the case page in the Dojo app, or from the course repo. CSV copies of the two sheets are also in the project files: `imp-01-rate-card.csv` and `imp-01-customer-list.csv`.
+Download these from the case page in the Dojo app, or from the course repo. The two sheets are there as CSV files too: `imp-01-rate-card.csv` and `imp-01-customer-list.csv`.
 1. `Pramukh Rate Card - Google Sheet export.xlsx` (and `.csv`): the price list Riya keeps in Google Sheets.
 2. `Customer list - Riya.xlsx` (and `.csv`): Riya's list of regular customers.
 3. `Photo of last paper bill 456.jpg`: a phone photo of the last paper bill.
@@ -80,7 +79,7 @@ Treat these like real client files. They are not clean. Find the problems, write
 | M6 | Go-live week 1 | Everything Riya sends you for week 1 is in ERPNext, and the books match |
 | M7 | Training and sign-off | You trained Riya, she explained it back, and Bhavesh signed off |
 | M8 | Hypercare | You handled the support requests that come in after go-live |
-| M9 | Retrospective | You scored the case and wrote what you would do differently |
+| M9 | Retrospective | You looked back and wrote what you would do differently. Sensei scored your work |
 
 Checkpoints: the coach checks your site after M3, M5, M6 and M8.
 

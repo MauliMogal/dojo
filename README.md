@@ -21,7 +21,7 @@ Think of it like learning to drive. You can read the manual, but you learn on th
 | Word | Meaning |
 |---|---|
 | **Case** | One practice implementation for a fictional client, on its own Frappe Cloud site |
-| **Belt** | A level: White (fresh setups), Yellow (small migrations), Green (compliance and operations), Brown (manufacturing and complex), Black (real world) |
+| **Belt** | A level: White (fresh setups), Yellow (new apps and small migrations), Green (compliance and operations), Brown (manufacturing and complex), Black (real world) |
 | **Kata** | A 10-minute daily drill: a support ticket, a "where would you look?" |
 | **Randori** | A 15-minute unscripted client conversation: discovery, scope creep, an angry owner |
 | **Grading** | An unseen case at the end of each belt, solo and scored |
@@ -40,6 +40,7 @@ You open Dojo in the morning and it answers one question: what do I do now?
 - **Check my site.** Sensei says what it wants to see: an export, a pasted report or a screenshot. You drop it in the chat. Excel and CSV files are read cell by cell. Then every point is a Pass or a Fix.
 - **Everything saves itself:** milestones, messages, facts found, the hours you spent and the score.
 - **Belts** is a wall. In a real dojo, wooden name plates hang in order of rank. Here every client you take live gets a plate, and a belt gets its colour when you earn it.
+- **Clients** has a date for every client that counts, from the first one to the last grading. Change your start or your end, and all dates move along.
 - **Progress** shows where you lose marks: discovery, scoping, configuration, data, communication or handover. One button copies your week, ready for your manager or your team chat.
 - **The Library** has 161 stations and 125 tickets, for the gaps you feel in your client work.
 
@@ -102,8 +103,6 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 | [IMP-01 Pramukh Print Studio, Pune print shop](course/cases/IMP-01-pramukh-print-studio) | ERPNext | Setup wizard, service items, quotation to invoice to payment, advances, numbering from paper, GST registration mid-case, credit note, TDS deduction | Core | 6 |
 | [IMP-02 Rasvanti Kitchenware Traders, Indore](course/cases/IMP-02-rasvanti-kitchenware) | ERPNext | Stock items, 2 warehouses, box and piece, purchase to sale, IGST for an out-of-state customer, reorder levels | Core | 8 |
 | [IMP-03 Mitravan Interiors, Mumbai](course/cases/IMP-03-mitravan-interiors) | CRM | Frappe CRM only: lead sources, deal stages, email templates, assignment | Core | 5 |
-| [IMP-04 Zaltrix Cloudware, Hyderabad](course/cases/IMP-04-zaltrix-cloudware) | Helpdesk | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Core | 5 |
-| [IMP-05 Tarangini Day Care, Ahmedabad](course/cases/IMP-05-tarangini-day-care) | HR | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Core | 7 |
 | [IMP-06 Kesarvan Cafe and Bakery, Kochi](course/cases/IMP-06-kesarvan-cafe) | ERPNext | POS, simple BOMs for bakes, restaurant GST | Stretch | 7 |
 | [GR-W White Belt grading](course/cases/GR-W-white-belt-grading) | ERPNext | Unseen fresh setup, solo | Grading | 2 |
 
@@ -111,6 +110,8 @@ Share your copy of the app with colleagues, as Contributors. They open the link,
 
 | Case | App | You learn | Type | Hours |
 |---|---|---|---|---|
+| [IMP-04 Zaltrix Cloudware, Hyderabad](course/cases/IMP-04-zaltrix-cloudware) | Helpdesk | Helpdesk only: email account, teams, SLAs with holidays, canned replies, knowledge base | Core | 5 |
+| [IMP-05 Tarangini Day Care, Ahmedabad](course/cases/IMP-05-tarangini-day-care) | HR | Frappe HR basics: holidays, leave, attendance, simple payroll, PF and Gujarat PT | Core | 7 |
 | [IMP-07 Bhavyam Electricals Distributors, Nagpur](course/cases/IMP-07-bhavyam-electricals) | ERPNext | Tally to ERPNext with Data Import: ledgers, bill-wise opening, trial balance, stock; mid-year cutover | Core | 10 |
 | [IMP-08 Tantuvika Handloom Boutique, Jaipur](course/cases/IMP-08-tantuvika-handloom) | ERPNext | Item variants, POS, cleaning size and colour names | Core | 8 |
 | [IMP-09 Ekansh Pipes and Fittings, Ludhiana](course/cases/IMP-09-ekansh-pipes) | ERPNext | Busy to ERPNext, HSN gaps, negative stock, alias codes | Core | 10 |

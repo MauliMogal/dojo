@@ -1,6 +1,6 @@
 # IMP-41 Sukshmadarsh Scientific: client pack
 
-Dojo, Yellow Belt (Small Migrations), core case. A maker of lab instruments leaves another cloud CRM and moves to Frappe CRM, with every company, every open deal and the sales of a whole year.
+Dojo, Yellow Belt (New Apps, Small Migrations), core case. A maker of lab instruments leaves another cloud CRM and moves to Frappe CRM, with every company, every open deal and the sales of a whole year.
 Everything here is fictional practice data: the company, people, phone numbers and amounts.
 
 You read this file. Don't open `imp-41-sukshmadarsh-coach-notes.md`: it holds the hidden facts, curveballs and answers.
